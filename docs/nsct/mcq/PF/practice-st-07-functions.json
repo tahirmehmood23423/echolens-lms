@@ -1,0 +1,1538 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C++ function is defined as int add(int x, int y) and called as add(3, 4). What are x and y called?",
+      "options": {
+        "A": "Formal parameters",
+        "B": "Actual arguments",
+        "C": "Return values",
+        "D": "Function prototypes"
+      },
+      "answer": "A",
+      "explanation": "The variables named in the function's header (x and y) are the formal parameters. The values written in the call (3 and 4) are the actual arguments. When the call runs, 3 is copied into x and 4 into y.",
+      "why": {
+        "A": "Correct: names in the definition's header are the formal parameters.",
+        "B": "Actual arguments are the values in the call, 3 and 4, not x and y.",
+        "C": "The return value is what return sends back (here x + y), not the inputs.",
+        "D": "A prototype is a whole declaration like int add(int, int);, not its variables."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int sub(int x, int y) { return x - y; }\nint main() {\n    int x = 10, y = 4;\n    cout << sub(y, x);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "-6",
+        "C": "14",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Arguments are matched to parameters by position, not by name. The first argument (y, value 4) goes into the parameter x, and the second (x, value 10) goes into y. So the function computes 4 - 10 = -6.",
+      "why": {
+        "A": "6 assumes main's x goes into the function's x; matching is by position.",
+        "B": "Correct: the parameter x gets 4 and y gets 10, so 4 - 10 = -6.",
+        "C": "14 adds the values; the function subtracts.",
+        "D": "4 is only the first argument's value, not the result."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int f(int n) {\n    if (n > 5) return 1;\n    return 2;\n    return 3;\n}\nint main() { cout << f(7) << f(3); }",
+      "lang": "cpp",
+      "options": {
+        "A": "13",
+        "B": "123",
+        "C": "12",
+        "D": "11"
+      },
+      "answer": "C",
+      "explanation": "return ends the function at once. f(7): 7 > 5, so it returns 1 straight away. f(3): the if is false, so the next line returns 2. The line return 3 can never be reached. The two results are printed next to each other: 12.",
+      "why": {
+        "A": "13 assumes the last return wins; the first return reached ends the function.",
+        "B": "One call returns one value; the function does not run all three returns.",
+        "C": "Correct: f(7) returns 1 and f(3) returns 2.",
+        "D": "f(3) fails the test n > 5, so it does not return 1."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "void twice(int n) {\n    n = n * 2;\n    cout << n << \" \";\n}\nint main() {\n    int k = 6;\n    twice(k);\n    cout << k;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "12 12",
+        "B": "6 6",
+        "C": "6 12",
+        "D": "12 6"
+      },
+      "answer": "D",
+      "explanation": "n is passed by value, so it is a copy of k. Inside twice, the copy becomes 12 and 12 is printed. The copy disappears when twice returns. k in main was never touched, so the second print shows 6.",
+      "why": {
+        "A": "12 12 would need a reference parameter, int &n.",
+        "B": "The copy n is changed to 12 before it is printed inside twice.",
+        "C": "The order is reversed, and k is never changed.",
+        "D": "Correct: the copy becomes 12, the original k stays 6."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C program print?",
+      "code": "#include <stdio.h>\nvoid setTo(int *p, int v) { *p = v; }\nint main(void) {\n    int a = 1, b = 2;\n    setTo(&b, 7);\n    printf(\"%d %d\", a, b);\n}",
+      "lang": "c",
+      "options": {
+        "A": "1 7",
+        "B": "7 2",
+        "C": "1 2",
+        "D": "7 7"
+      },
+      "answer": "A",
+      "explanation": "C has no reference parameters, so to change a variable you pass its address. setTo receives &b, the address of b, and *p = v writes 7 into b. a is not involved at all. So a stays 1 and b becomes 7.",
+      "why": {
+        "A": "Correct: only b's address is passed, so only b changes to 7.",
+        "B": "a's address was never passed; &b points at b.",
+        "C": "*p = v writes through the address, so b really changes.",
+        "D": "Only one variable's address is given, so only one changes."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens with this C++ program?",
+      "code": "int main() {\n    show();\n}\nvoid show() { cout << \"hi\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints hi, because show is defined in the same file",
+        "B": "It does not compile: show is not declared before main",
+        "C": "It compiles but prints nothing, because show comes last",
+        "D": "It compiles, then crashes when main reaches show()"
+      },
+      "answer": "B",
+      "explanation": "The compiler reads the file from top to bottom. When it reaches show(); inside main, it has not yet seen any declaration of show, so it reports an error. Adding the prototype void show(); above main, or moving the definition up, fixes it.",
+      "why": {
+        "A": "Being in the same file is not enough; the declaration must come first.",
+        "B": "Correct: a function must be declared before the line that calls it.",
+        "C": "The order is a compile-time problem; the program never gets built.",
+        "D": "There is no run-time stage; the build fails first."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "void visit() {\n    static int n = 5;\n    n += 5;\n    cout << n << \" \";\n}\nint main() { visit(); visit(); visit(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "10 10 10",
+        "B": "5 10 15",
+        "C": "10 15 20",
+        "D": "15 20 25"
+      },
+      "answer": "C",
+      "explanation": "A static local variable is created and set to 5 only once, the first time visit runs. It keeps its value between calls. Call 1: 5 + 5 = 10. Call 2: 10 + 5 = 15. Call 3: 15 + 5 = 20.",
+      "why": {
+        "A": "10 10 10 is what an ordinary local (reset to 5 each call) would give.",
+        "B": "n is printed after adding 5, so the first output is 10, not 5.",
+        "C": "Correct: n starts at 5 once and grows by 5 on each call.",
+        "D": "The first call starts from 5, so it prints 10, not 15."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 4;\nvoid f() {\n    int x = 9;\n    x++;\n}\nint main() {\n    f();\n    cout << x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "9",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Inside f, int x = 9 declares a new local x that hides (shadows) the global x. x++ changes only that local, which becomes 10 and is destroyed when f returns. main has no local x, so it prints the global, which is still 4.",
+      "why": {
+        "A": "10 is the local x inside f, which no longer exists after f returns.",
+        "B": "9 is the local's starting value; main never sees the local.",
+        "C": "5 assumes x++ changes the global; the local hides it.",
+        "D": "Correct: f changes its own local x; the global stays 4."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "main calls a, and a calls b. In which order are their stack frames removed from the call stack?",
+      "options": {
+        "A": "b, then a, then main",
+        "B": "main, then a, then b",
+        "C": "a, then b, then main",
+        "D": "All three at once when main ends"
+      },
+      "answer": "A",
+      "explanation": "The call stack is LIFO: the last frame pushed is the first popped. The frames were pushed in the order main, a, b, so b sits on top. b returns first, then a, and main finishes last.",
+      "why": {
+        "A": "Correct: last in (b), first out; main's frame goes last.",
+        "B": "This is the push order; the stack pops in reverse.",
+        "C": "a cannot finish while it is still waiting for b to return.",
+        "D": "Each frame is popped as soon as its own function returns."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int price(int qty, int rate = 50) { return qty * rate; }\nint main() { cout << price(3) << \" \" << price(3, 20); }",
+      "lang": "cpp",
+      "options": {
+        "A": "3 60",
+        "B": "150 60",
+        "C": "150 150",
+        "D": "60 150"
+      },
+      "answer": "B",
+      "explanation": "A default argument is used only when the call leaves it out. price(3) uses rate = 50, so 3 x 50 = 150. price(3, 20) passes rate = 20, which replaces the default, so 3 x 20 = 60.",
+      "why": {
+        "A": "price(3) still multiplies by the default rate 50; it does not return qty.",
+        "B": "Correct: 3 x 50 = 150, then 3 x 20 = 60.",
+        "C": "A passed argument replaces the default, so the second call uses 20.",
+        "D": "The two results are in the wrong order."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int area(int s) { return s * s; }\nint area(int l, int w) { return l * w; }\nint main() { cout << area(4) + area(2, 3); }",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "16",
+        "C": "22",
+        "D": "It does not compile: area is defined twice"
+      },
+      "answer": "C",
+      "explanation": "This is function overloading: the same name with different parameter lists. area(4) has one argument, so it calls the square version: 16. area(2, 3) has two, so it calls the rectangle version: 6. 16 + 6 = 22.",
+      "why": {
+        "A": "10 treats area(4) as 4; it returns 4 x 4 = 16.",
+        "B": "16 is only area(4); area(2, 3) adds 6 more.",
+        "C": "Correct: 16 from the one-parameter version plus 6 from the two-parameter one.",
+        "D": "Overloads with different parameter lists are allowed in C++."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "double third(int n) { return n / 3; }\nint main() { cout << third(10); }",
+      "lang": "cpp",
+      "options": {
+        "A": "3.33333",
+        "B": "3.3",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "The return type double does not change how n / 3 is computed. n and 3 are both int, so 10 / 3 = 3 in integer division. Only then is 3 converted to 3.0 to match the return type, and cout prints 3.0 as 3.",
+      "why": {
+        "A": "3.33333 needs real division, such as n / 3.0.",
+        "B": "cout does not print a fixed 1 decimal place, and the value is 3.0 anyway.",
+        "C": "Integer division truncates; it never rounds up to 4.",
+        "D": "Correct: integer division gives 3 before the conversion to double."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python 3 code print?",
+      "code": "count = 0\n\ndef inc():\n    global count\n    count += 1\n\ninc()\ninc()\nprint(count)",
+      "lang": "python",
+      "options": {
+        "A": "2",
+        "B": "0",
+        "C": "1",
+        "D": "UnboundLocalError"
+      },
+      "answer": "A",
+      "explanation": "The line global count tells Python that count inside inc means the module-level variable, not a new local. So each call adds 1 to the same variable: 0 -> 1 -> 2. Without the global line, count += 1 would raise UnboundLocalError.",
+      "why": {
+        "A": "Correct: both calls change the one global count.",
+        "B": "global makes the function change the outer count, so it is not left at 0.",
+        "C": "The global variable is not reset between calls; it reaches 2.",
+        "D": "That error happens only when the global line is missing."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int mul(int a, int b) {\n    if (b == 0) return 0;\n    return a + mul(a, b - 1);\n}\nint main() { cout << mul(4, 3); }",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "12",
+        "C": "16",
+        "D": "64"
+      },
+      "answer": "B",
+      "explanation": "Each call adds a once and asks for one fewer copy. mul(4, 3) = 4 + mul(4, 2) = 4 + 4 + mul(4, 1) = 4 + 4 + 4 + mul(4, 0) = 4 + 4 + 4 + 0 = 12. The function multiplies by repeated addition.",
+      "why": {
+        "A": "7 is 4 + 3; the function adds 4 three times.",
+        "B": "Correct: three 4s are added, and the base case adds 0.",
+        "C": "16 adds one 4 too many; mul(4, 0) returns 0, not 4.",
+        "D": "64 is 4 to the power 3; the function adds, it does not multiply."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which two parts must every correct recursive function have?",
+      "options": {
+        "A": "A loop that repeats, and a return at the end of the body",
+        "B": "A static counter, and a global variable for the result",
+        "C": "A base case, and a recursive call that moves closer to it",
+        "D": "A prototype above main, and a default argument value"
+      },
+      "answer": "C",
+      "explanation": "The base case says when to stop without calling again. The recursive case calls the function on a smaller or simpler input, so each call gets closer to the base case. Without both, the calls never end and the stack overflows.",
+      "why": {
+        "A": "Recursion replaces the loop; it does not need one.",
+        "B": "Neither a static counter nor a global is needed for recursion.",
+        "C": "Correct: a stopping rule plus progress toward it.",
+        "D": "A prototype and a default argument have nothing to do with stopping."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ function is called as down(5)?",
+      "code": "int down(int n) {\n    if (n == 0) return 0;\n    return down(n - 2);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It returns 0 after three recursive calls",
+        "B": "It returns 1, the last value before 0",
+        "C": "It stops at n = -1 and returns -1",
+        "D": "n skips over 0, so it recurses until the stack overflows"
+      },
+      "answer": "D",
+      "explanation": "Starting at 5, n goes 5, 3, 1, -1, -3, ... It is always odd, so it never equals 0 and the base case is never reached. Each call pushes another frame, until the stack runs out of memory and the program crashes with a stack overflow.",
+      "why": {
+        "A": "From 5, going down by 2 never lands on 0.",
+        "B": "Nothing returns n; the only return value in the code is 0.",
+        "C": "There is no check for negative n; the calls just continue.",
+        "D": "Correct: an odd n never hits the base case n == 0."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print?",
+      "code": "static void bump(int[] a) { a[0] += 10; }\npublic static void main(String[] x) {\n    int[] v = {1, 2};\n    bump(v);\n    System.out.println(v[0]);\n}",
+      "lang": "java",
+      "options": {
+        "A": "11",
+        "B": "1",
+        "C": "10",
+        "D": "12"
+      },
+      "answer": "A",
+      "explanation": "Java passes everything by value, but for an array the value copied is the reference to the array. So a and v refer to the same array object. a[0] += 10 changes that shared array: v[0] becomes 1 + 10 = 11.",
+      "why": {
+        "A": "Correct: a and v share one array, so v[0] becomes 11.",
+        "B": "1 assumes the whole array was copied; only the reference was copied.",
+        "C": "a[0] += 10 adds to the old value 1, giving 11, not 10.",
+        "D": "12 adds 10 to v[1], but the code changes index 0."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, what does return 0; at the end of main tell the system?",
+      "options": {
+        "A": "The program printed 0 on the screen",
+        "B": "The program finished successfully",
+        "C": "main returns its last local variable",
+        "D": "The program ended with an error"
+      },
+      "answer": "B",
+      "explanation": "main returns an int to the operating system as an exit status. By convention 0 means success and a non-zero value means some kind of failure. return does not print anything.",
+      "why": {
+        "A": "return sends a value back; it does not print it.",
+        "B": "Correct: exit status 0 means success.",
+        "C": "It returns exactly the value written, here 0, not some variable.",
+        "D": "Non-zero values signal errors; 0 signals success."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int dbl(int x) { return 2 * x; }\nint inc(int x) { return x + 1; }\nint main() { cout << dbl(inc(dbl(3))); }",
+      "lang": "cpp",
+      "options": {
+        "A": "13",
+        "B": "12",
+        "C": "14",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "Nested calls run from the inside out, because an argument must be known before the outer call can start. dbl(3) = 6, then inc(6) = 7, then dbl(7) = 14.",
+      "why": {
+        "A": "13 does the inc last (3 -> 6 -> 12 -> 13); inc is in the middle.",
+        "B": "12 skips the inc call: dbl(dbl(3)).",
+        "C": "Correct: 3 -> 6 -> 7 -> 14.",
+        "D": "8 is dbl(inc(3)), skipping the innermost dbl."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why is void print(const string &s) usually better than void print(string s) for long strings?",
+      "options": {
+        "A": "It lets print safely change the caller's string in place",
+        "B": "It turns s into a global variable visible inside print",
+        "C": "It copies the string faster than ordinary pass by value",
+        "D": "It avoids copying the string, and print cannot change it"
+      },
+      "answer": "D",
+      "explanation": "A reference parameter is an alias for the caller's string, so no copy of the characters is made. The const makes the compiler reject any attempt by print to change it. So you get the speed of a reference with the safety of a copy.",
+      "why": {
+        "A": "const forbids changes; it does the opposite.",
+        "B": "s is still a parameter with function scope, not a global.",
+        "C": "Nothing is copied at all; that is the whole point.",
+        "D": "Correct: no copy is made, and const blocks changes."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "void f(int a, int &b, int &c) {\n    a += 1;\n    b += a;\n    c = b;\n}\nint main() {\n    int x = 1, y = 2, z = 3;\n    f(x, y, z);\n    cout << x << y << z;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "144",
+        "B": "244",
+        "C": "143",
+        "D": "123"
+      },
+      "answer": "A",
+      "explanation": "a is a copy of x, while b and c are aliases of y and z. a becomes 2 (x stays 1). b += a makes y = 2 + 2 = 4. c = b makes z = 4. Printed together: 1, 4, 4.",
+      "why": {
+        "A": "Correct: x stays 1, y becomes 4, z becomes 4.",
+        "B": "x would become 2 only if a were a reference.",
+        "C": "c = b copies the new value 4 into z, so z is not left at 3.",
+        "D": "b and c are references, so y and z do change."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "void g(int &p, int &q) {\n    p = p + 1;\n    q = q * 10;\n}\nint main() {\n    int n = 2;\n    g(n, n);\n    cout << n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "30",
+        "C": "3",
+        "D": "21"
+      },
+      "answer": "B",
+      "explanation": "Both p and q are references to the same variable n. p = p + 1 makes n 3. Then q = q * 10 reads that new value of n and makes it 30. Two names for one box means each change is seen by the other.",
+      "why": {
+        "A": "20 assumes q still holds the old value 2; q is n, which is already 3.",
+        "B": "Correct: n becomes 3, then 3 x 10 = 30.",
+        "C": "q also changes n afterwards, so it does not stay 3.",
+        "D": "21 adds the two changes as if they were separate copies."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "void sw(int *a, int *b) {\n    int *t = a;\n    a = b;\n    b = t;\n}\nint main() {\n    int x = 1, y = 2;\n    sw(&x, &y);\n    cout << x << \" \" << y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 1",
+        "B": "2 2",
+        "C": "1 2",
+        "D": "1 1"
+      },
+      "answer": "C",
+      "explanation": "The pointers a and b are themselves passed by value: they are local copies of the addresses. The function swaps those two local copies but never writes through them with *a or *b. So x and y are untouched.",
+      "why": {
+        "A": "2 1 needs a swap of the values, using *a and *b.",
+        "B": "No value is ever written into x, so it cannot become 2.",
+        "C": "Correct: only the local address copies are swapped.",
+        "D": "No value is ever written into y, so it cannot become 1."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print?",
+      "code": "#include <stdio.h>\nvoid divmod(int a, int b, int *q, int *r) {\n    *q = a / b;\n    *r = a % b;\n}\nint main(void) {\n    int q, r;\n    divmod(17, 5, &q, &r);\n    printf(\"%d %d\", q, r);\n}",
+      "lang": "c",
+      "options": {
+        "A": "2 3",
+        "B": "3.4 2",
+        "C": "17 5",
+        "D": "3 2"
+      },
+      "answer": "D",
+      "explanation": "A C function can return only one value, so this one 'returns' two answers through pointer parameters. *q = 17 / 5 = 3 and *r = 17 % 5 = 2 are written into main's q and r.",
+      "why": {
+        "A": "The quotient and remainder are swapped.",
+        "B": "17 / 5 is integer division, and %d prints an int, so no 3.4.",
+        "C": "17 and 5 are the inputs; q and r receive the results.",
+        "D": "Correct: quotient 3 and remainder 2 are written through the pointers."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int acc(int v) {\n    static int total = 0;\n    total += v;\n    return total;\n}\nint main() {\n    acc(5);\n    acc(3);\n    cout << acc(2);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "2",
+        "C": "5",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "total is a static local, so it keeps its value between calls even though the first two return values are ignored. After acc(5): 5. After acc(3): 8. acc(2) makes it 10 and returns 10.",
+      "why": {
+        "A": "Correct: 5 + 3 + 2 = 10 builds up in the static variable.",
+        "B": "2 would be right only if total reset to 0 on every call.",
+        "C": "5 is the total after the first call only.",
+        "D": "7 skips the first call; ignoring a return value does not undo it."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int f(int n) {\n    static int s = n;\n    return s;\n}\nint main() {\n    cout << f(4);\n    cout << f(9);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "49",
+        "B": "44",
+        "C": "99",
+        "D": "04"
+      },
+      "answer": "B",
+      "explanation": "A static local is initialised only the first time control reaches its declaration. On the first call s is set to n = 4. On the second call the initialisation is skipped, so s is still 4 even though n is 9.",
+      "why": {
+        "A": "49 treats the static line as an assignment that runs on every call.",
+        "B": "Correct: s = n runs once, with n = 4.",
+        "C": "The first call already set s to 4 before 9 was ever passed.",
+        "D": "s is initialised from n, so it starts at 4, not 0."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "void p(int n) {\n    if (n == 0) return;\n    cout << n;\n    p(n - 1);\n    cout << n;\n}\nint main() { p(3); }",
+      "lang": "cpp",
+      "options": {
+        "A": "123321",
+        "B": "321",
+        "C": "321123",
+        "D": "332211"
+      },
+      "answer": "C",
+      "explanation": "Each call prints n, goes deeper, and prints n again after the deeper call returns. Going down (winding): 3, 2, 1. At n = 0 it returns. Coming back up (unwinding): 1, 2, 3. Together: 321123.",
+      "why": {
+        "A": "The first print happens before the recursive call, so 3 comes first.",
+        "B": "The second cout runs when each frame resumes, adding 123.",
+        "C": "Correct: 3 2 1 on the way down, 1 2 3 on the way back.",
+        "D": "Each frame prints its second n only after all deeper frames finish."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "void c() { cout << \"c\"; }\nvoid b() { cout << \"b\"; c(); cout << \"B\"; }\nvoid a() { b(); cout << \"a\"; c(); }\nint main() { a(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "abcBc",
+        "B": "bcaBc",
+        "C": "bBcac",
+        "D": "bcBac"
+      },
+      "answer": "D",
+      "explanation": "a starts by calling b. b prints b, calls c (prints c), then prints B and returns. Back in a, it prints a, then calls c again (prints c). Each caller pauses until the function it called returns.",
+      "why": {
+        "A": "a prints nothing before it calls b, so the output cannot start with a.",
+        "B": "b must finish (printing B) before a resumes and prints a.",
+        "C": "b calls c before printing B, so c comes between b and B.",
+        "D": "Correct: b, c, B from the call to b, then a, then c."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int calls = 0;\nint gcd(int a, int b) {\n    calls++;\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\nint main() {\n    int g = gcd(84, 36);\n    cout << g << \" \" << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "12 3",
+        "B": "12 2",
+        "C": "6 3",
+        "D": "36 3"
+      },
+      "answer": "A",
+      "explanation": "Trace: gcd(84, 36): 84 % 36 = 12, call gcd(36, 12). gcd(36, 12): 36 % 12 = 0, call gcd(12, 0). gcd(12, 0): base case, return 12. Three calls in total, each adding 1 to calls.",
+      "why": {
+        "A": "Correct: GCD 12 found on the 3rd call.",
+        "B": "The call with b == 0 also runs calls++, making 3, not 2.",
+        "C": "6 divides both, but 12 is the greatest common divisor.",
+        "D": "36 does not divide 84; the answer is 12."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int pw(int b, int e) {\n    if (e == 0) return 1;\n    return b * pw(b, e - 1);\n}\nint main() { cout << pw(3, 4); }",
+      "lang": "cpp",
+      "options": {
+        "A": "12",
+        "B": "81",
+        "C": "27",
+        "D": "64"
+      },
+      "answer": "B",
+      "explanation": "pw(3, 4) = 3 x pw(3, 3) = 3 x 3 x pw(3, 2) = 3 x 3 x 3 x pw(3, 1) = 3 x 3 x 3 x 3 x pw(3, 0). The base case returns 1, so the result is 3 x 3 x 3 x 3 x 1 = 81.",
+      "why": {
+        "A": "12 is 3 x 4; the function multiplies 3 by itself 4 times.",
+        "B": "Correct: four factors of 3 times the base value 1.",
+        "C": "27 is 3 cubed; it stops one level too early.",
+        "D": "64 is 4 cubed; base and exponent are swapped."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int digits(int n) {\n    if (n < 10) return 1;\n    return 1 + digits(n / 10);\n}\nint main() { cout << digits(40507); }",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "16",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "Each call drops the last digit with n / 10 and counts 1. 40507 -> 4050 -> 405 -> 40 -> 4. When n = 4 (< 10) it returns 1. Total: 1 + 1 + 1 + 1 + 1 = 5. The zeros are counted like any other digit.",
+      "why": {
+        "A": "4 forgets that the base case also counts one digit.",
+        "B": "16 is the sum of the digits; the function adds 1 per digit.",
+        "C": "Correct: 40507 has five digits.",
+        "D": "6 counts one call too many; 4 is already < 10."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens with this C++ program?",
+      "code": "void show(int a) { cout << \"one\"; }\nvoid show(int a, int b = 0) { cout << \"two\"; }\nint main() { show(5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints one, because that version is an exact match",
+        "B": "It prints two, because that version was declared last",
+        "C": "It prints onetwo, because both versions match the call",
+        "D": "It does not compile: the call show(5) is ambiguous"
+      },
+      "answer": "D",
+      "explanation": "Both functions can be called with one int argument: the first directly, the second by using its default b = 0. They match equally well, so the compiler cannot choose and reports an ambiguous call. The definitions alone are legal; the call is the error.",
+      "why": {
+        "A": "Both are exact matches for the int argument; using a default does not make a match worse.",
+        "B": "Declaration order never decides between overloads.",
+        "C": "A call runs exactly one function; it never runs both.",
+        "D": "Correct: the default argument makes both overloads match show(5) equally."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "void f(int x) { cout << \"int\"; }\nvoid f(double x) { cout << \"double\"; }\nint main() {\n    f('A');\n    f(2.5f);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "intdouble",
+        "B": "doubledouble",
+        "C": "intint",
+        "D": "It does not compile: the calls are ambiguous"
+      },
+      "answer": "A",
+      "explanation": "Overload resolution prefers a promotion over a conversion. char -> int is an integral promotion, so f('A') calls f(int). float -> double is a floating-point promotion, so f(2.5f) calls f(double). Neither call is ambiguous.",
+      "why": {
+        "A": "Correct: char promotes to int, float promotes to double.",
+        "B": "char -> double is a conversion, worse than the promotion char -> int.",
+        "C": "float -> int would lose the fraction; float -> double is the better match.",
+        "D": "Each call has one best match, so there is no ambiguity."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which of these C++ declarations does NOT compile?",
+      "options": {
+        "A": "int f(int a, int b = 1);",
+        "B": "int f(int a = 1, int b);",
+        "C": "int f(int a = 1, int b = 2);",
+        "D": "int f(int a, int b);"
+      },
+      "answer": "B",
+      "explanation": "Default arguments must be given from the right end of the parameter list. If a has a default, every parameter after it (here b) must also have one. Otherwise a call like f(5) could not tell which parameter 5 is for.",
+      "why": {
+        "A": "A default on the last parameter only is the normal, legal form.",
+        "B": "Correct: a has a default but the later parameter b does not.",
+        "C": "Every parameter having a default is legal.",
+        "D": "No defaults at all is an ordinary declaration."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Given void inc(int &n);, int x = 1;, int arr[3] = {0}; and int *p = &x;, which call does NOT compile?",
+      "options": {
+        "A": "inc(x);",
+        "B": "inc(arr[0]);",
+        "C": "inc(5);",
+        "D": "inc(*p);"
+      },
+      "answer": "C",
+      "explanation": "A non-const reference must bind to a real variable that has an address (an lvalue), because the function may change it. x, arr[0] and *p all name actual int variables. The literal 5 is not a variable, so it cannot be bound to int &.",
+      "why": {
+        "A": "x is an int variable, which a reference can bind to.",
+        "B": "An array element is a real int variable in memory.",
+        "C": "Correct: a literal cannot bind to a non-const int &.",
+        "D": "*p names the int that p points to, which is x."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "def f(a, b):\n    a.append(4)\n    b = b + [5]\n\nx = [1]\ny = [2]\nf(x, y)\nprint(x, y)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 4] [2, 5]",
+        "B": "[1] [2]",
+        "C": "[1] [2, 5]",
+        "D": "[1, 4] [2]"
+      },
+      "answer": "D",
+      "explanation": "a and b start as names for the same lists as x and y. a.append(4) changes that list in place, so x sees it. b = b + [5] builds a brand-new list and rebinds only the local name b; y still refers to the old list [2].",
+      "why": {
+        "A": "b = b + [5] rebinds b; unlike +=, it does not change y's list.",
+        "B": "append changes the shared list, so x does change.",
+        "C": "This has both effects the wrong way round.",
+        "D": "Correct: append changes x's list; b + [5] makes a new list."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "static void reset(int[] a) {\n    a = new int[]{0, 0};\n    a[0] = 9;\n}\npublic static void main(String[] x) {\n    int[] v = {5, 6};\n    reset(v);\n    System.out.println(v[0]);\n}",
+      "lang": "java",
+      "options": {
+        "A": "5",
+        "B": "9",
+        "C": "0",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "a starts as a copy of the reference in v. The line a = new int[]{0, 0} points the local a at a new array, so a[0] = 9 changes only that new array. v still refers to the original {5, 6}, so v[0] is 5.",
+      "why": {
+        "A": "Correct: after reassignment, a no longer refers to v's array.",
+        "B": "9 goes into the new array, which only the local a refers to.",
+        "C": "The new array of zeros is never seen by main.",
+        "D": "v[0] is printed, which is 5; 6 is v[1]."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Counting main, what is the largest number of stack frames that exist at the same time while this C++ program runs?",
+      "code": "int g(int x) { return x + 1; }\nint f(int x) { return g(x) * g(x + 1); }\nint main() { cout << f(2); }",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "main calls f (2 frames). f calls g (3 frames), g returns and its frame is popped (2). Then f calls g again (3 frames again). The two calls to g never overlap, so the maximum is 3, even though 4 calls happen in total.",
+      "why": {
+        "A": "4 is the total number of calls; the two g calls are not active together.",
+        "B": "Correct: main, f and one g at most.",
+        "C": "While g runs, main and f are also waiting on the stack.",
+        "D": "5 counts every call plus an extra; frames are popped as calls return."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print on a typical 64-bit system with 4-byte int and 8-byte pointers?",
+      "code": "void show(int a[]) {\n    cout << sizeof(a) / sizeof(a[0]);\n}\nint main() {\n    int m[10] = {0};\n    show(m);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "40",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "An array parameter is really a pointer: int a[] means int *a. So sizeof(a) is the size of a pointer, 8 bytes, not the 40 bytes of the array. 8 / sizeof(int) = 8 / 4 = 2. This is why the length must be passed separately.",
+      "why": {
+        "A": "10 is what sizeof(m) / sizeof(m[0]) gives in main, not inside show.",
+        "B": "40 is sizeof(m) in main; here it is also divided by 4.",
+        "C": "Correct: 8-byte pointer divided by 4-byte int.",
+        "D": "1 assumes a 4-byte pointer; the stem says pointers are 8 bytes."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int main() {\n    int x = 1;\n    {\n        int x = 2;\n        x += 3;\n    }\n    cout << x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "3",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "The inner braces start a new block scope. int x = 2 there declares a second x that hides the outer one until the closing brace. x += 3 changes only the inner x (to 5), which is destroyed at }. The outer x is still 1.",
+      "why": {
+        "A": "5 is the inner x, which no longer exists when cout runs.",
+        "B": "6 adds to both; the inner declaration makes a separate variable.",
+        "C": "3 mixes the outer 1 with the inner 2; the outer x is never changed.",
+        "D": "Correct: only the inner x changes, and it ends at the closing brace."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int calls = 0;\nint fib(int n) {\n    calls++;\n    if (n <= 1) return n;\n    return fib(n - 1) + fib(n - 2);\n}\nint main() {\n    fib(6);\n    cout << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "25",
+        "B": "13",
+        "C": "8",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "Let C(n) be the calls made by fib(n): C(0) = C(1) = 1 and C(n) = 1 + C(n - 1) + C(n - 2). C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 15, C(6) = 1 + 15 + 9 = 25. The same small values are computed again and again.",
+      "why": {
+        "A": "Correct: C(6) = 1 + C(5) + C(4) = 1 + 15 + 9 = 25.",
+        "B": "13 is fib(7), a Fibonacci value, not a count of calls.",
+        "C": "8 is fib(6) itself, the returned value, not the number of calls.",
+        "D": "7 counts one call per value of n from 0 to 6; each value is recomputed many times."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "For the naive recursive fib(n) (base case n <= 1, returns fib(n - 1) + fib(n - 2)), what is the largest number of fib frames on the call stack at the same time during fib(6)?",
+      "options": {
+        "A": "25",
+        "B": "6",
+        "C": "13",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "Only one path down the call tree is active at a time. The deepest path is fib(6) -> fib(5) -> fib(4) -> fib(3) -> fib(2) -> fib(1): 6 frames. The second call, fib(n - 2), starts only after the first has returned and its frames were popped.",
+      "why": {
+        "A": "25 is the total number of calls, which are not all active at once.",
+        "B": "Correct: the longest chain fib(6) down to fib(1) has 6 frames.",
+        "C": "13 is a Fibonacci value, not a stack depth.",
+        "D": "Each level waits for the one below, so the chain is longer than 3."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ function counts the moves needed for the Tower of Hanoi. What does it print?",
+      "code": "int moves(int n) {\n    if (n == 0) return 0;\n    return 2 * moves(n - 1) + 1;\n}\nint main() { cout << moves(6); }",
+      "lang": "cpp",
+      "options": {
+        "A": "64",
+        "B": "12",
+        "C": "63",
+        "D": "32"
+      },
+      "answer": "C",
+      "explanation": "To move n discs: move n - 1 discs aside, move the largest, move the n - 1 discs back on top. So M(n) = 2M(n - 1) + 1 with M(0) = 0, which gives 2^n - 1. Trace: 1, 3, 7, 15, 31, 63.",
+      "why": {
+        "A": "64 is 2^6; the formula subtracts 1 (M(0) is 0, not 1).",
+        "B": "12 is 2 x 6, linear growth; the moves double each level.",
+        "C": "Correct: 2^6 - 1 = 63.",
+        "D": "32 is 2^5, one level short."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A thread's stack is 8 MB (8,388,608 bytes). Each frame of a recursive function uses 64 bytes. About how deep can the recursion go before a stack overflow?",
+      "options": {
+        "A": "About 1,000 levels",
+        "B": "About 8,400,000 levels",
+        "C": "About 16,000 levels",
+        "D": "About 131,000 levels"
+      },
+      "answer": "D",
+      "explanation": "Peak stack use is depth x frame size. The limit is reached when depth x 64 = 8,388,608, so depth = 8,388,608 / 64 = 131,072, about 131,000 levels (a little less in practice, since main and other frames also use some stack).",
+      "why": {
+        "A": "About 1,000 is Python's default recursion limit, not this C++ stack limit.",
+        "B": "8.4 million is the number of bytes; it was not divided by the frame size.",
+        "C": "16,000 would need 512-byte frames; the frames here are 64 bytes.",
+        "D": "Correct: 8,388,608 / 64 = 131,072."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int ones(int n) {\n    if (n == 0) return 0;\n    return n % 2 + ones(n / 2);\n}\nint main() { cout << ones(45); }",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "n % 2 is the lowest binary bit and n / 2 drops it, so the function adds up the 1 bits. 45 -> 22 -> 11 -> 5 -> 2 -> 1 -> 0 gives remainders 1, 0, 1, 1, 0, 1. Their sum is 4 (45 is 101101 in binary).",
+      "why": {
+        "A": "Correct: 101101 has four 1 bits.",
+        "B": "6 is the number of bits (calls before 0), not the number of 1s.",
+        "C": "3 misses one of the remainders; there are four 1s.",
+        "D": "5 counts one bit too many; two of the six bits are 0."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "bool isEven(int n);\nbool isOdd(int n) { return n == 0 ? false : isEven(n - 1); }\nbool isEven(int n) { return n == 0 ? true : isOdd(n - 1); }\nint main() { cout << isEven(7) << isOdd(7); }",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "01",
+        "C": "11",
+        "D": "It does not compile: isEven is used before it is defined"
+      },
+      "answer": "B",
+      "explanation": "The prototype on line 1 lets isOdd call isEven before its body appears. The two functions call each other (mutual recursion), lowering n by 1 each time. From 7, after 7 steps n = 0 is reached in isOdd for isEven(7), so false (0); isOdd(7) ends in isEven(0), so true (1). cout prints a bool as 0 or 1.",
+      "why": {
+        "A": "This is the answer for an even number such as 6.",
+        "B": "Correct: 7 is not even (0) and is odd (1).",
+        "C": "A number cannot be both even and odd; the chain ends in a different function each time.",
+        "D": "The prototype bool isEven(int n); declares it before isOdd uses it."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "void t(int n) {\n    if (n == 0) return;\n    t(n - 1);\n    cout << n;\n    t(n - 1);\n}\nint main() { t(3); }",
+      "lang": "cpp",
+      "options": {
+        "A": "3211211",
+        "B": "123121",
+        "C": "1213121",
+        "D": "1231213"
+      },
+      "answer": "C",
+      "explanation": "Work bottom-up. t(1) prints 1. t(2) = t(1), 2, t(1) = 121. t(3) = t(2), 3, t(2) = 121 3 121 = 1213121. Each value is printed between two copies of the smaller pattern.",
+      "why": {
+        "A": "This prints n before both calls; here the print is between them.",
+        "B": "This drops the second t(1) inside the second t(2).",
+        "C": "Correct: t(2) = 121, so t(3) = 121 + 3 + 121.",
+        "D": "The calls do not count upward; 3 appears in the middle, once."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int& pick(int &a, int &b) { return a > b ? a : b; }\nint main() {\n    int x = 3, y = 7;\n    pick(x, y) = 0;\n    cout << x << \" \" << y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 7",
+        "B": "3 7",
+        "C": "It does not compile: a call cannot be assigned to",
+        "D": "3 0"
+      },
+      "answer": "D",
+      "explanation": "pick returns a reference to whichever argument is larger. Here y (7) is larger, so pick(x, y) is another name for y itself. Assigning 0 to the call therefore sets y to 0; x is untouched.",
+      "why": {
+        "A": "x is the smaller value, so the reference is to y, not x.",
+        "B": "Returning int& (not int) lets the assignment change the original.",
+        "C": "A function returning a reference gives an lvalue, which can be assigned to.",
+        "D": "Correct: the call returns a reference to y, which is set to 0."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int f(int n) {\n    static int c = 0;\n    c++;\n    if (n == 0) return c;\n    return f(n - 1);\n}\nint main() {\n    int a = f(3);\n    int b = f(2);\n    cout << a << \" \" << b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 7",
+        "B": "4 3",
+        "C": "3 5",
+        "D": "1 1"
+      },
+      "answer": "A",
+      "explanation": "All recursive calls share one static c. f(3) runs f(3), f(2), f(1), f(0): 4 calls, so c = 4 is returned. f(2) runs f(2), f(1), f(0): 3 more calls, so c reaches 7. The static is never reset between the two top-level calls.",
+      "why": {
+        "A": "Correct: 4 calls give 4, then 3 more give 7.",
+        "B": "4 3 resets c for the second top-level call; static is never reset.",
+        "C": "3 forgets that the call with n == 0 also runs c++.",
+        "D": "1 1 treats c as an ordinary local, reset to 0 in every frame."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a fee program, several functions read and change a global variable total, and the value is often wrong. Which change best fixes the design?",
+      "options": {
+        "A": "Make total static inside main so every function can see it",
+        "B": "Pass total in as a parameter and return the new value",
+        "C": "Add more global variables to hold copies of total for safety",
+        "D": "Mark every function that uses total as an inline function"
+      },
+      "answer": "B",
+      "explanation": "With a global, any function can change total without it being visible in the call, so bugs are hard to trace. Passing it in and returning the new value makes each function's inputs and outputs explicit, so you can test each function on its own.",
+      "why": {
+        "A": "A static local in main is visible only inside main, not in other functions.",
+        "B": "Correct: explicit inputs and outputs remove the hidden shared state.",
+        "C": "More globals add more hidden state and more places for bugs.",
+        "D": "inline only affects how calls are compiled, not who can change total."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which C++ function is pure (same input always gives the same output, and no side effects)?",
+      "options": {
+        "A": "int next() { static int n = 0; return ++n; }",
+        "B": "int show(int x) { cout << x; return x + 1; }",
+        "C": "int sq(int x) { return x * x; }",
+        "D": "int bump(int &x) { return ++x; }"
+      },
+      "answer": "C",
+      "explanation": "A pure function depends only on its parameters and changes nothing outside itself. sq only computes from x. next gives a different result each call because of its static, show prints (a side effect), and bump changes the caller's variable through a reference.",
+      "why": {
+        "A": "The static n makes the result different on every call.",
+        "B": "Printing to the screen is a side effect.",
+        "C": "Correct: sq only uses x and changes nothing else.",
+        "D": "Changing x through the reference changes the caller's variable."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "def rev(s):\n    if s == \"\":\n        return \"\"\n    return rev(s[1:]) + s[0]\n\nprint(rev(\"abcd\"))",
+      "lang": "python",
+      "options": {
+        "A": "abcd",
+        "B": "bcda",
+        "C": "dcb",
+        "D": "dcba"
+      },
+      "answer": "D",
+      "explanation": "Each call puts its first character after the reversed rest. rev(\"d\") = \"\" + \"d\" = \"d\"; rev(\"cd\") = \"d\" + \"c\" = \"dc\"; rev(\"bcd\") = \"dcb\"; rev(\"abcd\") = \"dcb\" + \"a\" = \"dcba\".",
+      "why": {
+        "A": "abcd would need s[0] placed before the recursive result.",
+        "B": "bcda moves only the first letter to the end, without recursing.",
+        "C": "dcb forgets the outermost call adds the final \"a\".",
+        "D": "Correct: the first character is added after the reversed rest."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "x = \"g\"\n\ndef outer():\n    x = \"o\"\n    def inner():\n        return x\n    return inner()\n\nprint(outer(), x)",
+      "lang": "python",
+      "options": {
+        "A": "o g",
+        "B": "g g",
+        "C": "o o",
+        "D": "g o"
+      },
+      "answer": "A",
+      "explanation": "Python looks names up in order: Local, Enclosing function, Global, Built-in (LEGB). inner has no local x, so it finds outer's x = \"o\" in the enclosing scope. outer's assignment made a local x, so the global x is still \"g\".",
+      "why": {
+        "A": "Correct: inner finds the enclosing x; the global is unchanged.",
+        "B": "The enclosing scope is searched before the global one.",
+        "C": "x = \"o\" in outer creates a local; it does not change the global.",
+        "D": "This swaps the two values."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "static void f(long x) { System.out.print(\"long \"); }\nstatic void f(double x) { System.out.print(\"double \"); }\npublic static void main(String[] a) {\n    f(5);\n    f(5.0f);\n}",
+      "lang": "java",
+      "options": {
+        "A": "double double",
+        "B": "long double",
+        "C": "long long",
+        "D": "It does not compile: f(5) is ambiguous"
+      },
+      "answer": "B",
+      "explanation": "Java picks the most specific method that the argument can widen to. int widens to both long and double, but long is more specific (a long can widen to double, not the reverse), so f(5) prints long. A float can only widen to double. Note C++ would reject f(5) as ambiguous.",
+      "why": {
+        "A": "Java prefers the more specific long over double for an int.",
+        "B": "Correct: int -> long is chosen; float -> double.",
+        "C": "A float cannot be passed to a long parameter without a cast.",
+        "D": "That is the C++ rule; Java's most-specific rule resolves it."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens with this C++ program?",
+      "code": "void f(long x) { cout << \"long\"; }\nvoid f(double x) { cout << \"double\"; }\nint main() { f(5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints long, because long is closer to int",
+        "B": "It prints double, because double has a wider range",
+        "C": "It does not compile: the call f(5) is ambiguous",
+        "D": "It prints long, because that overload comes first"
+      },
+      "answer": "C",
+      "explanation": "5 is an int. int -> long and int -> double are both standard conversions of the same rank in C++, and neither is a promotion. So the compiler finds two equally good candidates and reports an ambiguous call. Writing f(5L) or f(5.0) fixes it.",
+      "why": {
+        "A": "That is Java's rule; C++ ranks int -> long the same as int -> double.",
+        "B": "Range does not decide overloads; both are equal-rank conversions.",
+        "C": "Correct: both conversions rank equally, so the call is ambiguous.",
+        "D": "The order in which overloads are written never decides the choice."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ program with int main(int argc, char *argv[]) is run as ./calc 12 7. Which statement is true?",
+      "options": {
+        "A": "argc is 2 and argv[1] is the int 7",
+        "B": "argc is 3 and argv[1] is the int 12",
+        "C": "argc is 2 and argv[1] is the text \"12\"",
+        "D": "argc is 3 and argv[1] is the text \"12\""
+      },
+      "answer": "D",
+      "explanation": "argc counts every word on the command line, including the program name: ./calc, 12 and 7 make 3. argv[0] is \"./calc\", argv[1] is \"12\" and argv[2] is \"7\". All arguments arrive as C strings, so \"12\" must be converted (for example with atoi) to use it as a number.",
+      "why": {
+        "A": "argc includes the program name, and argv[1] is the first argument, 12.",
+        "B": "argv entries are strings (char *), not ints.",
+        "C": "argc also counts argv[0], the program name, so it is 3.",
+        "D": "Correct: the program name counts, and arguments are text."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which version of makeTotal can the caller safely use after it returns?",
+      "options": {
+        "A": "int makeTotal() { int t = 5; return t; }",
+        "B": "int* makeTotal() { int t = 5; return &t; }",
+        "C": "int& makeTotal() { int t = 5; return t; }",
+        "D": "int* makeTotal() { int t[1] = {5}; return t; }"
+      },
+      "answer": "A",
+      "explanation": "t is a local variable, so it lives in makeTotal's stack frame and is destroyed when the function returns. Returning t by value copies 5 out before that happens, which is safe. Returning its address or a reference to it leaves the caller pointing at a dead frame (undefined behaviour).",
+      "why": {
+        "A": "Correct: the value 5 is copied out before the frame is popped.",
+        "B": "&t is the address of a local that dies on return, so it dangles.",
+        "C": "A reference to a local also refers to the dead frame.",
+        "D": "The local array is also destroyed on return, so the pointer dangles."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "void bin(int n) {\n    if (n > 1) bin(n / 2);\n    cout << n % 2;\n}\nint main() { bin(13); }",
+      "lang": "cpp",
+      "options": {
+        "A": "1011",
+        "B": "1101",
+        "C": "110",
+        "D": "11010"
+      },
+      "answer": "B",
+      "explanation": "The recursive call comes before the print, so the bits are printed while unwinding, from the highest bit down. Calls go 13 -> 6 -> 3 -> 1. Printing on the way back: 1 % 2 = 1, 3 % 2 = 1, 6 % 2 = 0, 13 % 2 = 1, giving 1101 (13 in binary).",
+      "why": {
+        "A": "1011 is the bits in reverse, as you get by printing before the call.",
+        "B": "Correct: printing after the call gives the bits in the right order.",
+        "C": "This misses the last bit printed by the first call, bin(13).",
+        "D": "This adds an extra bit; the recursion stops when n is 1."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ function takes a vector<int> of 1,000,000 elements by value and is called 100 times. About how many ints are copied just to pass the argument?",
+      "options": {
+        "A": "About 1 million",
+        "B": "About 100",
+        "C": "About 100 million",
+        "D": "None, since vectors pass by reference"
+      },
+      "answer": "C",
+      "explanation": "Pass by value copies the whole vector on every call: 1,000,000 ints x 100 calls = 100,000,000 ints (about 400 MB of copying with 4-byte ints). Declaring the parameter as const vector<int> & removes the copies entirely.",
+      "why": {
+        "A": "That is the copy for one call; it happens on all 100 calls.",
+        "B": "That counts one item per call; the whole vector is copied each time.",
+        "C": "Correct: 1,000,000 x 100 = 100,000,000 ints copied.",
+        "D": "Unlike a plain array, a vector passed by value is fully copied."
+      },
+      "topic": "Functions and the call stack"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int k = 1;\nauto byVal = [k]() { return k * 10; };\nauto byRef = [&k]() { return k * 10; };\nk = 5;\ncout << byVal() << \" \" << byRef();",
+      "lang": "cpp",
+      "options": {
+        "A": "50 50",
+        "B": "10 10",
+        "C": "50 10",
+        "D": "10 50"
+      },
+      "answer": "D",
+      "explanation": "[k] captures a copy of k when the lambda is created, while k is still 1. [&k] captures a reference to k itself. After k = 5, byVal still uses its saved copy (1 x 10 = 10), but byRef reads the current k (5 x 10 = 50).",
+      "why": {
+        "A": "Capture by value saves k at creation time, so byVal does not see 5.",
+        "B": "Capture by reference reads the current k, which is 5.",
+        "C": "This swaps the two capture rules.",
+        "D": "Correct: the copy keeps 1; the reference sees 5."
+      },
+      "topic": "Functions and the call stack"
+    }
+  ]
+}

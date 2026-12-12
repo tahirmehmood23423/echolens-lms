@@ -1,0 +1,1560 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "char s[12] = \"Quetta\";\ncout << strlen(s) << \" \" << sizeof(s);",
+      "lang": "cpp",
+      "options": {
+        "A": "6 12",
+        "B": "7 12",
+        "C": "6 7",
+        "D": "12 12"
+      },
+      "answer": "A",
+      "explanation": "strlen counts the letters before the first '\\0': Q, u, e, t, t, a = 6. sizeof gives the size of the whole array, and the programmer asked for 12 boxes, so it is 12. The unused boxes are filled with '\\0' but still belong to the array.",
+      "why": {
+        "A": "Correct: 6 letters of text in an array of 12 bytes.",
+        "B": "strlen stops before the '\\0'; it does not count it, so it is 6, not 7.",
+        "C": "7 would be sizeof for char s[] = \"Quetta\"; here the size 12 was given.",
+        "D": "strlen measures the text, not the declared size of the array."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which of these C++ declarations fails to compile?",
+      "options": {
+        "A": "char s[4] = \"abc\";",
+        "B": "char s[3] = \"abc\";",
+        "C": "char s[] = \"abc\";",
+        "D": "char s[10] = \"abc\";"
+      },
+      "answer": "B",
+      "explanation": "The literal \"abc\" needs 4 bytes: a, b, c and the automatic '\\0'. An array of 3 has no room for the '\\0', and C++ rejects the initialiser as too long. Size 4 is exactly enough, [] lets the compiler pick 4, and 10 leaves extra '\\0' boxes.",
+      "why": {
+        "A": "4 bytes hold the 3 letters plus the '\\0' exactly.",
+        "B": "Correct: \"abc\" needs 4 bytes but the array has only 3.",
+        "C": "Empty brackets let the compiler count 4 bytes by itself.",
+        "D": "A bigger array is fine; the extra boxes are filled with '\\0'."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << sizeof('A') << \" \" << sizeof(\"A\");",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1",
+        "B": "2 2",
+        "C": "1 2",
+        "D": "2 1"
+      },
+      "answer": "C",
+      "explanation": "'A' in single quotes is one char, which is 1 byte in C++. \"A\" in double quotes is a string literal: the letter A followed by the automatic '\\0', so it is an array of 2 chars. Single quotes mean a character; double quotes mean a string.",
+      "why": {
+        "A": "This forgets the hidden '\\0' at the end of \"A\".",
+        "B": "A single char literal in C++ is 1 byte, not 2.",
+        "C": "Correct: a char is 1 byte; the string \"A\" is A plus '\\0', 2 bytes.",
+        "D": "The sizes are swapped; the string is the bigger one."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "The user types Ali Raza and presses Enter. What does name hold after this C++ code runs?",
+      "code": "string name;\ncin >> name;",
+      "lang": "cpp",
+      "options": {
+        "A": "\"Ali Raza\"",
+        "B": "\"Raza\"",
+        "C": "\"\" (an empty string)",
+        "D": "\"Ali\""
+      },
+      "answer": "D",
+      "explanation": "cin >> reads one word: it skips leading spaces, then stops at the first space, tab or newline. So it takes Ali and leaves \" Raza\" waiting in the input. To read the whole line with its spaces, use getline(cin, name).",
+      "why": {
+        "A": "Reading a whole line needs getline(cin, name), not >>.",
+        "B": "The first word is read first; Raza stays in the input for later.",
+        "C": "An empty result is the getline-after-cin bug; >> skips to the first word.",
+        "D": "Correct: >> stops at the space after Ali."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << strcmp(\"mango\", \"mango\");",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "5",
+        "D": "true"
+      },
+      "answer": "A",
+      "explanation": "strcmp compares the two strings character by character. When every character matches and both end together, it returns 0, which means equal. It returns a negative number if the first string comes first and a positive one if it comes later.",
+      "why": {
+        "A": "Correct: equal strings make strcmp return 0.",
+        "B": "strcmp is not a true/false test; 1 would mean the first string sorts later.",
+        "C": "strcmp does not return the length of the strings.",
+        "D": "strcmp returns an int, not a bool, and equal strings give 0."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "char a[20] = \"Data\";\nstrcat(a, \"Base\");\ncout << a << \" \" << strlen(a);",
+      "lang": "cpp",
+      "options": {
+        "A": "Data Base 9",
+        "B": "DataBase 8",
+        "C": "DataBase 9",
+        "D": "Base 4"
+      },
+      "answer": "B",
+      "explanation": "strcat finds the '\\0' at the end of \"Data\" (index 4) and copies \"Base\" there, followed by a new '\\0'. The text becomes DataBase with no space added. Its length is 4 + 4 = 8; the '\\0' is not counted.",
+      "why": {
+        "A": "strcat adds no space between the two strings.",
+        "B": "Correct: \"Data\" + \"Base\" joined directly, 8 letters long.",
+        "C": "strlen does not count the '\\0', so the length is 8.",
+        "D": "strcat appends; it does not overwrite the old text like strcpy."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "string f = \"Ali\", l = \"Khan\";\ncout << f + l << \" \" << (f + l).size();",
+      "lang": "cpp",
+      "options": {
+        "A": "Ali Khan 8",
+        "B": "AliKhan 8",
+        "C": "AliKhan 7",
+        "D": "Ali Khan 7"
+      },
+      "answer": "C",
+      "explanation": "The + operator on two C++ strings joins them exactly as they are, with no space: \"Ali\" + \"Khan\" = \"AliKhan\". size() returns the number of characters, 3 + 4 = 7. A string object's size never includes a '\\0'.",
+      "why": {
+        "A": "+ does not insert a space; you must add \" \" yourself.",
+        "B": "size() does not count a '\\0' terminator.",
+        "C": "Correct: AliKhan has 3 + 4 = 7 characters.",
+        "D": "There is no space in the joined string, so the text is AliKhan."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"Karachi\";\ncout << s[0] << s[s.length() - 1];",
+      "lang": "cpp",
+      "options": {
+        "A": "Ka",
+        "B": "Kh",
+        "C": "ai",
+        "D": "Ki"
+      },
+      "answer": "D",
+      "explanation": "Indexes start at 0, so s[0] is 'K'. \"Karachi\" has 7 characters with indexes 0 to 6, so the last one is s[7 - 1] = s[6] = 'i'. The two characters are printed side by side: Ki.",
+      "why": {
+        "A": "s[1] is 'a'; the last character is at index length() - 1.",
+        "B": "'h' is at index 5, one before the last.",
+        "C": "Indexes start at 0, so the first character is s[0] = 'K'.",
+        "D": "Correct: the first character is K and the last is i."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "string c = \"Islamabad\";\ncout << c.substr(2, 4);",
+      "lang": "cpp",
+      "options": {
+        "A": "lama",
+        "B": "la",
+        "C": "slam",
+        "D": "lam"
+      },
+      "answer": "A",
+      "explanation": "In C++ substr takes (start, length). Start at index 2 (I0 s1 l2) and take 4 characters: l, a, m, a. The result is \"lama\". The second argument is a count, not an end index.",
+      "why": {
+        "A": "Correct: 4 characters starting at index 2.",
+        "B": "\"la\" treats 4 as an end index, as Java's substring does.",
+        "C": "\"slam\" starts at index 1; indexes begin at 0.",
+        "D": "\"lam\" takes only 3 characters; the length argument is 4."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"Peshawar\";\ncout << s.find('a');",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "6",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "find returns the index of the first match. Number the letters: P0 e1 s2 h3 a4 w5 a6 r7. The first 'a' is at index 4, so it prints 4. The later 'a' at index 6 is ignored.",
+      "why": {
+        "A": "5 counts from 1; C++ indexes start at 0.",
+        "B": "Correct: the first 'a' is at index 4.",
+        "C": "6 is the last 'a', which rfind would return.",
+        "D": "Index 3 holds 'h', not 'a'."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "s is a C++ string. Which condition is true exactly when \"Lahore\" does NOT appear in s?",
+      "options": {
+        "A": "s.find(\"Lahore\") == 0",
+        "B": "s.find(\"Lahore\") < 0",
+        "C": "s.find(\"Lahore\") == string::npos",
+        "D": "s.find(\"Lahore\") == s.length()"
+      },
+      "answer": "C",
+      "explanation": "When find fails it returns the special value string::npos. find returns an unsigned type, so it can never be below 0, and 0 is a real answer meaning \"found at the very start\". Always compare the result with string::npos.",
+      "why": {
+        "A": "0 means the text was found at index 0, the start of s.",
+        "B": "find returns an unsigned size_t, which is never below 0.",
+        "C": "Correct: npos is the not-found result of find.",
+        "D": "find never reports failure as the length of the string."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << toupper('b');",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "98",
+        "C": "b",
+        "D": "66"
+      },
+      "answer": "D",
+      "explanation": "toupper('b') gives the code of 'B', which is 66, but its return type is int. cout prints an int as a number, so the output is 66. To print the letter, store it in a char or write (char)toupper('b').",
+      "why": {
+        "A": "B would print only if the result were cast or stored as a char.",
+        "B": "98 is the code of lowercase 'b', before the conversion.",
+        "C": "toupper does change the letter; it is printed as its code 66.",
+        "D": "Correct: toupper returns the int 66, printed as a number."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"Room 204B\";\nint d = 0;\nfor (char ch : s)\n    if (isdigit(ch)) d++;\ncout << d;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "9",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "isdigit is true only for the characters '0' to '9'. In \"Room 204B\" those are 2, 0 and 4, so d ends at 3. Letters, the space and the B are skipped.",
+      "why": {
+        "A": "Correct: only 2, 0 and 4 are digit characters.",
+        "B": "B is a letter; isdigit is false for it.",
+        "C": "9 is the length of the whole string, not the digit count.",
+        "D": "0 is a digit character too, so the count is 3."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << strlen(\"Tab\\there\");",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "8",
+        "C": "7",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "The escape sequence \\t is typed as two symbols but stored as one tab character. So the string is T, a, b, tab, h, e, r, e = 8 characters. strlen counts every character before the '\\0', the tab included.",
+      "why": {
+        "A": "9 counts the backslash and the t separately.",
+        "B": "Correct: \\t counts as one character, giving 8.",
+        "C": "7 forgets that the tab is a real character.",
+        "D": "strlen stops only at '\\0', not at a tab."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Two C++ char arrays a and b both hold \"cat\". Why is a == b false?",
+      "code": "char a[] = \"cat\", b[] = \"cat\";\nif (a == b) cout << \"same\";\nelse cout << \"different\";",
+      "lang": "cpp",
+      "options": {
+        "A": "It compares only the first character",
+        "B": "It compares the hidden '\\0' bytes",
+        "C": "It compares the two arrays' addresses",
+        "D": "It is case-sensitive and 'c' differs"
+      },
+      "answer": "C",
+      "explanation": "An array name used in an expression becomes the address of its first element. a and b are two separate arrays at two different addresses, so a == b is false even though the letters match. To compare the text, use strcmp(a, b) == 0.",
+      "why": {
+        "A": "If only the first characters were compared, 'c' == 'c' would be true.",
+        "B": "Both arrays end with the same '\\0', so that cannot differ.",
+        "C": "Correct: a and b decay to two different addresses.",
+        "D": "Both arrays hold lowercase \"cat\", so case is not the issue."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python 3 code print?",
+      "code": "s = \"pakistan\"\nprint(s.upper()[:3] + s[3:])",
+      "lang": "python",
+      "options": {
+        "A": "PAKISTAN",
+        "B": "pakISTAN",
+        "C": "PAK",
+        "D": "PAKistan"
+      },
+      "answer": "D",
+      "explanation": "s.upper() makes a new string \"PAKISTAN\"; [:3] takes its first 3 characters, \"PAK\". s itself is unchanged, so s[3:] is \"istan\". Joining them gives \"PAKistan\".",
+      "why": {
+        "A": "upper() returns a new string; s[3:] still comes from lowercase s.",
+        "B": "[:3] is the first three characters, not everything after index 3.",
+        "C": "The + joins s[3:] as well, so more than PAK is printed.",
+        "D": "Correct: \"PAK\" from the upper copy plus \"istan\" from s."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "System.out.println(\"Age: \" + 2 + 5);",
+      "lang": "java",
+      "options": {
+        "A": "Age: 25",
+        "B": "Age: 7",
+        "C": "Age: 2 5",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "Java evaluates + from left to right. \"Age: \" + 2 is a String plus an int, so it becomes the string \"Age: 2\". Then \"Age: 2\" + 5 gives \"Age: 25\". The numbers are joined as text, never added.",
+      "why": {
+        "A": "Correct: once a String is on the left, each + joins text.",
+        "B": "2 + 5 would be 7 only if it were bracketed: (2 + 5).",
+        "C": "Joining adds no space between 2 and 5.",
+        "D": "Java allows String + int; it converts the number to text."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string a = \"apple\", b = \"Banana\";\ncout << (a < b);",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "false",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "C++ strings compare character by character using ASCII codes. The first characters are 'a' (97) and 'B' (66). 97 is not less than 66, so a < b is false, and cout prints a bool as 0. Uppercase letters sort before all lowercase letters.",
+      "why": {
+        "A": "Dictionary order ignores case, but C++ compares ASCII codes.",
+        "B": "Correct: 'a' (97) is greater than 'B' (66), so the result is false, printed as 0.",
+        "C": "cout prints a bool as 0 or 1 unless boolalpha is set.",
+        "D": "The < operator is defined for C++ strings."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"Umbrella\";\nint v = 0;\nfor (char ch : s)\n    if (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u') v++;\ncout << v;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "2",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "The test checks only lowercase vowels. \"Umbrella\" has U, e and a, but 'U' (85) is not equal to 'u' (117), so only e and a are counted: v = 2. Calling tolower(ch) first would make it 3.",
+      "why": {
+        "A": "3 counts the capital U, but the code compares with lowercase 'u'.",
+        "B": "Both e and a are lowercase vowels, so both are counted.",
+        "C": "Correct: only the lowercase e and a match.",
+        "D": "8 is the length of the string, not the vowel count."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << strstr(\"Rawalpindi\", \"pin\");",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "pin",
+        "C": "Rawal",
+        "D": "pindi"
+      },
+      "answer": "D",
+      "explanation": "strstr returns a pointer to the first place where \"pin\" starts inside \"Rawalpindi\" (index 5). cout prints a char pointer as a C-string, from that position to the '\\0'. So it prints \"pindi\".",
+      "why": {
+        "A": "strstr returns a pointer, not the index 5.",
+        "B": "Printing a char pointer continues to the '\\0', past the match.",
+        "C": "Rawal is the text before the match, not after it.",
+        "D": "Correct: printing from the match to the end gives pindi."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"Hello\";\ns.insert(0, \"Oh \");\ns.erase(3, 1);\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "Oh ello",
+        "B": "Oh Hello",
+        "C": "OhHello",
+        "D": "Oh Hllo"
+      },
+      "answer": "A",
+      "explanation": "insert(0, \"Oh \") puts the text before index 0: \"Oh Hello\". Now index 3 holds 'H' (O0 h1 space2 H3). erase(3, 1) removes 1 character from index 3, the H, leaving \"Oh ello\".",
+      "why": {
+        "A": "Correct: after the insert, index 3 is H and it is removed.",
+        "B": "erase(3, 1) does remove one character.",
+        "C": "Index 3 is H, not the space at index 2.",
+        "D": "This removes the e at index 4; the indexes start at 0."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"I like tea\";\ns.replace(7, 3, \"coffee\");\ncout << s << \" \" << s.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "I like coffee 10",
+        "B": "I like coffee 13",
+        "C": "I like cof 10",
+        "D": "I like teacoffee 16"
+      },
+      "answer": "B",
+      "explanation": "replace(7, 3, \"coffee\") removes the 3 characters starting at index 7 (t, e, a) and puts all 6 letters of \"coffee\" there. The string grows from 10 to 10 - 3 + 6 = 13 characters. A C++ string resizes by itself.",
+      "why": {
+        "A": "The string grows; its size is not fixed at 10.",
+        "B": "Correct: 3 characters out, 6 in, so the size is 13.",
+        "C": "The new text is not cut to 3 letters to fit the old space.",
+        "D": "replace removes \"tea\"; it does not keep it and append."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code tries to reverse s. What does it print?",
+      "code": "string s = \"abcd\";\nint n = s.length();\nfor (int i = 0; i < n; i++)\n    swap(s[i], s[n - 1 - i]);\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "dcba",
+        "B": "dbca",
+        "C": "abcd",
+        "D": "badc"
+      },
+      "answer": "C",
+      "explanation": "The loop runs over the whole string instead of only the first half. For i = 0 and 1 it reverses the string to \"dcba\". For i = 2 and 3 it swaps the same pairs again, undoing the work. The condition should be i < n / 2.",
+      "why": {
+        "A": "dcba is the state after half the loop; the second half swaps back.",
+        "B": "This would need only the first pair to be swapped.",
+        "C": "Correct: every pair is swapped twice, so s is unchanged.",
+        "D": "Swapping neighbours is not what s[i] and s[n - 1 - i] do."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"Racecar\";\nint n = s.length();\nbool p = true;\nfor (int i = 0; i < n / 2; i++)\n    if (s[i] != s[n - 1 - i]) p = false;\ncout << p;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "true",
+        "C": "false",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "The first comparison is s[0] = 'R' against s[6] = 'r'. 'R' is 82 and 'r' is 114, so they differ and p becomes false. cout prints false as 0. The word is a palindrome only if case is ignored, for example by applying tolower first.",
+      "why": {
+        "A": "The check is case-sensitive, so Racecar fails it.",
+        "B": "Even if it were true, cout would print 1, not the word true.",
+        "C": "cout prints a bool as 0 or 1 without boolalpha.",
+        "D": "Correct: 'R' and 'r' differ, so p is false, printed as 0."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"hello\";\nint f[26] = {0};\nfor (char ch : s) f[ch - 'a']++;\ncout << f['l' - 'a'] << f[4];",
+      "lang": "cpp",
+      "options": {
+        "A": "21",
+        "B": "12",
+        "C": "20",
+        "D": "11"
+      },
+      "answer": "A",
+      "explanation": "ch - 'a' turns each letter into a slot from 0 to 25. 'l' appears twice in hello, so f['l' - 'a'] = 2. f[4] is the slot for 'e' (since 'e' - 'a' = 4), which appears once. The output is 2 followed by 1.",
+      "why": {
+        "A": "Correct: l appears 2 times and e (slot 4) once.",
+        "B": "The two values are printed in the order l first, then e.",
+        "C": "Slot 4 is 'e', which does appear in hello.",
+        "D": "'l' appears twice in hello, not once."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code counts words as spaces + 1. What does it print?",
+      "code": "string s = \"Pakistan  Zindabad \";\nint w = 1;\nfor (char ch : s)\n    if (ch == ' ') w++;\ncout << w;",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "There are three spaces: two between the words and one at the end. w starts at 1 and adds 3, giving 4, although the text holds only 2 words. Spaces + 1 works only for text with single spaces and none at the ends; counting space-to-letter transitions is safe.",
+      "why": {
+        "A": "2 is the true word count, but this code counts spaces.",
+        "B": "Correct: 3 spaces + 1 = 4, even though there are 2 words.",
+        "C": "This misses the trailing space at the end of s.",
+        "D": "w starts at 1 and the loop adds 1 for every space."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string a = \"12\", b = \"30\";\ncout << a + b << \" \" << stoi(a) + stoi(b);",
+      "lang": "cpp",
+      "options": {
+        "A": "42 1230",
+        "B": "42 42",
+        "C": "1230 42",
+        "D": "1230 1230"
+      },
+      "answer": "C",
+      "explanation": "a + b joins two strings, giving the text \"1230\". stoi converts each string to an int, 12 and 30, so stoi(a) + stoi(b) is the number 42. The same + does joining for strings and adding for ints.",
+      "why": {
+        "A": "The two results are printed in the wrong order.",
+        "B": "+ on two strings joins text; it does not add numbers.",
+        "C": "Correct: strings are joined to 1230; the ints add to 42.",
+        "D": "stoi turns the text into numbers, so they are added."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "const char *s = \"Multan\";\ncout << strchr(s, 't') - s;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "tan",
+        "C": "t",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "strchr returns a pointer to the first 't' in \"Multan\". Subtracting the start pointer s gives how many characters lie between them, which is the index: M0 u1 l2 t3. So it prints 3.",
+      "why": {
+        "A": "4 counts positions from 1 instead of 0.",
+        "B": "tan would print if the pointer itself were printed.",
+        "C": "The subtraction gives a number, not the character.",
+        "D": "Correct: the pointer difference is the index of 't', 3."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In this C++ code the user types 20, Enter, Lahore, Enter, but city ends up empty. Why?",
+      "code": "int age;\nstring city;\ncin >> age;\ngetline(cin, city);",
+      "lang": "cpp",
+      "options": {
+        "A": "getline reads the newline left after 20",
+        "B": "getline cannot be used after cin >>",
+        "C": "cin >> age also reads the word Lahore",
+        "D": "getline needs a size argument here"
+      },
+      "answer": "A",
+      "explanation": "cin >> age reads 20 and stops at the newline, which stays in the input. getline then reads up to the first newline, finds it at once, and returns an empty string. Fix: call cin.ignore(); before getline.",
+      "why": {
+        "A": "Correct: the leftover newline ends getline immediately.",
+        "B": "Mixing them is fine once the leftover newline is skipped.",
+        "C": ">> for an int stops at the first non-digit, the newline.",
+        "D": "getline(cin, s) for a string takes no size argument."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (strcmp(\"Zebra\", \"apple\") < 0);",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "-1",
+        "D": "25"
+      },
+      "answer": "B",
+      "explanation": "strcmp compares ASCII codes. The first characters are 'Z' (90) and 'a' (97). 90 < 97, so \"Zebra\" counts as smaller and strcmp returns a negative number. The comparison < 0 is true, printed as 1.",
+      "why": {
+        "A": "In a dictionary apple comes first, but strcmp uses ASCII codes.",
+        "B": "Correct: 'Z' (90) is below 'a' (97), so the result is negative and the test is true.",
+        "C": "The expression is a comparison, so it prints 1 or 0, not strcmp's value.",
+        "D": "25 is the alphabet gap, but the expression prints only true or false."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char a[] = \"car\", b[] = \"carpet\";\nif (strcmp(a, b) == 0) cout << \"same\";\nelse if (strcmp(a, b) < 0) cout << \"first\";\nelse cout << \"second\";",
+      "lang": "cpp",
+      "options": {
+        "A": "second",
+        "B": "same",
+        "C": "first",
+        "D": "samefirst"
+      },
+      "answer": "C",
+      "explanation": "The first three characters match. At index 3, a has '\\0' (code 0) and b has 'p' (112). 0 < 112, so strcmp returns a negative number and the code prints first. A string that is a prefix of another always sorts first.",
+      "why": {
+        "A": "The shorter string runs out first and counts as smaller.",
+        "B": "strcmp compares the whole strings, including where they end.",
+        "C": "Correct: \"car\" ends first, so it sorts before \"carpet\".",
+        "D": "Only one branch of an if-else chain runs."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char a[] = \"NSCT\", b[] = \"NSCT\";\nif (strcmp(a, b)) cout << \"match\";\nelse cout << \"no match\";",
+      "lang": "cpp",
+      "options": {
+        "A": "match",
+        "B": "matchno match",
+        "C": "Compilation error",
+        "D": "no match"
+      },
+      "answer": "D",
+      "explanation": "The strings are equal, so strcmp returns 0. In a condition, 0 means false, so the else branch runs and prints \"no match\". The correct test for equal strings is strcmp(a, b) == 0.",
+      "why": {
+        "A": "strcmp returns 0 for equal strings, and 0 is false.",
+        "B": "Only one branch of an if-else runs.",
+        "C": "Using an int as a condition is legal in C++.",
+        "D": "Correct: equal strings give 0, which the if treats as false."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char s[] = \"Lah\\0ore\";\ncout << s << \" \" << sizeof(s);",
+      "lang": "cpp",
+      "options": {
+        "A": "Lah 8",
+        "B": "Lahore 7",
+        "C": "Lah 4",
+        "D": "Lahore 8"
+      },
+      "answer": "A",
+      "explanation": "The literal holds L, a, h, \\0, o, r, e (7 characters) plus the automatic '\\0', so the array is 8 bytes. cout prints a char array up to the first '\\0', which is the embedded one after Lah. So the output is Lah and 8.",
+      "why": {
+        "A": "Correct: printing stops at the embedded \\0; the array is 8 bytes.",
+        "B": "Printing stops at the first '\\0', so ore is never printed.",
+        "C": "sizeof counts the whole array, not just the part that prints.",
+        "D": "cout cannot print past the embedded '\\0'."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"abc\";\nfor (char ch : s) ch = toupper(ch);\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "ABC",
+        "B": "abc",
+        "C": "Abc",
+        "D": "656667"
+      },
+      "answer": "B",
+      "explanation": "In for (char ch : s), ch is a copy of each character. Changing the copy does not change s, so s is still \"abc\". To change the string in place, write for (char &ch : s).",
+      "why": {
+        "A": "ABC needs a reference: for (char &ch : s).",
+        "B": "Correct: ch is a copy, so s stays the same.",
+        "C": "No character of s is changed, not even the first.",
+        "D": "s is never changed, so no numbers are stored in it."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"nsct 2027\";\nfor (char &ch : s) ch = toupper(ch);\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "nsct 2027",
+        "B": "Nsct 2027",
+        "C": "NSCT 2027",
+        "D": "NSCT"
+      },
+      "answer": "C",
+      "explanation": "char &ch is a reference, so each assignment changes the real character in s. toupper turns the letters into capitals and leaves the space and the digits as they are. The result is \"NSCT 2027\".",
+      "why": {
+        "A": "With & the loop changes s itself, not a copy.",
+        "B": "The loop changes every letter, not just the first.",
+        "C": "Correct: the reference changes s; digits stay unchanged.",
+        "D": "toupper leaves the space and digits in place; nothing is removed."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "char s[] = \"a1b\";\nfor (int i = 0; s[i] != '\\0'; i++) s[i] -= 32;\ncout << s[0] << (int)s[1] << s[2];",
+      "lang": "cpp",
+      "options": {
+        "A": "A1B",
+        "B": "A49B",
+        "C": "a17b",
+        "D": "A17B"
+      },
+      "answer": "D",
+      "explanation": "Subtracting 32 turns a lowercase letter into a capital: 'a' (97) becomes 'A' (65) and 'b' becomes 'B'. But it is applied to '1' too: 49 - 32 = 17, which (int)s[1] prints as 17. This is why s[i] -= 32 needs an islower check, or toupper should be used.",
+      "why": {
+        "A": "The digit is changed too, because there is no islower check.",
+        "B": "49 is the code of '1' before 32 is subtracted.",
+        "C": "The letters are converted; subtracting 32 makes them capitals.",
+        "D": "Correct: '1' (49) becomes 17; the letters become capitals."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int f(const char *s) {\n    int n = 0;\n    while (s[n] != '\\0' && s[n] != ' ') n++;\n    return n;\n}\n// in main:\ncout << f(\"Data Science\");",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "12",
+        "C": "5",
+        "D": "11"
+      },
+      "answer": "A",
+      "explanation": "The loop moves n forward while the character is neither '\\0' nor a space. D, a, t, a pass, and s[4] is a space, so the loop stops with n = 4. The function returns the length of the first word.",
+      "why": {
+        "A": "Correct: the loop stops at the space at index 4.",
+        "B": "12 is the full length; the loop also stops at a space.",
+        "C": "n is the index of the space, 4, not 4 + 1.",
+        "D": "11 is the full length minus the space; the loop stops earlier."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "String s = \"Lahore\";\nSystem.out.println(s.substring(1, 3) + s.length());",
+      "lang": "java",
+      "options": {
+        "A": "aho6",
+        "B": "ah6",
+        "C": "La6",
+        "D": "ah5"
+      },
+      "answer": "B",
+      "explanation": "Java's substring(1, 3) takes indexes 1 and 2 and stops before 3, giving \"ah\". s.length() is 6. A String plus an int joins as text, so the output is ah6. In C++, s.substr(1, 3) would give \"aho\" because its second argument is a length.",
+      "why": {
+        "A": "aho is C++ substr(1, 3); Java's second argument is an end index.",
+        "B": "Correct: indexes 1 to 2 give ah, then the length 6 is joined.",
+        "C": "Index 1 is 'a'; 'L' is at index 0.",
+        "D": "Lahore has 6 characters; length() does not subtract one."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(\"apple\" < \"Apple\", \"10\" < \"9\")",
+      "lang": "python",
+      "options": {
+        "A": "True False",
+        "B": "False False",
+        "C": "False True",
+        "D": "True True"
+      },
+      "answer": "C",
+      "explanation": "Strings compare character by character by code. 'a' (97) is not less than 'A' (65), so the first is False. In \"10\" < \"9\" the first characters are '1' (49) and '9' (57); 49 < 57, so it is True, even though the number 10 is bigger than 9.",
+      "why": {
+        "A": "This assumes lowercase comes first and numbers compare by value.",
+        "B": "\"10\" < \"9\" compares the text, and '1' comes before '9'.",
+        "C": "Correct: lowercase sorts after uppercase; '1' sorts before '9'.",
+        "D": "'a' (97) is greater than 'A' (65), so the first is False."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "char s[10];\nstrncpy(s, \"Pakistan\", 3);\ns[3] = '\\0';\nprintf(\"%s %zu\", s, strlen(s));",
+      "lang": "c",
+      "options": {
+        "A": "Pakistan 8",
+        "B": "Pak 10",
+        "C": "Paki 4",
+        "D": "Pak 3"
+      },
+      "answer": "D",
+      "explanation": "strncpy copies at most 3 characters: P, a, k. It does not add a '\\0' when it stops early, which is why the next line puts one at s[3]. The string is now \"Pak\" with length 3.",
+      "why": {
+        "A": "strncpy stops after n = 3 characters.",
+        "B": "strlen counts letters, not the 10 bytes of the array.",
+        "C": "Only 3 characters are copied; index 3 is set to '\\0'.",
+        "D": "Correct: 3 characters copied and then ended with '\\0'."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "On a typical system with 4-byte int, what does this C code print?",
+      "code": "printf(\"%zu %zu\", sizeof('A'), sizeof(\"A\"));",
+      "lang": "c",
+      "options": {
+        "A": "4 2",
+        "B": "1 2",
+        "C": "1 1",
+        "D": "4 4"
+      },
+      "answer": "A",
+      "explanation": "In C (unlike C++), a character literal such as 'A' has type int, so sizeof('A') is the size of an int, 4. \"A\" is still an array of 2 chars, A and '\\0'. In C++ the same line prints 1 2.",
+      "why": {
+        "A": "Correct: 'A' is an int in C (4 bytes); \"A\" is 2 chars.",
+        "B": "1 2 is the C++ answer, where 'A' has type char.",
+        "C": "This forgets that \"A\" also holds a '\\0'.",
+        "D": "\"A\" is a char array of 2 bytes, not an int."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "cout << \"Lahore\" + 2;",
+      "lang": "cpp",
+      "options": {
+        "A": "Lahore2",
+        "B": "hore",
+        "C": "La",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "\"Lahore\" is a const char array, which becomes a pointer to its first character. Adding 2 moves the pointer two characters forward, to the 'h'. cout prints from there to the '\\0': hore. C++ does not join a literal and a number as text.",
+      "why": {
+        "A": "Joining text with a number like this works in Java, not in C++.",
+        "B": "Correct: the pointer moves 2 places, so printing starts at 'h'.",
+        "C": "+ 2 skips the first two characters; it does not keep them.",
+        "D": "Adding an int to a pointer is legal C++."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens with this C++ code?",
+      "code": "string s = \"ab\" + \"cd\";\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints abcd",
+        "B": "It prints ab cd",
+        "C": "Compilation error",
+        "D": "It prints cd"
+      },
+      "answer": "C",
+      "explanation": "Both \"ab\" and \"cd\" are string literals, which are const char arrays, not std::string objects. C++ has no + for two pointers, so the line does not compile. Making one side a string fixes it: string(\"ab\") + \"cd\".",
+      "why": {
+        "A": "abcd needs at least one std::string on one side of the +.",
+        "B": "Joining never adds a space, and this line does not compile anyway.",
+        "C": "Correct: two const char pointers cannot be added.",
+        "D": "The right literal does not replace the left one."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"Hi\";\ns += 65;\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "Hi65",
+        "B": "Hi",
+        "C": "Compilation error",
+        "D": "HiA"
+      },
+      "answer": "D",
+      "explanation": "string has += for a char, and the int 65 is converted to the char with code 65, which is 'A'. So s becomes \"HiA\". To append the digits 65 you need s += to_string(65).",
+      "why": {
+        "A": "Appending the digits needs to_string(65).",
+        "B": "+= does change s; one character is added.",
+        "C": "The int converts to char, so += compiles.",
+        "D": "Correct: 65 becomes the character 'A' and is appended."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"\";\ncout << (s.length() - 1 > 5);",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "-1",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "length() returns size_t, an unsigned type. For an empty string 0 - 1 cannot be -1, so it wraps to the largest size_t value, which is greater than 5. The comparison is true, printed as 1. Loops like i < s.length() - 1 fail on empty strings for this reason.",
+      "why": {
+        "A": "Correct: 0 - 1 wraps to a huge unsigned number.",
+        "B": "-1 > 5 would be false, but the value is unsigned and never -1.",
+        "C": "The expression is a comparison, so it prints 1 or 0.",
+        "D": "Mixing unsigned and int compiles; at most it warns."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "s is a C-string of length n. How does the running time of this C++ loop grow?",
+      "code": "for (int i = 0; i < strlen(s); i++)\n    if (s[i] == ' ') spaces++;",
+      "lang": "cpp",
+      "options": {
+        "A": "O(n), as strlen is worked out only once",
+        "B": "O(n^2), as strlen rescans s every check",
+        "C": "O(n log n), as the scan gets shorter",
+        "D": "O(1), as strlen reads a stored length"
+      },
+      "answer": "B",
+      "explanation": "A C-string does not store its length, so strlen walks to the '\\0' each time it is called, which costs n steps. It is called on every one of the n + 1 loop checks, so the total is about n x n steps: O(n^2). Store int len = strlen(s); before the loop to make it O(n).",
+      "why": {
+        "A": "The condition is evaluated again on every pass, calling strlen each time.",
+        "B": "Correct: n checks, each with an n-step strlen.",
+        "C": "strlen always scans the whole string from the start.",
+        "D": "Only std::string stores its length; a char array does not."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "buf is declared as char buf[16]. Which C call reads input into buf without any risk of writing past its end?",
+      "options": {
+        "A": "scanf(\"%16s\", buf);",
+        "B": "gets(buf);",
+        "C": "fgets(buf, sizeof buf, stdin);",
+        "D": "scanf(\"%s\", buf);"
+      },
+      "answer": "C",
+      "explanation": "fgets reads at most sizeof buf - 1 = 15 characters and always adds the '\\0', so it stays inside the 16 bytes. scanf(\"%16s\") may store 16 characters plus a '\\0', which is 17 bytes, one too many; the safe width is %15s. gets and plain %s have no limit at all.",
+      "why": {
+        "A": "%16s allows 16 characters plus '\\0', which needs 17 bytes.",
+        "B": "gets has no size limit and was removed from C for this reason.",
+        "C": "Correct: fgets keeps one byte for the '\\0' within the given size.",
+        "D": "%s with no width reads a word of any length."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "What is wrong with this C++ code?",
+      "code": "char d[4];\nstrncpy(d, \"Hello\", 4);\ncout << d;",
+      "lang": "cpp",
+      "options": {
+        "A": "strncpy copies 5 letters and overflows d",
+        "B": "d holds \"Hel\" and prints it safely",
+        "C": "strncpy cannot copy from a literal",
+        "D": "d gets no '\\0', so cout reads past the end"
+      },
+      "answer": "D",
+      "explanation": "strncpy copies exactly 4 characters, H, e, l, l, and adds a '\\0' only if the source ends before the limit. Here it does not, so d is not terminated. cout then keeps reading past the array: undefined behaviour. Copy at most 3 characters and set d[3] = '\\0'.",
+      "why": {
+        "A": "strncpy writes only 4 bytes; the problem is the missing '\\0'.",
+        "B": "strncpy does not reserve space for the '\\0' by itself.",
+        "C": "A string literal is a valid source for strncpy.",
+        "D": "Correct: with no '\\0' in d, printing runs past the array."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \" a  bc d \";\nint w = 0;\nfor (int i = 0; i < s.size(); i++)\n    if (s[i] != ' ' && (i == 0 || s[i - 1] == ' ')) w++;\ncout << w;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "A word is counted when a non-space character comes after a space (or at index 0). That happens at 'a', at the 'b' of bc and at 'd', so w = 3. Leading, double and trailing spaces do not matter. Counting spaces + 1 would give 6.",
+      "why": {
+        "A": "Correct: three words start after a space.",
+        "B": "6 is spaces + 1; this code counts word starts instead.",
+        "C": "5 is the number of spaces, not words.",
+        "D": "The c in bc follows b, not a space, so it is not a new word."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "bool f(string a, string b) {\n    int c[26] = {0};\n    for (char x : a) c[x - 'a']++;\n    for (char x : b) c[x - 'a']--;\n    for (int k : c) if (k != 0) return false;\n    return true;\n}\n// in main:\ncout << f(\"listen\", \"silent\") << f(\"aab\", \"abb\");",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "10",
+        "C": "01",
+        "D": "00"
+      },
+      "answer": "B",
+      "explanation": "The function adds 1 for each letter of a and subtracts 1 for each letter of b; all slots are 0 only if both have the same letters with the same counts. listen and silent match, so the first call is true (1). aab has two a's and abb has one, so slot a is +1 and slot b is -1: false (0).",
+      "why": {
+        "A": "aab and abb use the same letters but with different counts.",
+        "B": "Correct: listen/silent are anagrams; aab/abb are not.",
+        "C": "The results are in the wrong order.",
+        "D": "listen and silent have exactly the same letter counts."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"xyz\";\nfor (char &c : s) c = (c - 'a' + 3) % 26 + 'a';\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "{|}",
+        "B": "xyz",
+        "C": "abc",
+        "D": "ABC"
+      },
+      "answer": "C",
+      "explanation": "c - 'a' gives the letter's position: x = 23, y = 24, z = 25. Adding 3 gives 26, 27, 28, and % 26 wraps them to 0, 1, 2. Adding 'a' turns them back into letters: a, b, c. This is a Caesar shift of 3 with wrap-around.",
+      "why": {
+        "A": "{|} is just c + 3 with no wrap-around; the % 26 prevents that.",
+        "B": "The reference &c means s really is changed.",
+        "C": "Correct: % 26 wraps x, y, z round to a, b, c.",
+        "D": "Adding 'a' gives lowercase letters, not capitals."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string b = \"1011\";\nint v = 0;\nfor (char c : b) v = v * 2 + (c - '0');\ncout << v;",
+      "lang": "cpp",
+      "options": {
+        "A": "1011",
+        "B": "13",
+        "C": "4",
+        "D": "11"
+      },
+      "answer": "D",
+      "explanation": "c - '0' turns each digit character into 0 or 1. Trace v: 0*2+1 = 1, 1*2+0 = 2, 2*2+1 = 5, 5*2+1 = 11. The loop converts the binary text 1011 into the number 11.",
+      "why": {
+        "A": "1011 would need v * 10 instead of v * 2.",
+        "B": "13 is binary 1101, the digits read in reverse.",
+        "C": "4 is the number of digits, not the value.",
+        "D": "Correct: the trace gives 1, 2, 5, 11."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code should add the digits of s. What does it print?",
+      "code": "string s = \"123\";\nint sum = 0;\nfor (char c : s) sum += c;\ncout << sum;",
+      "lang": "cpp",
+      "options": {
+        "A": "150",
+        "B": "6",
+        "C": "123",
+        "D": "147"
+      },
+      "answer": "A",
+      "explanation": "Adding a char adds its ASCII code, not its digit value. '1', '2' and '3' are 49, 50 and 51, so sum = 49 + 50 + 51 = 150. The fix is sum += c - '0';, which gives 6.",
+      "why": {
+        "A": "Correct: the codes 49 + 50 + 51 add up to 150.",
+        "B": "6 needs c - '0' to turn each character into its value.",
+        "C": "The loop adds characters one at a time; it does not convert the whole text.",
+        "D": "147 is 3 x 49, as if every character were '1'."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"banana\";\nint k = 0;\nsize_t p = s.find(\"ana\");\nwhile (p != string::npos) {\n    k++;\n    p = s.find(\"ana\", p + 1);\n}\ncout << k;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "The first find gives index 1 (b0 a1 n2 a3 n4 a5). The next search starts at index 2 and finds \"ana\" again at index 3. Searching from index 4 fails, so k = 2. Starting the next search at p + 1 counts overlapping matches; Python's \"banana\".count(\"ana\") would give 1.",
+      "why": {
+        "A": "1 is the non-overlapping count; p + 1 allows overlaps.",
+        "B": "Correct: matches at index 1 and 3, which overlap.",
+        "C": "\"ana\" fits in banana only at index 1 and 3.",
+        "D": "find succeeds at index 1, so k is at least 1."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ code runs?",
+      "code": "string s = \"abc\";\ncout << s.substr(3).size() << endl;\ncout << s.substr(4) << endl;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 0 and then an empty second line",
+        "B": "It prints 3, then substr(4) throws out_of_range",
+        "C": "It prints 0, then substr(4) throws out_of_range",
+        "D": "It prints 0 twice, as both are past the last letter"
+      },
+      "answer": "C",
+      "explanation": "A start equal to the length is allowed and gives an empty string, so the first line prints 0. A start greater than the length is an error: substr(4) throws std::out_of_range, and with no try/catch the program stops. Index 3 is the end position, not a character, but it is still a valid start.",
+      "why": {
+        "A": "substr(4) is past the end, which throws instead of giving an empty string.",
+        "B": "substr(3) has no characters, so its size is 0, not 3.",
+        "C": "Correct: substr(3) is empty; substr(4) starts past the end and throws.",
+        "D": "Only start == length is allowed; start 4 is beyond it and throws."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"abc\";\ntry { cout << s.at(5); }\ncatch (out_of_range &e) { cout << \"caught\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "c",
+        "B": "Nothing is printed",
+        "C": "Compilation error",
+        "D": "caught"
+      },
+      "answer": "D",
+      "explanation": "at() checks the index. \"abc\" has valid indexes 0 to 2, so at(5) throws std::out_of_range, which the catch block handles by printing caught. s[5] would not check and would be undefined behaviour.",
+      "why": {
+        "A": "at() does not clamp the index to the last character.",
+        "B": "The catch block runs and prints caught.",
+        "C": "out_of_range is a standard exception that can be caught like this.",
+        "D": "Correct: at(5) is out of range, so it throws and the catch runs."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "String b = \"NS\" + \"CT\";\nSystem.out.println(1 + 2 + b + 1 + 2);",
+      "lang": "java",
+      "options": {
+        "A": "3NSCT12",
+        "B": "12NSCT12",
+        "C": "3NSCT3",
+        "D": "12NSCT3"
+      },
+      "answer": "A",
+      "explanation": "Java's + runs left to right. 1 + 2 are both ints, so they add to 3. 3 + \"NSCT\" becomes the string \"3NSCT\". From then on every + joins text: \"3NSCT\" + 1 + 2 = \"3NSCT12\".",
+      "why": {
+        "A": "Correct: ints add until a String appears; after that, + joins.",
+        "B": "1 + 2 run before any String is met, so they add to 3.",
+        "C": "After the String, 1 and 2 are joined as text, not added.",
+        "D": "Both halves are wrong: the start adds and the end joins."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "s = \"hello\"\nt = s\nt += \"!\"\nprint(s, t)",
+      "lang": "python",
+      "options": {
+        "A": "hello! hello!",
+        "B": "hello hello!",
+        "C": "hello hello",
+        "D": "hello! hello"
+      },
+      "answer": "B",
+      "explanation": "Python strings are immutable, so t += \"!\" cannot change the existing string. It builds a new string \"hello!\" and makes t refer to it. s still refers to the old \"hello\", so the output is hello hello!.",
+      "why": {
+        "A": "s would change only if strings could be changed in place.",
+        "B": "Correct: += makes a new string for t; s is untouched.",
+        "C": "t does change: it now names the new string hello!.",
+        "D": "The change happened to t, not to s."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(sorted(\"listen\") == sorted(\"silent\"), \"listen\" == \"silent\"[::-1])",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False True",
+        "C": "True False",
+        "D": "False False"
+      },
+      "answer": "C",
+      "explanation": "sorted turns each word into a sorted list of letters; both give e, i, l, n, s, t, so the first test is True (they are anagrams). \"silent\"[::-1] is \"tnelis\", which is not \"listen\", so the second is False. Anagrams are not reverses of each other.",
+      "why": {
+        "A": "silent reversed is tnelis, not listen.",
+        "B": "Both words have exactly the same letters, so the sorted lists match.",
+        "C": "Correct: same sorted letters, but the reverse is tnelis.",
+        "D": "The sorted letter lists are equal, so the first test is True."
+      },
+      "topic": "Strings"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "char a[] = \"Hi\", b[] = \"Hi\";\nprintf(\"%d %d\", a == b, strcmp(a, b) == 0);",
+      "lang": "c",
+      "options": {
+        "A": "1 1",
+        "B": "1 0",
+        "C": "0 0",
+        "D": "0 1"
+      },
+      "answer": "D",
+      "explanation": "a == b compares the addresses of two different arrays, so it is 0 (false). strcmp compares the characters, finds them equal and returns 0, so strcmp(a, b) == 0 is 1 (true). In C, comparisons give the int values 0 and 1.",
+      "why": {
+        "A": "a == b compares addresses, and the arrays are separate.",
+        "B": "The results are swapped: == is false and strcmp shows equal.",
+        "C": "strcmp returns 0 for equal text, so the second test is true.",
+        "D": "Correct: different addresses, but the same characters."
+      },
+      "topic": "Strings"
+    }
+  ]
+}

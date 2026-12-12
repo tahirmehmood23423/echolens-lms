@@ -1,0 +1,1558 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 5;\nif (x = 0) cout << \"A\";\nelse cout << \"B\";\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "B0",
+        "B": "A5",
+        "C": "B5",
+        "D": "A0"
+      },
+      "answer": "A",
+      "explanation": "x = 0 is an assignment, not a comparison. It stores 0 in x, and the value of the whole expression is 0, which counts as false. So the else branch prints B. Then x, which is now 0, is printed, giving B0.",
+      "why": {
+        "A": "Correct: the assignment makes x 0, which is false, so B then 0.",
+        "B": "A5 reads = as ==; but even then 5 == 0 is false, so A could not print.",
+        "C": "The condition changed x to 0, so the old value 5 is gone.",
+        "D": "The assigned value 0 is false, so the if branch does not run."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (5 > 3) + (2 > 4) + (7 == 7);",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "true",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "Each comparison gives an ordinary number: 1 for true and 0 for false. 5 > 3 is 1, 2 > 4 is 0, 7 == 7 is 1. Adding them gives 1 + 0 + 1 = 2.",
+      "why": {
+        "A": "3 counts 2 > 4 as true, but 2 is not greater than 4.",
+        "B": "Correct: 1 + 0 + 1 = 2.",
+        "C": "Adding the results gives an int, which cout prints as a number.",
+        "D": "1 would mean only one comparison was true; two of them are."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 2;\nif (x > 5);\n{\n    cout << \"Hi\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Nothing is printed",
+        "B": "Compilation error",
+        "C": "Hi",
+        "D": "Hi is printed twice"
+      },
+      "answer": "C",
+      "explanation": "The semicolon right after if (x > 5) is an empty statement, and that empty statement is the whole body of the if. The block with cout is just an ordinary block that comes next, so it always runs. Hi is printed even though 2 > 5 is false.",
+      "why": {
+        "A": "That would be true without the ;, because 2 > 5 is false.",
+        "B": "An empty statement after if is legal; compilers only warn.",
+        "C": "Correct: the ; ends the if, so the block always runs.",
+        "D": "The block appears once and nothing loops, so it runs once."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int marks = 70;\nchar grade;\nif (marks >= 90)       grade = 'A';\nelse if (marks >= 80)  grade = 'B';\nelse if (marks >= 70)  grade = 'C';\nelse if (marks >= 60)  grade = 'D';\nelse                   grade = 'F';\ncout << grade;",
+      "lang": "cpp",
+      "options": {
+        "A": "D",
+        "B": "B",
+        "C": "F",
+        "D": "C"
+      },
+      "answer": "D",
+      "explanation": "The ladder is checked top to bottom. 70 >= 90 is false and 70 >= 80 is false. 70 >= 70 is true because >= includes equality, so grade becomes C and the rest of the ladder is skipped.",
+      "why": {
+        "A": "D would need 70 >= 70 to be false; >= includes the boundary.",
+        "B": "B needs at least 80 marks; 70 >= 80 is false.",
+        "C": "F is only reached when every test fails, but 70 >= 70 passes.",
+        "D": "Correct: 70 >= 70 is true, so the third branch sets C."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "bool b = (3 > 2);\ncout << b << \" \" << boolalpha << b;",
+      "lang": "cpp",
+      "options": {
+        "A": "1 true",
+        "B": "true true",
+        "C": "1 1",
+        "D": "true 1"
+      },
+      "answer": "A",
+      "explanation": "3 > 2 is true, so b holds true. By default cout prints a bool as a number, 1. After the boolalpha manipulator, cout prints bool values as words, so the second b prints true.",
+      "why": {
+        "A": "Correct: 1 by default, then true after boolalpha.",
+        "B": "Without boolalpha, the first b is printed as the number 1.",
+        "C": "boolalpha changes the second output to the word true.",
+        "D": "The order is reversed: boolalpha only affects output after it."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 7, b = 12;\ncout << (a > b ? a : b);",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "12",
+        "C": "1",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "The ternary operator picks the second value when the condition is true and the third when it is false. 7 > 12 is false, so the expression gives b, which is 12. This is the usual one-line way to find the larger of two numbers.",
+      "why": {
+        "A": "7 is chosen only when a > b is true, which it is not.",
+        "B": "Correct: 7 > 12 is false, so the value after : is chosen.",
+        "C": "The ternary gives one of the two values, not the condition's 1/0.",
+        "D": "0 is the value of the false condition, not the chosen value."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, which of these can NOT be used as the expression of a switch statement?",
+      "options": {
+        "A": "A char variable",
+        "B": "An int expression such as n % 3",
+        "C": "A std::string variable",
+        "D": "A value of an enum type"
+      },
+      "answer": "C",
+      "explanation": "A C++ switch needs an integral type: int, char, bool, long, or an enum (which is stored as an integer). Strings and floating-point values are not allowed. To choose on a std::string you use an if-else ladder or a map.",
+      "why": {
+        "A": "char is a small integer type, so it is allowed.",
+        "B": "n % 3 is an int expression, which is exactly what switch expects.",
+        "C": "Correct: std::string is not an integral type, so switch rejects it.",
+        "D": "Enums are stored as integers and are allowed in switch."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 20;\ncout << (0 < x < 10);",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "false",
+        "C": "Compilation error",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "C++ does not chain comparisons. 0 < x < 10 is read as (0 < x) < 10. 0 < 20 is 1, and then 1 < 10 is 1. So the expression is true even though 20 is not between 0 and 10. The correct test is x > 0 && x < 10.",
+      "why": {
+        "A": "0 is what a real range test would give; C++ compares 1 with 10 instead.",
+        "B": "cout prints this int result as a number, not as a word.",
+        "C": "The expression is legal C++; it just does not mean what it looks like.",
+        "D": "Correct: (0 < 20) is 1, and 1 < 10 is also 1."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int count = 0, x = -3;\nif (x > 0)\n    count++;\n    count++;\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "2",
+        "D": "-1"
+      },
+      "answer": "A",
+      "explanation": "Without braces, only the first statement after if belongs to it. x > 0 is false, so the first count++ is skipped. The second count++ is not part of the if (the indentation is misleading), so it always runs. count ends as 1.",
+      "why": {
+        "A": "Correct: only the second count++ runs.",
+        "B": "0 assumes both increments belong to the if; only the first does.",
+        "C": "2 would need x > 0 to be true, but -3 is not positive.",
+        "D": "Nothing here subtracts from count."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char c = '0';\nif (c) cout << \"T\";\nelse cout << \"F\";",
+      "lang": "cpp",
+      "options": {
+        "A": "F",
+        "B": "T",
+        "C": "0",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "A char is a small integer. The character '0' has ASCII code 48, which is non-zero, so the condition is true and T is printed. Only the null character '\\0' (code 0) would be false.",
+      "why": {
+        "A": "F would need the code 0; that is '\\0', not the digit '0'.",
+        "B": "Correct: '0' is stored as 48, which is non-zero and so true.",
+        "C": "The if picks a branch; neither branch prints the character itself.",
+        "D": "Any integer type, char included, may be used as a condition."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 9;\nswitch (x) {\n    default: cout << \"D\";\n    case 1:  cout << \"1\"; break;\n    case 2:  cout << \"2\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "D",
+        "B": "D12",
+        "C": "D1",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "No case matches 9, so execution jumps to default, wherever it is written. default has no break, so it falls through into case 1 and prints 1. The break then leaves the switch. Output: D1.",
+      "why": {
+        "A": "Fall-through still applies after default when there is no break.",
+        "B": "The break after case 1 stops execution before case 2.",
+        "C": "Correct: jump to default, fall into case 1, then break.",
+        "D": "default may appear anywhere in a switch, even first."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "In this C++ ladder, how many conditions are evaluated when marks = 55?",
+      "code": "if (marks >= 90)       grade = 'A';\nelse if (marks >= 80)  grade = 'B';\nelse if (marks >= 70)  grade = 'C';\nelse if (marks >= 60)  grade = 'D';\nelse                   grade = 'F';",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "1",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "All four tests are evaluated in order: 55 >= 90, 55 >= 80, 55 >= 70 and 55 >= 60 are all false. The final else has no condition, so it just runs. That is 4 evaluated conditions; low marks cost the most checks in this ladder.",
+      "why": {
+        "A": "5 counts the else, but else has no condition to evaluate.",
+        "B": "1 is the cost for marks of 90 or more, where the first test passes.",
+        "C": "3 misses the >= 60 test, which must also fail before the else.",
+        "D": "Correct: four tests fail, then the else runs with no test."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int y = 1900;\nif ((y % 4 == 0 && y % 100 != 0) || (y % 400 == 0))\n    cout << \"Leap\";\nelse cout << \"Not leap\";",
+      "lang": "cpp",
+      "options": {
+        "A": "Not leap",
+        "B": "Leap",
+        "C": "LeapNot leap",
+        "D": "Nothing is printed"
+      },
+      "answer": "A",
+      "explanation": "1900 % 4 is 0 (true), but 1900 % 100 is 0, so y % 100 != 0 is false and the first bracket is false. 1900 % 400 is 300, so the second bracket is false too. false || false is false, so it prints Not leap.",
+      "why": {
+        "A": "Correct: divisible by 100 but not by 400, so not a leap year.",
+        "B": "Divisible by 4 alone is not enough; the 100 rule fails here.",
+        "C": "if-else runs exactly one of its two branches.",
+        "D": "The else branch always runs when the condition is false."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (true || false && false);",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "true",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "&& has higher precedence than ||, so the expression means true || (false && false). false && false is false, and true || false is true. cout prints a bool as 1 unless boolalpha is set.",
+      "why": {
+        "A": "0 comes from (true || false) && false, which ignores precedence.",
+        "B": "Correct: true || (false && false) is true, printed as 1.",
+        "C": "Without boolalpha, cout prints a bool as 1 or 0.",
+        "D": "Mixing && and || in one expression is legal."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int i = 0;\nif (i > 0 && ++i > 0) cout << \"in \";\ncout << i;",
+      "lang": "cpp",
+      "options": {
+        "A": "in 1",
+        "B": "1",
+        "C": "0",
+        "D": "in 0"
+      },
+      "answer": "C",
+      "explanation": "&& short-circuits: when the left side is false, the right side is never evaluated. i > 0 is false, so ++i never runs and i stays 0. The if body is skipped too, so only 0 is printed.",
+      "why": {
+        "A": "The left side is false, so neither the body nor ++i runs.",
+        "B": "1 assumes ++i runs anyway; && stops after a false left side.",
+        "C": "Correct: ++i is skipped, so i is still 0.",
+        "D": "The body cannot run when the whole condition is false."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 5, b = 5, c = 8;\nif (a == b && b == c)                cout << \"Equilateral\";\nelse if (a == b || b == c || a == c) cout << \"Isosceles\";\nelse                                 cout << \"Scalene\";",
+      "lang": "cpp",
+      "options": {
+        "A": "Equilateral",
+        "B": "Scalene",
+        "C": "EquilateralIsosceles",
+        "D": "Isosceles"
+      },
+      "answer": "D",
+      "explanation": "The first test needs all three sides equal: a == b is true but b == c (5 == 8) is false, so it fails. The second test needs any two sides equal: a == b is true, so it prints Isosceles and skips the else.",
+      "why": {
+        "A": "Equilateral needs b == c as well, but 5 is not 8.",
+        "B": "Scalene is reached only if no two sides match; a and b do.",
+        "C": "An else-if ladder runs at most one branch.",
+        "D": "Correct: two sides are equal, so the second branch runs."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "char ch = 'E';\nif (ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u')\n    cout << \"Vowel\";\nelse cout << \"Consonant\";",
+      "lang": "cpp",
+      "options": {
+        "A": "Consonant",
+        "B": "Vowel",
+        "C": "VowelConsonant",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "Character comparison is case-sensitive: 'E' has code 69 and 'e' has code 101, so ch == 'e' is false, and so are all the other tests. The else runs and prints Consonant. The fix is to compare tolower(ch).",
+      "why": {
+        "A": "Correct: 'E' matches none of the lowercase letters.",
+        "B": "'E' and 'e' are different codes (69 and 101), so no test passes.",
+        "C": "if-else prints from only one of its two branches.",
+        "D": "Comparing chars with == and joining tests with || is legal."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which check is best written with if-else instead of a C++ switch?",
+      "options": {
+        "A": "Which menu option (1, 2, 3 or 4) was typed?",
+        "B": "Is the temperature between 20.5 and 30.0?",
+        "C": "Which operator character (+ - * /) was given?",
+        "D": "Which day number (1 to 7) is today?"
+      },
+      "answer": "B",
+      "explanation": "switch only compares an integral or char value with exact constant values. A temperature range uses a double and needs >= and <= tests, so it must be an if (for example t >= 20.5 && t <= 30.0). The other three are exact matches on int or char values, which suit switch.",
+      "why": {
+        "A": "Exact int values 1 to 4 are the typical use of switch.",
+        "B": "Correct: a range on a double needs relational tests, which switch cannot do.",
+        "C": "Single char values like '+' work well as case labels.",
+        "D": "Day numbers 1 to 7 are exact int matches, ideal for switch."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int age = 20;\nbool hasCNIC = false;\nif (age >= 18) {\n    if (hasCNIC) cout << \"Eligible to vote\";\n    else         cout << \"CNIC required\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Eligible to vote",
+        "B": "Nothing is printed",
+        "C": "CNIC required",
+        "D": "Eligible to voteCNIC required"
+      },
+      "answer": "C",
+      "explanation": "The outer test age >= 18 is true (20 >= 18), so the inner if runs. hasCNIC is false, so the inner else runs and prints CNIC required. The inner else belongs to the inner if, inside the braces.",
+      "why": {
+        "A": "This needs hasCNIC to be true, but it is false.",
+        "B": "Nothing would print only if age were below 18.",
+        "C": "Correct: an adult without a CNIC reaches the inner else.",
+        "D": "The inner if-else runs only one of its two branches."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "x = 20\nprint(0 < x < 10)",
+      "lang": "python",
+      "options": {
+        "A": "True",
+        "B": "1",
+        "C": "0",
+        "D": "False"
+      },
+      "answer": "D",
+      "explanation": "Python really chains comparisons: 0 < x < 10 means (0 < x) and (x < 10). 0 < 20 is True but 20 < 10 is False, so the result is False. In C++ the same expression would be (0 < x) < 10, which is 1 < 10, true.",
+      "why": {
+        "A": "True is the C/C++ result, where (0 < x) becomes 1 and 1 < 10.",
+        "B": "Python prints booleans as True or False, not 1.",
+        "C": "Python prints a bool as False, not as the number 0.",
+        "D": "Correct: Python checks 0 < x and x < 10; the second fails."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int marks = 80;\nif (marks > 80)       cout << \"A\";\nelse if (marks > 60)  cout << \"B\";\nelse                  cout << \"C\";",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "A",
+        "C": "C",
+        "D": "AB"
+      },
+      "answer": "A",
+      "explanation": "The tests use > instead of >=. 80 > 80 is false because a number is not greater than itself. 80 > 60 is true, so B is printed and the ladder stops. A boundary value falls into the lower group when > is used.",
+      "why": {
+        "A": "Correct: 80 > 80 is false, 80 > 60 is true.",
+        "B": "A needs marks above 80; > does not include 80 itself.",
+        "C": "C would need 80 > 60 to be false as well.",
+        "D": "A ladder runs only the first branch whose test is true."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 2, s = 0;\nswitch (x) {\n    case 1: s += 1;\n    case 2: s += 2;\n    case 3: s += 3;\n            break;\n    case 4: s += 4;\n}\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "5",
+        "C": "9",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "switch jumps to case 2 and adds 2 (s = 2). There is no break, so it falls into case 3 and adds 3 (s = 5). The break there leaves the switch, so case 4 never runs. s is 5.",
+      "why": {
+        "A": "2 ignores fall-through; case 2 has no break of its own.",
+        "B": "Correct: 2 from case 2 plus 3 from case 3, then break.",
+        "C": "9 also adds case 4, but the break after case 3 stops it.",
+        "D": "6 starts at case 1, but the switch jumps straight to case 2."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 0, b = 5;\nif (a > 0) {\n    if (b > 0) cout << \"X\";\n} else\n    cout << \"Y\";",
+      "lang": "cpp",
+      "options": {
+        "A": "X",
+        "B": "Nothing is printed",
+        "C": "Y",
+        "D": "XY"
+      },
+      "answer": "C",
+      "explanation": "The braces close the inner if before the else, so this else belongs to the outer if (a > 0). a > 0 is false (a is 0), so the else runs and prints Y. Braces are how you attach an else to the outer if.",
+      "why": {
+        "A": "X needs the outer test to pass, but 0 is not greater than 0.",
+        "B": "That happens without braces, where the else joins the inner if.",
+        "C": "Correct: the braces make the else pair with if (a > 0).",
+        "D": "Only one branch of the outer if-else can run."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (Look at the braces, not the indentation.)",
+      "code": "int a = -1, b = 5;\nif (a > 0)\n    if (b > 0)\n        cout << \"X\";\nelse\n    cout << \"Y\";",
+      "lang": "cpp",
+      "options": {
+        "A": "Y",
+        "B": "X",
+        "C": "XY",
+        "D": "Nothing is printed"
+      },
+      "answer": "D",
+      "explanation": "An else pairs with the nearest unmatched if, so this else belongs to if (b > 0), whatever the indentation suggests. The whole inner if-else is the body of if (a > 0). a > 0 is false, so the body is skipped and nothing is printed.",
+      "why": {
+        "A": "Y assumes the else pairs with if (a > 0), as the indentation hints.",
+        "B": "X needs both a > 0 and b > 0, but a is -1.",
+        "C": "At most one of X and Y can print, and here the outer if is false.",
+        "D": "Correct: the else belongs to the inner if, which is never reached."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 0;\nif (x = 3) cout << x * 2;\nelse cout << \"zero\";",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "zero",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "x = 3 assigns 3 to x and the expression's value is 3, which is non-zero and so true. The if branch runs with x now equal to 3, printing 3 * 2 = 6. A typo of = for == changes both the test and the variable.",
+      "why": {
+        "A": "Correct: x becomes 3, which is true, and 3 * 2 = 6.",
+        "B": "zero assumes x == 3 was tested with x = 0; it is an assignment.",
+        "C": "x is 3 after the assignment, so x * 2 is not 0.",
+        "D": "The branch prints x * 2, which is 6, not x itself."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "double a = 0.1 + 0.2;\nif (a == 0.3) cout << \"equal\";\nelse cout << \"not equal\";",
+      "lang": "cpp",
+      "options": {
+        "A": "equal",
+        "B": "not equal",
+        "C": "Compilation error",
+        "D": "equalnot equal"
+      },
+      "answer": "B",
+      "explanation": "0.1, 0.2 and 0.3 cannot be stored exactly in binary floating point. 0.1 + 0.2 is stored as about 0.30000000000000004, while 0.3 is stored as about 0.29999999999999999. They differ in the last bits, so == is false.",
+      "why": {
+        "A": "On paper the values match, but binary doubles cannot store them exactly.",
+        "B": "Correct: tiny rounding errors make the two doubles differ.",
+        "C": "Comparing doubles with == is legal, just unreliable.",
+        "D": "if-else runs only one of its branches."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "a and b are doubles that should be treated as equal when they differ only by rounding error. Which C++ condition is best?",
+      "options": {
+        "A": "a == b",
+        "B": "(int)a == (int)b",
+        "C": "fabs(a - b) < 1e-9",
+        "D": "a - b < 1e-9"
+      },
+      "answer": "C",
+      "explanation": "Floating-point results carry tiny rounding errors, so test whether the distance between the two values is very small. fabs gives the absolute value, so the test works whichever value is larger. Without fabs, any a much smaller than b would also pass.",
+      "why": {
+        "A": "== fails for values like 0.1 + 0.2 and 0.3.",
+        "B": "Truncating to int calls 2.1 and 2.9 equal, which is far too loose.",
+        "C": "Correct: a small absolute difference means equal within tolerance.",
+        "D": "Without fabs, a = 1 and b = 100 gives -99 < 1e-9, which is wrongly true."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"Education\";\nint count = 0;\nfor (char c : s) {\n    switch (tolower(c)) {\n        case 'a': case 'e': case 'i': case 'o': case 'u':\n            count++; break;\n    }\n}\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "9",
+        "C": "6",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "The grouped cases all fall into the same count++. tolower turns 'E' into 'e', so the vowels are E, u, a, i, o: 5 of them. The consonants match no case and there is no default, so nothing happens for them.",
+      "why": {
+        "A": "4 misses the capital E, but tolower turns it into 'e'.",
+        "B": "9 is the length of the word; consonants match no case.",
+        "C": "There are only five vowels; n, d, c and t match no case.",
+        "D": "Correct: E, u, a, i and o are counted."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 7, b = 2;\nchar op = '/';\ndouble res = 0;\nswitch (op) {\n    case '+': res = a + b; break;\n    case '-': res = a - b; break;\n    case '*': res = a * b; break;\n    case '/': if (b != 0) res = (double)a / b;\n              else cout << \"Cannot divide by 0\";\n              break;\n    default:  cout << \"Bad operator\";\n}\ncout << res;",
+      "lang": "cpp",
+      "options": {
+        "A": "3.5",
+        "B": "3",
+        "C": "0",
+        "D": "Bad operator0"
+      },
+      "answer": "A",
+      "explanation": "op is '/', so the switch jumps to case '/'. b is 2, not 0, so res = (double)7 / 2 = 3.5. The break leaves the switch and cout prints 3.5. The cast makes it a real division.",
+      "why": {
+        "A": "Correct: the cast makes 7.0 / 2, which is 3.5.",
+        "B": "3 is int division; the (double) cast on a prevents it.",
+        "C": "res is set in case '/', so it does not stay at 0.",
+        "D": "'/' matches a case label, so default is not reached."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled?",
+      "code": "int x = 2, n = 2;\nswitch (n) {\n    case x: cout << \"two\"; break;\n    default: cout << \"other\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints two",
+        "B": "Compilation error",
+        "C": "It prints other",
+        "D": "It prints twoother"
+      },
+      "answer": "B",
+      "explanation": "case labels must be compile-time constants. x is an ordinary variable whose value is only known at run time, so case x is rejected by the compiler. Declaring const int x = 2 would make it legal.",
+      "why": {
+        "A": "Even though x equals n, the compiler rejects a variable label.",
+        "B": "Correct: a case label cannot be a non-constant variable.",
+        "C": "The program never runs, so default is never reached.",
+        "D": "The code does not compile, so nothing is printed."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 5;\nif (!x == 0) cout << \"A\";\nelse cout << \"B\";",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "Compilation error",
+        "C": "A",
+        "D": "AB"
+      },
+      "answer": "C",
+      "explanation": "! has higher precedence than ==, so the test is (!x) == 0. x is 5 (non-zero, true), so !x is 0. Then 0 == 0 is true, and A is printed. If you meant 'x is not 0', write x != 0 or !(x == 0).",
+      "why": {
+        "A": "B assumes the test asks whether x is zero; but !x is 0, and 0 == 0 is true.",
+        "B": "The expression is legal; it only has surprising precedence.",
+        "C": "Correct: !5 is 0, and 0 == 0 is true.",
+        "D": "if-else runs only one branch."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 2, b = 1;\nif (a & b) cout << \"T\";\nelse cout << \"F\";",
+      "lang": "cpp",
+      "options": {
+        "A": "T",
+        "B": "Compilation error",
+        "C": "1",
+        "D": "F"
+      },
+      "answer": "D",
+      "explanation": "& is the bitwise AND, not logical AND. 2 is binary 10 and 1 is binary 01; they share no 1-bits, so 2 & 1 = 0, which is false. a && b would be true because both are non-zero. Mixing up & and && is a real bug.",
+      "why": {
+        "A": "T is the result of a && b; the single & works bit by bit.",
+        "B": "& on two ints is legal; it is just a different operator.",
+        "C": "The if prints T or F, not the value of a & b.",
+        "D": "Correct: 10 & 01 is 00, which is false."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A student wrote this leap-year check. What does it print?",
+      "code": "int y = 2000;\nif (y % 4 == 0 && y % 100 != 0)\n    cout << \"Leap\";\nelse cout << \"Not leap\";",
+      "lang": "cpp",
+      "options": {
+        "A": "Not leap",
+        "B": "Leap",
+        "C": "LeapNot leap",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "2000 % 4 is 0, but 2000 % 100 is also 0, so y % 100 != 0 is false and the && is false. It prints Not leap, which is wrong: 2000 was a leap year because it is divisible by 400. The check is missing || y % 400 == 0.",
+      "why": {
+        "A": "Correct: the 400 rule is missing, so 2000 fails the test.",
+        "B": "2000 is leap in reality, but this code never tests % 400.",
+        "C": "if-else runs only one of its branches.",
+        "D": "The condition is valid C++; it is a logic bug, not a syntax error."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this Java code is compiled?",
+      "code": "int flag = 1;\nif (flag) System.out.println(\"on\");\nelse System.out.println(\"off\");",
+      "lang": "java",
+      "options": {
+        "A": "It prints on",
+        "B": "Compilation error",
+        "C": "It prints off",
+        "D": "It prints 1"
+      },
+      "answer": "B",
+      "explanation": "Java requires a boolean condition. An int is never converted to boolean, so if (flag) is a compile error (incompatible types). You must write if (flag != 0). The same code in C or C++ would print on.",
+      "why": {
+        "A": "on is the C/C++ result, where non-zero means true.",
+        "B": "Correct: Java does not accept an int as a condition.",
+        "C": "Java does not treat any int as false either; it refuses to compile.",
+        "D": "The if never prints flag itself, and it does not compile anyway."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int marks = 87;\nswitch (marks / 10) {\n    case 10:\n    case 9:  cout << \"A\"; break;\n    case 8:  cout << \"B\"; break;\n    case 7:  cout << \"C\"; break;\n    default: cout << \"F\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "A",
+        "B": "F",
+        "C": "B",
+        "D": "BC"
+      },
+      "answer": "C",
+      "explanation": "switch cannot test ranges, but integer division turns a range into one value: 87 / 10 = 8 (the .7 is dropped). So the switch jumps to case 8, prints B, and the break leaves the switch.",
+      "why": {
+        "A": "A needs marks / 10 to be 9 or 10; 87 / 10 is 8.",
+        "B": "F is for values with no case; 8 has a case.",
+        "C": "Correct: 87 / 10 is 8, so case 8 runs.",
+        "D": "case 8 ends with break, so case 7 does not run."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code gives a student with 95 marks the wrong grade. What does it print?",
+      "code": "int x = 95;\nchar g = ' ';\nif (x >= 90) g = 'A';\nif (x >= 80) g = 'B';\nif (x >= 70) g = 'C';\nif (x >= 60) g = 'D';\ncout << g;",
+      "lang": "cpp",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "ABCD",
+        "D": "D"
+      },
+      "answer": "D",
+      "explanation": "These are separate ifs, not an else-if ladder, so every test runs. 95 passes all four, and each one overwrites g. The last assignment wins, so g ends as D. Using else if would stop at the first true test and give A.",
+      "why": {
+        "A": "A is what an else-if ladder would give; here later ifs overwrite it.",
+        "B": "B is overwritten too, by C and then D.",
+        "C": "g holds a single char; each assignment replaces the last.",
+        "D": "Correct: all four ifs run and the last one sets D."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 1;\nif (x > 0) {\n    int x = 5;\n    x++;\n}\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "6",
+        "C": "5",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "int x = 5 inside the block declares a new variable that hides the outer x. x++ changes the inner x to 6. When the block ends, the inner x is destroyed, and cout prints the outer x, which is still 1.",
+      "why": {
+        "A": "Correct: only the inner x changed; the outer x is still 1.",
+        "B": "6 is the inner x, which no longer exists after the block.",
+        "C": "5 is the inner x before x++, and it is out of scope anyway.",
+        "D": "The outer x was never incremented; x++ used the inner one."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 4, b = 9, c = 7;\ncout << (a > b ? (a > c ? a : c) : (b > c ? b : c));",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "9",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "a > b (4 > 9) is false, so the third part runs: (b > c ? b : c). b > c (9 > 7) is true, so the result is b = 9. This nested ternary returns the largest of the three values.",
+      "why": {
+        "A": "7 would be chosen only if b > c were false.",
+        "B": "Correct: 4 > 9 is false, then 9 > 7 picks b.",
+        "C": "a is chosen only if a beats both b and c.",
+        "D": "The ternary returns a value, not the result of a comparison."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ check should reject ages outside 18 to 60, but it never rejects anyone. What is the fix?",
+      "code": "if (age < 18 && age > 60)\n    cout << \"Rejected\";",
+      "lang": "cpp",
+      "options": {
+        "A": "Replace < and > with <= and >=",
+        "B": "Swap the two tests around the &&",
+        "C": "Replace && with ||",
+        "D": "Add braces around the cout line"
+      },
+      "answer": "C",
+      "explanation": "No age can be below 18 and above 60 at the same time, so the && condition is always false. An age is outside the range if it is too low OR too high: age < 18 || age > 60. Changing the boundaries, the order or the braces cannot make the && ever true.",
+      "why": {
+        "A": "<= and >= only move the boundaries; both still cannot be true together.",
+        "B": "&& is true only when both tests pass, in any order.",
+        "C": "Correct: outside a range means too low OR too high.",
+        "D": "Braces do not matter for one statement; the condition is the bug."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled?",
+      "code": "int x = 7;\nif (x > 5) cout << \"A\";\ncout << \"B\";\nelse cout << \"C\";",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints AB",
+        "B": "It prints ABC",
+        "C": "It prints A",
+        "D": "Compilation error"
+      },
+      "answer": "D",
+      "explanation": "Without braces, the if controls only cout << \"A\". The next statement, cout << \"B\", ends the if. The else then has no if directly before it, so the compiler reports 'else without a previous if'. Braces around both couts would fix it.",
+      "why": {
+        "A": "AB would print only if the else line were removed.",
+        "B": "An else can never run together with its if branch.",
+        "C": "The code does not compile, so nothing at all is printed.",
+        "D": "Correct: the else is separated from its if by another statement."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "for (int i = 1; i <= 3; i++) {\n    switch (i) {\n        case 1: cout << \"a\";\n        case 2: cout << \"b\"; break;\n        default: cout << \"c\";\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "abbc",
+        "B": "abc",
+        "C": "abbcc",
+        "D": "ab"
+      },
+      "answer": "A",
+      "explanation": "i = 1: case 1 prints a, falls into case 2, prints b, then break (ab). i = 2: case 2 prints b and breaks (b). i = 3: no case matches, default prints c. Together: abbc. The break leaves only the switch, not the loop.",
+      "why": {
+        "A": "Correct: ab, then b, then c.",
+        "B": "abc forgets that i = 1 also falls through into case 2's b.",
+        "C": "Only i = 3 reaches default, so c appears once.",
+        "D": "break exits the switch, not the for loop, so i = 2 and 3 still run."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 10;\nif (x > 5) x -= 6;\nelse if (x > 2) x += 100;\nif (x > 2) x *= 2;\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "220",
+        "D": "208"
+      },
+      "answer": "B",
+      "explanation": "10 > 5 is true, so x becomes 4 and the else if is skipped. The last if is a separate statement, so it is tested with the new x: 4 > 2 is true, and x becomes 8.",
+      "why": {
+        "A": "4 forgets that the last if is separate and still runs.",
+        "B": "Correct: x becomes 4, then the separate if doubles it to 8.",
+        "C": "220 runs the else if too, but it is skipped once the first test passes.",
+        "D": "208 adds 100 and doubles, but the else if branch never runs."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 1, b = 0, c = 1;\nif (a)\n    if (b) cout << \"P\";\n    else if (c) cout << \"Q\";\n    else cout << \"R\";",
+      "lang": "cpp",
+      "options": {
+        "A": "P",
+        "B": "R",
+        "C": "Q",
+        "D": "Nothing is printed"
+      },
+      "answer": "C",
+      "explanation": "Each else pairs with the nearest unmatched if, so the whole if (b) ... else if (c) ... else chain is the body of if (a). a is 1 (true), so the chain runs. b is 0 (false), c is 1 (true), so Q is printed.",
+      "why": {
+        "A": "P needs b to be true, but b is 0.",
+        "B": "R is reached only if c is also false.",
+        "C": "Correct: a is true, b is false, c is true, so Q.",
+        "D": "a is 1, so the body of the outer if does run."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int i = 0, j = 0;\nif (++i || ++j) cout << \"T\";\ncout << i << j;",
+      "lang": "cpp",
+      "options": {
+        "A": "T11",
+        "B": "T00",
+        "C": "11",
+        "D": "T10"
+      },
+      "answer": "D",
+      "explanation": "++i makes i equal to 1 and gives 1, which is true. || short-circuits: once the left side is true, the right side is not evaluated, so ++j never runs and j stays 0. The body prints T, then i and j print as 10.",
+      "why": {
+        "A": "11 would need ++j to run, but || stops after a true left side.",
+        "B": "The pre-increment changes i to 1 before it is tested.",
+        "C": "The condition is true, so T is printed first.",
+        "D": "Correct: ++i is true, so ++j is skipped."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ code is compiled?",
+      "code": "int n = 2;\nswitch (n) {\n    case 1: int y = 5;\n            cout << y; break;\n    case 2: cout << \"two\"; break;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error",
+        "B": "It prints two",
+        "C": "It prints 5two",
+        "D": "It prints 5"
+      },
+      "answer": "A",
+      "explanation": "All cases share one scope. Jumping to case 2 would skip the initialisation of y, which is still in scope there, so C++ rejects it ('jump to case label crosses initialization'). Putting case 1's code in braces fixes it.",
+      "why": {
+        "A": "Correct: the jump to case 2 would skip y's initialisation.",
+        "B": "two would print only after adding braces around case 1's code.",
+        "C": "n is 2, so case 1 would not run even if it compiled.",
+        "D": "case 1 is not chosen, and the code does not compile anyway."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 5;\ncout << (x > 3 ? 7 / 2 : 2.5);",
+      "lang": "cpp",
+      "options": {
+        "A": "3.5",
+        "B": "3",
+        "C": "2.5",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "x > 3 is true, so the second operand 7 / 2 is chosen. It is int division, giving 3. Because the other branch is a double, the result type of the whole ternary is double, so 3 becomes 3.0, which cout prints as 3.",
+      "why": {
+        "A": "The common type is double, but 7 / 2 is worked out in ints first.",
+        "B": "Correct: 7 / 2 is 3 in integers, then converted to 3.0 and printed as 3.",
+        "C": "2.5 is chosen only when x > 3 is false.",
+        "D": "Integer division truncates 3.5 to 3; it never rounds up."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int n = 8;\ncout << (n > 5) ? \"big\" : \"small\";",
+      "lang": "cpp",
+      "options": {
+        "A": "big",
+        "B": "small",
+        "C": "1",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "?: has lower precedence than <<, so the line means (cout << (n > 5)) ? \"big\" : \"small\";. cout prints n > 5, which is 1. The ternary then picks a string that is never printed. Wrap the whole ternary in brackets to print big.",
+      "why": {
+        "A": "big would print only with brackets around the whole ternary.",
+        "B": "small is never printed, and 8 > 5 is true anyway.",
+        "C": "Correct: only (n > 5) is sent to cout, printing 1.",
+        "D": "It compiles: the stream is converted to bool for the ?: test."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "float f = 0.1f;\nif (f == 0.1) cout << \"same\";\nelse cout << \"different\";",
+      "lang": "cpp",
+      "options": {
+        "A": "same",
+        "B": "Compilation error",
+        "C": "samedifferent",
+        "D": "different"
+      },
+      "answer": "D",
+      "explanation": "0.1 cannot be stored exactly. A float keeps about 7 significant digits and a double about 16, so the two roundings of 0.1 differ. In f == 0.1, f is promoted to double, but its value is still the float rounding, which is not equal to the double 0.1.",
+      "why": {
+        "A": "Promotion to double keeps the float's rounding error.",
+        "B": "Comparing a float with a double is legal.",
+        "C": "if-else runs only one of its branches.",
+        "D": "Correct: the float and double approximations of 0.1 differ."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "On a typical system with 32-bit int, what does this C++ code print?",
+      "code": "unsigned int u = 5;\nint i = -1;\nif (i < u) cout << \"less\";\nelse cout << \"not less\";",
+      "lang": "cpp",
+      "options": {
+        "A": "not less",
+        "B": "less",
+        "C": "Compilation error",
+        "D": "Undefined behaviour"
+      },
+      "answer": "A",
+      "explanation": "When an int is compared with an unsigned int, the int is converted to unsigned. -1 becomes 4294967295, so the test is 4294967295 < 5, which is false. The else prints not less. Compilers may warn about this, but it is well defined.",
+      "why": {
+        "A": "Correct: -1 becomes 4294967295, which is not less than 5.",
+        "B": "less is the maths answer; the conversion to unsigned changes it.",
+        "C": "Mixed comparison compiles; at most there is a warning.",
+        "D": "The signed to unsigned conversion is well defined (modulo 2^32)."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A program maps 50 consecutive integer codes (1 to 50) to actions. Why is a switch often faster than an if-else ladder here?",
+      "options": {
+        "A": "switch checks all 50 cases at once using parallel hardware",
+        "B": "The compiler can build a jump table and go straight to the case",
+        "C": "if-else must always evaluate every condition, even after a match",
+        "D": "switch stores its case values in a hash map at run time"
+      },
+      "answer": "B",
+      "explanation": "With dense case values, a compiler can build a jump table: an array of addresses indexed by the value, so it reaches the right case in one step. An if-else ladder tests conditions one by one and stops at the first true one, which may take up to 50 tests.",
+      "why": {
+        "A": "switch is not parallel; it is a single jump.",
+        "B": "Correct: dense case values allow a jump table lookup.",
+        "C": "A ladder stops at the first true test; it does not test the rest.",
+        "D": "No hash map is built at run time; the table is made at compile time."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int count = 0;\nfor (int y = 1896; y <= 1904; y++)\n    if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)\n        count++;\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "Only multiples of 4 can be leap: 1896, 1900 and 1904. 1896 and 1904 are not divisible by 100, so they are leap. 1900 is divisible by 100 but not by 400, so it is not leap. count is 2.",
+      "why": {
+        "A": "3 counts 1900, but it fails the 100/400 rule.",
+        "B": "1 misses one of 1896 or 1904; both are inside the range.",
+        "C": "Correct: 1896 and 1904 count; 1900 does not.",
+        "D": "The range includes multiples of 4 that are leap years."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Which flat C++ code does exactly the same as this nested code for every a and b?",
+      "code": "if (a) {\n    if (b) S1;\n} else {\n    S2;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "if (a && b) S1; else S2;",
+        "B": "if (a || b) S1; else S2;",
+        "C": "if (b) S1; else if (!a) S2;",
+        "D": "if (a && b) S1; else if (!a) S2;"
+      },
+      "answer": "D",
+      "explanation": "S1 runs only when a and b are both true. S2 runs only when a is false. When a is true and b is false, nothing runs. The first option matches all three cases. The plain else in the second option would also run S2 when a is true and b is false.",
+      "why": {
+        "A": "This runs S2 when a is true and b is false, which the original does not.",
+        "B": "This runs S1 when only one of a and b is true.",
+        "C": "This runs S1 when b is true even if a is false.",
+        "D": "Correct: S1 for a && b, S2 for !a, nothing for a true and b false."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "String s = \"b\";\nswitch (s) {\n    case \"a\": System.out.print(\"A\");\n    case \"b\": System.out.print(\"B\");\n    case \"c\": System.out.print(\"C\"); break;\n    default:  System.out.print(\"D\");\n}",
+      "lang": "java",
+      "options": {
+        "A": "BC",
+        "B": "B",
+        "C": "Compilation error",
+        "D": "BCD"
+      },
+      "answer": "A",
+      "explanation": "Java (since Java 7) allows a switch on String. s is \"b\", so it jumps to case \"b\" and prints B. There is no break, so it falls into case \"c\", prints C, and then breaks. In C++ a switch on a string would not compile.",
+      "why": {
+        "A": "Correct: jump to case \"b\", fall into \"c\", then break.",
+        "B": "Classic Java switch still falls through when break is missing.",
+        "C": "Java allows String in switch; only C/C++ forbid it.",
+        "D": "The break after case \"c\" stops before default."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3.10+ code print?",
+      "code": "x = 2\nmatch x:\n    case 1:\n        print(\"one\")\n    case 2:\n        print(\"two\")\n    case 3:\n        print(\"three\")",
+      "lang": "python",
+      "options": {
+        "A": "two\nthree",
+        "B": "two",
+        "C": "one\ntwo\nthree",
+        "D": "SyntaxError"
+      },
+      "answer": "B",
+      "explanation": "Python's match statement runs only the first matching case and then stops. There is no fall-through and no break is needed. So only two is printed. A C++ switch written the same way without break would also print three.",
+      "why": {
+        "A": "This is C++ fall-through; Python's match never falls through.",
+        "B": "Correct: match runs one case only.",
+        "C": "Execution starts at the matching case, not at the top.",
+        "D": "match/case is valid syntax from Python 3.10 onwards."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "flag = \"False\"\nif flag:\n    print(\"A\")\nelse:\n    print(\"B\")",
+      "lang": "python",
+      "options": {
+        "A": "B",
+        "B": "False",
+        "C": "A",
+        "D": "TypeError"
+      },
+      "answer": "C",
+      "explanation": "flag is the string \"False\", not the boolean False. In Python any non-empty string is truthy, whatever its text, so the condition is true and A is printed. Only the empty string \"\" is falsy.",
+      "why": {
+        "A": "B would need flag to be the bool False or an empty string.",
+        "B": "The if prints A or B; it never prints flag.",
+        "C": "Correct: a non-empty string is truthy, even the text False.",
+        "D": "Python allows any value as a condition, strings included."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 3, b = 8;\n(a > b ? a : b) = 0;\ncout << a << \" \" << b;",
+      "lang": "cpp",
+      "options": {
+        "A": "0 8",
+        "B": "3 8",
+        "C": "Compilation error",
+        "D": "3 0"
+      },
+      "answer": "D",
+      "explanation": "In C++, when both branches of ?: are variables of the same type, the result is the variable itself (an lvalue), so it can be assigned to. a > b is false, so the expression is b, and b is set to 0. (In C this line would not compile.)",
+      "why": {
+        "A": "a is chosen only if a > b; 3 > 8 is false.",
+        "B": "The assignment does change one of the variables.",
+        "C": "In C++ a ternary of two same-type variables can be assigned to.",
+        "D": "Correct: the ternary names b, and b is set to 0."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 4;\nif (x & 1 == 0) cout << \"even\";\nelse cout << \"odd\";",
+      "lang": "cpp",
+      "options": {
+        "A": "odd",
+        "B": "even",
+        "C": "Compilation error",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "== has higher precedence than &, so the condition is x & (1 == 0), which is x & 0 = 0, always false. So it prints odd even though 4 is even. The intended test needs brackets: (x & 1) == 0.",
+      "why": {
+        "A": "Correct: x & (1 == 0) is x & 0, which is always 0.",
+        "B": "even needs (x & 1) == 0, which requires brackets.",
+        "C": "Mixing & and == is legal; the precedence is just a trap.",
+        "D": "The if prints even or odd, not a number."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 5;\nint y = x > 3 ? 10 : 20 + 1;\ncout << y;",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "10",
+        "C": "21",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "?: has lower precedence than +, so the line means x > 3 ? 10 : (20 + 1). The + 1 belongs only to the false branch. x > 3 is true, so y is 10.",
+      "why": {
+        "A": "11 adds 1 to the chosen 10, but + 1 belongs to the 20 branch.",
+        "B": "Correct: the true branch is just 10.",
+        "C": "21 is the false branch, chosen only if x > 3 were false.",
+        "D": "1 is the value of x > 3, not the result of the ternary."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "a, b = 5, 0\nif a > 0:\n    if b > 0:\n        print(\"X\")\nelse:\n    print(\"Y\")",
+      "lang": "python",
+      "options": {
+        "A": "Y",
+        "B": "X",
+        "C": "Nothing is printed",
+        "D": "IndentationError"
+      },
+      "answer": "C",
+      "explanation": "In Python, indentation decides which if an else belongs to. This else is lined up with if a > 0, so it is the outer if's else. a > 0 is true, so the inner if runs; b > 0 is false and the inner if has no else. Nothing is printed.",
+      "why": {
+        "A": "Y is the C++ dangling-else reading; Python follows indentation.",
+        "B": "X needs b > 0, but b is 0.",
+        "C": "Correct: the else belongs to the outer if, which is true.",
+        "D": "The indentation is consistent, so the code is valid."
+      },
+      "topic": "Conditionals"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "String a = new String(\"hi\");\nif (a == \"hi\") System.out.println(\"same\");\nelse System.out.println(\"different\");",
+      "lang": "java",
+      "options": {
+        "A": "same",
+        "B": "Compilation error",
+        "C": "hi",
+        "D": "different"
+      },
+      "answer": "D",
+      "explanation": "In Java, == on objects compares references (are they the same object?), not text. new String(\"hi\") makes a new object, separate from the literal \"hi\", so == is false and different is printed. Use a.equals(\"hi\") to compare text.",
+      "why": {
+        "A": "same would need a.equals(\"hi\"); == checks object identity.",
+        "B": "Comparing two references with == is legal Java.",
+        "C": "The if prints same or different, never the string itself.",
+        "D": "Correct: two different String objects, so == is false."
+      },
+      "topic": "Conditionals"
+    }
+  ]
+}

@@ -1,0 +1,1534 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s11-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C++ program only needs to save its results into a new text file. Which <fstream> class should it use?",
+      "options": {
+        "A": "ofstream",
+        "B": "ifstream",
+        "C": "istream",
+        "D": "ostringstream"
+      },
+      "answer": "A",
+      "explanation": "ofstream is the output file stream: data goes out of the program into a file, just as cout sends data to the screen. ifstream is for reading a file, istream is the general input class that cin belongs to, and ostringstream writes into a string in memory, not a file.",
+      "why": {
+        "A": "Correct: o for output; ofstream writes to a file.",
+        "B": "ifstream is the input file stream, used for reading a file.",
+        "C": "istream is the general input class (like cin); it cannot open a file by name.",
+        "D": "ostringstream builds a string in memory; nothing is saved to disk."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "ofstream out(\"a.txt\");\nout << 4 << 5 << 6;\nout.close();\nifstream in(\"a.txt\");\nint x;\nin >> x;\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "456",
+        "C": "15",
+        "D": "4 5 6"
+      },
+      "answer": "B",
+      "explanation": "<< writes exactly what it is given, with no spaces added, so the file holds the three characters 456. When the file is read back, >> reads digits until it meets whitespace or the end, so x becomes the single number 456. To keep the numbers apart you must write separators yourself, e.g. out << 4 << ' ' << 5.",
+      "why": {
+        "A": "This assumes << adds a space after each number; it does not.",
+        "B": "Correct: the file holds 456 with no spaces, read back as one int.",
+        "C": "Nothing adds the digits together; 456 is read as one number.",
+        "D": "x is a single int, and the file has no spaces between the digits."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "missing.txt does not exist in the current folder. What does this C code print?",
+      "code": "FILE *fp = fopen(\"missing.txt\", \"r\");\nif (fp == NULL)\n    printf(\"fail\");\nelse\n    printf(\"ok\");",
+      "lang": "c",
+      "options": {
+        "A": "ok",
+        "B": "Nothing; the program crashes inside fopen",
+        "C": "fail",
+        "D": "ok, and an empty missing.txt is created"
+      },
+      "answer": "C",
+      "explanation": "Mode \"r\" only opens a file that already exists. When it does not, fopen does not crash; it simply returns NULL, so the if branch prints fail. Only \"w\", \"a\", \"w+\" and \"a+\" create a missing file.",
+      "why": {
+        "A": "fopen cannot open a file that is not there in read mode.",
+        "B": "fopen reports failure by returning NULL; a crash happens only if you use that NULL pointer.",
+        "C": "Correct: \"r\" on a missing file makes fopen return NULL.",
+        "D": "Read mode never creates a file; that is what \"w\" or \"a\" do."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "log.txt does not exist before this C++ code runs. What does it print?",
+      "code": "for (int run = 1; run <= 3; run++) {\n    ofstream f(\"log.txt\", ios::app);\n    f << run << \"\\n\";\n}\nifstream in(\"log.txt\");\nint x, n = 0;\nwhile (in >> x) n++;\ncout << n;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "6",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Each pass of the for loop opens log.txt with ios::app, so the new line is added at the end and the old lines stay. After the loop the file holds 1, 2 and 3 on three lines (each stream closes at the end of its loop pass). The reading loop counts the three numbers, so n is 3.",
+      "why": {
+        "A": "Only 1 line would remain without ios::app, because each open would erase the file.",
+        "B": "6 is the sum 1 + 2 + 3; the loop counts the numbers, it does not add them.",
+        "C": "The streams close at the end of each loop pass, so the data is on disk before reading.",
+        "D": "Correct: append mode keeps all three lines, so three numbers are counted."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "for (int run = 1; run <= 3; run++) {\n    ofstream f(\"log.txt\");\n    f << run << \"\\n\";\n}\nifstream in(\"log.txt\");\nint x, sum = 0;\nwhile (in >> x) sum += x;\ncout << sum;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "1",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "ofstream f(\"log.txt\") uses the default mode ios::out, which erases the file each time it is opened. Pass 1 writes 1, pass 2 erases it and writes 2, pass 3 erases it and writes 3. Only 3 is left, so the sum is 3.",
+      "why": {
+        "A": "Correct: each open erases the file, so only the last value 3 survives.",
+        "B": "6 would need all three values kept, which only ios::app does.",
+        "C": "1 is the first value; later opens erase it.",
+        "D": "The last write (3) is still in the file when it is read."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "name.txt holds the single line Ali Khan. What does this C++ code print?",
+      "code": "ifstream in(\"name.txt\");\nstring s;\nin >> s;\ncout << s.length();",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "3",
+        "C": "7",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": ">> skips leading whitespace and then stops at the first space, so s gets only \"Ali\". Its length is 3. To read the whole line including the space you would use getline(in, s).",
+      "why": {
+        "A": "8 is the length of the whole line; that needs getline.",
+        "B": "Correct: >> reads only the first word, Ali, which has 3 letters.",
+        "C": "7 counts both words without the space; >> stops after the first word.",
+        "D": "The space that ends the word is not stored in s."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "name.txt holds the line Ali Khan followed by a newline. What does this C++ code print?",
+      "code": "ifstream in(\"name.txt\");\nstring s;\ngetline(in, s);\ncout << s.length();",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "3",
+        "C": "8",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "getline reads every character up to the newline, including the space, so s is \"Ali Khan\". The newline itself is read and thrown away, not stored. A-l-i, space, K-h-a-n is 8 characters.",
+      "why": {
+        "A": "9 counts the newline, but C++ getline discards it.",
+        "B": "3 is what >> would give; getline reads past the space.",
+        "C": "Correct: 3 letters + 1 space + 4 letters = 8.",
+        "D": "The space inside the line is kept by getline, so it is 8, not 7."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C program must add new lines to the end of an existing file report.txt and keep everything already in it. Which fopen mode should it use?",
+      "options": {
+        "A": "\"w\"",
+        "B": "\"r+\"",
+        "C": "\"w+\"",
+        "D": "\"a\""
+      },
+      "answer": "D",
+      "explanation": "\"a\" (append) keeps the old content and every write goes to the end; it also creates the file if it is missing. \"w\" and \"w+\" erase the file first. \"r+\" keeps the content but its position starts at byte 0, so writing overwrites the beginning.",
+      "why": {
+        "A": "\"w\" erases the existing content as soon as the file opens.",
+        "B": "\"r+\" keeps the data but starts writing at the start, overwriting it.",
+        "C": "\"w+\" also erases the file first, even though it allows reading.",
+        "D": "Correct: append mode keeps the old data and writes at the end."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "When does in.eof() become true for a C++ ifstream?",
+      "options": {
+        "A": "After a read tries to go past the last character",
+        "B": "As soon as the last value in the file has been read",
+        "C": "Before the first read if the file is empty",
+        "D": "Whenever the next character is a newline"
+      },
+      "answer": "A",
+      "explanation": "eof() is a flag that is set only when a read operation actually runs into the end of the file. Reading the last value successfully does not set it if a newline still follows, and opening an empty file does not set it either. This is why while (!in.eof()) loops run one extra time.",
+      "why": {
+        "A": "Correct: the flag is set only by a read that hits the end.",
+        "B": "If a newline follows the last value, that read stops before the end, so eof stays false.",
+        "C": "Opening a file never sets eof; only a read can, even for an empty file.",
+        "D": "A newline is ordinary data; reaching it does not mean the file has ended."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "t.txt holds two lines: a b and c (each ending in a newline, so the bytes are a, space, b, newline, c, newline). What does this C++ code print?",
+      "code": "ifstream in(\"t.txt\");\nchar ch;\nint n = 0;\nwhile (in.get(ch)) n++;\ncout << n;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "get(ch) reads every byte and does not skip whitespace. The file has a, space, b, newline, c, newline: 6 bytes, so the loop runs 6 times. Counting only the letters would need >>, which skips spaces and newlines.",
+      "why": {
+        "A": "3 counts only the letters; that is what >> would do.",
+        "B": "Correct: get counts letters, the space and both newlines: 6.",
+        "C": "4 counts the letters and the space but forgets the newlines.",
+        "D": "5 forgets that the last line also ends with a newline."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "t.txt holds two lines: p q and r s. What does this C++ code print?",
+      "code": "ifstream in(\"t.txt\");\nchar ch;\nint n = 0;\nwhile (in >> ch) n++;\ncout << n;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "2",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": ">> into a char skips whitespace (spaces and newlines) before reading. So it reads only p, q, r and s, and the loop runs 4 times. in.get(ch) would count all 8 bytes.",
+      "why": {
+        "A": "8 counts spaces and newlines too, which only get() does.",
+        "B": "2 counts lines; >> reads one character at a time, not one line.",
+        "C": "Correct: only the four letters are read.",
+        "D": "6 counts the letters and the spaces but not the newlines; >> skips both."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C code print?",
+      "code": "FILE *fp = fopen(\"d.txt\", \"w\");\nfprintf(fp, \"%d %d\", 7, 8);\nfclose(fp);\nfp = fopen(\"d.txt\", \"r\");\nint a, b;\nint n = fscanf(fp, \"%d %d\", &a, &b);\nprintf(\"%d %d\", n, a + b);\nfclose(fp);",
+      "lang": "c",
+      "options": {
+        "A": "1 15",
+        "B": "0 15",
+        "C": "2 78",
+        "D": "2 15"
+      },
+      "answer": "D",
+      "explanation": "fprintf writes the text \"7 8\" to the file. fscanf with \"%d %d\" reads both numbers, so it returns 2, the number of values it filled. a + b = 7 + 8 = 15, so it prints 2 15.",
+      "why": {
+        "A": "fscanf returns how many values it filled; both %d were filled, so 2.",
+        "B": "0 would mean nothing matched, but both numbers are in the file.",
+        "C": "a and b are ints and + adds them; the digits are not joined as text.",
+        "D": "Correct: two values were filled and 7 + 8 = 15."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "data.txt already holds 50 lines. A C++ program runs ofstream out(\"data.txt\"); and nothing else. What happens to the file?",
+      "options": {
+        "A": "It is opened and its old content is erased",
+        "B": "It is opened and new writes go after line 50",
+        "C": "Opening fails because the file already exists",
+        "D": "It is opened for reading only, unchanged"
+      },
+      "answer": "A",
+      "explanation": "With no mode given, ofstream opens with ios::out, which truncates the file. The 50 lines are gone as soon as the stream is created, even if nothing is written. To keep them, open with ios::app.",
+      "why": {
+        "A": "Correct: the default output mode truncates the file.",
+        "B": "Writing after the old lines needs ios::app; the default erases.",
+        "C": "ofstream happily opens existing files; it never refuses because the file exists.",
+        "D": "ofstream is an output stream; the default mode erases, it does not just read."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "msg.txt holds exactly the 11 characters hello world (no newline). What does this C++ code print?",
+      "code": "ifstream in(\"msg.txt\");\nin.seekg(0, ios::end);\ncout << in.tellg();",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "11",
+        "C": "12",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "Positions are counted in bytes from 0. The 11 characters sit at positions 0 to 10, and the end of the file is position 11. seekg(0, ios::end) moves there, and tellg() reports 11, which is the file size.",
+      "why": {
+        "A": "10 is the position of the last character, not of the end.",
+        "B": "Correct: the end position equals the number of bytes, 11.",
+        "C": "12 adds a newline, but the file has none.",
+        "D": "seekg moved the pointer to the end, so tellg is not 0."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which C++ stream is meant for error messages and matches C's stderr?",
+      "options": {
+        "A": "cout",
+        "B": "cin",
+        "C": "cerr",
+        "D": "ofstream"
+      },
+      "answer": "C",
+      "explanation": "C has three standard streams that are always open: stdin, stdout and stderr. In C++ they are cin, cout and cerr. cerr is unbuffered and goes to the error output, so messages still appear even when normal output is redirected to a file.",
+      "why": {
+        "A": "cout is standard output (stdout), meant for normal results.",
+        "B": "cin is standard input (stdin), the keyboard.",
+        "C": "Correct: cerr is the C++ name for the standard error stream.",
+        "D": "ofstream is a class for files you open yourself; it is not a standard stream."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "What is the main reason to close a file (close() in C++, fclose in C) when you finish writing it?",
+      "options": {
+        "A": "It converts the file from text format into binary format",
+        "B": "It moves the file pointer back so other programs read from the start",
+        "C": "It makes a backup copy of the file before any changes are saved",
+        "D": "It flushes buffered data to disk and releases the file"
+      },
+      "answer": "D",
+      "explanation": "Writes are collected in a memory buffer and sent to disk in large blocks. Closing flushes whatever is still in the buffer and frees the file handle, so the data is complete and other programs can use the file. Without it, data can be lost if the program ends abnormally, and too many open files can exhaust the system limit.",
+      "why": {
+        "A": "The format is decided when the file is opened, not when it is closed.",
+        "B": "Each program that opens the file gets its own position; close does not rewind for them.",
+        "C": "Closing never makes backups; it only finishes the current file.",
+        "D": "Correct: close flushes the buffer and frees the handle."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ line runs on Windows, and C:\\temp\\new.txt really exists. Why does the open fail?",
+      "code": "ifstream in(\"C:\\temp\\new.txt\");",
+      "lang": "cpp",
+      "options": {
+        "A": "\\t and \\n are escape sequences, so the path holds a tab and a newline",
+        "B": "ifstream cannot open files that are stored on the C: drive",
+        "C": "Paths in C++ must always use forward slashes only",
+        "D": "The .txt extension must be removed from the file name"
+      },
+      "answer": "A",
+      "explanation": "Inside a string literal a backslash starts an escape sequence. \\t becomes a tab and \\n becomes a newline, so the program looks for a file whose name contains those characters. Write \"C:\\\\temp\\\\new.txt\" or \"C:/temp/new.txt\" instead.",
+      "why": {
+        "A": "Correct: the backslashes create a tab and a newline in the name.",
+        "B": "Any drive works; the problem is the string, not the drive.",
+        "C": "Doubled backslashes also work; forward slashes are only one fix.",
+        "D": "File names with extensions are opened normally."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In Java, what does new FileWriter(\"log.txt\", true) do when log.txt already holds some text?",
+      "options": {
+        "A": "Opens it and erases the old text before writing",
+        "B": "Opens it so new text is added after the old text",
+        "C": "Throws an exception because the file already exists",
+        "D": "Opens it for reading because the flag means read-only"
+      },
+      "answer": "B",
+      "explanation": "The second argument of FileWriter is the append flag. true means every write goes to the end and the old content is kept. Without it (or with false), FileWriter truncates the file, like ios::out in C++ or \"w\" in C.",
+      "why": {
+        "A": "Erasing is what happens without the true flag.",
+        "B": "Correct: true turns on append mode.",
+        "C": "FileWriter opens existing files; it does not refuse them.",
+        "D": "FileWriter only writes; the flag controls appending, not reading."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C code print?",
+      "code": "FILE *fp = fopen(\"c.txt\", \"w\");\nfputc('H', fp);\nfputc('i', fp);\nfclose(fp);\nfp = fopen(\"c.txt\", \"r\");\nint ch, n = 0;\nwhile ((ch = fgetc(fp)) != EOF) n++;\nfclose(fp);\nprintf(\"%d\", n);",
+      "lang": "c",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "fputc writes one character at a time, so the file holds exactly H and i, with no newline added. The reading loop calls fgetc until it returns EOF; it gets H, then i, then EOF, so n is 2. EOF itself is not counted because the loop stops when it appears.",
+      "why": {
+        "A": "fputc adds no newline, and EOF is not a character in the file.",
+        "B": "Both characters were written, not just the first.",
+        "C": "Correct: the file holds exactly two characters.",
+        "D": "The file was closed after writing, so its two bytes are on disk."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "t.txt holds three lines: a, an empty line, and b (each line ends with a newline). What does this C++ code print?",
+      "code": "ifstream in(\"t.txt\");\nstring line;\nint lines = 0;\nwhile (getline(in, line)) lines++;\ncout << lines;",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "getline returns true for every line it reads, even an empty one; line is just \"\" that time. The file has three lines (a, empty, b), so the loop runs 3 times. After b, the next getline finds the end of file and the loop stops.",
+      "why": {
+        "A": "2 skips the empty line, but getline reads it as an empty string.",
+        "B": "4 counts an extra line after the last newline, but there is none.",
+        "C": "5 counts every byte; getline counts lines, not characters.",
+        "D": "Correct: the empty line still counts as a line."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "v.txt holds 10 20 30 followed by a newline. What does this C++ code print?",
+      "code": "ifstream in(\"v.txt\");\nint x, count = 0;\nwhile (!in.eof()) {\n    in >> x;\n    count++;\n}\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "2",
+        "D": "It loops forever"
+      },
+      "answer": "A",
+      "explanation": "Passes 1 to 3 read 10, 20 and 30. After reading 30, the stream stops at the newline, so eof() is still false and the loop runs a fourth time. That fourth read skips the newline, hits the end and fails, setting eof, but count++ still runs. Then eof() is true and the loop stops, so count is 4.",
+      "why": {
+        "A": "Correct: the extra pass after the last value makes the count 4.",
+        "B": "3 would be right with while (in >> x); eof() becomes true one pass late.",
+        "C": "All three numbers are read before eof is set.",
+        "D": "The failed read at the end sets eof, so the loop does stop."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "p.txt holds two lines: 25 and Ali Khan. What does this C++ code print?",
+      "code": "ifstream in(\"p.txt\");\nint age;\nstring name;\nin >> age;\ngetline(in, name);\ngetline(in, name);\ncout << name;",
+      "lang": "cpp",
+      "options": {
+        "A": "(an empty line)",
+        "B": "Ali Khan",
+        "C": "Ali",
+        "D": "25"
+      },
+      "answer": "B",
+      "explanation": "in >> age reads 25 and leaves the newline after it in the stream. The first getline reads up to that newline and gets an empty string. The second getline then reads the real line Ali Khan, which overwrites name and is printed.",
+      "why": {
+        "A": "Only the first getline returns an empty string; the second one overwrites it.",
+        "B": "Correct: the second getline reads the full second line.",
+        "C": "getline reads the whole line, including the part after the space.",
+        "D": "25 went into age; getline never sees it."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "s.txt holds exactly abcdefgh (8 bytes, no newline). What does this C++ code print?",
+      "code": "ifstream in(\"s.txt\");\nchar c;\nin.seekg(-3, ios::end);\nin.get(c);\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "e",
+        "B": "g",
+        "C": "f",
+        "D": "c"
+      },
+      "answer": "C",
+      "explanation": "The end of the file is position 8. seekg(-3, ios::end) moves to 8 - 3 = 5. Positions count from 0 (a = 0, b = 1, ... f = 5), so get reads f.",
+      "why": {
+        "A": "e is position 4; that would be 4 bytes back from the end.",
+        "B": "g is 2 bytes back from the end, not 3.",
+        "C": "Correct: position 8 - 3 = 5 holds f.",
+        "D": "c is position 2, counting 3 from the end as if it were the start minus one."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "d.txt holds exactly 0123456789. What does this C++ code print?",
+      "code": "ifstream in(\"d.txt\");\nchar c, d;\nin.seekg(2);\nin.get(c);\nin.seekg(2, ios::cur);\nin.get(d);\ncout << c << d;",
+      "lang": "cpp",
+      "options": {
+        "A": "24",
+        "B": "26",
+        "C": "34",
+        "D": "25"
+      },
+      "answer": "D",
+      "explanation": "seekg(2) goes to position 2, and get reads '2', moving the pointer to 3. seekg(2, ios::cur) moves 2 more from the current position: 3 + 2 = 5. get then reads '5'. So it prints 25.",
+      "why": {
+        "A": "24 forgets that the first get already moved the pointer to 3.",
+        "B": "26 counts the seek from 3 as 3 bytes instead of 2.",
+        "C": "34 treats seekg(2) as moving to the third character after the start.",
+        "D": "Correct: reads at positions 2 and 5."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "w.txt holds hello world followed by a newline. What does this C++ code print?",
+      "code": "ifstream in(\"w.txt\");\nstring w;\nin >> w;\ncout << in.tellg();",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "11",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": ">> reads the 5 letters of hello (positions 0 to 4) and stops when it sees the space at position 5, leaving the space unread. tellg() reports the position of the next byte to read, which is 5.",
+      "why": {
+        "A": "Correct: the pointer stops at the space, position 5.",
+        "B": "The space is not consumed by >>; it stays as the next character.",
+        "C": "11 is the length of the whole line; only one word was read.",
+        "D": "The read moved the pointer forward, so it is no longer 0."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "f.txt holds exactly HELLO. What does f.txt hold after this C code runs?",
+      "code": "FILE *fp = fopen(\"f.txt\", \"r+\");\nfputs(\"ab\", fp);\nfclose(fp);",
+      "lang": "c",
+      "options": {
+        "A": "ab",
+        "B": "abLLO",
+        "C": "HELLOab",
+        "D": "abHELLO"
+      },
+      "answer": "B",
+      "explanation": "\"r+\" opens an existing file for reading and writing without erasing it, and the position starts at byte 0. fputs writes a and b over the first two bytes H and E. The rest, LLO, is untouched, giving abLLO.",
+      "why": {
+        "A": "Only \"w\" or \"w+\" erase the file first; \"r+\" keeps it.",
+        "B": "Correct: the first two bytes are overwritten, the rest stays.",
+        "C": "Writing at the end is what \"a\" does; \"r+\" starts at byte 0.",
+        "D": "Files never shift to make room; bytes are overwritten, not inserted."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "pets.txt holds two lines: cat and dog. What does this C code print?",
+      "code": "FILE *fp = fopen(\"pets.txt\", \"r\");\nchar buf[20];\nfgets(buf, 20, fp);\nprintf(\"%d\", (int)strlen(buf));\nfclose(fp);",
+      "lang": "c",
+      "options": {
+        "A": "3",
+        "B": "8",
+        "C": "4",
+        "D": "20"
+      },
+      "answer": "C",
+      "explanation": "fgets stops after it reads a newline, and unlike C++ getline it keeps that newline in the buffer. So buf holds c, a, t, newline and then '\\0'. strlen counts 4 characters.",
+      "why": {
+        "A": "3 assumes fgets drops the newline; that is C++ getline's behaviour.",
+        "B": "fgets stops at the first newline, so dog is not read.",
+        "C": "Correct: \"cat\" plus the kept newline is 4.",
+        "D": "20 is the buffer size, not the length of the text in it."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "g.txt holds abcdefgh followed by a newline. What does this C code print?",
+      "code": "FILE *fp = fopen(\"g.txt\", \"r\");\nchar buf[10];\nfgets(buf, 4, fp);\nprintf(\"%s\", buf);\nfclose(fp);",
+      "lang": "c",
+      "options": {
+        "A": "abcd",
+        "B": "abcdefgh",
+        "C": "ab",
+        "D": "abc"
+      },
+      "answer": "D",
+      "explanation": "fgets(buf, n, fp) reads at most n - 1 characters, keeping the last place for the '\\0' terminator. With n = 4 it reads 3 characters, a, b and c. The size of buf (10) does not matter; the second argument sets the limit.",
+      "why": {
+        "A": "4 characters would leave no room for the '\\0' in a size-4 limit.",
+        "B": "The limit 4 stops the read long before the newline.",
+        "C": "Only one place is kept for '\\0', not two.",
+        "D": "Correct: 4 - 1 = 3 characters are read."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print (int is 4 bytes)?",
+      "code": "int out[5] = {1, 2, 3, 4, 5}, in[8];\nFILE *fp = fopen(\"n.bin\", \"wb\");\nfwrite(out, sizeof(int), 5, fp);\nfclose(fp);\nfp = fopen(\"n.bin\", \"rb\");\nsize_t got = fread(in, sizeof(int), 8, fp);\nprintf(\"%d\", (int)got);\nfclose(fp);",
+      "lang": "c",
+      "options": {
+        "A": "5",
+        "B": "8",
+        "C": "20",
+        "D": "32"
+      },
+      "answer": "A",
+      "explanation": "The file holds 5 ints (20 bytes). fread is asked for up to 8 items of sizeof(int) bytes, but only 5 complete items are available. fread returns the number of items read, not bytes, so got is 5.",
+      "why": {
+        "A": "Correct: only 5 whole items were in the file.",
+        "B": "8 is how many were asked for; fread returns how many it actually got.",
+        "C": "20 is the number of bytes read; fread counts items.",
+        "D": "32 is the byte size of the request (8 x 4), not what was read."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (Rec is struct Rec { int id; double v; };)",
+      "code": "ofstream out(\"r.dat\", ios::binary);\nfor (int i = 1; i <= 5; i++) {\n    Rec r = {i * 10, i * 1.5};\n    out.write((char*)&r, sizeof(r));\n}\nout.close();\nifstream in(\"r.dat\", ios::binary);\nRec r;\nin.seekg(3 * sizeof(Rec));\nin.read((char*)&r, sizeof(r));\ncout << r.id;",
+      "lang": "cpp",
+      "options": {
+        "A": "30",
+        "B": "40",
+        "C": "50",
+        "D": "10"
+      },
+      "answer": "B",
+      "explanation": "The loop writes 5 records with ids 10, 20, 30, 40 and 50. Records are counted from 0, so record 0 starts at byte 0 and record 3 starts at 3 * sizeof(Rec). seekg jumps there and read loads record 3, the fourth one, whose id is 40.",
+      "why": {
+        "A": "30 is record index 2; the offset 3 * sizeof(Rec) skips three whole records.",
+        "B": "Correct: index 3 is the fourth record, id 40.",
+        "C": "50 is index 4, one record further.",
+        "D": "10 is the first record, at offset 0."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A binary file stores fixed-size records of 32 bytes each, one after another from byte 0. At which byte offset does the 4th record (counting from 1) begin?",
+      "options": {
+        "A": "128",
+        "B": "100",
+        "C": "96",
+        "D": "64"
+      },
+      "answer": "C",
+      "explanation": "Record number n (counting from 1) has index n - 1, and starts after n - 1 whole records. For the 4th record that is 3 x 32 = 96. 128 is where the 5th record starts.",
+      "why": {
+        "A": "128 = 4 x 32 is the start of the 5th record (off by one).",
+        "B": "100 has no link to the record size; offsets are multiples of 32.",
+        "C": "Correct: three records of 32 bytes come before it.",
+        "D": "64 = 2 x 32 is the start of the 3rd record."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "t.txt holds two lines: to be and or not (each ending in a newline). What does this C++ code print?",
+      "code": "ifstream in(\"t.txt\");\nint lines = 0, words = 0, chars = 0;\nstring line;\nwhile (getline(in, line)) {\n    lines++;\n    chars += line.length() + 1;\n    stringstream ss(line); string w;\n    while (ss >> w) words++;\n}\ncout << lines << \" \" << words << \" \" << chars;",
+      "lang": "cpp",
+      "options": {
+        "A": "2 4 11",
+        "B": "2 2 13",
+        "C": "1 4 13",
+        "D": "2 4 13"
+      },
+      "answer": "D",
+      "explanation": "Line 1, to be, has length 5, so chars becomes 6 and it has 2 words. Line 2, or not, has length 6, so chars becomes 6 + 7 = 13, and words becomes 4. There are 2 lines, so it prints 2 4 13. The + 1 adds back the newline that getline removed.",
+      "why": {
+        "A": "11 forgets the + 1 for each newline.",
+        "B": "2 words counts lines again; the inner loop counts each word.",
+        "C": "Both lines are read by getline, so lines is 2.",
+        "D": "Correct: 2 lines, 4 words, 6 + 7 = 13 characters."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "a.txt holds two lines: hi there and ok. What does b.txt hold after this C++ code runs?",
+      "code": "ifstream src(\"a.txt\");\nofstream dst(\"b.txt\");\nchar ch;\nwhile (src >> ch) dst << ch;",
+      "lang": "cpp",
+      "options": {
+        "A": "hithereok",
+        "B": "hi there and ok on two lines",
+        "C": "hi there ok on one line",
+        "D": "hi"
+      },
+      "answer": "A",
+      "explanation": ">> into a char skips every space and newline, so only the letters h, i, t, h, e, r, e, o, k are copied. b.txt ends up as hithereok on one line. A faithful copy needs src.get(ch) and dst.put(ch), ideally in binary mode.",
+      "why": {
+        "A": "Correct: >> drops all whitespace, so the letters run together.",
+        "B": "An exact copy needs get(), which keeps spaces and newlines.",
+        "C": "No spaces are written at all; >> skipped them.",
+        "D": "The loop runs until the end of the file, not just the first word."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Neither new.txt nor new2.txt exists before this C++ code runs. What does it print?",
+      "code": "fstream f(\"new.txt\");\nofstream g(\"new2.txt\");\ncout << f.is_open() << g.is_open();",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "01",
+        "C": "00",
+        "D": "10"
+      },
+      "answer": "B",
+      "explanation": "fstream with no mode opens with ios::in | ios::out. Because ios::in is included, the file must already exist, so the open fails and is_open() is 0. ofstream uses ios::out, which creates the missing file, so is_open() is 1.",
+      "why": {
+        "A": "fstream does not create a file in its default in | out mode.",
+        "B": "Correct: fstream fails on a missing file; ofstream creates it.",
+        "C": "ofstream creates a missing file, so its open succeeds.",
+        "D": "The results are swapped: it is fstream that fails."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print on a typical Linux system with a 4-byte int?",
+      "code": "int x = 7;\nofstream t(\"t.txt\");\nt << x << '\\n';\nt.close();\nofstream b(\"b.dat\", ios::binary);\nb.write((char*)&x, sizeof(x));\nb.close();\nifstream p(\"t.txt\", ios::binary), q(\"b.dat\", ios::binary);\np.seekg(0, ios::end);\nq.seekg(0, ios::end);\ncout << p.tellg() << \" \" << q.tellg();",
+      "lang": "cpp",
+      "options": {
+        "A": "4 4",
+        "B": "2 1",
+        "C": "2 4",
+        "D": "1 4"
+      },
+      "answer": "C",
+      "explanation": "The text file holds the character '7' and a newline: 2 bytes. The binary file holds the raw int, which is sizeof(int) = 4 bytes no matter how small the value is. Text size depends on the number of digits; binary size is fixed per value.",
+      "why": {
+        "A": "Text stores characters, so 7 and a newline take 2 bytes, not 4.",
+        "B": "Binary write stores all 4 bytes of the int, even for small values.",
+        "C": "Correct: 2 bytes of text, 4 raw bytes in binary.",
+        "D": "The newline written after 7 is also a byte in the text file."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "fp is a file opened with \"r\" that holds 1 2 3. Why can this C loop run forever?",
+      "code": "int x, sum = 0;\nwhile (fscanf(fp, \"%d\", &x))\n    sum += x;",
+      "lang": "c",
+      "options": {
+        "A": "fscanf keeps reading the same number because it never moves the file position",
+        "B": "The loop needs fclose inside it, or fscanf cannot detect the end of the file",
+        "C": "fscanf returns 0 at the end of file, and 0 restarts reading from the start",
+        "D": "At the end fscanf returns EOF (-1), which is non-zero, so the test stays true"
+      },
+      "answer": "D",
+      "explanation": "fscanf returns the number of values filled, or EOF (-1) when it reaches the end before filling any. In C any non-zero value is true, so -1 keeps the loop going while x is never updated. The fix is while (fscanf(fp, \"%d\", &x) == 1).",
+      "why": {
+        "A": "Each successful fscanf moves past the number it read.",
+        "B": "fclose has nothing to do with detecting the end; the return value does.",
+        "C": "At the end of file fscanf returns EOF, and nothing rewinds the file.",
+        "D": "Correct: EOF is -1, and -1 counts as true in a condition."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "n.txt holds 12 abc 5. What does this C++ code print?",
+      "code": "ifstream in(\"n.txt\");\nint x, sum = 0;\nwhile (in >> x) sum += x;\ncout << sum;",
+      "lang": "cpp",
+      "options": {
+        "A": "12",
+        "B": "17",
+        "C": "5",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "The first read gets 12. The second read tries to read an int from abc, fails, and puts the stream into the fail state, so the loop condition is false and the loop stops. The 5 is never read, so sum is 12.",
+      "why": {
+        "A": "Correct: the loop stops at abc, after adding only 12.",
+        "B": "17 assumes >> skips the bad word; it fails and stops instead.",
+        "C": "12 was read successfully before the failure.",
+        "D": "The first read succeeded, so sum is not 0."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print on Linux?",
+      "code": "FILE *fp = fopen(\"z.txt\", \"w\");\nfputs(\"abc\\n\", fp);\nfclose(fp);\nfp = fopen(\"z.txt\", \"a\");\nfputs(\"de\", fp);\nfclose(fp);\nfp = fopen(\"z.txt\", \"r\");\nfseek(fp, 0, SEEK_END);\nprintf(\"%ld\", ftell(fp));\nfclose(fp);",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "6",
+        "C": "4",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "\"w\" creates z.txt with abc and a newline: 4 bytes. \"a\" keeps those 4 bytes and adds d and e at the end: 6 bytes. fseek to the end and ftell report the size, 6.",
+      "why": {
+        "A": "2 assumes \"a\" erased the file like \"w\"; append keeps the old bytes.",
+        "B": "Correct: 4 bytes from the first write plus 2 appended.",
+        "C": "4 is the size before the append.",
+        "D": "fputs adds no newline after de, so there is no seventh byte."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print on Linux?",
+      "code": "with open(\"t.txt\", \"w\") as f:\n    n = f.write(\"hello\\n\")\nprint(n)",
+      "lang": "python",
+      "options": {
+        "A": "5",
+        "B": "None",
+        "C": "6",
+        "D": "True"
+      },
+      "answer": "C",
+      "explanation": "In Python 3, file.write returns the number of characters written. hello followed by \\n is 5 + 1 = 6 characters. (C++ << returns the stream, and C fputs returns a non-negative number, so the languages differ here.)",
+      "why": {
+        "A": "The newline \\n is one character and is counted.",
+        "B": "Python 3 write returns a count, not None.",
+        "C": "Correct: 5 letters plus the newline character.",
+        "D": "write returns a number of characters, not a success flag."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "open(\"a.txt\", \"w\").close()\ntry:\n    open(\"a.txt\", \"x\")\n    print(\"created\")\nexcept FileExistsError:\n    print(\"exists\")",
+      "lang": "python",
+      "options": {
+        "A": "created",
+        "B": "Nothing; the old file is erased silently",
+        "C": "The program stops with an uncaught error",
+        "D": "exists"
+      },
+      "answer": "D",
+      "explanation": "The first line creates a.txt. Mode \"x\" means exclusive creation: it creates a new file but raises FileExistsError if the file is already there. The except branch catches it and prints exists.",
+      "why": {
+        "A": "created would need a.txt to be missing; the first line made it.",
+        "B": "Erasing is what \"w\" does; \"x\" never overwrites.",
+        "C": "The FileExistsError is caught by the except clause.",
+        "D": "Correct: \"x\" refuses to open a file that already exists."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "v.txt holds exactly 10 20 30 with NO newline at the end. What does this C++ code print?",
+      "code": "ifstream in(\"v.txt\");\nint x, passes = 0;\nwhile (!in.eof()) {\n    in >> x;\n    passes++;\n}\ncout << passes << \" \" << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "3 30",
+        "B": "4 30",
+        "C": "3 20",
+        "D": "4 0"
+      },
+      "answer": "A",
+      "explanation": "Reading 30 continues until >> looks for the next character and finds the end of the file, because no newline follows. That successful read already sets the eof flag, so after pass 3 eof() is true and the loop stops: passes is 3 and x is 30. With a trailing newline the same loop makes a 4th pass, which is why this loop style is unreliable.",
+      "why": {
+        "A": "Correct: the read of 30 hits the end, so eof is set after pass 3.",
+        "B": "A 4th pass happens only when a newline follows the last number.",
+        "C": "30 was read successfully, so x holds 30, not 20.",
+        "D": "There is no 4th pass, and a read that fails at the end leaves x unchanged anyway."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "n.txt holds exactly 1 2 3. What does this C++17 code print?",
+      "code": "ifstream in(\"n.txt\");\nint x, y = -1;\nwhile (in >> x) { }\nin.seekg(0);\nin >> y;\ncout << y;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "-1",
+        "C": "3",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "The while loop ends when a read fails at the end of the file, which sets failbit as well as eofbit. seekg clears eofbit, but not failbit, so the stream is still in the fail state and seekg and the next >> do nothing. y keeps its old value -1. Calling in.clear() before seekg would make it print 1.",
+      "why": {
+        "A": "1 needs in.clear() before seekg to reset the fail state.",
+        "B": "Correct: the failed stream ignores the seek and the read.",
+        "C": "3 is x's last value; y is never written.",
+        "D": "y was set to -1 and the failed read does not touch it."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "k.txt holds exactly 123. What does k.txt hold after this C code runs?",
+      "code": "FILE *fp = fopen(\"k.txt\", \"a\");\nfseek(fp, 0, SEEK_SET);\nfputs(\"x\", fp);\nfclose(fp);",
+      "lang": "c",
+      "options": {
+        "A": "x23",
+        "B": "x123",
+        "C": "123x",
+        "D": "x"
+      },
+      "answer": "C",
+      "explanation": "In append mode every write goes to the current end of the file, whatever fseek did before. So fseek to the start has no effect on where fputs writes, and x is added after 123. Use \"r+\" if you need to overwrite at a chosen position.",
+      "why": {
+        "A": "Overwriting at position 0 needs \"r+\"; \"a\" ignores the seek for writes.",
+        "B": "Files never insert bytes; and \"a\" writes at the end anyway.",
+        "C": "Correct: \"a\" forces every write to the end.",
+        "D": "\"a\" keeps the old content; only \"w\" erases it."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "s.txt holds exactly abc. What does s.txt hold after this C++ code runs?",
+      "code": "fstream f(\"s.txt\", ios::in | ios::out | ios::ate);\nf.seekp(0);\nf << \"Z\";\nf.close();",
+      "lang": "cpp",
+      "options": {
+        "A": "abcZ",
+        "B": "Z",
+        "C": "Zabc",
+        "D": "Zbc"
+      },
+      "answer": "D",
+      "explanation": "ios::ate only places the pointer at the end when the file opens; unlike ios::app, it does not force later writes to the end. Because ios::in is included, the file is not truncated. seekp(0) moves to the start, and Z overwrites a, giving Zbc.",
+      "why": {
+        "A": "abcZ is what ios::app would give, forcing writes to the end.",
+        "B": "The file is not erased because ios::in is in the mode.",
+        "C": "Writing overwrites existing bytes; it never pushes them along.",
+        "D": "Correct: ate allows seeking, so Z overwrites the first byte."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "fp is open for reading. On a system where plain char is unsigned, what goes wrong with this C loop?",
+      "code": "char ch;\nwhile ((ch = fgetc(fp)) != EOF)\n    putchar(ch);",
+      "lang": "c",
+      "options": {
+        "A": "EOF (-1) is stored as 255, so ch != EOF stays true and it never ends",
+        "B": "It skips every newline because char cannot hold the value 10",
+        "C": "It stops at the first space because putchar treats spaces as EOF",
+        "D": "It reads two bytes at a time because fgetc returns an int"
+      },
+      "answer": "A",
+      "explanation": "fgetc returns an int: a byte value 0 to 255, or EOF (-1). Stored in an unsigned char, -1 becomes 255. In the comparison ch is promoted to int 255, which never equals -1, so the loop keeps printing forever. Declaring ch as int fixes it.",
+      "why": {
+        "A": "Correct: an unsigned char can never equal -1.",
+        "B": "Newline is 10, which fits easily in a char.",
+        "C": "A space is 32, an ordinary character; it is not EOF.",
+        "D": "fgetc reads one byte per call; the int type is only so that EOF fits."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A program saves struct Student { int id; std::string name; }; with out.write((char*)&s, sizeof(s)) and a later run reads it back the same way. What goes wrong?",
+      "options": {
+        "A": "The int field is converted to text, so it reads back as digits",
+        "B": "Only the string object's internal pointer is saved, not the letters",
+        "C": "write refuses structs and the program fails to compile",
+        "D": "The name is saved, but every letter is stored as two bytes"
+      },
+      "answer": "B",
+      "explanation": "A std::string object holds a pointer to characters stored elsewhere on the heap (plus a size). Writing the struct's raw bytes saves that address, not the letters. In a later run the address points to nothing valid. Use a fixed char name[N] array, or write the length and the characters separately.",
+      "why": {
+        "A": "write copies raw bytes; nothing is converted to text.",
+        "B": "Correct: raw bytes of a string object are mostly a heap address.",
+        "C": "With the cast to char*, write compiles for any object.",
+        "D": "Letters are not saved at all; only the pointer and size fields are."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print on a typical 64-bit system with a 4-byte int? (Item is struct Item { char c; int n; char d; };)",
+      "code": "ofstream out(\"i.dat\", ios::binary);\nItem it = {'a', 1, 'b'};\nfor (int k = 0; k < 10; k++)\n    out.write((char*)&it, sizeof(it));\nout.close();\nifstream in(\"i.dat\", ios::binary);\nin.seekg(0, ios::end);\ncout << in.tellg();",
+      "lang": "cpp",
+      "options": {
+        "A": "60",
+        "B": "100",
+        "C": "120",
+        "D": "40"
+      },
+      "answer": "C",
+      "explanation": "The int must start at a multiple of 4, so 3 padding bytes follow c, and 3 more follow d so that the next Item in an array is also aligned. sizeof(Item) is 1 + 3 + 4 + 1 + 3 = 12, not 6. Ten records give 10 x 12 = 120 bytes.",
+      "why": {
+        "A": "60 adds the member sizes 1 + 4 + 1 = 6 and ignores padding.",
+        "B": "100 would need 10-byte records; padding gives 12.",
+        "C": "Correct: sizeof(Item) is 12 with padding; 10 x 12 = 120.",
+        "D": "40 counts only the int in each record."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "o.txt does not exist before this C++ code runs. What is in o.txt after the program dies?",
+      "code": "ofstream f(\"o.txt\");\nf << \"done\\n\";\nabort();",
+      "lang": "cpp",
+      "options": {
+        "A": "done followed by a newline, since << writes to disk at once",
+        "B": "The file is never created, since the program crashed",
+        "C": "done without the newline, since the newline is written on close",
+        "D": "It is typically empty, since the text was still in the buffer"
+      },
+      "answer": "D",
+      "explanation": "Creating the ofstream creates the empty file at once. f << \"done\\n\" only places the text in the stream's memory buffer; a plain '\\n' does not flush. abort() ends the program immediately without running destructors, so the buffer is never flushed and the file stays empty. endl or f.flush() before abort would have saved it.",
+      "why": {
+        "A": "<< writes into a memory buffer first; '\\n' alone does not flush it.",
+        "B": "Opening the ofstream creates the file before the crash.",
+        "C": "Nothing writes part of the buffer; the whole text is lost together.",
+        "D": "Correct: the buffered text is lost when abort skips the flush."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A text file holds one customer per line, with lines of different lengths. Which approach correctly deletes one customer?",
+      "options": {
+        "A": "Copy every other line to a temp file, remove the original, rename the temp",
+        "B": "seekp to the start of that line and write spaces over all of its characters",
+        "C": "Open the file with ios::app and write a delete marker at the end",
+        "D": "Open the file in \"w\" mode and skip that line while reading it"
+      },
+      "answer": "A",
+      "explanation": "Bytes in a file do not shift by themselves, so you cannot cut a variable-length line out of the middle. The standard method is to copy all the records you keep to a temp file, delete the original with remove, and rename the temp. Overwriting with spaces leaves a blank line, and \"w\" erases the file before it can be read.",
+      "why": {
+        "A": "Correct: rewrite the kept records, then swap the files.",
+        "B": "Spaces leave a blank line behind; the record is not removed.",
+        "C": "A marker at the end does not remove the line, and readers must learn to ignore it.",
+        "D": "\"w\" erases the whole file at open, so nothing is left to read."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print (int is 4 bytes)?",
+      "code": "int ids[3] = {1, 2, 3};\nofstream out(\"u.dat\", ios::binary);\nout.write((char*)ids, sizeof(ids));\nout.close();\nfstream f(\"u.dat\", ios::in | ios::out | ios::binary);\nint nine = 9;\nf.seekp(1 * sizeof(int));\nf.write((char*)&nine, sizeof(int));\nf.seekg(0);\nint v;\nwhile (f.read((char*)&v, sizeof(int))) cout << v << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "9 2 3",
+        "B": "1 9 3",
+        "C": "1 2 9",
+        "D": "1 2 3 9"
+      },
+      "answer": "B",
+      "explanation": "The file holds the ints 1, 2, 3 at byte offsets 0, 4 and 8. seekp(1 * sizeof(int)) moves the write pointer to byte 4, the start of index 1, and 9 overwrites 2. The file still holds three ints, read back as 1 9 3 (followed by a space). Fixed-size records can be updated in place this way.",
+      "why": {
+        "A": "9 2 3 would need seekp(0); the offset 4 skips the first int.",
+        "B": "Correct: index 1 (the second int) is overwritten.",
+        "C": "1 2 9 treats index 1 as the second record counted from 1, off by one.",
+        "D": "Writing in the middle overwrites; it does not append a fourth value."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "j.txt does not exist before this Java code runs. What does it print?",
+      "code": "try (FileWriter w = new FileWriter(\"j.txt\")) { w.write(\"ab\"); }\ntry (FileWriter w = new FileWriter(\"j.txt\", true)) { w.write(\"cd\"); }\ntry (FileWriter w = new FileWriter(\"j.txt\")) { w.write(\"e\"); }\nSystem.out.print(Files.readString(Path.of(\"j.txt\")));",
+      "lang": "java",
+      "options": {
+        "A": "abcde",
+        "B": "cde",
+        "C": "e",
+        "D": "abe"
+      },
+      "answer": "C",
+      "explanation": "The first FileWriter creates j.txt with ab. The second has the append flag true, so the file becomes abcd. The third FileWriter has no flag, so it truncates the file and writes e. The file now holds only e.",
+      "why": {
+        "A": "abcde assumes every FileWriter appends; only the one with true does.",
+        "B": "cde assumes the second writer erased ab; it was appending.",
+        "C": "Correct: the last writer has no append flag and erases the file.",
+        "D": "abe ignores the append of cd and then assumes the last writer appends."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A program running with high privileges first checks that a file in a shared folder is not a link, then opens it for writing in a separate step. Why is this a security risk?",
+      "options": {
+        "A": "The check uses too much memory when the folder holds many files",
+        "B": "Opening a file for writing always leaks its old content to others",
+        "C": "The file stays locked forever after the check, so others are blocked",
+        "D": "An attacker can swap the file between the check and the open"
+      },
+      "answer": "D",
+      "explanation": "This is a time-of-check to time-of-use (TOCTOU) race. In the short gap between the check and the open, another user can replace the file with a link to an important system file, which the privileged program then overwrites. The fix is to open once in a safe way (for example with flags that refuse links or require a new file) and then check the opened file.",
+      "why": {
+        "A": "Checking one file costs almost no memory; the risk is timing, not size.",
+        "B": "Opening for writing does not reveal the old content to anyone.",
+        "C": "A plain check does not lock the file; that is exactly why it can be swapped.",
+        "D": "Correct: the gap between check and use lets an attacker change the file."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ loop writes 5 million short lines with out << line << endl;. Changing endl to '\\n' makes it several times faster. Why?",
+      "options": {
+        "A": "endl also flushes the buffer, forcing a disk write for every line",
+        "B": "'\\n' is shorter, so the file on disk becomes much smaller",
+        "C": "endl writes the two bytes \\r\\n on every system, doubling the work",
+        "D": "'\\n' makes the stream skip error checks that endl always runs"
+      },
+      "answer": "A",
+      "explanation": "endl writes a newline and then flushes the stream, which pushes the buffer to the operating system on every line. '\\n' only adds a newline to the buffer, so data is written in large blocks. Both produce the same file content on Linux.",
+      "why": {
+        "A": "Correct: 5 million flushes are far slower than a few large writes.",
+        "B": "Both write the same single newline byte, so the file size is the same.",
+        "C": "On Linux endl writes one \\n; it does not add \\r.",
+        "D": "Both forms check the stream state the same way; the difference is the flush."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A program saves 1 million ints, each with 10 digits. Text format puts one number per line (Linux newlines); binary format writes the raw 4-byte ints. About how big is each file?",
+      "options": {
+        "A": "10 MB as text, 10 MB as binary",
+        "B": "11 MB as text, 4 MB as binary",
+        "C": "4 MB as text, 11 MB as binary",
+        "D": "11 MB as text, 8 MB as binary"
+      },
+      "answer": "B",
+      "explanation": "As text each number takes 10 digit characters plus 1 newline: 11 bytes x 1,000,000 = 11 MB. As binary each int takes sizeof(int) = 4 bytes: 4 MB. Binary size per value is fixed; text size grows with the digits.",
+      "why": {
+        "A": "Binary does not store digits; each int is always 4 bytes.",
+        "B": "Correct: 11 bytes per line as text, 4 bytes per int as binary.",
+        "C": "The sizes are swapped; binary is the compact one here.",
+        "D": "8 MB would need 8-byte values; a 32-bit int is 4 bytes."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "int sumFile(const string& path) opens a file and adds up its numbers. What change makes it easiest to unit test without real files on disk?",
+      "options": {
+        "A": "Make it read the path from cin so the tester can type it",
+        "B": "Make it write its result into a log file to compare later",
+        "C": "Make it take an istream& so tests can pass an istringstream",
+        "D": "Make it open the file in binary mode so the bytes are exact"
+      },
+      "answer": "C",
+      "explanation": "If the function reads from a stream parameter instead of opening the file itself, the real program can pass an ifstream and a test can pass istringstream(\"1 2 3\"). The logic is tested with no files, folders or cleanup. Logging, typing paths or changing the mode still depend on real files.",
+      "why": {
+        "A": "Typing input by hand makes tests manual and still needs a file.",
+        "B": "Logging adds another file to manage; it does not remove the dependency.",
+        "C": "Correct: depending on istream& lets tests feed text from memory.",
+        "D": "The file mode does not change the need for a real file on disk."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "marks.txt holds three lines: Ali 90, Sara 90 and Bilal 85. What does this C++ code print?",
+      "code": "ifstream in(\"marks.txt\");\nstring name, best;\nint m, top = -1;\nwhile (in >> name >> m)\n    if (m >= top) { top = m; best = name; }\ncout << best << \" \" << top;",
+      "lang": "cpp",
+      "options": {
+        "A": "Ali 90",
+        "B": "Bilal 85",
+        "C": "Ali 90 Sara 90",
+        "D": "Sara 90"
+      },
+      "answer": "D",
+      "explanation": "Pass 1: 90 >= -1, so best is Ali. Pass 2: 90 >= 90 is true because of >=, so best becomes Sara. Pass 3: 85 >= 90 is false, so nothing changes. With > instead of >=, the first top scorer, Ali, would be kept.",
+      "why": {
+        "A": "Ali would be kept only with >; >= replaces on a tie.",
+        "B": "85 is lower than 90, so Bilal never becomes best.",
+        "C": "best holds one name; the code prints a single name and mark.",
+        "D": "Correct: >= lets the later tie, Sara, replace Ali."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "ifstream in(\"data.txt\") works when the program runs from the IDE, but fails when the .exe is started from another folder. data.txt is next to the source files. What is the most likely cause?",
+      "options": {
+        "A": "A relative path is resolved from the current working directory",
+        "B": "ifstream can only open files that are stored next to the .exe",
+        "C": "The IDE converts the file to binary when the program is built",
+        "D": "Windows blocks programs from reading .txt files after compiling"
+      },
+      "answer": "A",
+      "explanation": "A name without a folder is looked up in the current working directory of the running process, not in the folder of the source code or the .exe. The IDE sets the working directory to the project folder; starting the program elsewhere changes it. Use a full path, a path from configuration, or start the program from the right folder.",
+      "why": {
+        "A": "Correct: relative paths depend on where the program is started from.",
+        "B": "Files next to the .exe are not special; the working directory decides.",
+        "C": "Building a program does not change data files.",
+        "D": "Windows does not block programs from reading text files."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "m.csv holds the line Ali,85,A. What does this C++ code print?",
+      "code": "ifstream in(\"m.csv\");\nstring line, name, mark;\ngetline(in, line);\nstringstream ss(line);\ngetline(ss, name, ',');\ngetline(ss, mark, ',');\ncout << stoi(mark) + 5;",
+      "lang": "cpp",
+      "options": {
+        "A": "85",
+        "B": "90",
+        "C": "855",
+        "D": "Ali"
+      },
+      "answer": "B",
+      "explanation": "getline(in, line) reads the whole row. getline(ss, name, ',') reads up to the first comma: Ali. The next getline(ss, mark, ',') reads 85 as a string. stoi turns it into the int 85, and 85 + 5 = 90.",
+      "why": {
+        "A": "85 is the mark before 5 is added.",
+        "B": "Correct: stoi(\"85\") + 5 = 90.",
+        "C": "stoi makes a number, so + 5 adds instead of joining text.",
+        "D": "Ali went into name; mark holds the second field."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "h.txt holds two lines: ab and cd (Linux newlines). What does this C code print?",
+      "code": "FILE *fp = fopen(\"h.txt\", \"r\");\nchar buf[10];\nfgets(buf, 10, fp);\nprintf(\"%ld\", ftell(fp));\nfclose(fp);",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "6",
+        "C": "3",
+        "D": "10"
+      },
+      "answer": "C",
+      "explanation": "fgets reads a, b and the newline, then stops because it has read a newline. Those are bytes 0, 1 and 2, so the position is now 3. The buffer size 10 is only an upper limit.",
+      "why": {
+        "A": "2 forgets that fgets also reads and keeps the newline.",
+        "B": "fgets stops at the first newline, so the second line is not read.",
+        "C": "Correct: three bytes, including the newline, were consumed.",
+        "D": "10 is the buffer limit, not how much was read."
+      },
+      "topic": "File handling"
+    },
+    {
+      "id": "s11-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Program A on one machine writes its int records to a binary file with fwrite. Program B on a different kind of machine reads them with fread and gets wrong numbers. What is the most likely reason?",
+      "options": {
+        "A": "fread can only read files that were written in text mode on the same machine",
+        "B": "Binary files lose data when copied, so some bytes were dropped on the way",
+        "C": "fwrite stores numbers as decimal digits, and B reads them as raw bytes",
+        "D": "The machines differ in int size or byte order, so raw bytes mean other values"
+      },
+      "answer": "D",
+      "explanation": "A binary file stores the exact memory bytes of each value. If the other machine uses a different int size (2 or 8 bytes) or byte order (little-endian vs big-endian), the same bytes stand for different numbers. Text formats or a fixed, documented binary layout avoid this.",
+      "why": {
+        "A": "fread reads any bytes; it does not need a text file.",
+        "B": "Copying a file keeps every byte; nothing is dropped.",
+        "C": "fwrite writes raw bytes, not decimal digits.",
+        "D": "Correct: raw bytes depend on the machine's int size and byte order."
+      },
+      "topic": "File handling"
+    }
+  ]
+}

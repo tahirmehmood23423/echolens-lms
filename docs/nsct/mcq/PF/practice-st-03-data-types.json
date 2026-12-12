@@ -1,0 +1,1556 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which of these is a valid C++ variable name?",
+      "options": {
+        "A": "_marks2",
+        "B": "2ndMarks",
+        "C": "total-marks",
+        "D": "double"
+      },
+      "answer": "A",
+      "explanation": "A C++ identifier may contain letters, digits and underscores, must not start with a digit and must not be a keyword. _marks2 starts with an underscore and has a digit only later, so it is valid. 2ndMarks starts with a digit, total-marks contains the minus operator, and double is a keyword.",
+      "why": {
+        "A": "Correct: an underscore may start a name, and digits are allowed after the first character.",
+        "B": "A name cannot start with a digit, so 2ndMarks is rejected.",
+        "C": "The - is read as the minus operator, so this is total minus marks, not one name.",
+        "D": "double is a keyword reserved for the floating-point type."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A device stores whole numbers in a 12-bit signed (two's complement) integer. What range can it hold?",
+      "options": {
+        "A": "-2047 to 2048",
+        "B": "-2048 to 2047",
+        "C": "0 to 4095",
+        "D": "-4096 to 4095"
+      },
+      "answer": "B",
+      "explanation": "An n-bit signed integer holds -2^(n-1) to 2^(n-1) - 1. With n = 12: 2^11 = 2048, so the range is -2048 to 2047. The negative side has one extra value because zero uses one of the non-negative patterns. 0 to 4095 is the unsigned 12-bit range.",
+      "why": {
+        "A": "The extra value is on the negative side, not the positive side.",
+        "B": "Correct: -2^11 to 2^11 - 1 is -2048 to 2047.",
+        "C": "0 to 4095 is the range of a 12-bit unsigned integer.",
+        "D": "This uses 2^12 instead of 2^11; one bit is spent on the sign."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 10;\nint y = x--;\nint z = --x;\ncout << x << \" \" << y << \" \" << z;",
+      "lang": "cpp",
+      "options": {
+        "A": "8 9 8",
+        "B": "8 10 9",
+        "C": "8 10 8",
+        "D": "9 10 8"
+      },
+      "answer": "C",
+      "explanation": "y = x-- gives y the old value 10, then x becomes 9. z = --x first lowers x to 8, then gives z the new value 8. So x is 8, y is 10 and z is 8.",
+      "why": {
+        "A": "y gets the value before the decrement, 10, not 9.",
+        "B": "--x changes x before z is set, so z gets 8, not the old 9.",
+        "C": "Correct: post-decrement gives the old value; pre-decrement gives the new one.",
+        "D": "x is decremented twice, 10 to 9 to 8, so it ends at 8."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 4;\nx *= 2 + 3;\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "8",
+        "C": "5",
+        "D": "20"
+      },
+      "answer": "D",
+      "explanation": "In a compound assignment the whole right side is worked out first. x *= 2 + 3 means x = x * (2 + 3) = 4 * 5 = 20. It does not mean x * 2 + 3.",
+      "why": {
+        "A": "11 reads it as x * 2 + 3; the right side 2 + 3 is evaluated first.",
+        "B": "8 uses only the 2 and ignores the + 3.",
+        "C": "5 is just 2 + 3; *= multiplies x by it instead of replacing x.",
+        "D": "Correct: x = 4 * (2 + 3) = 20."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 0;\nif (x = 0) cout << \"A\";\nelse cout << \"B\";\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "B0",
+        "B": "A0",
+        "C": "A1",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "x = 0 is an assignment, not a comparison. It stores 0 in x, and the value of the whole expression is 0, which counts as false. So the else branch prints B, and then x (which is 0) is printed.",
+      "why": {
+        "A": "Correct: the assignment gives 0, which is false, so B is printed and x is 0.",
+        "B": "A0 treats = as ==; x = 0 assigns and its value 0 is false.",
+        "C": "Nothing sets x to 1, and the if branch does not run.",
+        "D": "Assignment inside an if is legal C++; at most the compiler warns."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 1, b = 5;\nif (a > 0 || ++b > 5)\n    cout << \"in \";\ncout << b;",
+      "lang": "cpp",
+      "options": {
+        "A": "in 6",
+        "B": "in 5",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "|| short-circuits: if the left side is true the right side is not evaluated. a > 0 is true, so ++b never runs and b stays 5. The whole condition is true, so in is printed first.",
+      "why": {
+        "A": "++b would only run if a > 0 were false; || stops at the first true.",
+        "B": "Correct: the left side is true, so ++b is skipped and b stays 5.",
+        "C": "The condition is true, so in is printed before b.",
+        "D": "b is never incremented, and in is also printed."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (12 | 5);",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "9",
+        "C": "13",
+        "D": "17"
+      },
+      "answer": "C",
+      "explanation": "| is bitwise OR: a bit is 1 if it is 1 in either number. 12 = 1100 and 5 = 0101, so 12 | 5 = 1101 = 8 + 4 + 1 = 13.",
+      "why": {
+        "A": "4 is 12 & 5 (only the shared bit 0100).",
+        "B": "9 is 12 ^ 5, which keeps only the bits that differ.",
+        "C": "Correct: 1100 | 0101 = 1101, which is 13.",
+        "D": "17 is 12 + 5; OR does not add when bits overlap."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (40 >> 3);",
+      "lang": "cpp",
+      "options": {
+        "A": "320",
+        "B": "13",
+        "C": "37",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "x >> n shifts the bits right by n places, which divides a non-negative integer by 2^n. 40 >> 3 = 40 / 8 = 5.",
+      "why": {
+        "A": "320 is 40 << 3; the arrows point right, so it divides.",
+        "B": "13 is 40 / 3; a shift divides by a power of 2, not by 3.",
+        "C": "37 is 40 - 3; a shift is not subtraction.",
+        "D": "Correct: shifting right by 3 divides by 2^3 = 8."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << strlen(\"ab\\\\n\\t\");",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "6",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "Each escape sequence is one character. The string holds a, b, \\\\ (one backslash), n and \\t (one tab). That is 5 characters. Note that \\\\n is a backslash followed by the letter n, not a newline.",
+      "why": {
+        "A": "Correct: a, b, backslash, n and tab make 5 characters.",
+        "B": "4 treats \\\\n as a single newline; \\\\ is a backslash and n is a separate letter.",
+        "C": "6 counts \\t as two characters; an escape sequence is one character.",
+        "D": "7 counts every typed symbol; strlen counts stored characters."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Inside main, this C++ code declares a variable and prints it without assigning a value. What is printed?",
+      "code": "int count;\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "Always 0, because a new int starts at zero",
+        "B": "Unpredictable: reading it is undefined",
+        "C": "Compilation error, because count has no value",
+        "D": "Nothing, because cout skips unset variables"
+      },
+      "answer": "B",
+      "explanation": "A local variable that is not initialised holds whatever bits were left in that memory. Reading it is undefined behaviour in C++, so the printed value is unpredictable (often a garbage number, sometimes 0 by chance). It compiles, perhaps with a warning.",
+      "why": {
+        "A": "Only global and static variables start at 0; local ones are not cleared.",
+        "B": "Correct: an uninitialised local int holds garbage, and reading it is undefined.",
+        "C": "It compiles; the compiler may only warn that count is uninitialised.",
+        "D": "cout prints whatever value is there; it cannot tell that it was never set."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens with this C++ code?",
+      "code": "const int MAX = 10;\nMAX = 20;\ncout << MAX;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 20",
+        "B": "It prints 10",
+        "C": "Compilation error",
+        "D": "Run-time error"
+      },
+      "answer": "C",
+      "explanation": "A const variable cannot be changed after it is initialised. The compiler checks this, so the line MAX = 20; is rejected (assignment of a read-only variable) and the program does not compile.",
+      "why": {
+        "A": "A const value cannot be changed, so it can never become 20.",
+        "B": "The program never runs, because the assignment stops compilation.",
+        "C": "Correct: assigning to a const variable is a compile-time error.",
+        "D": "The compiler catches the mistake before the program can run."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 4, b = 9;\ncout << (a > b ? a - b : b - a);",
+      "lang": "cpp",
+      "options": {
+        "A": "-5",
+        "B": "4",
+        "C": "9",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "The ternary operator picks the second part if the condition is true and the third part if it is false. a > b is 4 > 9, which is false, so b - a = 9 - 4 = 5 is printed.",
+      "why": {
+        "A": "-5 is a - b, which is chosen only when a > b is true.",
+        "B": "4 is a itself; the ternary returns b - a here.",
+        "C": "9 is b itself; the expression subtracts a from it.",
+        "D": "Correct: the condition is false, so b - a = 5 is chosen."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << !5 + 2;",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "0",
+        "C": "3",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "Unary ! has higher precedence than +, so this is (!5) + 2. Any non-zero value is true, so !5 is false, which is 0 in arithmetic. 0 + 2 = 2.",
+      "why": {
+        "A": "Correct: (!5) + 2 = 0 + 2 = 2.",
+        "B": "0 is !(5 + 2); but ! binds tighter than + and applies to 5 alone.",
+        "C": "3 treats !5 as 1; negating a true value gives 0.",
+        "D": "7 ignores the ! completely."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C code print?",
+      "code": "printf(\"%.2f\", 2.678);",
+      "lang": "c",
+      "options": {
+        "A": "2.67",
+        "B": "2.68",
+        "C": "2.678",
+        "D": "2.70"
+      },
+      "answer": "B",
+      "explanation": "%.2f prints a floating-point value with exactly 2 digits after the decimal point, rounding the rest. 2.678 rounded to 2 decimals is 2.68, because the third decimal 8 rounds the 7 up.",
+      "why": {
+        "A": "2.67 cuts the digits off; printf rounds instead of truncating.",
+        "B": "Correct: printf rounds 2.678 to 2.68.",
+        "C": ".2 limits the output to two decimal places.",
+        "D": "2.70 rounds to one place and pads; .2f rounds at the second place."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "d is a double variable. Which C statement correctly reads a value into d?",
+      "options": {
+        "A": "scanf(\"%f\", &d);",
+        "B": "scanf(\"%lf\", d);",
+        "C": "scanf(\"%lf\", &d);",
+        "D": "scanf(\"%ld\", &d);"
+      },
+      "answer": "C",
+      "explanation": "scanf needs the address of the variable (&d) so it can store the value, and for a double it needs %lf. %f is for float in scanf, %ld is for long, and passing d without & gives scanf a value instead of an address.",
+      "why": {
+        "A": "In scanf, %f expects a float pointer, so a double is filled wrongly.",
+        "B": "Without & scanf receives d's value, not where to store the input.",
+        "C": "Correct: %lf matches double and &d passes its address.",
+        "D": "%ld reads a long integer, not a double."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "When this C++ code runs, the user types Ali Khan and presses Enter. What is printed?",
+      "code": "string name;\ncin >> name;\ncout << name;",
+      "lang": "cpp",
+      "options": {
+        "A": "Ali Khan",
+        "B": "Khan",
+        "C": "AliKhan",
+        "D": "Ali"
+      },
+      "answer": "D",
+      "explanation": "cin >> reads one word: it skips leading whitespace and stops at the next space. So name gets Ali, and Khan stays in the input for a later read. To read a whole line, use getline(cin, name).",
+      "why": {
+        "A": "A full line needs getline; cin >> stops at whitespace.",
+        "B": "cin >> reads the first word, not the last one.",
+        "C": "cin >> does not remove spaces and join words; it stops at the space.",
+        "D": "Correct: cin >> stops at the space, so only Ali is stored."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "x = 5\ny = ++x\nprint(x, y)",
+      "lang": "python",
+      "options": {
+        "A": "5 5",
+        "B": "6 6",
+        "C": "5 6",
+        "D": "It raises a SyntaxError"
+      },
+      "answer": "A",
+      "explanation": "Python has no ++ operator. ++x is read as +(+x): two unary plus signs, which leave the value unchanged. So y = 5 and x is still 5. Python programs use x += 1 to increase a variable.",
+      "why": {
+        "A": "Correct: ++x is +(+x), so nothing changes and y is 5.",
+        "B": "This is the C++ result; Python has no increment operator.",
+        "C": "Neither x nor y changes, because unary plus does not add 1.",
+        "D": "++x is legal Python syntax: it is two unary plus operators."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "On a typical 64-bit system, what does this C++ code print?",
+      "code": "cout << sizeof(double) / sizeof(int);",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "2",
+        "C": "4",
+        "D": "0.5"
+      },
+      "answer": "B",
+      "explanation": "On typical systems a double is 8 bytes and an int is 4 bytes. sizeof gives whole numbers, so this is 8 / 4 = 2: a double takes twice the memory of an int.",
+      "why": {
+        "A": "8 is sizeof(double) alone, before dividing.",
+        "B": "Correct: 8 bytes / 4 bytes = 2.",
+        "C": "4 is sizeof(int) alone.",
+        "D": "0.5 is 4 / 8, the ratio the other way round."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is -6 in 8-bit two's complement?",
+      "options": {
+        "A": "11111001",
+        "B": "10000110",
+        "C": "11111010",
+        "D": "00000110"
+      },
+      "answer": "C",
+      "explanation": "Write +6 in binary: 00000110. Invert every bit: 11111001. Add 1: 11111010. Check: 00000110 + 11111010 = 1 00000000, and the ninth bit falls off, leaving 0.",
+      "why": {
+        "A": "11111001 is only the inverted bits (one's complement); the +1 is missing.",
+        "B": "10000110 is sign-and-magnitude: a sign bit placed in front of 6.",
+        "C": "Correct: invert 00000110 to 11111001, then add 1.",
+        "D": "00000110 is +6, before negating."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int Total = 5;\nint total = 3;\ncout << Total - total;",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "-2",
+        "C": "Compilation error",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "C++ names are case-sensitive, so Total and total are two different variables. Total - total = 5 - 3 = 2. There is no redeclaration, because the names differ in their first letter.",
+      "why": {
+        "A": "0 assumes both names refer to the same variable.",
+        "B": "-2 subtracts in the wrong order; the code computes Total - total.",
+        "C": "Different case means different names, so nothing is declared twice.",
+        "D": "Correct: Total (5) and total (3) are separate variables."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << 2 + 3 * 4 % 5;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "0",
+        "C": "14",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "* and % share a precedence level above + and run left to right. So 3 * 4 = 12 first, then 12 % 5 = 2, and finally 2 + 2 = 4. Bracketed: 2 + ((3 * 4) % 5).",
+      "why": {
+        "A": "Correct: 2 + ((3 * 4) % 5) = 2 + 2 = 4.",
+        "B": "0 adds first: (2 + 3) * 4 % 5; but + is below * and %.",
+        "C": "14 does 4 % 5 first; * and % run left to right, so * goes first.",
+        "D": "2 is only 3 * 4 % 5; the 2 + is still to be added."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << 100 / 10 / 5;",
+      "lang": "cpp",
+      "options": {
+        "A": "50",
+        "B": "2",
+        "C": "20",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "Both operators are /, so associativity decides: / groups left to right. (100 / 10) / 5 = 10 / 5 = 2.",
+      "why": {
+        "A": "50 groups from the right: 100 / (10 / 5); / is left-associative.",
+        "B": "Correct: (100 / 10) / 5 = 2.",
+        "C": "20 divides 100 by 5 only and drops the / 10.",
+        "D": "All divisions here are exact, so nothing truncates to 0."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a, b;\na = b = 4;\na += b *= 2;\ncout << a << \" \" << b;",
+      "lang": "cpp",
+      "options": {
+        "A": "8 8",
+        "B": "12 4",
+        "C": "12 8",
+        "D": "16 8"
+      },
+      "answer": "C",
+      "explanation": "Assignment operators group right to left. a = b = 4 sets both to 4. In a += b *= 2, b *= 2 runs first: b becomes 8 and the expression's value is 8. Then a += 8 makes a 12.",
+      "why": {
+        "A": "8 8 forgets that a starts at 4 and is added to.",
+        "B": "b *= 2 changes b to 8, so b is no longer 4.",
+        "C": "Correct: b becomes 8 first, then a = 4 + 8 = 12.",
+        "D": "16 doubles a + b; but *= applies only to b, then += adds to a."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (3 == 3 > 2);",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "Compilation error",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "Relational operators (>) have higher precedence than equality (==). So this is 3 == (3 > 2). 3 > 2 is true, which is 1, and 3 == 1 is false, so 0 is printed.",
+      "why": {
+        "A": "1 reads it as (3 == 3) > 2 or as two separate tests; > runs first.",
+        "B": "A comparison always gives 0 or 1, never 3.",
+        "C": "Mixing == and > is legal C++; it only follows precedence.",
+        "D": "Correct: 3 == (3 > 2) is 3 == 1, which is false."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (1 || 0 && 0);",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "true",
+        "D": "false"
+      },
+      "answer": "A",
+      "explanation": "&& has higher precedence than ||, so this is 1 || (0 && 0). The left side 1 is true, so the whole OR is true and cout prints 1. Reading it left to right as (1 || 0) && 0 would wrongly give 0.",
+      "why": {
+        "A": "Correct: 1 || (0 && 0) is true, printed as 1.",
+        "B": "0 groups it left to right; && binds tighter than ||.",
+        "C": "cout prints a bool as 1 or 0 unless boolalpha is set.",
+        "D": "The value is true, and without boolalpha it is printed as a number."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print, and why?",
+      "code": "int x = 6;\nif (x & 1 == 0) cout << \"even\";\nelse cout << \"odd\";",
+      "lang": "cpp",
+      "options": {
+        "A": "even: x & 1 runs first, giving 0 == 0",
+        "B": "odd: 1 == 0 runs first, giving x & 0",
+        "C": "odd: 6 & 1 is 1, so the test is false",
+        "D": "even: & and == are checked left to right"
+      },
+      "answer": "B",
+      "explanation": "== has higher precedence than &. So the condition is x & (1 == 0) = 6 & 0 = 0, which is false, and odd is printed even though 6 is even. The intended test needs brackets: (x & 1) == 0.",
+      "why": {
+        "A": "This is what the author meant, but & is below == in precedence.",
+        "B": "Correct: x & (1 == 0) is 6 & 0, which is 0, so odd is printed.",
+        "C": "6 & 1 is 0, not 1, and that is not what the code computes anyway.",
+        "D": "Precedence, not left-to-right order, decides; == runs before &."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (1 << 2 + 1);",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "8",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "Shift operators have lower precedence than + and -. So this is 1 << (2 + 1) = 1 << 3 = 8. Reading it as (1 << 2) + 1 would give 5.",
+      "why": {
+        "A": "5 shifts first: (1 << 2) + 1; but + binds tighter than <<.",
+        "B": "4 is 1 << 2 and ignores the + 1.",
+        "C": "Correct: 1 << (2 + 1) = 1 << 3 = 8.",
+        "D": "3 is 2 + 1, before the shift is applied."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int i = 0, s = 0;\nwhile (i < 3)\n    s += i++;\ncout << s << \" \" << i;",
+      "lang": "cpp",
+      "options": {
+        "A": "6 3",
+        "B": "3 4",
+        "C": "6 4",
+        "D": "3 3"
+      },
+      "answer": "D",
+      "explanation": "i++ adds the old value of i to s and then increases i. Pass 1 adds 0 (i becomes 1), pass 2 adds 1 (i becomes 2), pass 3 adds 2 (i becomes 3). s = 0 + 1 + 2 = 3 and the loop stops with i = 3.",
+      "why": {
+        "A": "6 = 1 + 2 + 3 would need ++i, which adds the new value.",
+        "B": "The loop stops as soon as i reaches 3, so i is not 4.",
+        "C": "This mixes up pre-increment and the stopping value.",
+        "D": "Correct: s = 0 + 1 + 2 = 3, and i ends at 3."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 0, y = 0;\nif (x++ && y++)\n    cout << \"in \";\ncout << x << \" \" << y;",
+      "lang": "cpp",
+      "options": {
+        "A": "1 0",
+        "B": "1 1",
+        "C": "0 0",
+        "D": "in 1 1"
+      },
+      "answer": "A",
+      "explanation": "x++ gives the old value 0 (false) and then sets x to 1. Because the left side of && is false, the right side y++ is never evaluated, so y stays 0. The condition is false, so in is not printed.",
+      "why": {
+        "A": "Correct: x++ gives 0 and still increments x; && then skips y++.",
+        "B": "&& short-circuits on a false left side, so y++ does not run.",
+        "C": "The post-increment still happens even though its value is 0.",
+        "D": "x++ yields 0, which is false, so the if body does not run."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int n = 0;\ncout << (n > 0 ? \"pos\" : n < 0 ? \"neg\" : \"zero\");",
+      "lang": "cpp",
+      "options": {
+        "A": "pos",
+        "B": "zero",
+        "C": "neg",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "The conditional operator groups right to left, so this reads n > 0 ? \"pos\" : (n < 0 ? \"neg\" : \"zero\"). n > 0 is false, so the inner ternary runs; n < 0 is also false, so zero is printed.",
+      "why": {
+        "A": "pos needs n > 0, but n is 0.",
+        "B": "Correct: both tests are false, so the last choice, zero, is used.",
+        "C": "neg needs n < 0, but n is 0.",
+        "D": "Chaining ternaries is legal; they group from the right."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 5, b = 9;\na ^= b;\nb ^= a;\na ^= b;\ncout << a << \" \" << b;",
+      "lang": "cpp",
+      "options": {
+        "A": "5 9",
+        "B": "12 5",
+        "C": "9 5",
+        "D": "0 0"
+      },
+      "answer": "C",
+      "explanation": "This is the XOR swap. a ^= b makes a = 5 ^ 9 = 12. b ^= a makes b = 9 ^ 12 = 5. a ^= b makes a = 12 ^ 5 = 9. The values are swapped without a temporary variable.",
+      "why": {
+        "A": "The values do change; the three steps swap them.",
+        "B": "12 5 is the state after only two of the three steps.",
+        "C": "Correct: three XORs swap the values, so a is 9 and b is 5.",
+        "D": "x ^ x is 0, but here each step XORs two different values."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On a system using two's complement, what does this C++ code print?",
+      "code": "cout << ~5;",
+      "lang": "cpp",
+      "options": {
+        "A": "-5",
+        "B": "2",
+        "C": "250",
+        "D": "-6"
+      },
+      "answer": "D",
+      "explanation": "~ flips every bit of the int. In two's complement, -x = ~x + 1, so ~x = -x - 1. Therefore ~5 = -5 - 1 = -6.",
+      "why": {
+        "A": "-5 would need the +1 of two's complement; ~ only flips bits.",
+        "B": "2 flips only the three bits of 101; ~ flips all 32 bits of the int.",
+        "C": "250 is ~5 for an 8-bit unsigned value; here 5 is a signed 32-bit int.",
+        "D": "Correct: ~x equals -x - 1, so ~5 is -6."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (<iomanip> is included.)",
+      "code": "cout << setfill('*') << setw(5) << 42;",
+      "lang": "cpp",
+      "options": {
+        "A": "***42",
+        "B": "42***",
+        "C": "*****42",
+        "D": "42"
+      },
+      "answer": "A",
+      "explanation": "setw(5) makes the next item take 5 characters, and numbers are right-aligned by default. 42 uses 2 characters, so 3 fill characters are added on the left. setfill('*') makes the fill character *, giving ***42.",
+      "why": {
+        "A": "Correct: width 5, right-aligned, padded with 3 stars on the left.",
+        "B": "Padding goes on the left by default; left alignment needs the left manipulator.",
+        "C": "setw(5) is the total width, so only 3 stars are added, not 5.",
+        "D": "setw does apply to the next item, so padding is added."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << boolalpha << (4 > 9) << \" \";\ncout << noboolalpha << (4 > 9);",
+      "lang": "cpp",
+      "options": {
+        "A": "false false",
+        "B": "false 0",
+        "C": "0 0",
+        "D": "0 false"
+      },
+      "answer": "B",
+      "explanation": "4 > 9 is false. With boolalpha, cout prints a bool as the word false. noboolalpha switches back to the default, which prints a bool as 0 or 1. So the output is false 0.",
+      "why": {
+        "A": "noboolalpha turns the word form off again, so the second is 0.",
+        "B": "Correct: boolalpha prints false, then noboolalpha prints 0.",
+        "C": "boolalpha is on for the first output, so it prints the word false.",
+        "D": "The order is reversed; boolalpha comes first."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (<cmath> is included.)",
+      "code": "double a = 0.1 + 0.2;\ncout << (a == 0.3) << \" \" << (fabs(a - 0.3) < 1e-9);",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1",
+        "B": "0 0",
+        "C": "0 1",
+        "D": "1 0"
+      },
+      "answer": "C",
+      "explanation": "0.1 and 0.2 cannot be stored exactly in binary, so their sum is 0.30000000000000004, not exactly 0.3. The == test is false (0). The difference is tiny, far below 1e-9, so the tolerance test is true (1).",
+      "why": {
+        "A": "a is not exactly 0.3 in binary, so == gives 0.",
+        "B": "The error is about 4e-17, which is smaller than 1e-9.",
+        "C": "Correct: == fails on the tiny binary error; the tolerance test passes.",
+        "D": "This reverses the two results."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code should print no when ch is 'n'. What does it actually print?",
+      "code": "char ch = 'n';\nif (ch == 'y' || 'Y') cout << \"yes\";\nelse cout << \"no\";",
+      "lang": "cpp",
+      "options": {
+        "A": "no",
+        "B": "Compilation error",
+        "C": "Nothing is printed",
+        "D": "yes"
+      },
+      "answer": "D",
+      "explanation": "The condition is (ch == 'y') || ('Y'). ch == 'y' is false, but 'Y' is the number 89, which is non-zero and therefore true. So the condition is always true and yes is printed. The fix is ch == 'y' || ch == 'Y'.",
+      "why": {
+        "A": "no would need the second part to compare ch with 'Y'; it does not.",
+        "B": "A char is a valid operand of ||, so it compiles.",
+        "C": "One of the two branches always runs.",
+        "D": "Correct: 'Y' on its own is non-zero, so the OR is always true."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "printf(\"%c %d\", 66, 'B');",
+      "lang": "c",
+      "options": {
+        "A": "B 66",
+        "B": "66 B",
+        "C": "B B",
+        "D": "66 66"
+      },
+      "answer": "A",
+      "explanation": "A char is stored as its ASCII code, and the format specifier decides how a value is shown. %c prints 66 as the character B. %d prints 'B' as its code, 66.",
+      "why": {
+        "A": "Correct: %c shows 66 as B and %d shows 'B' as 66.",
+        "B": "The specifier, not the argument, decides the form, so this is reversed.",
+        "C": "%d prints the number 66, not the character.",
+        "D": "%c prints the character B, not the number."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "int x = 5;\nx += 3.7;\nSystem.out.println(x);",
+      "lang": "java",
+      "options": {
+        "A": "8.7",
+        "B": "8",
+        "C": "9",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "In Java a compound assignment includes a hidden cast: x += 3.7 means x = (int)(x + 3.7) = (int)8.7 = 8. Writing x = x + 3.7 would not compile, because Java refuses to narrow a double to int without a cast.",
+      "why": {
+        "A": "x is an int, so it cannot hold 8.7.",
+        "B": "Correct: += casts 8.7 back to int, which truncates to 8.",
+        "C": "The cast truncates 8.7; it does not round up to 9.",
+        "D": "x = x + 3.7 fails to compile, but += has a built-in cast."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "System.out.println(1 + 2 + \"3\" + 4 + 5);",
+      "lang": "java",
+      "options": {
+        "A": "12345",
+        "B": "339",
+        "C": "3345",
+        "D": "15"
+      },
+      "answer": "C",
+      "explanation": "+ runs left to right. 1 + 2 = 3 (both numbers). 3 + \"3\" = \"33\" (a string appears, so it joins text). \"33\" + 4 = \"334\", then \"334\" + 5 = \"3345\".",
+      "why": {
+        "A": "12345 joins from the start; 1 + 2 is still number addition.",
+        "B": "339 adds 4 + 5 first; but + is left-associative and the left side is already text.",
+        "C": "Correct: 1 + 2 is added first; after the string, everything is joined.",
+        "D": "15 adds all digits; once a string is involved, + joins text."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(-2 ** 2, (-2) ** 2)",
+      "lang": "python",
+      "options": {
+        "A": "4 4",
+        "B": "-4 -4",
+        "C": "4 -4",
+        "D": "-4 4"
+      },
+      "answer": "D",
+      "explanation": "In Python ** binds tighter than unary minus, so -2 ** 2 means -(2 ** 2) = -4. With brackets, (-2) ** 2 = 4.",
+      "why": {
+        "A": "4 treats -2 as one number in both; ** runs before the minus.",
+        "B": "The brackets make the second (-2) squared, which is positive.",
+        "C": "The two results are in the wrong order.",
+        "D": "Correct: -2 ** 2 is -(2 ** 2) = -4, and (-2) ** 2 is 4."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int x, y;\nx = 5, 8;\ny = (5, 8);\ncout << x << \" \" << y;",
+      "lang": "cpp",
+      "options": {
+        "A": "5 8",
+        "B": "8 8",
+        "C": "5 5",
+        "D": "8 5"
+      },
+      "answer": "A",
+      "explanation": "The comma operator has the lowest precedence of all, even below =. So x = 5, 8; means (x = 5), 8; and x is 5. In y = (5, 8) the brackets make the comma run first; it gives its right operand, 8, so y is 8.",
+      "why": {
+        "A": "Correct: x = 5 binds first; the bracketed comma gives 8 to y.",
+        "B": "Without brackets, = binds before the comma, so x gets 5.",
+        "C": "The comma operator gives its right operand, so (5, 8) is 8.",
+        "D": "The two cases are reversed."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "cout << 5 + 3 << 2;",
+      "lang": "cpp",
+      "options": {
+        "A": "32",
+        "B": "82",
+        "C": "8",
+        "D": "10"
+      },
+      "answer": "B",
+      "explanation": "<< used with cout keeps the precedence of the shift operator, which is below +. So the line is (cout << (5 + 3)) << 2: it prints 8 and then 2, giving 82. To print a shift you need brackets: cout << (8 << 2).",
+      "why": {
+        "A": "32 is 8 << 2; but with cout the second << is another output.",
+        "B": "Correct: 8 is printed, then 2 is printed right after it.",
+        "C": "The second << 2 is a separate output, so 2 is printed as well.",
+        "D": "10 adds 5 + 3 + 2; << is not addition."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (5 & 3 << 1);",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "6",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "<< has higher precedence than &. So this is 5 & (3 << 1) = 5 & 6. In binary 101 & 110 = 100, which is 4. Grouping left to right, (5 & 3) << 1 = 1 << 1 = 2, would be wrong.",
+      "why": {
+        "A": "2 does 5 & 3 first; but << binds tighter than &.",
+        "B": "6 is just 3 << 1, before the &.",
+        "C": "Correct: 5 & (3 << 1) = 101 & 110 = 100 = 4.",
+        "D": "1 is 5 & 3 and ignores the shift."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "#define SQ(x) x * x\ncout << SQ(2 + 3);",
+      "lang": "cpp",
+      "options": {
+        "A": "25",
+        "B": "10",
+        "C": "Compilation error",
+        "D": "11"
+      },
+      "answer": "D",
+      "explanation": "A macro is plain text replacement, done before compiling. SQ(2 + 3) becomes 2 + 3 * 2 + 3. With * first, that is 2 + 6 + 3 = 11. Writing #define SQ(x) ((x) * (x)) would give 25.",
+      "why": {
+        "A": "25 treats SQ like a function; a macro pastes the text without brackets.",
+        "B": "10 is 2 * 3 + 2 * 2, which is not what the pasted text says.",
+        "C": "#define can appear on its own line inside a function; it compiles.",
+        "D": "Correct: the text becomes 2 + 3 * 2 + 3, which is 11."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a typical system with 4-byte int, what does this C++ code print?",
+      "code": "int x = 5;\ncout << sizeof(x++) << \" \" << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "4 5",
+        "B": "4 6",
+        "C": "5 6",
+        "D": "8 5"
+      },
+      "answer": "A",
+      "explanation": "sizeof is worked out by the compiler from the type of its operand. The expression x++ is never executed, so x stays 5. The type of x++ is int, so sizeof gives 4.",
+      "why": {
+        "A": "Correct: sizeof gives 4 and does not run x++, so x is still 5.",
+        "B": "The operand of sizeof is not evaluated, so x is never incremented.",
+        "C": "sizeof gives the size in bytes, not the value of x.",
+        "D": "An int is 4 bytes here; 8 is the size of a double or a pointer."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print? (<iomanip> is included.)",
+      "code": "double x = 12.3456;\ncout << setprecision(3) << x << \" \";\ncout << fixed << setprecision(3) << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "12.346 12.346",
+        "B": "12.3 12.346",
+        "C": "12.3 12.345",
+        "D": "12.346 12.3"
+      },
+      "answer": "B",
+      "explanation": "Without fixed, setprecision(3) means 3 significant digits, so 12.3456 prints as 12.3. After fixed, setprecision(3) means 3 digits after the decimal point, and the value is rounded: 12.346.",
+      "why": {
+        "A": "Before fixed is set, the precision counts all significant digits.",
+        "B": "Correct: 3 significant digits first, then 3 decimal places.",
+        "C": "The fixed output rounds the 5 up, giving 12.346, not a cut 12.345.",
+        "D": "The order is reversed; fixed is applied only to the second output."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "cout << 010 + 0x10;",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "18",
+        "C": "24",
+        "D": "26"
+      },
+      "answer": "C",
+      "explanation": "An integer literal starting with 0 is octal and one starting with 0x is hexadecimal. 010 (octal) = 8 and 0x10 (hex) = 16, so the sum is 24.",
+      "why": {
+        "A": "20 reads both literals as decimal ten.",
+        "B": "18 reads 010 as 8 but 0x10 as ten; the 0x prefix means base 16.",
+        "C": "Correct: octal 010 is 8 and hex 0x10 is 16, giving 24.",
+        "D": "26 reads 0x10 as 16 but 010 as ten; a leading 0 means octal."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A float has a 24-bit significand (about 7 significant digits). What does this C++ code print? (<iomanip> is included.)",
+      "code": "float f = 16777217;\ncout << fixed << setprecision(0) << f;",
+      "lang": "cpp",
+      "options": {
+        "A": "16777217",
+        "B": "16777220",
+        "C": "1.67772e+07",
+        "D": "16777216"
+      },
+      "answer": "D",
+      "explanation": "A float stores whole numbers exactly only up to 2^24 = 16,777,216. 16,777,217 needs 25 bits, so it is rounded to the nearest float, 16,777,216. fixed with setprecision(0) prints the stored value with no decimals.",
+      "why": {
+        "A": "This needs 25 significant bits, one more than a float has.",
+        "B": "fixed prints the exact stored value, not a rounded display.",
+        "C": "This is the default scientific style; fixed prints all whole digits.",
+        "D": "Correct: 16777217 cannot be stored in a float, so it becomes 16777216."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "When this C++ code runs, the user types 3.75 2 and presses Enter. What is printed?",
+      "code": "int a;\ndouble b;\ncin >> a >> b;\ncout << a << \" \" << b;",
+      "lang": "cpp",
+      "options": {
+        "A": "3 0.75",
+        "B": "3.75 2",
+        "C": "3 2",
+        "D": "4 2"
+      },
+      "answer": "A",
+      "explanation": "cin >> a reads characters that can form an int: it reads 3 and stops at the dot. The next read, cin >> b, starts at .75 and reads it as the double 0.75. The 2 is left unread.",
+      "why": {
+        "A": "Correct: a gets 3, then b reads the leftover .75.",
+        "B": "An int cannot hold 3.75; reading stops at the decimal point.",
+        "C": "b starts reading at .75, not at the 2.",
+        "D": "cin does not round 3.75 to 4; it stops reading at the dot."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0;\nfor (int n = 1; n <= 20; n++)\n    if ((n & (n - 1)) == 0) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "5",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "n & (n - 1) clears the lowest 1 bit of n, so it is 0 exactly when n has a single 1 bit, that is, when n is a power of 2. From 1 to 20 those are 1, 2, 4, 8 and 16, so c is 5.",
+      "why": {
+        "A": "10 counts the even numbers; the test checks for a single 1 bit.",
+        "B": "Correct: 1, 2, 4, 8 and 16 are the powers of 2 up to 20.",
+        "C": "4 forgets 1 = 2^0, for which 1 & 0 is also 0.",
+        "D": "6 adds a number that is not a power of 2, such as 12."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int n = 5;\nwhile (n-- > 3);\ncout << n;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "2",
+        "D": "It loops forever"
+      },
+      "answer": "C",
+      "explanation": "The ; after the while makes an empty loop body. Each test compares the old n and then decrements it: 5 > 3 (n becomes 4), 4 > 3 (n becomes 3), 3 > 3 is false, but n is still decremented to 2. So 2 is printed.",
+      "why": {
+        "A": "3 forgets that n-- also runs on the test that fails.",
+        "B": "4 stops after the first test; the loop runs twice.",
+        "C": "Correct: the last failing test still runs n--, leaving 2.",
+        "D": "n goes down every test, so the condition soon becomes false."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 5, b = 10;\ncout << (a < b ? a : b * 2);",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "20",
+        "C": "15",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "The conditional operator has very low precedence, so b * 2 belongs only to the false branch: a < b ? a : (b * 2). Since 5 < 10 is true, the result is a, which is 5. To double the chosen value you would write (a < b ? a : b) * 2.",
+      "why": {
+        "A": "10 applies * 2 to the whole ternary; it belongs only to b.",
+        "B": "20 is b * 2, chosen only when a < b is false.",
+        "C": "15 adds a and b; the ternary picks one of them.",
+        "D": "Correct: the condition is true, so a (5) is chosen and * 2 is not applied."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ check crashes the program when b is 0. What is the fault?",
+      "code": "if (b != 0 & a / b > 2)\n    cout << \"big\";",
+      "lang": "cpp",
+      "options": {
+        "A": "& does not short-circuit, so a / b still runs",
+        "B": "!= is weaker than &, so b != 0 is never tested",
+        "C": "a / b > 2 should be tested before b != 0",
+        "D": "a / b needs brackets, or > is applied first"
+      },
+      "answer": "A",
+      "explanation": "& is the bitwise AND: it always evaluates both sides. So a / b runs even when b is 0, and integer division by zero crashes. With && the right side is skipped once b != 0 is false.",
+      "why": {
+        "A": "Correct: bitwise & evaluates both sides, so the division by zero happens.",
+        "B": "!= has higher precedence than &, so b != 0 is grouped and tested correctly.",
+        "C": "Testing the division first would make the crash certain, not prevent it.",
+        "D": "/ already binds tighter than >, so brackets change nothing."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is true about this C++ code?",
+      "code": "int i = 3;\ni = i++ + ++i;",
+      "lang": "cpp",
+      "options": {
+        "A": "i becomes 8, because 3 + 5 is added left to right",
+        "B": "Undefined behaviour; any result is possible",
+        "C": "i becomes 9, because both increments run first",
+        "D": "It does not compile in C++"
+      },
+      "answer": "B",
+      "explanation": "i is modified twice in one expression, and C++ does not fix the order of the two operands of +. This is undefined behaviour, so different compilers (or settings) may give different values. It compiles, often with a warning.",
+      "why": {
+        "A": "C++ does not promise left-to-right evaluation of + operands.",
+        "B": "Correct: two unsequenced changes to i make the behaviour undefined.",
+        "C": "No rule says both increments happen before the addition.",
+        "D": "It is valid syntax; the problem is the result, not compilation."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << hex << 255 << \" \" << 255;",
+      "lang": "cpp",
+      "options": {
+        "A": "ff 255",
+        "B": "FF 255",
+        "C": "ff ff",
+        "D": "255 ff"
+      },
+      "answer": "C",
+      "explanation": "hex switches cout to base 16, and it is sticky: it stays on for every later integer until dec is used. 255 in hex is ff (lowercase by default), so both outputs are ff.",
+      "why": {
+        "A": "hex is not one-shot like setw; the second 255 is also in hex.",
+        "B": "Hex digits are lowercase unless uppercase is set, and hex stays on.",
+        "C": "Correct: hex stays on, so both values print as ff.",
+        "D": "hex is set before the first value, so it is in hex too."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A sensor reports whole-number temperatures from -40 to 125. Which C++ type is the smallest that can hold every value?",
+      "options": {
+        "A": "unsigned char",
+        "B": "short",
+        "C": "bool",
+        "D": "signed char"
+      },
+      "answer": "D",
+      "explanation": "A signed char is 1 byte and holds -128 to 127, which covers -40 to 125. An unsigned char is also 1 byte but holds 0 to 255, so -40 does not fit. short (2 bytes) works but is twice the size. bool holds only true and false.",
+      "why": {
+        "A": "unsigned char holds 0 to 255, so negative readings do not fit.",
+        "B": "short works, but at 2 bytes it is not the smallest.",
+        "C": "bool stores only true or false, not numbers.",
+        "D": "Correct: 1 byte with range -128 to 127 covers -40 to 125."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "On a typical system with 4-byte int, what does this C code print?",
+      "code": "printf(\"%zu\", sizeof('A'));",
+      "lang": "c",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "2",
+        "D": "65"
+      },
+      "answer": "A",
+      "explanation": "In C, a character constant such as 'A' has type int, so sizeof('A') is sizeof(int) = 4. In C++ the same constant has type char, and sizeof('A') is 1. This is a real difference between the two languages.",
+      "why": {
+        "A": "Correct: in C, 'A' is an int constant, so its size is 4.",
+        "B": "1 is the C++ answer, where 'A' has type char.",
+        "C": "No common type here is 2 bytes; 'A' is an int in C.",
+        "D": "65 is the value of 'A'; sizeof gives its size in bytes."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Java fixes the order of evaluation from left to right. What does this Java code print?",
+      "code": "int a = 10;\nint b = a++ + ++a;\nSystem.out.println(a + \" \" + b);",
+      "lang": "java",
+      "options": {
+        "A": "12 21",
+        "B": "12 22",
+        "C": "11 21",
+        "D": "12 23"
+      },
+      "answer": "B",
+      "explanation": "Java evaluates operands left to right. a++ gives 10 and makes a 11. Then ++a makes a 12 and gives 12. So b = 10 + 12 = 22 and a = 12. (The same line in C++ would be undefined behaviour.)",
+      "why": {
+        "A": "21 uses 11 for ++a; but a is already 11, so ++a gives 12.",
+        "B": "Correct: 10 + 12 = 22, and a ends at 12.",
+        "C": "a is incremented twice, so it ends at 12, not 11.",
+        "D": "23 uses 11 for a++; post-increment gives the old value 10."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(not 3 == 4, not 3 + 4)",
+      "lang": "python",
+      "options": {
+        "A": "False False",
+        "B": "True True",
+        "C": "True False",
+        "D": "False True"
+      },
+      "answer": "C",
+      "explanation": "In Python, not has lower precedence than == and +. So not 3 == 4 is not (3 == 4) = not False = True. not 3 + 4 is not (7), and 7 is truthy, so it is False.",
+      "why": {
+        "A": "This applies not to 3 first; not binds more loosely than ==.",
+        "B": "7 is a non-zero number, which is truthy, so not 7 is False.",
+        "C": "Correct: not (3 == 4) is True and not (7) is False.",
+        "D": "Both results are flipped."
+      },
+      "topic": "Data types and operators"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (2 & 1) << \" \" << (2 && 1);",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1",
+        "B": "0 0",
+        "C": "2 1",
+        "D": "0 1"
+      },
+      "answer": "D",
+      "explanation": "& works on bits: 2 is 10 and 1 is 01, so they share no 1 bit and 2 & 1 = 0. && is logical: both 2 and 1 are non-zero, so 2 && 1 is true, printed as 1.",
+      "why": {
+        "A": "Bitwise & is not logical AND; 10 & 01 has no 1 bits in common.",
+        "B": "&& treats any non-zero value as true, so the result is 1.",
+        "C": "& does not return its left operand; it combines bits.",
+        "D": "Correct: no shared bits gives 0; two non-zero values give true (1)."
+      },
+      "topic": "Data types and operators"
+    }
+  ]
+}

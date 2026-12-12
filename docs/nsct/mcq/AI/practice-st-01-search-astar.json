@@ -1,0 +1,1472 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s01-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python search loop print?",
+      "code": "from collections import deque\ntree = {'P': ['Q', 'R'], 'Q': ['S', 'T'], 'R': ['U'],\n        'S': [], 'T': [], 'U': []}\nfrontier = deque(['P'])\norder = []\nwhile frontier:\n    node = frontier.popleft()\n    order.append(node)\n    frontier.extend(tree[node])\nprint(' '.join(order))",
+      "lang": "python",
+      "options": {
+        "A": "P Q R S T U",
+        "B": "P Q S T R U",
+        "C": "P R U Q T S",
+        "D": "S T Q U R P"
+      },
+      "answer": "A",
+      "explanation": "popleft() takes the OLDEST node, so the frontier is a FIFO queue and this is breadth first search. P is expanded and adds Q, R. Q comes out next and adds S, T behind R. Then R (adds U), then S, T, U. The tree is visited level by level: P | Q R | S T U.",
+      "why": {
+        "A": "Correct: a FIFO queue visits the tree level by level.",
+        "B": "This is depth first (left first) order; it needs a stack, not popleft().",
+        "C": "This is what pop() from the right end would give (a LIFO stack).",
+        "D": "This is a post-order listing (children before parent); no search loop prints that."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python loop uses a plain list as its frontier. What does it print?",
+      "code": "tree = {'P': ['Q', 'R'], 'Q': ['S', 'T'], 'R': ['U'],\n        'S': [], 'T': [], 'U': []}\nfrontier = ['P']\norder = []\nwhile frontier:\n    node = frontier.pop()\n    order.append(node)\n    frontier.extend(tree[node])\nprint(' '.join(order))",
+      "lang": "python",
+      "options": {
+        "A": "P Q S T R U",
+        "B": "P R U Q T S",
+        "C": "P Q R S T U",
+        "D": "P R Q U T S"
+      },
+      "answer": "B",
+      "explanation": "list.pop() removes the LAST item, so the frontier is a LIFO stack and the search is depth first. After P, the list is [Q, R]; R is on top, so R is expanded first and pushes U. U is popped, then Q, which pushes S, T; T is on top, then S. Children pushed left-to-right come out right-to-left, so this DFS goes right first.",
+      "why": {
+        "A": "Left-first DFS would need the children pushed in reverse order.",
+        "B": "Correct: the stack pops the last child pushed, so the right branch is explored first.",
+        "C": "Level-by-level order needs a FIFO queue (popleft), not pop().",
+        "D": "This mixes levels: after R the stack top is U, not Q, so U comes before Q."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The frontier holds three nodes: K (g=1, h=9), L (g=5, h=3) and M (g=7, h=2). Which node does A* expand next?",
+      "options": {
+        "A": "M, because its h = 2 is the closest to the goal",
+        "B": "K, because its g = 1 is the cheapest so far",
+        "C": "L, because its f = 5 + 3 = 8 is the smallest",
+        "D": "K, because f = 9 - 1 = 8 is the smallest"
+      },
+      "answer": "C",
+      "explanation": "A* orders the frontier by f = g + h. K: 1 + 9 = 10. L: 5 + 3 = 8. M: 7 + 2 = 9. The smallest f is 8, so A* expands L. Greedy best first would pick M (smallest h) and UCS would pick K (smallest g).",
+      "why": {
+        "A": "Choosing by h alone is greedy best first search, not A*.",
+        "B": "Choosing by g alone is uniform cost search; A* adds h.",
+        "C": "Correct: f values are 10, 8 and 9, so L has the smallest.",
+        "D": "f is g + h, not h - g; K's f is 10."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A* plans a drive to Islamabad. Town P: 120 km driven so far, 95 km straight-line distance left. Town Q: 80 km driven, 150 km left. Which town is expanded first, with what f?",
+      "options": {
+        "A": "Q, with f = 80 + 150 = 230",
+        "B": "Q, with f = 80 (less driven)",
+        "C": "P, with f = 120 - 95 = 25",
+        "D": "P, with f = 120 + 95 = 215"
+      },
+      "answer": "D",
+      "explanation": "f = g + h, where g is the distance already driven and h is the straight-line distance still to go. P: 120 + 95 = 215. Q: 80 + 150 = 230. A* expands the smaller f, so P goes first, even though Q has driven less.",
+      "why": {
+        "A": "230 is Q's correct f, but A* picks the SMALLER f, which is P's.",
+        "B": "Using only km driven is uniform cost search; it ignores the 150 km still left.",
+        "C": "f adds the two parts; subtracting h from g has no meaning here.",
+        "D": "Correct: 215 is smaller than 230."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Edges (undirected): S-G cost 10, S-A cost 2, A-G cost 3. Breadth first search runs from S to G, skipping states it has already reached. Which path does it return?",
+      "options": {
+        "A": "S-G, with cost 10",
+        "B": "S-A-G, with cost 5",
+        "C": "S-A-G, with cost 10",
+        "D": "S-G, with cost 5"
+      },
+      "answer": "A",
+      "explanation": "BFS ignores edge costs and finds the path with the FEWEST edges. Expanding S generates A and G, so G is first reached by the one-edge path S-G (cost 10). When A is expanded later, G is already reached and is not added again. The cheaper path S-A-G (2 + 3 = 5) is missed; UCS would find it.",
+      "why": {
+        "A": "Correct: BFS returns the 1-edge path S-G, which costs 10.",
+        "B": "S-A-G is the cheapest path, but BFS counts edges, not costs.",
+        "C": "S-A-G costs 2 + 3 = 5, not 10, and BFS does not pick it anyway.",
+        "D": "S-G is the path BFS returns, but its cost is 10, not 5."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Step costs differ from road to road and no heuristic is available. Which algorithm still guarantees the cheapest path?",
+      "options": {
+        "A": "Breadth first search",
+        "B": "Uniform cost search",
+        "C": "Iterative deepening DFS",
+        "D": "Depth first search"
+      },
+      "answer": "B",
+      "explanation": "Uniform cost search always expands the frontier node with the lowest path cost g(n), so the first time it removes the goal, no cheaper path can remain (all costs >= some epsilon > 0). BFS and IDDFS are optimal only when every step costs the same, and DFS is never optimal.",
+      "why": {
+        "A": "BFS finds the fewest edges; that is the cheapest only when all costs are equal.",
+        "B": "Correct: UCS orders by g(n), so it is optimal for any positive costs.",
+        "C": "IDDFS is optimal only for equal step costs, like BFS.",
+        "D": "DFS returns the first goal it reaches down a branch, which may be costly."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Depth first search keeps only the current path plus the unexpanded siblings of each node on it. With branching factor b = 4 and maximum depth m = 10, about how many nodes does it hold?",
+      "options": {
+        "A": "About 1,048,576 nodes (4^10)",
+        "B": "About 14 nodes (b + m)",
+        "C": "About 40 nodes (b x m)",
+        "D": "About 10 nodes (m)"
+      },
+      "answer": "C",
+      "explanation": "DFS space is O(b·m): at each of the m levels on the current path it stores up to b nodes (the node and its siblings). 4 x 10 = 40. The exponential figure 4^10 is the TIME bound (or BFS's memory), not DFS's memory.",
+      "why": {
+        "A": "4^10 is the number of nodes at depth 10, the time bound, not what DFS keeps.",
+        "B": "The bound multiplies b and m; adding them has no meaning.",
+        "C": "Correct: O(b·m) gives 4 x 10 = 40.",
+        "D": "Only the path would be m nodes; the siblings at each level are also kept."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A search tree has branching factor 3 and the shallowest goal at depth 4. In the worst case, how many nodes does BFS generate at depths 1 to 4 (not counting the root)?",
+      "options": {
+        "A": "81",
+        "B": "12",
+        "C": "243",
+        "D": "120"
+      },
+      "answer": "D",
+      "explanation": "Depth k holds 3^k nodes. Depths 1 to 4: 3 + 9 + 27 + 81 = 120. This is the O(b^d) growth that makes BFS memory-hungry: most of the total is at the deepest level.",
+      "why": {
+        "A": "81 is only the nodes at depth 4; the shallower levels are generated too.",
+        "B": "12 is 3 x 4; the count grows by powers, not by multiplication.",
+        "C": "243 is 3^5, the next level down; BFS stops at depth 4 here.",
+        "D": "Correct: 3 + 9 + 27 + 81 = 120."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "8-puzzle. Current rows: [2 8 3], [1 6 4], [7 _ 5]. Goal rows: [1 2 3], [8 _ 4], [7 6 5]. What are h1 (misplaced tiles) and h2 (sum of Manhattan distances)?",
+      "options": {
+        "A": "h1 = 4, h2 = 5",
+        "B": "h1 = 5, h2 = 4",
+        "C": "h1 = 4, h2 = 4",
+        "D": "h1 = 5, h2 = 6"
+      },
+      "answer": "A",
+      "explanation": "Tiles out of place: 2, 8, 1 and 6 (3, 4, 7, 5 are already home), so h1 = 4. Manhattan: 2 moves 1 column (1); 8 moves 1 row and 1 column (2); 1 moves 1 row (1); 6 moves 1 row (1). h2 = 1 + 2 + 1 + 1 = 5. The blank is never counted, and h2 >= h1 as expected.",
+      "why": {
+        "A": "Correct: 4 tiles are misplaced and their distances sum to 5.",
+        "B": "The values are swapped; Manhattan can never be smaller than misplaced tiles.",
+        "C": "h1 is right, but tile 8 is two moves from home, so h2 is 5.",
+        "D": "These counts include the blank, which an admissible tile heuristic must skip."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "True costs to the goal G are A = 7, B = 4, C = 3. Which heuristic table is admissible (h(G) = 0 in all)?",
+      "options": {
+        "A": "A = 5, B = 5, C = 1",
+        "B": "A = 6, B = 4, C = 2",
+        "C": "A = 8, B = 3, C = 3",
+        "D": "A = 7, B = 4, C = 4"
+      },
+      "answer": "B",
+      "explanation": "Admissible means h(n) <= true cost h*(n) at EVERY node. Table 1: 6 <= 7, 4 <= 4, 2 <= 3, so it is admissible (equal to the true cost is allowed). Each other table overestimates at one node: B = 5 > 4, A = 8 > 7, C = 4 > 3.",
+      "why": {
+        "A": "B = 5 overestimates the true cost 4; one overestimate breaks admissibility.",
+        "B": "Correct: no value is above the true cost (4 = 4 is allowed).",
+        "C": "A = 8 overestimates the true cost 7, even though B and C are fine.",
+        "D": "C = 4 overestimates the true cost 3; matching A and B does not save it."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python heuristic code print for the 8-puzzle board shown (0 is the blank)?",
+      "code": "goal = {1: (0, 0), 2: (0, 1), 3: (0, 2), 4: (1, 0), 5: (1, 1),\n        6: (1, 2), 7: (2, 0), 8: (2, 1)}\nboard = [[4, 1, 3], [7, 2, 6], [0, 5, 8]]\nh = 0\nfor r in range(3):\n    for c in range(3):\n        t = board[r][c]\n        if t != 0:\n            gr, gc = goal[t]\n            h += abs(r - gr) + abs(c - gc)\nprint(h)",
+      "lang": "python",
+      "options": {
+        "A": "8",
+        "B": "5",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "The code sums row distance + column distance for every tile except the blank (Manhattan heuristic). 4: 1, 1: 1, 3: 0, 7: 1, 2: 1, 6: 0, 5: 1, 8: 1. Total = 6. Each misplaced tile here is exactly one move from home.",
+      "why": {
+        "A": "8 adds the blank's distance (2); the code skips t == 0.",
+        "B": "5 misses one tile; 4, 1, 7, 2, 5 and 8 are all one step away.",
+        "C": "Correct: six tiles are each one step from their goal square.",
+        "D": "4 counts only the tiles in the first two rows."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "From town X the straight-line distance to the goal is 40 km and the shortest road is 55 km. A team uses h = 2 x straight-line distance. Is h admissible at X?",
+      "options": {
+        "A": "Yes, a multiple of an admissible heuristic stays admissible",
+        "B": "Yes, because 80 km is still only an estimate",
+        "C": "No, h(X) must equal 55 km exactly to be admissible",
+        "D": "No, h(X) = 80 km is more than the true 55 km"
+      },
+      "answer": "D",
+      "explanation": "Admissible means h(n) <= true cost. h(X) = 2 x 40 = 80 km, but the real shortest road is 55 km, so h overestimates by 25 km. Doubling a heuristic can push it above the true cost, and A* may then return a non-optimal route.",
+      "why": {
+        "A": "Scaling up can break admissibility; only scaling DOWN (factor <= 1) keeps it.",
+        "B": "Being an estimate is not enough; it must never be above the true cost.",
+        "C": "Admissible allows any value up to 55; exact equality is not required.",
+        "D": "Correct: 80 > 55, so h overestimates at X."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "An A* frontier is stored as (f, name) tuples in Python's heapq. What does this print?",
+      "code": "import heapq\nfrontier = []\nfor f, name in [(9, 'D'), (7, 'B'), (9, 'A'), (12, 'C')]:\n    heapq.heappush(frontier, (f, name))\nprint([heapq.heappop(frontier)[1] for _ in range(4)])",
+      "lang": "python",
+      "options": {
+        "A": "['B', 'A', 'D', 'C']",
+        "B": "['B', 'D', 'A', 'C']",
+        "C": "['D', 'B', 'A', 'C']",
+        "D": "['C', 'D', 'A', 'B']"
+      },
+      "answer": "A",
+      "explanation": "heapq is a min-heap, so the smallest tuple comes out first. Tuples compare by f first and then by name: (7,'B') < (9,'A') < (9,'D') < (12,'C'). So the order is B, A, D, C. The tie at f = 9 is broken by the name, not by insertion order.",
+      "why": {
+        "A": "Correct: lowest f first, and the f = 9 tie goes to 'A' before 'D'.",
+        "B": "Ties are broken by comparing the names, not by which was pushed first.",
+        "C": "This is the insertion order; a heap pops by priority.",
+        "D": "heapq is a MIN-heap; this is largest-first order."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Tree: P has children Q, R; Q has S, T; R has U, V. Goal = U. Iterative deepening (left first) runs limits 0, 1, 2. How many expansions happen in total, counting repeats?",
+      "options": {
+        "A": "6",
+        "B": "10",
+        "C": "7",
+        "D": "13"
+      },
+      "answer": "B",
+      "explanation": "Limit 0: P (1). Limit 1: P, Q, R (3). Limit 2: P, Q, S, T, R, U and the goal is found (6). Total = 1 + 3 + 6 = 10. The shallow nodes are repeated in every round, but this extra work is small compared with the last level.",
+      "why": {
+        "A": "6 counts only the last round; IDDFS restarts from P each time.",
+        "B": "Correct: 1 + 3 + 6 = 10 expansions over the three rounds.",
+        "C": "7 would be a full tree with no repeats; IDDFS repeats shallow levels.",
+        "D": "13 adds V and the full last round; the search stops as soon as U is found."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "With branching factor 10 and the goal at depth 6, one-way BFS meets about 10^6 nodes at the goal depth. About how many does bidirectional BFS meet at the two frontiers when they meet?",
+      "options": {
+        "A": "About 500,000 (half of 10^6)",
+        "B": "About 1,000 (one search of depth 3)",
+        "C": "About 2,000 (two searches of depth 3)",
+        "D": "About 1,000,000 (no real saving)"
+      },
+      "answer": "C",
+      "explanation": "Each direction only needs to go half way, to depth d/2 = 3, which is about 10^3 nodes. There are two searches, so about 2 x 1,000 = 2,000, compared with 1,000,000. This is the O(b^(d/2)) saving: the exponent is halved, not the total.",
+      "why": {
+        "A": "Halving the depth halves the EXPONENT, not the node count.",
+        "B": "This counts only one of the two searches.",
+        "C": "Correct: 10^3 + 10^3 = about 2,000.",
+        "D": "Meeting in the middle saves a lot: 10^3 per side instead of 10^6."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which pair of algorithms are both informed (heuristic) searches?",
+      "options": {
+        "A": "Uniform cost search and A*",
+        "B": "Breadth first search and greedy search",
+        "C": "Iterative deepening DFS and UCS",
+        "D": "Greedy best first search and A*"
+      },
+      "answer": "D",
+      "explanation": "An informed search uses a heuristic h(n) that estimates the distance to the goal. Greedy orders by h(n) and A* by g(n) + h(n). UCS, BFS, DFS and IDDFS use only the problem definition (g or depth), so they are uninformed.",
+      "why": {
+        "A": "UCS uses only g(n); it is A* with h = 0, an uninformed search.",
+        "B": "BFS uses depth only; only the greedy half of this pair is informed.",
+        "C": "Both are uninformed; neither uses a heuristic.",
+        "D": "Correct: both use h(n) to order the frontier."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Node n has h(n) = 9. Its successor n' is reached with step cost 3 and has h(n') = 5. What does this single edge say about consistency?",
+      "options": {
+        "A": "Inconsistent, because 9 > 3 + 5 = 8",
+        "B": "Consistent, because 9 <= 3 x 5 = 15",
+        "C": "Consistent, because h falls from 9 to 5 along the edge",
+        "D": "Inconsistent, because h(n') must be larger than h(n)"
+      },
+      "answer": "A",
+      "explanation": "Consistency needs h(n) <= c(n, n') + h(n') on every edge. Here 3 + 5 = 8, and 9 > 8, so this edge breaks the rule: moving one step of cost 3 should not make the estimate drop by more than 3, but it drops by 4.",
+      "why": {
+        "A": "Correct: the triangle rule h(n) <= c + h(n') fails, 9 > 8.",
+        "B": "The rule adds the step cost to h(n'); it does not multiply.",
+        "C": "h may fall along an edge, but by no more than the step cost (3 here).",
+        "D": "h(n') is usually smaller near the goal; the rule limits HOW MUCH smaller."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code picks the next node three ways from one frontier. What does it print?",
+      "code": "frontier = {'R': (6, 2), 'T': (3, 4), 'W': (1, 8)}  # node: (g, h)\nastar = min(frontier, key=lambda n: frontier[n][0] + frontier[n][1])\ngreedy = min(frontier, key=lambda n: frontier[n][1])\nucs = min(frontier, key=lambda n: frontier[n][0])\nprint(astar, greedy, ucs)",
+      "lang": "python",
+      "options": {
+        "A": "R T W",
+        "B": "T R W",
+        "C": "T W R",
+        "D": "W R T"
+      },
+      "answer": "B",
+      "explanation": "f = g + h: R = 8, T = 7, W = 9, so A* picks T. Greedy uses h only: R has the smallest h = 2. UCS uses g only: W has the smallest g = 1. So the line is T R W: three algorithms, three different choices from the same frontier.",
+      "why": {
+        "A": "R has the smallest h, which is greedy's choice, not A*'s.",
+        "B": "Correct: A* takes T (f 7), greedy takes R (h 2), UCS takes W (g 1).",
+        "C": "Greedy and UCS are swapped; greedy looks at h, UCS at g.",
+        "D": "This reverses the roles; W has the LARGEST f, so A* never picks it first."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A map app must always return the shortest driving route. It has road lengths and the straight-line distance from every town to the destination. Which search fits best?",
+      "options": {
+        "A": "Greedy best first with straight-line distance",
+        "B": "Breadth first search over road segments",
+        "C": "A* with straight-line distance as h",
+        "D": "Depth first search to save memory"
+      },
+      "answer": "C",
+      "explanation": "Straight-line distance never exceeds the road distance, so it is admissible (and consistent). A* with it is optimal and expands far fewer nodes than UCS. Greedy uses the same h but ignores g, so it can return a longer route. BFS minimises segments, not kilometres, and DFS is not optimal.",
+      "why": {
+        "A": "Greedy is fast but ignores the kilometres already driven, so routes can be longer.",
+        "B": "Fewest road segments is not the same as fewest kilometres.",
+        "C": "Correct: an admissible h makes A* optimal and focused.",
+        "D": "DFS saves memory but returns the first route it stumbles on, not the shortest."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Greedy best first search runs from S to G. Undirected graph, edge costs: S-A 1, A-G 9, S-B 2, B-G 3. Heuristic: h(S)=4, h(A)=1, h(B)=3, h(G)=0. Use graph search and stop when the goal is taken off the frontier. Which path does it return?",
+      "options": {
+        "A": "S-B-G, with cost 5",
+        "B": "S-A-G, with cost 2",
+        "C": "S-B-G, with cost 10",
+        "D": "S-A-G, with cost 10"
+      },
+      "answer": "D",
+      "explanation": "Greedy expands the smallest h. From S, A has h = 1 and B has h = 3, so A is expanded. From A, G has h = 0, so G is expanded next and the search stops. Path S-A-G costs 1 + 9 = 10, but S-B-G costs only 2 + 3 = 5. Greedy was lured by A's small h and never looked at the cost already paid.",
+      "why": {
+        "A": "S-B-G is the optimal path (A* finds it), but greedy never expands B.",
+        "B": "2 is the sum of the h values along the path, not the path cost.",
+        "C": "Greedy does not take S-B-G here, and that path costs 5, not 10.",
+        "D": "Correct: greedy follows the smallest h through A and pays 1 + 9 = 10."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A* runs from S to G. Undirected graph, edge costs: S-A 1, A-G 9, S-B 2, B-G 3. Heuristic: h(S)=4, h(A)=1, h(B)=3, h(G)=0. Use graph search (each state expanded at most once), break ties alphabetically, and apply the goal test when a node is taken off the frontier. What is the expansion order and the cost returned?",
+      "options": {
+        "A": "S, A, B, G; cost 5",
+        "B": "S, A, G; cost 10",
+        "C": "S, B, G; cost 5",
+        "D": "S, A, B, G; cost 10"
+      },
+      "answer": "A",
+      "explanation": "S: A gets f = 1 + 1 = 2, B gets f = 2 + 3 = 5. Expand A (f 2): G gets g = 10, f = 10. Frontier: B 5, G 10. Expand B (f 5): G is found more cheaply, g = 5, f = 5. Expand G (f 5) and stop. Order S, A, B, G; path S-B-G with cost 5. A* looks at A first but the g part stops it from committing to the costly edge.",
+      "why": {
+        "A": "Correct: B's f = 5 beats G's f = 10, so the cheaper path is found.",
+        "B": "That is greedy's run; A* compares G's f = 10 with B's f = 5 first.",
+        "C": "A has f = 2 < 5, so A* expands A before B.",
+        "D": "The order is right, but G's entry is updated to g = 5 via B."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Trace A* from S to G. Undirected graph, edge costs: S-A 2, S-B 5, A-C 2, A-D 6, B-D 1, C-G 7, D-G 3. Heuristic: h(S)=7, h(A)=6, h(B)=3, h(C)=6, h(D)=3, h(G)=0. Use graph search (each state expanded at most once), break ties alphabetically, and apply the goal test when a node is taken off the frontier. What is the expansion order and the cost returned?",
+      "options": {
+        "A": "S, B, D, G; cost 9",
+        "B": "S, A, B, D, G; cost 9",
+        "C": "S, A, C, G; cost 11",
+        "D": "S, A, C, B, D, G; cost 9"
+      },
+      "answer": "B",
+      "explanation": "f(S) = 7. Expand S: A f = 2 + 6 = 8, B f = 5 + 3 = 8 (tie, A first). Expand A: C f = 4 + 6 = 10, D f = 8 + 3 = 11. Expand B (f 8): D improves to g = 6, f = 9. Expand D (f 9): G g = 9, f = 9. Expand G and stop. Path S-B-D-G, cost 5 + 1 + 3 = 9.",
+      "why": {
+        "A": "This is greedy's order; A* expands A first because of the f = 8 tie.",
+        "B": "Correct: the tie at f = 8 sends A* to A, then B, D and G.",
+        "C": "C has f = 10, so it is never expanded before the goal at f = 9.",
+        "D": "This is UCS's order; A* skips C because h(C) = 6 lifts its f to 10."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On this graph, count the expansions (S and G included) made by UCS and by A* from S to G. Undirected graph, edge costs: S-A 2, S-B 5, A-C 2, A-D 6, B-D 1, C-G 7, D-G 3. Heuristic: h(S)=7, h(A)=6, h(B)=3, h(C)=6, h(D)=3, h(G)=0. Use graph search (each state expanded at most once), break ties alphabetically, and apply the goal test when a node is taken off the frontier.",
+      "options": {
+        "A": "UCS 5, A* 6; both return cost 9",
+        "B": "UCS 6, A* 4; A* returns cost 11",
+        "C": "UCS 6, A* 5; both return cost 9",
+        "D": "UCS 4, A* 5; UCS returns cost 11"
+      },
+      "answer": "C",
+      "explanation": "UCS by g: S 0, A 2, C 4, B 5, D 6, G 9: six expansions. A* by f: S, A, B, D, G: five, because h(C) = 6 gives C an f of 10, above the goal's 9, so C is never expanded. Both are optimal and return S-B-D-G with cost 9; the heuristic only saves work.",
+      "why": {
+        "A": "The counts are reversed; a consistent h never makes A* expand more than UCS.",
+        "B": "A* with an admissible h cannot return 11 when a cost-9 path exists.",
+        "C": "Correct: A* saves one expansion (C) and both find cost 9.",
+        "D": "UCS is optimal for positive costs, so it cannot return 11 either."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Undirected edges: S-A 4, A-G 4, S-B 1, B-C 1, C-G 1. BFS, DFS (left first, alphabetical) and UCS each run from S to G with an explored set. Which result is right?",
+      "options": {
+        "A": "BFS returns 3; DFS and UCS both return 8",
+        "B": "All three return the cost-3 path S-B-C-G",
+        "C": "BFS returns 8; DFS returns 3; UCS returns 3",
+        "D": "BFS and DFS both return cost 8; UCS returns 3"
+      },
+      "answer": "D",
+      "explanation": "BFS finds the fewest edges: S-A-G (2 edges, cost 4 + 4 = 8). DFS goes to A first (alphabetical) and A leads straight to G: also S-A-G, cost 8. UCS orders by g: B 1, C 2, G 3 via C, before A at 4, so it returns S-B-C-G with cost 3.",
+      "why": {
+        "A": "BFS counts edges; the 3-edge path is longer to BFS than S-A-G.",
+        "B": "Only UCS is guaranteed to find the cheapest path when costs differ.",
+        "C": "DFS dives into A first, and A connects directly to G.",
+        "D": "Correct: only UCS uses edge costs, so only UCS finds the cost-3 path."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Branching factor 3, goal at depth 3. Not counting the root, how many nodes do iterative deepening and BFS generate in the worst case?",
+      "options": {
+        "A": "IDDFS 54, BFS 39",
+        "B": "IDDFS 39, BFS 54",
+        "C": "IDDFS 117, BFS 39",
+        "D": "IDDFS 39, BFS 39"
+      },
+      "answer": "A",
+      "explanation": "BFS: 3 + 9 + 27 = 39. IDDFS regenerates depth k once for every limit >= k: depth 1 three times, depth 2 twice, depth 3 once: 3·3 + 2·9 + 1·27 = 9 + 18 + 27 = 54. Only about 40% more than BFS, while using O(b·d) memory instead of O(b^d).",
+      "why": {
+        "A": "Correct: 9 + 18 + 27 = 54 against 3 + 9 + 27 = 39.",
+        "B": "The counts are swapped; repeating levels makes IDDFS generate more.",
+        "C": "117 is three full rounds of 39; earlier rounds stop at smaller depths.",
+        "D": "IDDFS regenerates the shallow levels, so it cannot equal BFS."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Undirected unit-cost graph: A-B, A-C, B-D, C-D, D-E. DFS graph search starts at A, goal E, alphabetical neighbour order (left first). Which expansion order and returned path are right?",
+      "options": {
+        "A": "A, B, D, E; path A-B-D-E",
+        "B": "A, B, D, C, E; path A-B-D-E",
+        "C": "A, B, C, D, E; path A-C-D-E",
+        "D": "A, B, D, C, E; path A-B-D-C-E"
+      },
+      "answer": "B",
+      "explanation": "Pop A, push its neighbours. B comes out first and pushes D. Pop D: its unexplored neighbours are C and E; alphabetically C comes first, so C is expanded (it leads nowhere new). Then E is popped: goal. E was pushed from D, so the path is A-B-D-E even though C was expanded in between.",
+      "why": {
+        "A": "From D the search tries C first (alphabetical), so C is expanded before E.",
+        "B": "Correct: C is expanded before E, but E's parent is D.",
+        "C": "That is a breadth-first style order; DFS goes deep through B to D first.",
+        "D": "C is a dead end, not part of the path; E's parent is D."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Undirected unit-cost graph: A-B, A-C, B-D, C-D, D-E; start A, goal E, alphabetical neighbour order. Which node is expanded fourth by BFS, and which by DFS?",
+      "options": {
+        "A": "BFS: C; DFS: D",
+        "B": "BFS: D; DFS: E",
+        "C": "BFS: D; DFS: C",
+        "D": "BFS: E; DFS: C"
+      },
+      "answer": "C",
+      "explanation": "BFS goes level by level: A | B, C | D | E, so the fourth expansion is D. DFS goes deep: A, B, D, then C (D's first neighbour alphabetically), then E. So the fourth is C. The same graph, two very different orders.",
+      "why": {
+        "A": "Reversed: C is third for BFS and D is third for DFS.",
+        "B": "DFS expands C before E because C comes first among D's neighbours.",
+        "C": "Correct: BFS order A B C D E; DFS order A B D C E.",
+        "D": "E is BFS's fifth expansion; D comes fourth."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python uniform cost search print?",
+      "code": "import heapq\ngraph = {'S': {'A': 1, 'B': 5}, 'A': {'B': 2, 'G': 9},\n         'B': {'G': 3}, 'G': {}}\nfrontier = [(0, 'S', 'S')]\ndone = set()\nwhile frontier:\n    cost, node, path = heapq.heappop(frontier)\n    if node in done:\n        continue\n    done.add(node)\n    if node == 'G':\n        print(cost, path)\n        break\n    for nb, w in graph[node].items():\n        heapq.heappush(frontier, (cost + w, nb, path + nb))",
+      "lang": "python",
+      "options": {
+        "A": "8 SBG",
+        "B": "10 SAG",
+        "C": "3 SBG",
+        "D": "6 SABG"
+      },
+      "answer": "D",
+      "explanation": "Pop S (0): push A 1, B 5. Pop A (1): push B 3, G 10. Pop B (3) via A: push G 6. Pop B (5): already done, skipped. Pop G (6) and print. Path S-A-B-G costs 1 + 2 + 3 = 6, cheaper than S-B-G (8) and S-A-G (10).",
+      "why": {
+        "A": "S-B-G (5 + 3 = 8) has fewer edges but costs more than 6.",
+        "B": "S-A-G costs 10; G is pushed with 10 but G with 6 pops first.",
+        "C": "3 is only the cost of the last edge B-G, not the whole path.",
+        "D": "Correct: the cheapest path S-A-B-G costs 6."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student's Python function is meant to be A*. The heuristic h is passed in. Which search does it actually perform?",
+      "code": "def astar(graph, h, start, goal):\n    frontier = [(0, start)]\n    best = {start: 0}\n    while frontier:\n        g, node = heapq.heappop(frontier)\n        if node == goal:\n            return g\n        for nb, w in graph[node].items():\n            if g + w < best.get(nb, float('inf')):\n                best[nb] = g + w\n                heapq.heappush(frontier, (g + w, nb))",
+      "lang": "python",
+      "options": {
+        "A": "Uniform cost search, since h is never used",
+        "B": "Greedy best first search, since only h orders the heap",
+        "C": "Breadth first search, since the heap acts as a FIFO queue",
+        "D": "Correct A*, since best[] tracks the g values"
+      },
+      "answer": "A",
+      "explanation": "The heap priority is g + w, the path cost only. h is a parameter but is never added, so the frontier is ordered by g(n): that is uniform cost search, i.e. A* with h = 0. It is still optimal, but it loses all the speed-up a heuristic gives. The fix is to push (g + w + h[nb], ...) and keep g separately.",
+      "why": {
+        "A": "Correct: ordering by g alone is UCS.",
+        "B": "Greedy would order by h; this code never reads h at all.",
+        "C": "A heap pops the smallest priority, not the oldest item.",
+        "D": "Tracking g is needed, but A* must order the heap by g + h."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python admissibility check print?",
+      "code": "true_cost = {'S': 9, 'A': 6, 'B': 4, 'C': 3, 'G': 0}\nh = {'S': 8, 'A': 7, 'B': 4, 'C': 1, 'G': 0}\nbad = [n for n in h if h[n] > true_cost[n]]\nprint(bad, h['B'] == true_cost['B'])",
+      "lang": "python",
+      "options": {
+        "A": "['A', 'B'] True",
+        "B": "['A'] True",
+        "C": "[] True",
+        "D": "['A'] False"
+      },
+      "answer": "B",
+      "explanation": "The list keeps nodes where h is strictly above the true cost. Only A: 7 > 6. B has h = 4 = true cost, which is allowed (not >), so it is not listed, and the second value is True. Since A overestimates, this h is NOT admissible.",
+      "why": {
+        "A": "B is equal, not greater; equality is allowed for admissibility.",
+        "B": "Correct: only A overestimates, and h(B) equals its true cost.",
+        "C": "A's h = 7 is above the true cost 6, so the list is not empty.",
+        "D": "h['B'] and true_cost['B'] are both 4, so the comparison is True."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Undirected path graph S-A (cost 4), A-B (cost 2), B-G (cost 3), with h(S)=8, h(A)=5, h(B)=1, h(G)=0. Which statement about h is true?",
+      "options": {
+        "A": "Consistent and admissible on every edge",
+        "B": "Not admissible, because h(A) = 5 overestimates",
+        "C": "Admissible, but edge A-B breaks consistency",
+        "D": "Consistent, but not admissible at node S"
+      },
+      "answer": "C",
+      "explanation": "True costs: B = 3, A = 2 + 3 = 5, S = 4 + 5 = 9. Every h is <= its true cost (1 <= 3, 5 <= 5, 8 <= 9), so h is admissible. Consistency on A-B needs h(A) <= 2 + h(B) = 3, but h(A) = 5. So h is admissible but not consistent.",
+      "why": {
+        "A": "Edge A-B fails the triangle rule h(A) <= c + h(B).",
+        "B": "The true cost from A is 5, so h(A) = 5 does not overestimate.",
+        "C": "Correct: no overestimate, but 5 > 2 + 1 on edge A-B.",
+        "D": "Every consistent heuristic is admissible, and h(S) = 8 <= 9 anyway."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Edges: S-A 2, A-G 2, S-B 1, B-G 4. A* uses h(S)=0, h(A)=6, h(B)=2, h(G)=0. Which path does it return, and why?",
+      "options": {
+        "A": "S-A-G (cost 4): A* is optimal with any heuristic",
+        "B": "S-B-G (cost 5): this is the cheapest path here",
+        "C": "S-A-G (cost 8): f = 2 + 6 is added to the path cost",
+        "D": "S-B-G (cost 5): h(A) overestimates, hiding S-A-G"
+      },
+      "answer": "D",
+      "explanation": "From S: A has f = 2 + 6 = 8, B has f = 1 + 2 = 3. Expand B: G gets g = 5, f = 5. G (5) is below A (8), so G is expanded and S-B-G with cost 5 is returned. The real optimum is S-A-G = 4. h(A) = 6 is above A's true cost 2, so h is not admissible and optimality is lost.",
+      "why": {
+        "A": "Optimality needs an admissible h; this one overestimates at A.",
+        "B": "S-A-G costs 2 + 2 = 4, which is cheaper than 5.",
+        "C": "f is only used for ordering; the path cost is the sum of edges.",
+        "D": "Correct: the overestimate at A pushes A behind the goal."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A* solved a puzzle at depth 3 after generating 39 nodes (root not counted). What is the effective branching factor b*, using N + 1 = 1 + b* + b*^2 + b*^3?",
+      "options": {
+        "A": "3",
+        "B": "13",
+        "C": "39^(1/3), about 3.4",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "N + 1 = 40. Try b* = 3: 1 + 3 + 9 + 27 = 40. So b* = 3. A smaller b* means a better heuristic: a perfect one gives b* close to 1. Taking the cube root of 39 ignores the shallower levels in the sum.",
+      "why": {
+        "A": "Correct: 1 + 3 + 9 + 27 = 40 = N + 1.",
+        "B": "13 is 39 / 3, dividing by the depth; the formula is a sum of powers.",
+        "C": "The cube root counts only the last level and ignores 1 + b + b^2.",
+        "D": "b* = 2 gives 1 + 2 + 4 + 8 = 15, not 40."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Undirected edges: S-A 2, S-B 5, A-C 2, A-D 6, B-D 1, C-G 7, D-G 3. A* uses the exact true cost to G as h: h(S)=9, h(A)=9, h(B)=4, h(C)=7, h(D)=3, h(G)=0. Which nodes are expanded?",
+      "options": {
+        "A": "S, A, B, D, G",
+        "B": "S, B, D, G only",
+        "C": "S, A, C, B, D, G",
+        "D": "S, B, G only"
+      },
+      "answer": "B",
+      "explanation": "With h = h*, every node on an optimal path has f equal to the optimal cost 9, and every other node has a larger f. From S: A f = 2 + 9 = 11, B f = 5 + 4 = 9. B goes first; D gets f = 6 + 3 = 9; then G f = 9. A (11) is never needed. A perfect heuristic walks straight down the optimal path.",
+      "why": {
+        "A": "A has f = 11 with the perfect h, so it is not expanded.",
+        "B": "Correct: only nodes on the optimal path S-B-D-G have f = 9.",
+        "C": "This is the UCS order; it ignores the heuristic.",
+        "D": "B and G are not adjacent; the path must go through D."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Edges: S-A 1, A-B 1, S-C 1, C-G 5. Heuristic: h(S)=5, h(A)=2, h(B)=1, h(C)=4, h(G)=0. Greedy best first runs as TREE search (no explored set). What happens?",
+      "options": {
+        "A": "It expands S, A, B, C, G and returns S-C-G",
+        "B": "It expands S, C, G at once since C leads to G",
+        "C": "It alternates A, B, A, B forever and never reaches G",
+        "D": "It stops at B, reporting that no path exists"
+      },
+      "answer": "C",
+      "explanation": "Expand S: A (h 2), C (h 4). A is smaller, so expand A: it generates S (5) and B (1). Expand B: it generates A (2) again. A copy of A (2) still beats C (4), so A, B, A, B repeats forever. With an explored set (graph search) the loop is cut and greedy would go on to C and G.",
+      "why": {
+        "A": "That is graph search; tree search keeps re-adding A.",
+        "B": "Greedy prefers A (h 2) over C (h 4), so C is not taken first.",
+        "C": "Correct: without an explored set the small h values trap greedy in a loop.",
+        "D": "B is not a dead end in tree search; it regenerates its parent A."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A 15-puzzle solver must find optimal solutions on a device with only a few megabytes free. Plain A* with Manhattan distance runs out of memory. Which change fits best?",
+      "options": {
+        "A": "Greedy best first with Manhattan distance",
+        "B": "Breadth first search with a visited set",
+        "C": "A* with twice the Manhattan distance",
+        "D": "IDA* with Manhattan distance"
+      },
+      "answer": "D",
+      "explanation": "IDA* does depth-first searches with a rising f limit, so it keeps only the current path (linear memory) yet stays optimal with an admissible h like Manhattan. Greedy and doubled Manhattan lose optimality, and BFS uses even more memory than A*.",
+      "why": {
+        "A": "Greedy uses less work but returns non-optimal solutions.",
+        "B": "BFS keeps O(b^d) nodes, even more than A* with a good heuristic.",
+        "C": "2 x Manhattan overestimates, so optimality is lost.",
+        "D": "Correct: linear memory and still optimal with an admissible h."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python depth-limited counting code print?",
+      "code": "tree = {1: [2, 3], 2: [4, 5], 3: [6, 7], 4: [], 5: [], 6: [], 7: []}\ndef dls(node, limit, seen):\n    seen.append(node)\n    if limit > 0:\n        for child in tree[node]:\n            dls(child, limit - 1, seen)\ntotal = 0\nfor limit in range(3):\n    seen = []\n    dls(1, limit, seen)\n    total += len(seen)\n    print(len(seen), end=' ')\nprint(total)",
+      "lang": "python",
+      "options": {
+        "A": "1 3 7 11",
+        "B": "1 2 4 7",
+        "C": "1 3 7 7",
+        "D": "0 2 6 8"
+      },
+      "answer": "A",
+      "explanation": "This is iterative deepening on a full binary tree with no goal. Limit 0 visits only the root (1). Limit 1 adds depth 1 (1 + 2 = 3). Limit 2 adds depth 2 (1 + 2 + 4 = 7). The total is 1 + 3 + 7 = 11 visits, because each round restarts from the root.",
+      "why": {
+        "A": "Correct: rounds visit 1, 3 and 7 nodes, total 11.",
+        "B": "These are the nodes per level, not per round; each round includes the levels above.",
+        "C": "The per-round counts are right but the total adds all three rounds: 11.",
+        "D": "The root is visited even at limit 0, so no round counts 0."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A chess program must find ANY position where the opponent is checkmated, starting from the current board. Why is bidirectional search a poor fit?",
+      "options": {
+        "A": "Chess moves cannot be reversed by the opponent, so no tree can be built at all",
+        "B": "The goal is a test with many states, not one known state to search back from",
+        "C": "Bidirectional search is never complete, so it may miss the checkmate",
+        "D": "Two searches always use more memory than one, so it is slower"
+      },
+      "answer": "B",
+      "explanation": "Bidirectional search needs an explicit goal state to start the backward search from, and actions that can be run in reverse. 'Any checkmate' describes thousands of goal states, so there is no single place to search backward from. When the goal is known (like a city on a map), the O(b^(d/2)) saving is real.",
+      "why": {
+        "A": "A forward game tree can be built fine; the problem is the backward half.",
+        "B": "Correct: there is no single explicit goal state to start the backward search.",
+        "C": "With BFS in both directions it is complete; completeness is not the issue.",
+        "D": "Two half-depth searches usually use far LESS memory: 2·b^(d/2) vs b^d."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Frontier: P (g=4, h=5) and Q (g=8, h=2). Which does plain A* expand first, and which does weighted A* with f = g + 2h?",
+      "options": {
+        "A": "Both pick P, since P has the smaller g of 4",
+        "B": "A* picks Q (10 vs 9); weighted A* picks P (14 vs 12)",
+        "C": "A* picks P (9 vs 10); weighted A* picks Q (14 vs 12)",
+        "D": "Both pick Q, since 2h makes Q's f 12 in both"
+      },
+      "answer": "C",
+      "explanation": "Plain A*: P = 4 + 5 = 9, Q = 8 + 2 = 10, so P. Weighted: P = 4 + 2·5 = 14, Q = 8 + 2·2 = 12, so Q. Weighting h pushes the search towards nodes that look close to the goal (greedier): often faster, but the answer may cost more.",
+      "why": {
+        "A": "g alone is UCS's rule; the weight on h changes the order.",
+        "B": "Plain A* picks the SMALLER f, which is P's 9.",
+        "C": "Correct: the weight flips the choice from P to Q.",
+        "D": "The weight is used only in weighted A*; plain A* still gives Q f = 10."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this recursive Python DFS print? (Neighbours are visited in the listed order.)",
+      "code": "graph = {'A': ['C', 'B'], 'B': ['D'], 'C': ['D', 'E'],\n         'D': ['F'], 'E': ['F'], 'F': []}\nvisited = []\ndef dfs(n):\n    if n in visited:\n        return\n    visited.append(n)\n    for m in graph[n]:\n        dfs(m)\ndfs('A')\nprint(visited)",
+      "lang": "python",
+      "options": {
+        "A": "['A', 'B', 'D', 'F', 'C', 'E']",
+        "B": "['A', 'C', 'B', 'D', 'E', 'F']",
+        "C": "['A', 'C', 'D', 'F', 'E', 'F', 'B', 'D']",
+        "D": "['A', 'C', 'D', 'F', 'E', 'B']"
+      },
+      "answer": "D",
+      "explanation": "Recursion follows the list order, not the alphabet. A goes to C first, C to D, D to F (a dead end). Back in C, E is next; E's child F is already visited. Back in A, B is visited; its child D is already visited. Result: A, C, D, F, E, B.",
+      "why": {
+        "A": "This assumes alphabetical order; the code follows the list, which starts with C.",
+        "B": "This is level-by-level (BFS) order, which recursion does not give.",
+        "C": "The visited check stops F and D from being added a second time.",
+        "D": "Correct: DFS goes deep along C-D-F, then E, then B."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Edges: S-A 1, A-B 1, S-B 3, B-G 3. h(S)=0, h(A)=4, h(B)=1, h(G)=0 is admissible. A* graph search never reopens a closed node. What cost does it return?",
+      "options": {
+        "A": "6, though the optimal cost is 5",
+        "B": "5, the optimal cost via S-A-B-G",
+        "C": "4, because h(A) = 4 is added in",
+        "D": "7, by taking S-A then the edge back to S"
+      },
+      "answer": "A",
+      "explanation": "From S: A f = 1 + 4 = 5, B f = 3 + 1 = 4. B is expanded first with g = 3 and closed; G gets f = 6. Then A (f 5) finds B with g = 2, but B is closed and not reopened. G is expanded with cost 6, though S-A-B-G costs 5. h is admissible but not consistent (h(A) = 4 > 1 + h(B) = 2); graph search needs consistency, or reopening, to stay optimal.",
+      "why": {
+        "A": "Correct: B is closed with the worse g = 3, so the cheaper route is lost.",
+        "B": "That needs B reopened with g = 2; this search never reopens closed nodes.",
+        "C": "h is used to order the frontier and is never added to the path cost.",
+        "D": "A* never returns the cost of a path that revisits S."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A* is run from S on this graph and has expanded S, A and B (in that order). Undirected graph, edge costs: S-A 2, S-B 5, A-C 2, A-D 6, B-D 1, C-G 7, D-G 3. Heuristic: h(S)=7, h(A)=6, h(B)=3, h(C)=6, h(D)=3, h(G)=0. What is D's frontier entry now?",
+      "options": {
+        "A": "g = 8, parent A, f = 11",
+        "B": "g = 6, parent B, f = 9",
+        "C": "g = 6, parent B, f = 6",
+        "D": "g = 7, parent A, f = 10"
+      },
+      "answer": "B",
+      "explanation": "Expanding A gave D the entry g = 2 + 6 = 8, f = 8 + 3 = 11. Expanding B finds D more cheaply: g = 5 + 1 = 6, so D's g and parent are updated: parent B, f = 6 + 3 = 9. A* must keep the best g found so far for each frontier node.",
+      "why": {
+        "A": "This is the old entry; a cheaper path found later must replace it.",
+        "B": "Correct: the path through B (5 + 1) is cheaper than through A (2 + 6).",
+        "C": "g is right but f must add h(D) = 3.",
+        "D": "No path to D costs 7; via A it is 8, via B it is 6."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Run A* from S to G on the graph below. Undirected graph, edge costs: S-A 3, S-B 2, S-C 4, A-D 4, A-E 3, B-E 6, C-F 3, D-G 5, E-G 2, F-G 4. Heuristic (consistent): h(S)=6, h(A)=5, h(B)=4, h(C)=6, h(D)=4, h(E)=2, h(F)=3, h(G)=0. Use graph search (each state expanded at most once), break ties alphabetically, and apply the goal test when a node is taken off the frontier. What is the expansion order and the cost?",
+      "options": {
+        "A": "S, B, E, G; cost 10",
+        "B": "S, A, E, G; cost 8",
+        "C": "S, B, A, E, G; cost 8",
+        "D": "S, B, A, C, E, D, F, G; cost 8"
+      },
+      "answer": "C",
+      "explanation": "S: A f 3+5=8, B f 2+4=6, C f 4+6=10. Expand B (6): E g 8, f 10. Expand A (8): D f 7+4=11, E improves to g 6, f 8. Expand E (8): G g 8, f 8. Expand G (8). Order S, B, A, E, G; path S-A-E-G = 3 + 3 + 2 = 8.",
+      "why": {
+        "A": "That is greedy's run; A* sees E's f = 10 via B and expands A first.",
+        "B": "This is the returned path, but B is expanded too (its f = 6 is the lowest at first).",
+        "C": "Correct: B is tried first, but E is reached more cheaply through A.",
+        "D": "This is UCS's order; A* skips C, D and F because their f exceeds 8."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A tree's leftmost branch never ends (an infinite chain), and a goal sits at depth 2 on the right branch. Which of BFS, DFS (tree search, left first) and iterative deepening find the goal?",
+      "options": {
+        "A": "Only DFS finds it, since it needs least memory",
+        "B": "All three find it, because the goal is shallow",
+        "C": "Only BFS finds it; IDDFS also loops on the chain",
+        "D": "BFS and IDDFS find it; DFS never returns"
+      },
+      "answer": "D",
+      "explanation": "DFS dives into the leftmost branch and, with no depth limit, follows the infinite chain forever. BFS works level by level and reaches depth 2 after finitely many nodes. IDDFS caps each round at a limit, so the infinite branch is cut at the limit and the goal is found in the round with limit 2.",
+      "why": {
+        "A": "Low memory does not help when DFS never leaves the infinite chain.",
+        "B": "A shallow goal does not save DFS; it never comes back from the left branch.",
+        "C": "Each IDDFS round has a depth limit, so it cannot follow the chain forever.",
+        "D": "Correct: only DFS commits to the endless branch."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Two admissible heuristics give h1 = 4 and h2 = 6 at a node whose true cost is 7. Which combined value is the best one that is guaranteed admissible?",
+      "options": {
+        "A": "max(h1, h2) = 6",
+        "B": "h1 + h2 = 10",
+        "C": "(h1 + h2) / 2 = 5",
+        "D": "min(h1, h2) = 4"
+      },
+      "answer": "A",
+      "explanation": "The max of admissible heuristics is admissible (each is <= the true cost, so the larger one is too) and is the most informed, so it prunes most. Here 6 <= 7. The sum 10 > 7 overestimates. The average 5 and the min 4 are admissible but weaker than 6.",
+      "why": {
+        "A": "Correct: max keeps admissibility and gives the largest safe value.",
+        "B": "The sum can exceed the true cost: 10 > 7 here.",
+        "C": "The average is safe but weaker than the max.",
+        "D": "The min is safe but the weakest choice."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "On a grid robots may move diagonally, and a diagonal step costs sqrt(2), about 1.41. From (0,0) to (3,3) the true cost is about 4.24. Is Manhattan distance admissible here?",
+      "options": {
+        "A": "Yes: Manhattan is always admissible on grids",
+        "B": "No: it gives 6, more than the true 4.24",
+        "C": "Yes: it gives 3, below the true 4.24",
+        "D": "No: it gives 4.24, equal to the true cost"
+      },
+      "answer": "B",
+      "explanation": "Manhattan = |3 - 0| + |3 - 0| = 6. With diagonal moves the robot takes 3 diagonal steps: 3 x 1.414 = 4.24. Since 6 > 4.24, Manhattan overestimates and is not admissible. With diagonal moves, use octile (or straight-line) distance instead.",
+      "why": {
+        "A": "Manhattan is admissible only for 4-direction moves.",
+        "B": "Correct: 6 > 4.24, so Manhattan overestimates when diagonals are allowed.",
+        "C": "3 is the Chebyshev distance (max of the differences), not Manhattan.",
+        "D": "4.24 is the true diagonal cost; Manhattan adds the two differences to get 6."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Binary branching (b = 2), goal at depth 20. Roughly how many nodes sit at the deepest level BFS must store, and how many does iterative deepening keep in memory?",
+      "options": {
+        "A": "BFS about 40 (b x d); IDDFS about 1,000,000 (2^20)",
+        "B": "BFS about 400 (20^2); IDDFS about 40 (b x d)",
+        "C": "BFS about 1,000,000 (2^20); IDDFS about 40 (b x d)",
+        "D": "Both about 1,000,000, since IDDFS repeats BFS"
+      },
+      "answer": "C",
+      "explanation": "Depth 20 of a binary tree holds 2^20 = 1,048,576 nodes, and BFS keeps the whole frontier: O(b^d). IDDFS works depth first, keeping only the current path and siblings: O(b·d) = 2 x 20 = 40. Both take O(b^d) time, but the memory gap is huge.",
+      "why": {
+        "A": "Swapped: BFS is the memory-hungry one.",
+        "B": "20^2 squares the depth; the level size is 2 to the power 20.",
+        "C": "Correct: 2^20 is about a million; b·d is 40.",
+        "D": "IDDFS repeats the work, not the memory; it is depth first each round."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Uniform cost search has a worst-case bound of O(b^(1 + C*/e)). With b = 3, optimal cost C* = 10 and smallest step cost e = 2, what is b^(1 + C*/e)?",
+      "options": {
+        "A": "243",
+        "B": "59,049",
+        "C": "177,147",
+        "D": "729"
+      },
+      "answer": "D",
+      "explanation": "C*/e = 10 / 2 = 5, so the exponent is 1 + 5 = 6, and 3^6 = 729. The idea: with steps of at least 2, a path of cost 10 has at most 5 steps, and UCS may look one level further. Small e makes the exponent, and the work, much larger.",
+      "why": {
+        "A": "243 = 3^5 forgets the '1 +' in the exponent.",
+        "B": "59,049 = 3^10 uses C* alone and ignores e.",
+        "C": "177,147 = 3^11 adds 1 to C* without dividing by e.",
+        "D": "Correct: 3^(1 + 5) = 3^6 = 729."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A* with a consistent heuristic finds the optimal cost C* = 12. Nodes P, Q, R and T had f values 9, 11, 13 and 12. Which statement is guaranteed?",
+      "options": {
+        "A": "P and Q were expanded; R never was",
+        "B": "Only R was expanded, as the largest f",
+        "C": "All four were expanded before the goal",
+        "D": "P, Q and T were expanded; R may have been"
+      },
+      "answer": "A",
+      "explanation": "With a consistent h, A* expands nodes in non-decreasing f. Every node with f < C* (P at 9, Q at 11) must be expanded before the goal at 12. A node with f > C* (R at 13) is never expanded. A node with f = C* (T) may or may not be, depending on tie-breaking.",
+      "why": {
+        "A": "Correct: f < 12 is always expanded, f > 12 never.",
+        "B": "A* expands the SMALLEST f first; R's 13 is never reached.",
+        "C": "R has f = 13 > C*, so the goal is expanded before R.",
+        "D": "T ties with the goal, so it is not guaranteed, and R is never expanded."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "In A* graph search, node K is expanded with g = 7. Later the search finds another path to K with g = 5. What does this show?",
+      "options": {
+        "A": "The heuristic is not admissible",
+        "B": "The heuristic is not consistent",
+        "C": "The graph contains a negative-cost edge",
+        "D": "This happens with every heuristic"
+      },
+      "answer": "B",
+      "explanation": "With a consistent heuristic, f never decreases along a path, so the first time A* expands a node it already has the cheapest g. Finding a cheaper path to an expanded node therefore proves h is inconsistent. h may still be admissible; then A* must reopen K to stay optimal.",
+      "why": {
+        "A": "An admissible but inconsistent h can cause this; admissibility is not the issue.",
+        "B": "Correct: consistency guarantees the first expansion has the best g.",
+        "C": "No negative costs are needed; an inconsistent h is enough.",
+        "D": "With a consistent h this can never happen."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python A* program print?",
+      "code": "import heapq\ngraph = {'S': {'A': 1, 'B': 4}, 'A': {'B': 2, 'C': 5},\n         'B': {'C': 1, 'G': 6}, 'C': {'G': 2}, 'G': {}}\nh = {'S': 5, 'A': 4, 'B': 2, 'C': 2, 'G': 0}\nfrontier = [(h['S'], 0, 'S')]\nclosed, order = set(), []\nwhile frontier:\n    f, g, n = heapq.heappop(frontier)\n    if n in closed:\n        continue\n    closed.add(n)\n    order.append(n)\n    if n == 'G':\n        break\n    for m, w in graph[n].items():\n        heapq.heappush(frontier, (g + w + h[m], g + w, m))\nprint(''.join(order), g)",
+      "lang": "python",
+      "options": {
+        "A": "SBCG 7",
+        "B": "SABG 9",
+        "C": "SABCG 6",
+        "D": "SACG 8"
+      },
+      "answer": "C",
+      "explanation": "S (f 5): push A (f 5, g 1), B (f 6, g 4). Pop A: push B (f 5, g 3), C (f 8, g 6). Pop B (g 3): push C (f 6, g 4), G (f 9, g 9). Pop the old B (f 6): closed, skipped. Pop C (g 4): push G (f 6, g 6). Pop G (f 6). Order S, A, B, C, G with cost 1 + 2 + 1 + 2 = 6.",
+      "why": {
+        "A": "S-B-C-G costs 4 + 1 + 2 = 7, and B is reached more cheaply through A.",
+        "B": "G via B has f = 9, but G via C (f 6) is popped first.",
+        "C": "Correct: the path S-A-B-C-G costs 6, the optimum.",
+        "D": "S-A-C-G costs 1 + 5 + 2 = 8, and C is reached more cheaply through B."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python search weights the heuristic by W = 3. What does it print?",
+      "code": "import heapq\nW = 3\ngraph = {'S': {'A': 1, 'B': 3}, 'A': {'G': 5}, 'B': {'G': 4}, 'G': {}}\nh = {'S': 5, 'A': 4, 'B': 2, 'G': 0}\nfrontier = [(W * h['S'], 0, 'S', 'S')]\nwhile frontier:\n    f, g, n, path = heapq.heappop(frontier)\n    if n == 'G':\n        print(path, g)\n        break\n    for m, w in graph[n].items():\n        heapq.heappush(frontier, (g + w + W * h[m], g + w, m, path + m))",
+      "lang": "python",
+      "options": {
+        "A": "SAG 6",
+        "B": "SBG 9",
+        "C": "SAG 18",
+        "D": "SBG 7"
+      },
+      "answer": "D",
+      "explanation": "Priorities: A = 1 + 3·4 = 13, B = 3 + 3·2 = 9. B is popped; G via B gets 7 + 0 = 7. 7 < 13, so G is popped and SBG with cost 3 + 4 = 7 is printed. Plain A* (W = 1) gives A and B both f = 5 and finds SAG with cost 6. Weighting h makes the search greedier and can lose optimality.",
+      "why": {
+        "A": "SAG (cost 6) is what plain A* returns; with W = 3, A's priority 13 is too high.",
+        "B": "9 is B's priority, not the path cost; the printed g is 3 + 4 = 7.",
+        "C": "18 is not a cost of any path here; g only sums the edge costs.",
+        "D": "Correct: the weight makes B look better, so the cost-7 path is returned."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "DFS is run as graph search (with an explored set) on a FINITE state graph with varied step costs. Which description is correct?",
+      "options": {
+        "A": "Complete, but not optimal",
+        "B": "Optimal, but not complete",
+        "C": "Neither complete nor optimal",
+        "D": "Both complete and optimal"
+      },
+      "answer": "A",
+      "explanation": "On a finite graph the explored set stops DFS from looping, so it eventually visits every reachable state: it is complete. But it returns the first goal found down a branch, which may be deep and costly, so it is not optimal. DFS is incomplete only on infinite spaces or with tree search on loops.",
+      "why": {
+        "A": "Correct: finite plus explored set gives completeness, but no optimality.",
+        "B": "DFS has no reason to find the cheapest path first.",
+        "C": "The explored set removes loops, so on a finite graph DFS is complete.",
+        "D": "DFS may return a deep, costly goal before a cheap shallow one."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "BFS runs on a full tree with branching factor 3; the goal is the first (leftmost) node at depth 2. How many nodes are generated, root included, if the goal test is done on expansion, and if it is done on generation?",
+      "options": {
+        "A": "5 on expansion, 13 on generation",
+        "B": "13 on expansion, 5 on generation",
+        "C": "13 on expansion, 13 on generation",
+        "D": "40 on expansion, 13 on generation"
+      },
+      "answer": "B",
+      "explanation": "Test on expansion: the root and all 3 depth-1 nodes are expanded before the goal is popped, so all 9 depth-2 nodes get generated: 1 + 3 + 9 = 13. Test on generation: the goal is spotted the moment it is generated, as the first child of the first depth-1 node: 1 + 3 + 1 = 5. Early testing saves a whole level of generation.",
+      "why": {
+        "A": "Swapped: testing on generation stops earlier.",
+        "B": "Correct: 1 + 3 + 9 = 13 against 1 + 3 + 1 = 5.",
+        "C": "Testing at generation stops as soon as the goal is created.",
+        "D": "40 includes depth 3; nothing at depth 3 is generated before the goal is popped."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "IDA* runs from S to G (alphabetical order, no revisiting states on the current path). Undirected graph, edge costs: S-A 2, S-B 5, A-C 2, A-D 6, B-D 1, C-G 7, D-G 3. Heuristic: h(S)=7, h(A)=6, h(B)=3, h(C)=6, h(D)=3, h(G)=0. What f-limits do its rounds use?",
+      "options": {
+        "A": "7, then 9 (goal found)",
+        "B": "0, then 1, then 2, up to 3",
+        "C": "7, then 8, then 9 (goal found)",
+        "D": "8, then 9 (goal found)"
+      },
+      "answer": "C",
+      "explanation": "Round 1 uses f(S) = 7: S's children A and B both have f = 8 > 7, so the next limit is 8. Round 2 (limit 8): A and B are expanded; the smallest f over the limit is D via B at 9. Round 3 (limit 9): S, A, B, D, G with f = 9: goal found with cost 9. Each new limit is the smallest f that went over the old one.",
+      "why": {
+        "A": "The next limit after 7 is the smallest exceeding f, which is 8.",
+        "B": "These are IDDFS depth limits; IDA* limits are f values.",
+        "C": "Correct: limits go 7, 8, 9, each the smallest f that exceeded the last.",
+        "D": "The first limit is f(S) = h(S) = 7, not 8."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Every step cost in a graph is increased by 5. Before the change, UCS returned a 3-edge path of cost 3, while a 1-edge path cost 4. What does UCS return afterwards?",
+      "options": {
+        "A": "The 3-edge path, now 8 versus 9",
+        "B": "The 3-edge path, since adding a constant changes nothing",
+        "C": "The 1-edge path, now 9 versus 8",
+        "D": "The 1-edge path, now 9 versus 18"
+      },
+      "answer": "D",
+      "explanation": "Adding 5 per step adds 5 x (number of edges). The 3-edge path becomes 3 + 15 = 18; the 1-edge path becomes 4 + 5 = 9. UCS now prefers the 1-edge path. Adding a constant to every step favours paths with fewer edges, unlike multiplying every cost by a constant, which keeps the order.",
+      "why": {
+        "A": "This adds 5 once per path instead of once per edge.",
+        "B": "A constant per STEP penalises paths with more steps.",
+        "C": "The 3-edge path becomes 18, not 8; 5 is added on each of its edges.",
+        "D": "Correct: 3 + 3·5 = 18 and 4 + 5 = 9, so the short path wins."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Along the path S, A, B, G the (g, h) values are S (0, 9), A (3, 7), B (5, 6), G (9, 0). Which edge shows that h is inconsistent?",
+      "options": {
+        "A": "B to G: f drops from 11 to 9",
+        "B": "S to A: f rises from 9 to 10",
+        "C": "A to B: h falls from 7 to 6",
+        "D": "None: f ends at 9, equal to its start"
+      },
+      "answer": "A",
+      "explanation": "f = g + h gives S 9, A 10, B 11, G 9. With a consistent h, f never decreases along a path. It drops on B to G: step cost 9 - 5 = 4, and h(B) = 6 > 4 + h(G) = 4. Rising f values (S to A, A to B) are fine.",
+      "why": {
+        "A": "Correct: h(B) = 6 > c(B, G) + h(G) = 4, so f falls.",
+        "B": "Rising f is allowed; consistency only forbids a fall.",
+        "C": "h falling by 1 over a step of cost 2 is allowed.",
+        "D": "Consistency is checked per edge; the drop on B to G breaks it."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "BFS with branching factor 10 must reach depth 7, and each node takes 1 KB (1,000 bytes). About how much memory do the generated nodes need?",
+      "options": {
+        "A": "About 1.1 GB",
+        "B": "About 11 GB",
+        "C": "About 10 MB",
+        "D": "About 111 GB"
+      },
+      "answer": "B",
+      "explanation": "Nodes at depths 1 to 7: 10 + 100 + ... + 10,000,000 = 11,111,110. Times 1,000 bytes is about 11.1 x 10^9 bytes, about 11 GB. This is why BFS runs out of memory long before it runs out of time.",
+      "why": {
+        "A": "1.1 GB is the total for depth 6; depth 7 alone adds 10 million nodes.",
+        "B": "Correct: 11,111,110 nodes x 1 KB is about 11 GB.",
+        "C": "10 MB is 10^7 bytes; each node needs 1,000 bytes, not 1.",
+        "D": "111 GB would be depth 8; this search stops at depth 7."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python BFS has no visited check. What does it print on the diamond-shaped graph?",
+      "code": "from collections import deque\ngraph = {'A': ['B', 'C'], 'B': ['D'], 'C': ['D'], 'D': []}\nq = deque(['A'])\nout = []\nwhile q:\n    n = q.popleft()\n    out.append(n)\n    for m in graph[n]:\n        q.append(m)\nprint(out)",
+      "lang": "python",
+      "options": {
+        "A": "['A', 'B', 'C', 'D']: a queue never holds copies",
+        "B": "['A', 'B', 'D', 'C', 'D']: D follows B at once",
+        "C": "['A', 'B', 'C', 'D', 'D']: D is expanded twice",
+        "D": "It loops forever, because D is reached twice"
+      },
+      "answer": "C",
+      "explanation": "A adds B and C. B adds D. C adds D again, because nothing records that D was already reached. So D is in the queue twice and is expanded twice: A, B, C, D, D. In a graph with many converging paths, these duplicates multiply; a reached/visited set prevents them.",
+      "why": {
+        "A": "A deque stores whatever is appended, copies included.",
+        "B": "That is DFS order; a FIFO queue expands C before either copy of D.",
+        "C": "Correct: both B and C push D, so D appears twice.",
+        "D": "The graph has no cycle, so the loop ends; it only repeats D."
+      },
+      "topic": "Search Algorithms and A*"
+    },
+    {
+      "id": "s01-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Compare greedy best first, A* and UCS from S to G (count expansions, S and G included). Undirected graph, edge costs: S-A 3, S-B 2, S-C 4, A-D 4, A-E 3, B-E 6, C-F 3, D-G 5, E-G 2, F-G 4. Heuristic (consistent): h(S)=6, h(A)=5, h(B)=4, h(C)=6, h(D)=4, h(E)=2, h(F)=3, h(G)=0. Use graph search (each state expanded at most once), break ties alphabetically, and apply the goal test when a node is taken off the frontier.",
+      "options": {
+        "A": "Greedy 4 (cost 8), A* 5 (cost 8), UCS 8 (cost 8)",
+        "B": "Greedy 5 (cost 10), A* 4 (cost 8), UCS 8 (cost 10)",
+        "C": "Greedy 4 (cost 10), A* 8 (cost 8), UCS 5 (cost 8)",
+        "D": "Greedy 4 (cost 10), A* 5 (cost 8), UCS 8 (cost 8)"
+      },
+      "answer": "D",
+      "explanation": "Greedy: S, B (h 4), E (h 2), G: 4 expansions, path S-B-E-G = 2 + 6 + 2 = 10. A*: S, B, A, E, G: 5 expansions, cost 8. UCS: S 0, B 2, A 3, C 4, E 6, D 7, F 7, G 8: 8 expansions, cost 8. Greedy is fastest but not optimal; A* is optimal with fewer expansions than UCS.",
+      "why": {
+        "A": "Greedy's path S-B-E-G costs 10; it misses the cheaper E via A.",
+        "B": "A* expands B and A before E, so 5 expansions, and UCS is optimal (cost 8).",
+        "C": "The A* and UCS counts are swapped; the heuristic saves A* the C, D, F expansions.",
+        "D": "Correct: fastest-but-costly greedy, optimal A*, optimal-but-slow UCS."
+      },
+      "topic": "Search Algorithms and A*"
+    }
+  ]
+}

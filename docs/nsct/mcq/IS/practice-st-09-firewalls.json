@@ -1,0 +1,1466 @@
+{
+  "course": "IS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "An admin installs a new FTP server on an internal host but writes no firewall rule for it. The perimeter firewall follows a default-deny policy. What happens to FTP connections from the internet?",
+      "options": {
+        "A": "They are blocked, because traffic that no rule allows is denied",
+        "B": "They are allowed, because a firewall blocks only what a rule names",
+        "C": "They are allowed until the firewall learns the new service from traffic",
+        "D": "They are blocked only once someone adds a rule that denies port 21"
+      },
+      "answer": "A",
+      "explanation": "Under default deny, the rule list names only the traffic that is allowed, and anything that matches no rule falls to the implicit deny at the end. No rule allows TCP 21 to the new server, so every FTP connection from the internet is blocked. To open it, the admin would have to add a specific allow rule.",
+      "why": {
+        "A": "Correct: with no allow rule, the packets reach the implicit deny.",
+        "B": "That describes default allow, which is the opposite policy.",
+        "C": "A firewall does not learn new services by itself; rules are written by people.",
+        "D": "Under default deny no explicit deny rule is needed; unlisted traffic is already blocked."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "During a port scan of a company server, the attacker's probes to TCP port 445 get no reply at all and simply time out. Which firewall action is most likely configured for port 445?",
+      "options": {
+        "A": "Reject",
+        "B": "Drop",
+        "C": "Allow with logging",
+        "D": "Port forwarding to a host"
+      },
+      "answer": "B",
+      "explanation": "Drop throws the packet away silently, so the sender hears nothing and waits until its timeout. Reject would send back a TCP RST or an ICMP 'unreachable' message at once. An allow rule (with or without logging) would let the probe reach the service, which would answer.",
+      "why": {
+        "A": "Reject replies at once with a RST or ICMP error, so there is no timeout.",
+        "B": "Correct: drop discards silently, so the probe times out.",
+        "C": "Allowing the probe lets the service answer; logging does not hide the reply.",
+        "D": "Forwarding sends the probe on to a host, which would answer or refuse it."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A stateless packet-filtering firewall judges every packet on its own, with no memory of earlier packets. Which piece of information can it NOT use in a rule?",
+      "options": {
+        "A": "The source and destination IP addresses written in the packet header",
+        "B": "The destination port number that the packet is trying to reach",
+        "C": "Whether the packet is a reply in a connection an inside host opened",
+        "D": "The protocol field in the IP header, such as TCP, UDP or ICMP"
+      },
+      "answer": "C",
+      "explanation": "A packet filter reads header fields: source and destination IP, ports and protocol. Knowing that a packet is a reply needs a record of the outgoing request, which is exactly the state table a stateless filter does not keep. That is the job of a stateful inspection firewall.",
+      "why": {
+        "A": "IP addresses are header fields that every packet filter can read.",
+        "B": "The destination port is in the TCP or UDP header, which a packet filter checks.",
+        "C": "Correct: knowing a packet is a reply needs a state table, which a stateless filter lacks.",
+        "D": "The protocol field is part of the IP header, so a packet filter can match on it."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A circuit-level gateway checks that TCP handshakes and sessions are valid but does not read the application data. At which OSI layer does it work?",
+      "options": {
+        "A": "Network layer (Layer 3)",
+        "B": "Data link layer (Layer 2)",
+        "C": "Application layer (Layer 7)",
+        "D": "Session layer (Layer 5)"
+      },
+      "answer": "D",
+      "explanation": "A circuit-level gateway watches the setup of sessions (for example the TCP handshake) and then relays the traffic without looking inside it. That places it at the session layer, Layer 5. Packet filters work at Layers 3-4, and proxies and WAFs read application data at Layer 7.",
+      "why": {
+        "A": "Layer 3 is where packet filters read IP addresses, not session state.",
+        "B": "Layer 2 deals with MAC addresses and frames, such as switch port security.",
+        "C": "Layer 7 means reading application data, which a circuit-level gateway skips.",
+        "D": "Correct: validating sessions and handshakes is session-layer (L5) work."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An online shop's login form is being hit with SQL injection strings such as ' OR 1=1 --. Which control is designed to inspect and block this?",
+      "options": {
+        "A": "A web application firewall in front of the web server",
+        "B": "A stateless packet filter on the edge router",
+        "C": "A circuit-level gateway that validates every TCP handshake",
+        "D": "Network address translation on the internet link"
+      },
+      "answer": "A",
+      "explanation": "The attack is hidden inside the HTTP request body, so the control must read HTTP content at Layer 7. A WAF does exactly that and has rules for SQL injection and XSS patterns. Packet filters, circuit-level gateways and NAT look only at addresses, ports or sessions, and the attack arrives on the allowed port 443 or 80.",
+      "why": {
+        "A": "Correct: a WAF reads HTTP requests and blocks SQL injection patterns.",
+        "B": "A packet filter sees only IPs and ports; the attack uses the allowed web port.",
+        "C": "A circuit-level gateway checks the handshake, not the form data inside it.",
+        "D": "NAT rewrites addresses and never looks at the content of requests."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An attacker records an encrypted 'transfer Rs 5,000' message on the network and sends the same bytes to the bank server again an hour later. What is this attack, and what stops it?",
+      "options": {
+        "A": "A sniffing attack; stronger encryption of the whole message body with AES",
+        "B": "A replay attack; a nonce, timestamp or sequence number in each message",
+        "C": "A SYN flood; SYN cookies on the bank's web server",
+        "D": "An IP spoofing attack; NAT on the bank's internet router"
+      },
+      "answer": "B",
+      "explanation": "Re-sending a captured valid message is a replay attack. The attacker does not need to read the message, so encryption alone does not help. Each message must carry something unique and fresh (a nonce, a timestamp or a sequence number) so the server can see that this copy was already used.",
+      "why": {
+        "A": "The attacker never decrypts the message, so stronger encryption changes nothing.",
+        "B": "Correct: replay is stopped by making each message unique and fresh.",
+        "C": "A SYN flood fills half-open connections; nothing here floods the server.",
+        "D": "The attacker re-sends a message; NAT does not check whether it was seen before."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In a Smurf attack, where does the attacker send the ICMP echo requests, and whose address goes in the source field?",
+      "options": {
+        "A": "To the victim's address, with the broadcast address as source",
+        "B": "To the victim's address, with the attacker's real address as source",
+        "C": "To a subnet's broadcast address, with the victim's address as source",
+        "D": "To the DNS server, with the victim's address as the source"
+      },
+      "answer": "C",
+      "explanation": "The attacker pings a broadcast address so that every host on that subnet receives the request. Because the source is forged as the victim, all those hosts send their echo replies to the victim. One small ping becomes many replies, which is the amplification. Disabling directed broadcasts on routers stops it.",
+      "why": {
+        "A": "This swaps the two fields; replies would go to a broadcast address, not the victim.",
+        "B": "With the attacker's real address, the replies would flood the attacker instead.",
+        "C": "Correct: broadcast destination plus forged victim source makes every host reply to the victim.",
+        "D": "That describes a DNS-based attack; a Smurf attack uses ICMP to a broadcast address."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A bank turns on DNSSEC for its domain. What does this give customers whose resolvers validate DNSSEC when they look up the bank's name?",
+      "options": {
+        "A": "Encryption of the query so no one on the path sees the name looked up",
+        "B": "Protection of the bank's web server against SYN flood attacks",
+        "C": "A guarantee that the bank's TLS certificate has not yet expired",
+        "D": "Proof that the answer came from the bank's zone and was not altered"
+      },
+      "answer": "D",
+      "explanation": "DNSSEC adds digital signatures to DNS records. A validating resolver checks the signature, so a forged answer (cache poisoning) is rejected. DNSSEC gives authenticity and integrity, not confidentiality: the query and answer are still readable. Hiding them is the job of DNS over TLS or HTTPS.",
+      "why": {
+        "A": "DNSSEC does not encrypt; DNS over TLS (853) or HTTPS hides queries.",
+        "B": "SYN floods attack TCP connection handling, which DNS signatures do not touch.",
+        "C": "Certificate expiry is checked by TLS clients, not by DNSSEC.",
+        "D": "Correct: DNSSEC signs records, so forged or altered answers fail validation."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A team protects a link with IPsec AH (Authentication Header) only, with no ESP. What protection does the traffic get?",
+      "options": {
+        "A": "Integrity and origin authentication, but no encryption",
+        "B": "Encryption only, with no check of integrity at all",
+        "C": "Encryption and integrity of the whole packet, header included",
+        "D": "Key exchange only, with no protection of the data"
+      },
+      "answer": "A",
+      "explanation": "AH adds an integrity check value that proves who sent the packet and that it was not changed. It does not encrypt, so anyone on the path can still read the data. ESP is the IPsec protocol that adds encryption, and IKE is the part that negotiates keys.",
+      "why": {
+        "A": "Correct: AH gives integrity and authentication, with no confidentiality.",
+        "B": "AH never encrypts; integrity is the only thing it does provide.",
+        "C": "Encryption plus integrity is what ESP provides, not AH.",
+        "D": "Key exchange is the job of IKE; AH protects the packets themselves."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Two office gateways use IPsec in tunnel mode. What happens to an original IP packet sent from a PC in one office?",
+      "options": {
+        "A": "Only its payload is protected and its original header stays in place",
+        "B": "The whole packet, header included, is wrapped inside a new IP packet",
+        "C": "Its header is removed and the payload travels with no IP header",
+        "D": "It is split into pieces and each piece is sent over its own TLS link"
+      },
+      "answer": "B",
+      "explanation": "Tunnel mode encapsulates the entire original packet, including its header with the internal addresses, inside a new IP packet between the two gateways. Outsiders see only the gateways' addresses. Transport mode is the one that protects just the payload and keeps the original header.",
+      "why": {
+        "A": "That describes transport mode, used mainly host to host.",
+        "B": "Correct: tunnel mode wraps the full original packet in a new outer IP header.",
+        "C": "A packet always needs an IP header to be routed; tunnel mode adds one.",
+        "D": "IPsec works at the network layer and does not use TLS links."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A company moves its directory service from plain LDAP on port 389 to LDAP over TLS (LDAPS). Which TCP port must the firewall now allow?",
+      "options": {
+        "A": "389",
+        "B": "993",
+        "C": "636",
+        "D": "443"
+      },
+      "answer": "C",
+      "explanation": "LDAPS, LDAP over TLS, uses port 636. Port 389 is plain LDAP, 993 is IMAPS (secure mail reading) and 443 is HTTPS. Each secure protocol in the common list has its own port, so the rule must change when the protocol changes.",
+      "why": {
+        "A": "389 is plain LDAP, the insecure service being replaced.",
+        "B": "993 is IMAPS, the secure version of IMAP for reading mail.",
+        "C": "Correct: LDAPS uses TCP 636.",
+        "D": "443 is HTTPS; LDAPS has its own port."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A mail client must download mail over encrypted connections. Which pair lists the standard ports for IMAPS and POP3S, in that order?",
+      "options": {
+        "A": "143 and 110",
+        "B": "995 and 993",
+        "C": "465 and 587",
+        "D": "993 and 995"
+      },
+      "answer": "D",
+      "explanation": "IMAPS uses 993 and POP3S uses 995. The plain versions are IMAP 143 and POP3 110. Ports 465 and 587 belong to sending mail (SMTPS and submission with STARTTLS), not downloading it.",
+      "why": {
+        "A": "143 and 110 are plain IMAP and POP3, which send passwords in clear.",
+        "B": "These are the right numbers in the wrong order: POP3S is 995, IMAPS is 993.",
+        "C": "465 and 587 are for sending mail with SMTP, not for reading it.",
+        "D": "Correct: IMAPS is 993 and POP3S is 995."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why is a screened subnet (two firewalls with a DMZ between them) considered more secure than a screened host design?",
+      "options": {
+        "A": "A hacked public server still has a second firewall between it and the LAN",
+        "B": "It removes the need for any bastion host, as the firewalls serve the public pages",
+        "C": "It encrypts all traffic between the DMZ servers and the internet automatically",
+        "D": "It uses one firewall for both directions, so rules are kept in a single place"
+      },
+      "answer": "A",
+      "explanation": "In a screened host design the bastion host sits right beside the internal network, so taking it over gives a direct path inward. In a screened subnet the public servers live in a DMZ between an outer and an inner firewall. An attacker who breaks a DMZ server still has to defeat the inner firewall.",
+      "why": {
+        "A": "Correct: the inner firewall still protects the LAN after a DMZ server falls.",
+        "B": "Firewalls do not host web pages; public servers (bastion hosts) still sit in the DMZ.",
+        "C": "A DMZ is about placement and filtering; it does not encrypt traffic.",
+        "D": "A screened subnet uses two firewalls, which is the whole point of the design."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A company's public mail relay is fully patched, runs only the mail service, has all other software removed, and faces the internet directly. What is this machine called?",
+      "options": {
+        "A": "A honeypot",
+        "B": "A bastion host",
+        "C": "A circuit-level gateway",
+        "D": "A reverse proxy"
+      },
+      "answer": "B",
+      "explanation": "A bastion host is a hardened server that is deliberately exposed to the internet: only needed services run, everything else is removed, and it is patched closely. A honeypot is a decoy with no real users, while this relay serves real mail.",
+      "why": {
+        "A": "A honeypot is a decoy that attracts attackers; this server carries real mail.",
+        "B": "Correct: a hardened, internet-exposed server is a bastion host.",
+        "C": "A circuit-level gateway is a firewall type that checks sessions.",
+        "D": "A reverse proxy forwards requests to servers behind it; this relay is the server itself."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Under a Zero Trust model, an employee's laptop is plugged into the office LAN. What happens when it asks to read the HR database?",
+      "options": {
+        "A": "It is allowed at once, because devices on the office LAN are trusted by default",
+        "B": "It is blocked, because Zero Trust forbids all access to internal data",
+        "C": "The request is still authenticated and authorised, as if it came from outside",
+        "D": "It is allowed if the laptop has a private 10.x.x.x address from NAT"
+      },
+      "answer": "C",
+      "explanation": "Zero Trust means 'never trust, always verify'. Being on the internal network earns no trust by itself, so every request to a resource is checked for identity, permission and device health. Access is still possible, but only after verification.",
+      "why": {
+        "A": "Trusting the inside network is the old perimeter model that Zero Trust replaces.",
+        "B": "Zero Trust allows access after verification; it does not block all access.",
+        "C": "Correct: Zero Trust verifies every request, wherever it comes from.",
+        "D": "A private address says nothing about who the user is, so it earns no trust."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A firewall rule allows source addresses 10.0.4.0/22. Which source address does this rule match?",
+      "options": {
+        "A": "10.0.8.1",
+        "B": "10.0.3.255",
+        "C": "10.0.40.1",
+        "D": "10.0.6.200"
+      },
+      "answer": "D",
+      "explanation": "A /22 fixes the first 22 bits, leaving 10 bits for hosts, so the block holds 2^10 = 1024 addresses, which is four /24s. Starting at 10.0.4.0 it covers 10.0.4.0 to 10.0.7.255. Only 10.0.6.200 has a third number between 4 and 7.",
+      "why": {
+        "A": "10.0.8.1 is the first block after the range ends at 10.0.7.255.",
+        "B": "10.0.3.255 is the last address just before the range starts at 10.0.4.0.",
+        "C": "10.0.40.1 looks similar but its third number, 40, is far outside 4 to 7.",
+        "D": "Correct: 10.0.4.0/22 runs from 10.0.4.0 to 10.0.7.255, which includes 10.0.6.200."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A visitor plugs a laptop into a meeting-room wall socket. The switch passes no normal traffic until a RADIUS server checks the laptop's credentials. Which standard is in use?",
+      "options": {
+        "A": "IEEE 802.1X port-based access control",
+        "B": "Port mirroring for traffic analysis",
+        "C": "Dynamic ARP Inspection on the switch",
+        "D": "IEEE 802.11 wireless networking"
+      },
+      "answer": "A",
+      "explanation": "802.1X keeps a switch port closed to normal traffic until the device (supplicant) authenticates through the switch (authenticator) to a server such as RADIUS. Only then does the port open. Port mirroring copies traffic for analysis, and DAI checks ARP replies.",
+      "why": {
+        "A": "Correct: 802.1X opens the port only after the RADIUS server approves the device.",
+        "B": "Port mirroring copies traffic to a monitor port; it grants no access.",
+        "C": "DAI checks ARP replies against a trusted table; it does not authenticate devices.",
+        "D": "802.11 is the Wi-Fi standard; this laptop is on a wired socket."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An attacker's PC on a user access port pretends to be a switch and negotiates a trunk link, so it can reach every VLAN. What is the standard defence?",
+      "options": {
+        "A": "Enable DNSSEC on the internal DNS server",
+        "B": "Disable DTP and set user ports to access mode",
+        "C": "Turn on SYN cookies on all the servers",
+        "D": "Put all user access ports in the default VLAN 1"
+      },
+      "answer": "B",
+      "explanation": "This is VLAN hopping by switch spoofing. It works because the port is willing to negotiate a trunk using DTP (Dynamic Trunking Protocol). Turning DTP off and fixing user ports in access mode means the port never becomes a trunk, whatever the PC sends.",
+      "why": {
+        "A": "DNSSEC protects DNS answers; it has no effect on switch trunking.",
+        "B": "Correct: with DTP off and access mode set, the port can never become a trunk.",
+        "C": "SYN cookies defend against SYN floods, not VLAN attacks.",
+        "D": "VLAN 1 is the default native VLAN and makes hopping easier, not harder."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Students at a café see two Wi-Fi networks with the café's exact name. One is fake and logs all traffic. Which attack is this, and which defence helps?",
+      "options": {
+        "A": "A Smurf attack; disabling directed broadcasts",
+        "B": "VLAN hopping; disabling DTP on every access switch",
+        "C": "An evil twin; WPA3 networks and user awareness",
+        "D": "A SYN flood; SYN cookies on the router"
+      },
+      "answer": "C",
+      "explanation": "A fake access point copying a real network's name is an evil twin (a rogue AP). Defences are wireless IDS, WPA3 (its SAE handshake resists offline guessing and a fake AP cannot complete it without the password), and teaching users to check the network and use a VPN or HTTPS.",
+      "why": {
+        "A": "A Smurf attack floods a victim with ICMP replies; no fake network is involved.",
+        "B": "VLAN hopping crosses VLANs on wired switches, not Wi-Fi names.",
+        "C": "Correct: a look-alike access point is an evil twin; WPA3 and awareness help.",
+        "D": "A SYN flood exhausts half-open TCP connections; it does not fake a network."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python code models a first-match firewall. What does it print?",
+      "code": "rules = [(\"allow\", 443), (\"deny\", 22), (\"allow\", 22)]\ndef decide(port):\n    for action, p in rules:\n        if p == port:\n            return action\n    return \"deny\"\nprint(decide(22), decide(8080))",
+      "lang": "python",
+      "options": {
+        "A": "allow deny",
+        "B": "allow allow",
+        "C": "deny allow",
+        "D": "deny deny"
+      },
+      "answer": "D",
+      "explanation": "The loop returns at the first rule whose port matches. For 22, ('deny', 22) is reached before ('allow', 22), so it returns deny and the later allow is never read. For 8080 no rule matches, so the function falls through to the final return, the implicit deny.",
+      "why": {
+        "A": "This assumes the last matching rule wins; the function returns at the first match.",
+        "B": "8080 matches no rule, and the default at the end is deny, not allow.",
+        "C": "This treats the fall-through default as allow, but the code returns deny.",
+        "D": "Correct: 22 hits the earlier deny rule and 8080 hits the implicit deny."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A first-match firewall has the rules shown. A packet arrives: TCP from 198.51.100.4 to 192.0.2.30, destination port 80. What happens to it?",
+      "code": "#  Action  Proto  Source       Destination   Port\n1  allow   TCP    any          192.0.2.20    25\n2  allow   TCP    10.0.0.0/8   any           80\n3  deny    TCP    any          any           80\n4  allow   TCP    any          192.0.2.30    80\n5  deny    any    any          any           any",
+      "lang": null,
+      "options": {
+        "A": "Denied by rule 3",
+        "B": "Allowed by rule 4",
+        "C": "Allowed by rule 2",
+        "D": "Denied by rule 5"
+      },
+      "answer": "A",
+      "explanation": "Check top to bottom. Rule 1: port 25, no. Rule 2: source 198.51.100.4 is not in 10.0.0.0/8, no. Rule 3: TCP, any source, any destination, port 80, yes, so the packet is denied here. Rule 4 was meant to allow web traffic to 192.0.2.30, but rule 3 shadows it for every outside source.",
+      "why": {
+        "A": "Correct: rule 3 is the first match, so the packet is denied there.",
+        "B": "Rule 4 would allow it, but the firewall stops at the earlier rule 3.",
+        "C": "198.51.100.4 is not inside 10.0.0.0/8, so rule 2 does not match.",
+        "D": "Rule 5 is never reached, because rule 3 already matched."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which rule in this first-match rule set can never match any packet, so it has no effect?",
+      "code": "#  Action  Proto  Source         Destination   Port\n1  allow   TCP    any            192.0.2.10    443\n2  deny    TCP    any            any           3389\n3  allow   TCP    203.0.113.50   192.0.2.40    3389\n4  allow   UDP    any            192.0.2.53    53\n5  deny    any    any            any           any",
+      "lang": null,
+      "options": {
+        "A": "Rule 2",
+        "B": "Rule 3",
+        "C": "Rule 4",
+        "D": "Rule 5"
+      },
+      "answer": "B",
+      "explanation": "Every packet that rule 3 describes (TCP to port 3389) also matches rule 2, which sits above it and denies TCP 3389 from any source to any destination. So rule 3 is shadowed and is never reached. To make it work, it must move above rule 2. Rules 4 and 5 still catch UDP DNS and all leftover traffic.",
+      "why": {
+        "A": "Rule 2 matches all TCP 3389 traffic, so it is the rule doing the work.",
+        "B": "Correct: rule 2 already catches every packet rule 3 describes.",
+        "C": "Rule 4 is the only rule for UDP, so DNS packets to 192.0.2.53 reach it.",
+        "D": "Rule 5 catches everything the rules above do not, such as TCP 22."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "The lab subnet 10.0.5.0/24 must be cut off from the internet, except the lab proxy 10.0.5.10, which needs outbound HTTPS. Which rule order achieves this on a first-match firewall?",
+      "options": {
+        "A": "1: deny 10.0.5.0/24 to any; 2: allow TCP 10.0.5.10 to any port 443",
+        "B": "1: deny 10.0.5.10 to any; 2: allow TCP 10.0.5.0/24 to any port 443",
+        "C": "1: allow TCP 10.0.5.10 to any port 443; 2: deny 10.0.5.0/24 to any",
+        "D": "1: allow TCP 10.0.5.0/24 to any port 443; 2: deny 10.0.5.10 to any"
+      },
+      "answer": "C",
+      "explanation": "The exception must sit above the general block. In the correct order the proxy's HTTPS matches rule 1 and is allowed; every other lab host (and the proxy on other ports) falls to rule 2 and is denied. If the subnet deny comes first, it also catches the proxy, because 10.0.5.10 is inside 10.0.5.0/24.",
+      "why": {
+        "A": "The subnet deny matches the proxy first, so its allow rule is never reached.",
+        "B": "This blocks the proxy and lets every other lab host use HTTPS: the reverse of the goal.",
+        "C": "Correct: the specific allow is checked first, then the subnet-wide deny.",
+        "D": "Rule 1 lets the whole lab out on HTTPS, which the policy forbids."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Inside users browse HTTPS sites through a stateless packet filter. To let replies in, the admin adds: allow TCP from source port 443 to inside hosts, destination ports 1024-65535. What can an attacker now do?",
+      "options": {
+        "A": "Nothing, since the rule only admits packets of real HTTPS sessions",
+        "B": "Read the users' HTTPS traffic, because the rule switches off TLS",
+        "C": "Reach only port 443 on inside hosts, because the rule names 443",
+        "D": "Send packets with source port 443 to any high port on inside hosts"
+      },
+      "answer": "D",
+      "explanation": "A stateless filter cannot tell a real reply from a crafted packet. The rule matches any TCP packet whose source port is 443 and whose destination port is high, so an attacker simply sets source port 443 and can reach any listening service above 1024 on inside hosts. A stateful firewall would admit only packets that match an entry in its state table.",
+      "why": {
+        "A": "A stateless filter keeps no session records, so it cannot check for real sessions.",
+        "B": "Firewall rules do not change encryption; TLS between browser and site is untouched.",
+        "C": "443 is the source port in this rule; the destinations are the high ports 1024-65535.",
+        "D": "Correct: the rule trusts the source port, which the attacker chooses freely."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A packet arrives on the firewall's internet-facing interface with source address 192.168.10.25. The company's internal network is 192.168.0.0/16. What should the firewall do?",
+      "options": {
+        "A": "Drop it as spoofed, since an internal source cannot arrive from outside",
+        "B": "Allow it, because private addresses belong to the company's own hosts",
+        "C": "Reject it with an ICMP error so that the internal host knows to resend it",
+        "D": "Pass it to NAT, which will translate it back to a public address"
+      },
+      "answer": "A",
+      "explanation": "192.168.10.25 is inside 192.168.0.0/16, the company's own range. A real internal host would never send traffic in through the internet interface, so the source must be forged. Ingress filtering drops such packets; this blocks spoofing attacks that try to look trusted.",
+      "why": {
+        "A": "Correct: ingress filtering drops outside packets that claim inside addresses.",
+        "B": "The interface it arrived on shows it came from outside, so the address is forged.",
+        "C": "There is no real internal sender to notify; the source address is fake.",
+        "D": "NAT translates addresses; it does not judge whether a source address is genuine."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "The firewall sees an outbound packet from the LAN whose source address is 8.8.4.4, which is not one of the company's addresses. Which kind of filtering should catch it, and what does that prevent?",
+      "options": {
+        "A": "Ingress filtering; it stops outsiders reaching the company's DNS servers",
+        "B": "Egress filtering; it stops inside hosts sending spoofed traffic in a DDoS",
+        "C": "NAT; it rewrites the source address so the reply returns to the right host",
+        "D": "Port security; it limits how many MAC addresses a switch port learns"
+      },
+      "answer": "B",
+      "explanation": "Egress filtering checks traffic leaving the network. A packet leaving with a source address that the company does not own must be forged by an inside host, typically a bot taking part in a spoofed DDoS or reflection attack. Dropping it stops the company's network from being used as an attack source.",
+      "why": {
+        "A": "Ingress filtering checks incoming packets; this packet is leaving the LAN.",
+        "B": "Correct: egress filtering drops outgoing packets with foreign source addresses.",
+        "C": "NAT would hide the forged source, not block it, so the attack would still go out.",
+        "D": "Port security works at Layer 2 on MAC addresses, not on IP source addresses."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Policy says a file-sharing application must be blocked, but it tunnels over TCP port 443, which must stay open for normal HTTPS. Which firewall can enforce this?",
+      "options": {
+        "A": "A stateless packet filter with a rule that denies all TCP traffic to port 443",
+        "B": "A circuit-level gateway that confirms each TCP handshake is valid",
+        "C": "A next-generation firewall that identifies applications, not just ports",
+        "D": "A stateful firewall that tracks each connection's TCP state flags"
+      },
+      "answer": "C",
+      "explanation": "Port-based firewalls see only 'TCP 443', which looks the same for the file-sharing app and for normal web browsing. An NGFW uses deep packet inspection and application signatures to tell applications apart, so it can block the app while allowing ordinary HTTPS.",
+      "why": {
+        "A": "Denying 443 would block all HTTPS, breaking normal browsing too.",
+        "B": "The app's handshake is a normal TCP handshake, so the gateway accepts it.",
+        "C": "Correct: application awareness separates the app from normal HTTPS on 443.",
+        "D": "TCP state is the same for both applications; state alone cannot tell them apart."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A mail server at 172.16.1.20 sits in the DMZ and must receive mail from other mail servers on the internet. Which outer-firewall rule best follows least privilege?",
+      "options": {
+        "A": "allow TCP any to 172.16.1.0/24 any port",
+        "B": "allow TCP 172.16.1.20 to any port 25",
+        "C": "allow any protocol any to 172.16.1.20 any port",
+        "D": "allow TCP any to 172.16.1.20 port 25"
+      },
+      "answer": "D",
+      "explanation": "Incoming mail between servers uses SMTP on TCP 25, and the senders can be any mail server on the internet. So the rule needs any source, but only the one destination host and only port 25. Opening the whole DMZ, all ports or all protocols gives attackers more to aim at.",
+      "why": {
+        "A": "This opens every port on every DMZ host, far more than mail needs.",
+        "B": "Source and destination are swapped; this lets the server send mail, not receive it.",
+        "C": "Allowing all protocols and ports exposes every service on the mail server.",
+        "D": "Correct: one host, one protocol, one port, with any sender."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A DMZ web server (172.16.1.10) must query a MySQL database (10.1.1.50, TCP 3306) in the internal LAN. Which inner-firewall rule is best?",
+      "options": {
+        "A": "allow TCP 172.16.1.10 to 10.1.1.50 port 3306",
+        "B": "allow TCP 172.16.1.0/24 to 10.1.1.0/24 any port",
+        "C": "allow TCP any to 10.1.1.50 port 3306",
+        "D": "allow TCP 10.1.1.50 to 172.16.1.10 port 3306"
+      },
+      "answer": "A",
+      "explanation": "The web server starts the connection, so it is the source and the database is the destination on port 3306. Naming one source host, one destination host and one port means that if any other DMZ machine is hacked, it still cannot reach the database. A stateful inner firewall lets the replies back automatically.",
+      "why": {
+        "A": "Correct: only the web server, only to the database, only on 3306.",
+        "B": "Any DMZ host could reach any LAN host on any port, so a hacked server goes anywhere.",
+        "C": "'any' as source lets every host, including internet hosts, try the database.",
+        "D": "This reverses the direction: the database does not start connections to the web server."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A server's TCP backlog holds 4096 half-open connections, and each half-open entry times out after 75 seconds. At about what rate must an attacker send spoofed SYNs to keep the backlog full?",
+      "options": {
+        "A": "About 4096 SYNs per second",
+        "B": "About 55 SYNs per second",
+        "C": "About 307,200 SYNs per second",
+        "D": "About 0.02 SYNs per second"
+      },
+      "answer": "B",
+      "explanation": "Each slot stays busy for 75 s, so the attacker must refill all 4096 slots once every 75 s. Rate = 4096 / 75 = 54.6, about 55 SYNs per second. That is a tiny rate, which is why the real fix is SYN cookies (store no state) rather than a bigger queue.",
+      "why": {
+        "A": "4096 per second would refill the whole queue every second, 75 times more than needed.",
+        "B": "Correct: 4096 / 75 is about 54.6 SYNs per second.",
+        "C": "307,200 is 4096 x 75; the timeout should divide, not multiply.",
+        "D": "0.02 is 75 / 4096, the division done upside down."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In a Smurf attack, 120 hosts on a subnet answer each broadcast ping. The attacker sends 20 pings per second, each 1500 bytes. About how much traffic reaches the victim?",
+      "options": {
+        "A": "3.6 Mbit/s",
+        "B": "240 kbit/s",
+        "C": "28.8 Mbit/s",
+        "D": "2.88 Gbit/s"
+      },
+      "answer": "C",
+      "explanation": "Replies per second = 120 hosts x 20 pings = 2400. Bytes per second = 2400 x 1500 = 3,600,000. Bits per second = 3,600,000 x 8 = 28,800,000, which is 28.8 Mbit/s. The attacker sends only 20 x 1500 x 8 = 240 kbit/s, so the amplification is 120 times, one per replying host.",
+      "why": {
+        "A": "3.6 is the figure in megabytes per second; it was not multiplied by 8 for bits.",
+        "B": "240 kbit/s is what the attacker sends, before the 120 hosts multiply it.",
+        "C": "Correct: 120 x 20 x 1500 x 8 = 28.8 million bits per second.",
+        "D": "2.88 Gbit/s is 100 times too big, a slip in the powers of ten."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "On an office LAN, users' traffic to the gateway 10.0.0.1 suddenly passes through an attacker's PC. The users' ARP tables map 10.0.0.1 to the attacker's MAC address. Which switch feature is designed to stop this?",
+      "options": {
+        "A": "DNSSEC validation",
+        "B": "SYN cookies",
+        "C": "Disabling directed broadcasts",
+        "D": "Dynamic ARP Inspection"
+      },
+      "answer": "D",
+      "explanation": "The symptom is ARP poisoning: forged ARP replies tied the gateway's IP to the attacker's MAC, so traffic goes to the attacker first (a LAN man-in-the-middle). Dynamic ARP Inspection makes the switch check each ARP reply against a trusted table of IP-to-MAC bindings and drop forged ones.",
+      "why": {
+        "A": "DNSSEC protects name lookups; this attack forges ARP, not DNS.",
+        "B": "SYN cookies defend servers against SYN floods, not ARP forgery.",
+        "C": "Directed broadcasts matter for Smurf attacks, not for ARP tables.",
+        "D": "Correct: DAI drops ARP replies that do not match trusted IP-to-MAC bindings."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Users type the correct address of their bank, but the company's DNS resolver returns an attacker's IP address, and they land on a fake site. Which attack and defence match?",
+      "options": {
+        "A": "DNS cache poisoning; DNSSEC validation on the resolver",
+        "B": "ARP poisoning; Dynamic ARP Inspection on the switches",
+        "C": "Session hijacking; issuing a new session token at login",
+        "D": "A Smurf attack; disabling directed broadcasts on routers"
+      },
+      "answer": "A",
+      "explanation": "The users did nothing wrong; the resolver gave a forged answer, which is DNS spoofing or cache poisoning (used in pharming). DNSSEC lets the resolver check signatures on DNS records, so forged records fail validation and are rejected.",
+      "why": {
+        "A": "Correct: a forged DNS answer is cache poisoning, and DNSSEC detects it.",
+        "B": "ARP poisoning redirects traffic on the LAN by MAC address, not by name lookup.",
+        "C": "Session hijacking steals a logged-in session token; here the name lookup was forged.",
+        "D": "A Smurf attack floods a victim with ICMP replies; it does not change DNS answers."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A web app sends its session cookie over plain HTTP. An attacker on the same café Wi-Fi copies the cookie and opens the victim's account. Which set of fixes addresses this?",
+      "options": {
+        "A": "Enable SYN cookies on the web server so that it holds fewer half-open sessions",
+        "B": "Use HTTPS everywhere, set the cookie's Secure flag, and issue a new token at login",
+        "C": "Enable DNSSEC so that the café's DNS answers are signed and cannot be forged",
+        "D": "Move the web server into a DMZ behind a second firewall with a default-deny policy"
+      },
+      "answer": "B",
+      "explanation": "This is session hijacking through sniffing. HTTPS encrypts the cookie in transit, the Secure flag stops the browser from ever sending it over plain HTTP, and issuing a new token at login stops a token known before login from being reused. Firewalls, DNSSEC and SYN cookies do not stop a readable cookie from being copied.",
+      "why": {
+        "A": "SYN cookies are unrelated to web session cookies; they defend against SYN floods.",
+        "B": "Correct: encryption plus the Secure flag and token regeneration protect the session token.",
+        "C": "The DNS answer was not forged; the cookie was read off the open network.",
+        "D": "Server placement does not stop the cookie being sniffed on the café network."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A door controller accepts signed commands that carry a sequence number. It has just accepted 'unlock door 7, seq=4012' with a valid MAC. A byte-for-byte identical copy arrives a minute later. What should the controller do?",
+      "options": {
+        "A": "Accept it, because the valid MAC proves it is genuine and unaltered",
+        "B": "Accept it, because running the same command twice does no harm",
+        "C": "Reject it, because a used sequence number signals a replay",
+        "D": "Reject it, because an identical copy proves the MAC key was stolen"
+      },
+      "answer": "C",
+      "explanation": "A replayed message is a perfect copy of a genuine one, so its MAC is still valid. The MAC proves origin and integrity, not freshness. Freshness comes from the sequence number: the controller must accept only numbers greater than the last one used (4012), so the copy is rejected.",
+      "why": {
+        "A": "A MAC proves who made the message, not that it is new; a copy keeps a valid MAC.",
+        "B": "Repeating 'unlock' at the wrong time is exactly the harm a replay causes.",
+        "C": "Correct: the sequence number shows this copy was already used, so it is a replay.",
+        "D": "Copying a message needs no key; the attacker just recorded it."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This Python code is a simple rate-limiting check against a flood of requests. What does it print?",
+      "code": "from collections import Counter\nlog = [\"1.1.1.1\", \"2.2.2.2\", \"1.1.1.1\", \"3.3.3.3\", \"1.1.1.1\", \"2.2.2.2\"]\nhits = Counter(log)\nblocked = sorted(ip for ip, n in hits.items() if n > 2)\nprint(blocked, hits[\"2.2.2.2\"])",
+      "lang": "python",
+      "options": {
+        "A": "['1.1.1.1', '2.2.2.2'] 2",
+        "B": "['1.1.1.1'] 3",
+        "C": "[] 2",
+        "D": "['1.1.1.1'] 2"
+      },
+      "answer": "D",
+      "explanation": "Counter counts each address: 1.1.1.1 appears 3 times, 2.2.2.2 twice and 3.3.3.3 once. Only counts strictly greater than 2 are blocked, so only 1.1.1.1 is in the list. hits['2.2.2.2'] is 2.",
+      "why": {
+        "A": "2.2.2.2 has exactly 2 hits; the test is n > 2, not n >= 2.",
+        "B": "The second value is the count for 2.2.2.2, which is 2, not the 3 of 1.1.1.1.",
+        "C": "1.1.1.1 has 3 hits, which is greater than 2, so the list is not empty.",
+        "D": "Correct: only 1.1.1.1 has more than 2 requests, and 2.2.2.2 has exactly 2."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A company has a well-configured perimeter firewall with default deny. Which incident is it LEAST able to prevent?",
+      "options": {
+        "A": "A staff member emails customer files to a personal address via the allowed mail server",
+        "B": "An outsider tries to open a remote desktop session to TCP port 3389 on an internal PC",
+        "C": "A scanner probes all 65,535 TCP ports on the company's public IP address",
+        "D": "An outsider sends Telnet login attempts from the internet to an internal router"
+      },
+      "answer": "A",
+      "explanation": "The firewall blocks connections that no rule allows, so the outside RDP attempt, the scan and the Telnet attempts all hit default deny. The insider uses the allowed mail service from inside, so the traffic looks like normal permitted mail. Insider threats are a classic firewall limitation and need other controls such as DLP and monitoring.",
+      "why": {
+        "A": "Correct: an insider using an allowed service looks like normal permitted traffic.",
+        "B": "No rule allows inbound 3389, so default deny blocks this attempt.",
+        "C": "Most probes hit default deny and are dropped; the scan learns little.",
+        "D": "Inbound Telnet from the internet has no allow rule, so it is blocked."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A manager says: 'We use NAT on our internet router, so we do not need a firewall.' Which reply is most accurate?",
+      "options": {
+        "A": "Correct, because NAT blocks every inbound and every outbound connection that has no rule",
+        "B": "NAT only translates addresses; it reads no content and lets malware connect out freely",
+        "C": "Correct, because NAT encrypts traffic between the private and the public addresses",
+        "D": "NAT is itself a type of stateful firewall, so a second firewall would duplicate it"
+      },
+      "answer": "B",
+      "explanation": "NAT exists to share public addresses. It happens to drop unsolicited inbound connections (no mapping exists), but it does not inspect traffic, has no rules for outbound connections, and lets any reply through once a mapping exists. Malware inside can call out freely. NAT is not a security control on its own.",
+      "why": {
+        "A": "NAT does not filter outbound traffic by rules; inside hosts can connect anywhere.",
+        "B": "Correct: NAT hides addresses but enforces no security policy on content or outbound traffic.",
+        "C": "NAT rewrites addresses; it provides no encryption at all.",
+        "D": "NAT keeps a translation table, not a security policy, so it is no stateful firewall."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code flags spoofed packets arriving from the internet, where the internal network is 192.168.0.0/16. What does it print?",
+      "code": "import ipaddress\ninternal = ipaddress.ip_network(\"192.168.0.0/16\")\narrivals = [\"192.168.4.20\", \"8.8.8.8\", \"192.169.0.1\"]\nspoofed = [a for a in arrivals if ipaddress.ip_address(a) in internal]\nprint(len(spoofed), spoofed[0])",
+      "lang": "python",
+      "options": {
+        "A": "2 192.168.4.20",
+        "B": "1 8.8.8.8",
+        "C": "1 192.168.4.20",
+        "D": "3 192.168.4.20"
+      },
+      "answer": "C",
+      "explanation": "A /16 fixes the first two numbers, so 192.168.0.0/16 covers 192.168.0.0 to 192.168.255.255. 192.168.4.20 is inside. 8.8.8.8 is not. 192.169.0.1 has a different second number (169), so it is outside. One address is flagged, and it is 192.168.4.20.",
+      "why": {
+        "A": "192.169.0.1 looks close, but /16 needs the second number to be exactly 168.",
+        "B": "8.8.8.8 is a public address outside the internal range, so it is not flagged.",
+        "C": "Correct: only 192.168.4.20 is inside 192.168.0.0/16.",
+        "D": "Only addresses inside the internal range are kept, not every arrival."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A partner will upload files to the company's file server using SFTP. Which single port must the firewall open to that server?",
+      "options": {
+        "A": "TCP 21",
+        "B": "TCP 990",
+        "C": "TCP 443",
+        "D": "TCP 22"
+      },
+      "answer": "D",
+      "explanation": "SFTP is the SSH File Transfer Protocol: it runs inside an SSH session, so it uses SSH's port 22. FTPS, which is FTP plus TLS, is the protocol that uses 990, and plain FTP uses 21. Mixing up SFTP and FTPS is a common exam trap.",
+      "why": {
+        "A": "21 is plain FTP, which SFTP replaces; it sends passwords in clear.",
+        "B": "990 is implicit FTPS (FTP over TLS), a different protocol from SFTP.",
+        "C": "443 is HTTPS; SFTP does not run over the web port.",
+        "D": "Correct: SFTP runs over SSH, which uses TCP 22."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A first-match firewall with an implicit deny has the rules shown. Which of these packets are ALLOWED? P1: TCP 172.16.9.9 to 10.1.0.5 port 443. P2: TCP 198.51.100.1 to 10.1.2.7 port 443. P3: TCP 10.1.2.40 to 10.1.2.7 port 22. P4: TCP 198.51.100.1 to 10.1.2.7 port 8080.",
+      "code": "#  Action  Proto  Source          Destination   Port\n1  deny    TCP    172.16.0.0/16   any           any\n2  allow   TCP    any             10.1.0.0/16   443\n3  allow   TCP    10.1.2.0/24     any           22\n4  deny    TCP    any             10.1.2.7      any\n5  allow   TCP    any             10.1.0.0/16   8000-8099",
+      "lang": null,
+      "options": {
+        "A": "P2 and P3",
+        "B": "P3 only",
+        "C": "P2, P3, P4",
+        "D": "P1, P2, P3"
+      },
+      "answer": "A",
+      "explanation": "P1: source 172.16.9.9 is in 172.16.0.0/16, so rule 1 denies it. P2: not in 172.16/16; rule 2 matches (10.1.2.7 is in 10.1.0.0/16, port 443), so it is allowed before rule 4 is read. P3: rules 1 and 2 miss (port 22), rule 3 matches (10.1.2.40 is in 10.1.2.0/24), allowed. P4: rules 1-3 miss, rule 4 matches 10.1.2.7, denied before rule 5. Allowed: P2 and P3.",
+      "why": {
+        "A": "Correct: P2 hits rule 2 and P3 hits rule 3; P1 and P4 are denied.",
+        "B": "This treats rule 4 as blocking P2, but rule 2 matched P2 first.",
+        "C": "8080 is in rule 5's range, but rule 4 denies 10.1.2.7 before rule 5 is read.",
+        "D": "P1's source is inside 172.16.0.0/16, so rule 1 denies it at once."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "The team added rule 3 to block a known attacker at 203.0.113.66. Logs show the attacker still reaches the web server 192.0.2.10 on port 443. What is the cause, and what fixes it?",
+      "code": "#  Action  Proto  Source          Destination   Port\n1  allow   TCP    any             192.0.2.10    443\n2  allow   TCP    10.0.0.0/8      any           any\n3  deny    TCP    203.0.113.66    any           any\n4  deny    any    any             any           any",
+      "lang": null,
+      "options": {
+        "A": "Rule 4 overrides rule 3; delete rule 4",
+        "B": "Rule 1 matches first; move rule 3 above rule 1",
+        "C": "Rule 3 must use reject instead of deny",
+        "D": "Rule 2 matches first; move rule 3 above rule 2"
+      },
+      "answer": "B",
+      "explanation": "The attacker's packet (TCP from 203.0.113.66 to 192.0.2.10:443) matches rule 1, which allows any source to the web server on 443, so rule 3 is never read. A block list must sit above any broad allow it should override. With rule 3 at the top, the attacker is denied and everyone else still reaches the web server through rule 1.",
+      "why": {
+        "A": "Rule 4 is never reached for this packet; deleting it would open more traffic.",
+        "B": "Correct: the broad allow in rule 1 wins first; the block must sit above it.",
+        "C": "Reject versus deny only changes the reply; the rule is never reached either way.",
+        "D": "203.0.113.66 is not in 10.0.0.0/8, and rule 3 would still sit below rule 1."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A stateless filter admits DNS replies with: allow UDP from source port 53 to any inside host, any port. An attacker sends UDP packets with source port 53 to an inside host's SNMP port 161. What happens, and what would fix it?",
+      "options": {
+        "A": "They are dropped, since the filter knows that port 161 is not a port DNS replies ever use",
+        "B": "They pass, and only a WAF could see that the payload is not really a DNS answer",
+        "C": "They pass, since the rule checks only the source port; a stateful firewall would drop them",
+        "D": "They are dropped, since a packet filter never lets any UDP traffic through at all"
+      },
+      "answer": "C",
+      "explanation": "The rule matches on 'UDP, source port 53', which the attacker can set to anything. The destination port is 'any', so packets to 161 match too. A stateful firewall admits a UDP packet only if it matches a recent outgoing DNS query (same addresses and ports) in its state table, so unrequested packets to 161 are dropped.",
+      "why": {
+        "A": "The rule allows any destination port, so the filter does not exclude 161.",
+        "B": "A WAF protects HTTP web apps; it is not the tool for SNMP or DNS over UDP.",
+        "C": "Correct: the attacker forges source port 53, and only state tracking can catch that.",
+        "D": "Packet filters can allow UDP; here a rule explicitly allows it."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Two offices need a site-to-site VPN that keeps data secret. One office's gateway sits behind its ISP's NAT router. Which IPsec choice fits best?",
+      "options": {
+        "A": "AH in tunnel mode between the gateways",
+        "B": "AH in transport mode on each office PC",
+        "C": "ESP in transport mode on the two gateways",
+        "D": "ESP in tunnel mode with NAT traversal"
+      },
+      "answer": "D",
+      "explanation": "Secrecy needs ESP, because AH does not encrypt. Site-to-site links between gateways use tunnel mode, which wraps the whole internal packet, including the internal addresses. NAT traversal wraps ESP in UDP 4500 so it passes the NAT router. AH also fails through NAT because NAT rewrites the header that AH protects.",
+      "why": {
+        "A": "AH gives no encryption and its integrity check breaks when NAT rewrites addresses.",
+        "B": "AH still gives no secrecy, and per-PC transport mode is not a site-to-site design.",
+        "C": "Transport mode on gateways protects only their own traffic, not the offices' packets.",
+        "D": "Correct: ESP gives secrecy, tunnel mode suits gateways, and NAT-T passes the NAT."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Why does an IPsec connection that uses AH fail when its packets pass through a NAT device?",
+      "options": {
+        "A": "AH's integrity check covers the IP addresses, which NAT rewrites",
+        "B": "AH encrypts the port numbers, so NAT cannot find its port mapping",
+        "C": "NAT drops every packet whose protocol field is not TCP or UDP",
+        "D": "AH depends on IKE, and IKE cannot be used across the internet"
+      },
+      "answer": "A",
+      "explanation": "AH computes its integrity value over the packet including fields of the outer IP header such as the source address. NAT changes that source address on the way, so at the far end the recomputed value no longer matches and the packet is discarded. ESP does not cover the outer header, which is why it works with NAT traversal.",
+      "why": {
+        "A": "Correct: NAT changes the addresses that AH's check protects, so the check fails.",
+        "B": "AH does not encrypt anything; hidden ports are an issue for ESP, solved by NAT-T.",
+        "C": "NAT devices can pass other protocols; the failure is the broken integrity check.",
+        "D": "IKE works across the internet; it negotiates keys for most VPNs online."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An admin must choose drop or reject for blocked traffic on two interfaces: the internet edge and an internal staff network. Which choice is best?",
+      "options": {
+        "A": "Reject on the internet edge, drop on the internal network",
+        "B": "Drop on the internet edge, reject on the internal network",
+        "C": "Reject on both, so every blocked sender gets an error",
+        "D": "Drop on both, because reject lets the packet reach the host"
+      },
+      "answer": "B",
+      "explanation": "On the internet edge, drop gives scanners no answer (ports show as 'filtered') and slows them down by making each probe wait for a timeout. Inside, staff are trusted users, and an immediate reject gives them a fast, clear failure instead of a long hang, which also helps troubleshooting.",
+      "why": {
+        "A": "This gives outsiders free information and makes staff wait for timeouts.",
+        "B": "Correct: silent drops slow outside scanners, and quick rejects help inside users.",
+        "C": "Rejecting on the edge confirms to scanners that a firewall is there and answers fast.",
+        "D": "Reject also discards the packet; it only sends an error back, nothing reaches the host."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design best limits the damage if the company's public web server is hacked?",
+      "options": {
+        "A": "Web server on the internal LAN, with the edge firewall forwarding port 443 to it",
+        "B": "Web server in a DMZ, with the inner firewall allowing any traffic from the DMZ to the LAN",
+        "C": "Web server in a DMZ between two firewalls; inner one allows only web to DB on 3306",
+        "D": "Web server on a public IP outside all firewalls, with a VPN tunnel into the internal LAN"
+      },
+      "answer": "C",
+      "explanation": "With a screened subnet and a tight inner rule, a hacked web server can reach only the database port it needs; everything else in the LAN stays behind the inner firewall. Putting the server on the LAN, opening the inner firewall to the DMZ, or giving it a VPN tunnel inward all hand the attacker a path into the internal network.",
+      "why": {
+        "A": "A hacked server on the LAN gives the attacker direct access to internal hosts.",
+        "B": "An inner firewall that allows everything from the DMZ protects nothing.",
+        "C": "Correct: the attacker is boxed into the DMZ with one narrow path to the database.",
+        "D": "An exposed server with a VPN into the LAN gives the attacker a ready-made tunnel inside."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Malware on an inside PC sends stolen data to its server over HTTPS (TCP 443), which the firewall allows outbound. Which control is most likely to detect or stop this?",
+      "options": {
+        "A": "A stricter inbound rule set, since the data is leaving through port 443",
+        "B": "Disabling directed broadcasts on the edge router of the company's network",
+        "C": "Moving the LAN to a different private address range behind the NAT",
+        "D": "TLS inspection on an NGFW or proxy, plus egress rules for known-bad hosts"
+      },
+      "answer": "D",
+      "explanation": "The traffic is outbound and encrypted, which a port-based firewall cannot judge: port 443 is allowed. TLS inspection on an NGFW or proxy can look inside the session, and egress filtering against threat-intelligence lists can block connections to known command-and-control hosts. Encrypted malicious traffic is a listed firewall limitation unless such inspection is used.",
+      "why": {
+        "A": "The data is going out, so inbound rules never see the connection start.",
+        "B": "Directed broadcasts relate to Smurf attacks, not to data leaving over HTTPS.",
+        "C": "Readdressing the LAN changes nothing; the malware connects out exactly as before.",
+        "D": "Correct: inspecting the encrypted session and filtering egress addresses targets this traffic."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A botnet of 8000 machines each sends 1.5 Mbit/s of junk at a company whose internet link is 1 Gbit/s. What is the attack volume, and where must the filtering happen?",
+      "options": {
+        "A": "12 Gbit/s; upstream, at the ISP or a scrubbing service",
+        "B": "12 Gbit/s; with an extra deny rule on the edge firewall",
+        "C": "1.2 Gbit/s; with rate limiting on the web server itself",
+        "D": "120 Gbit/s; with SYN cookies enabled on the web server"
+      },
+      "answer": "A",
+      "explanation": "Attack volume = 8000 x 1.5 Mbit/s = 12,000 Mbit/s = 12 Gbit/s, twelve times the 1 Gbit/s link. The link is full before packets even reach the company's firewall or server, so local rules cannot help. Volumetric DDoS must be filtered upstream (ISP scrubbing, CDN or blackholing).",
+      "why": {
+        "A": "Correct: 12 Gbit/s fills the link, so only upstream filtering can help.",
+        "B": "The volume is right, but the link is saturated before the edge firewall sees the packets.",
+        "C": "1.2 Gbit/s is ten times too small, and server rate limits come after the full link.",
+        "D": "120 Gbit/s is ten times too large, and SYN cookies do not stop bandwidth floods."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "How do SYN cookies let a server keep working during a SYN flood?",
+      "options": {
+        "A": "It sends an HTTP cookie to the client and refuses any handshake that does not return it",
+        "B": "It stores nothing for a SYN and encodes the details in its SYN-ACK sequence number",
+        "C": "It keeps doubling the size of its half-open backlog queue whenever the queue fills",
+        "D": "It drops every SYN that arrives with a source address from a private address range"
+      },
+      "answer": "B",
+      "explanation": "With SYN cookies the server does not create a backlog entry when a SYN arrives. It packs the connection details into the initial sequence number of its SYN-ACK. A real client returns that number in its final ACK, and only then does the server rebuild the connection. Spoofed SYNs that never complete cost no memory.",
+      "why": {
+        "A": "SYN cookies live in the TCP handshake, not in HTTP browser cookies.",
+        "B": "Correct: no state is stored until the final ACK returns the encoded number.",
+        "C": "Attackers can fill any queue cheaply; growing it only delays the problem.",
+        "D": "Spoofed SYNs can use any source address, so filtering private ones is not the mechanism."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An Nmap scan of a server reports port 8080 as 'closed' (it received a TCP RST) and port 3389 as 'filtered' (no reply at all). What best explains these results?",
+      "options": {
+        "A": "8080 is silently dropped by a firewall; 3389 was actively refused by the host",
+        "B": "Both ports have services running that simply ignore probes from scanning tools",
+        "C": "8080 was actively refused (no service, or a reject rule); 3389 is silently dropped",
+        "D": "8080 has a running service, while 3389 is open but the server is too busy to reply"
+      },
+      "answer": "C",
+      "explanation": "A RST is an active refusal: the host has nothing listening on 8080, or a reject rule sent it. No reply at all is what a drop rule produces, so 3389 is being silently discarded, most likely by a firewall. An open port with a running service would complete the handshake and be reported as 'open'.",
+      "why": {
+        "A": "This swaps the two: a drop gives no reply, and a refusal sends a RST.",
+        "B": "A running service answers a SYN with SYN-ACK, so Nmap would report it as open.",
+        "C": "Correct: RST means an active refusal, and silence means a drop rule.",
+        "D": "A port with a running service answers the handshake; 'closed' means nothing listened."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A security team places a server with no real users or business services in the DMZ and logs every connection to it. Why are alerts from this machine especially valuable?",
+      "options": {
+        "A": "It blocks attackers by itself, so its alerts never need any follow-up",
+        "B": "It encrypts attacker traffic so that the evidence cannot be altered",
+        "C": "It replaces the IDS, so the real servers no longer need monitoring",
+        "D": "No legitimate user should connect, so almost every hit is suspicious"
+      },
+      "answer": "D",
+      "explanation": "This is a honeypot. Because it offers nothing to real users, any connection to it is unexpected, which gives very few false positives. It also lets defenders watch an attacker's tools and methods. It does not block attacks or replace other monitoring.",
+      "why": {
+        "A": "A honeypot records attackers; someone must still investigate and respond.",
+        "B": "A honeypot does not encrypt traffic; it logs what attackers do.",
+        "C": "A honeypot adds one sensor; the production servers still need their own monitoring.",
+        "D": "Correct: with no real users, nearly every connection to a honeypot is an attack or a scan."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A scanner probes 1000 ports one after another. A rejected probe gets its answer in 0.05 s, while a dropped probe waits for a 1-second timeout. About how long does the scan take if every port is dropped, compared with every port rejected?",
+      "options": {
+        "A": "About 1000 s with drop, about 50 s with reject",
+        "B": "About 50 s with drop, about 50 s with reject",
+        "C": "About 1000 s with reject, about 50 s with drop",
+        "D": "About 20 s with drop, about 1000 s with reject"
+      },
+      "answer": "A",
+      "explanation": "With drop, each probe waits the full timeout: 1000 x 1 s = 1000 s. With reject, each probe gets an immediate error: 1000 x 0.05 s = 50 s. Dropping makes the scan 20 times slower, which is one reason drop is preferred on internet-facing rules.",
+      "why": {
+        "A": "Correct: 1000 x 1 s = 1000 s for drop and 1000 x 0.05 s = 50 s for reject.",
+        "B": "Drop gives no answer, so each probe must wait the full 1-second timeout.",
+        "C": "The two times are swapped; it is the silent drop that makes probes wait.",
+        "D": "20 is the ratio between the two times, not the scan time for drop."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code models a stateful firewall's state table. What does it print?",
+      "code": "state = set()\ndef outbound(src, sport, dst, dport):\n    state.add((dst, dport, src, sport))\ndef inbound(src, sport, dst, dport):\n    return \"allow\" if (src, sport, dst, dport) in state else \"drop\"\noutbound(\"10.0.0.20\", 51514, \"93.184.216.34\", 443)\nprint(inbound(\"93.184.216.34\", 443, \"10.0.0.20\", 51514),\n      inbound(\"93.184.216.34\", 443, \"10.0.0.20\", 60000),\n      inbound(\"6.6.6.6\", 443, \"10.0.0.20\", 51514))",
+      "lang": "python",
+      "options": {
+        "A": "allow allow drop",
+        "B": "allow drop drop",
+        "C": "allow allow allow",
+        "D": "drop drop drop"
+      },
+      "answer": "B",
+      "explanation": "outbound() stores the expected reply tuple (93.184.216.34, 443, 10.0.0.20, 51514). The first inbound packet matches it exactly, so allow. The second has destination port 60000, which no inside host opened, so drop. The third comes from 6.6.6.6, a host nobody contacted, so drop even though its source port is 443.",
+      "why": {
+        "A": "Port 60000 was never opened; matching on source port 443 alone is stateless thinking.",
+        "B": "Correct: only the exact reply to the stored connection is allowed.",
+        "C": "A state table admits only replies to recorded connections, not any packet from port 443.",
+        "D": "outbound() stores the tuple already reversed, so the real reply does match."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code should allow ports 8000 to 8080 inclusive. What does it print, revealing whether the rule is correct?",
+      "code": "rules = [(\"allow\", 8000, 8080), (\"deny\", 0, 65535)]\ndef decide(port):\n    for action, lo, hi in rules:\n        if lo <= port < hi:\n            return action\n    return \"deny\"\nprint([decide(p) for p in (8000, 8080, 8081)])",
+      "lang": "python",
+      "options": {
+        "A": "['allow', 'allow', 'deny']",
+        "B": "['deny', 'allow', 'deny']",
+        "C": "['allow', 'deny', 'deny']",
+        "D": "['allow', 'allow', 'allow']"
+      },
+      "answer": "C",
+      "explanation": "The test lo <= port < hi uses < for the upper end, so the allow rule covers 8000 to 8079 only. 8000 is allowed. 8080 fails 8080 < 8080 and falls to the deny rule. 8081 is denied too. The off-by-one bug blocks port 8080; the fix is port <= hi.",
+      "why": {
+        "A": "This is what the rule was meant to do, but < excludes the upper bound 8080.",
+        "B": "8000 satisfies 8000 <= 8000 < 8080, so it is allowed, not denied.",
+        "C": "Correct: the strict < leaves 8080 out of the allow range, so it is denied.",
+        "D": "8081 is above the allow range, so it falls to the deny rule."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "On hotel Wi-Fi, a user's browser warns that the bank's TLS certificate is not trusted. The user clicks 'Continue anyway'. What is the main risk?",
+      "options": {
+        "A": "None, because the session is still encrypted with TLS anyway",
+        "B": "Only a slower page, since the certificate must be downloaded again",
+        "C": "A SYN flood, because the warning page holds half-open sessions",
+        "D": "A man-in-the-middle may now read and change the whole session"
+      },
+      "answer": "D",
+      "explanation": "Certificate validation is what proves the browser is talking to the real bank. An untrusted certificate on public Wi-Fi is a classic sign of an interception proxy. If the user accepts it, the encryption runs to the attacker, who decrypts, reads or alters the traffic, then re-encrypts it to the bank. TLS stops MITM only when certificates are checked.",
+      "why": {
+        "A": "The session is encrypted, but to the attacker's key, so encryption alone gives no protection.",
+        "B": "The warning is about identity, not speed; the risk is interception.",
+        "C": "A certificate warning has nothing to do with half-open TCP connections.",
+        "D": "Correct: skipping certificate checks lets an interceptor sit inside the encrypted link."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A switch port has port security set to allow at most 1 MAC address, with the violation action 'shutdown'. A user plugs a small unmanaged switch into it and connects three PCs. What happens?",
+      "options": {
+        "A": "The port shuts down as soon as a second MAC address appears",
+        "B": "All three PCs work, since port security counts switches, not PCs",
+        "C": "Only the first PC works and the switch learns the others later",
+        "D": "The port turns into a trunk and carries traffic for all VLANs"
+      },
+      "answer": "A",
+      "explanation": "Port security counts the source MAC addresses seen on the port. The first PC's MAC is learned. As soon as a frame with a second MAC arrives, the limit of 1 is broken, and with the 'shutdown' action the port is disabled (err-disabled) until an admin resets it. An unmanaged switch is invisible; the PCs' own MACs are what get counted.",
+      "why": {
+        "A": "Correct: a second MAC breaks the limit of 1, and the shutdown action disables the port.",
+        "B": "Port security counts MAC addresses in frames, and each PC has its own MAC.",
+        "C": "That is closer to the 'restrict' or 'protect' action; 'shutdown' disables the whole port.",
+        "D": "Port security never creates a trunk; trunking is controlled by DTP and port mode."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A scan of an internet-facing server lists open TCP ports. Which set contains ONLY services that send login credentials in plain text by default?",
+      "options": {
+        "A": "22, 23, 443",
+        "B": "21, 23, 110",
+        "C": "21, 990, 993",
+        "D": "23, 636, 995"
+      },
+      "answer": "B",
+      "explanation": "21 is FTP, 23 is Telnet and 110 is POP3: all three send usernames and passwords unencrypted. 22 (SSH), 443 (HTTPS), 990 (FTPS), 993 (IMAPS), 636 (LDAPS) and 995 (POP3S) are the encrypted versions, so any set containing one of them is not all plain text.",
+      "why": {
+        "A": "Only 23 (Telnet) is plain text; 22 is SSH and 443 is HTTPS.",
+        "B": "Correct: FTP, Telnet and POP3 all send credentials in clear.",
+        "C": "Only 21 (FTP) is plain text; 990 is FTPS and 993 is IMAPS.",
+        "D": "Only 23 (Telnet) is plain text; 636 is LDAPS and 995 is POP3S."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "These are the only rules on a first-match firewall, which has an implicit deny. Which packet is decided by the implicit deny rather than by a written rule?",
+      "code": "#  Action  Proto  Source        Destination   Port\n1  allow   TCP    10.0.0.0/24   any           80\n2  allow   TCP    10.0.0.0/24   any           443\n3  deny    TCP    10.0.0.13     any           any\n4  allow   UDP    10.0.0.0/24   10.0.0.2      53",
+      "lang": null,
+      "options": {
+        "A": "TCP 10.0.0.13 to 8.8.8.8 port 22",
+        "B": "TCP 10.0.0.13 to 93.184.216.34 port 443",
+        "C": "UDP 10.0.0.20 to 8.8.8.8 port 53",
+        "D": "UDP 10.0.0.20 to 10.0.0.2 port 53"
+      },
+      "answer": "C",
+      "explanation": "UDP 10.0.0.20 to 8.8.8.8:53: rules 1-3 are TCP, and rule 4 needs destination 10.0.0.2, so nothing matches and the implicit deny decides. TCP 10.0.0.13 to port 22 is denied by written rule 3. TCP 10.0.0.13 to port 443 matches rule 2 first and is allowed. UDP to 10.0.0.2:53 matches rule 4.",
+      "why": {
+        "A": "This is denied, but by written rule 3, not by the implicit deny.",
+        "B": "Rule 2 allows it before rule 3 is read, even though the source is 10.0.0.13.",
+        "C": "Correct: no written rule matches DNS to 8.8.8.8, so the implicit deny blocks it.",
+        "D": "Rule 4 matches this packet exactly, so it is allowed."
+      },
+      "topic": "Network security and firewalls"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Attackers phished one sales laptop on a flat internal network and then reached the finance servers from it. Which change would most limit this lateral movement in future?",
+      "options": {
+        "A": "Add a second NAT layer so that internal addresses are hidden from one another",
+        "B": "Strengthen the edge firewall with more inbound deny rules for internet traffic",
+        "C": "Replace internal switches with hubs so that all traffic is easier to monitor",
+        "D": "Segment the network and verify every request to finance servers (Zero Trust)"
+      },
+      "answer": "D",
+      "explanation": "The attacker was already inside, so edge rules do not help. Segmentation puts finance in its own zone behind internal filtering, and Zero Trust checks identity and authorisation on every request, so a phished sales laptop cannot simply reach finance. NAT inside a LAN is not a security boundary, and hubs make sniffing easier.",
+      "why": {
+        "A": "NAT hides addresses but enforces no policy, so it is not a security boundary.",
+        "B": "The movement happened inside the LAN, which the edge firewall never sees.",
+        "C": "Hubs send every frame to every port, which helps attackers sniff traffic.",
+        "D": "Correct: segmentation plus per-request checks stop an inside foothold from spreading."
+      },
+      "topic": "Network security and firewalls"
+    }
+  ]
+}

@@ -1,0 +1,1472 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which of these problems is the best fit for minimax search?",
+      "options": {
+        "A": "Choosing a move in tic tac toe against a rival player",
+        "B": "Finding the shortest road route from Lahore to Karachi",
+        "C": "Solving the 8-puzzle in the fewest sliding moves",
+        "D": "Scheduling exams so that no two clash for a student"
+      },
+      "answer": "A",
+      "explanation": "Minimax is for adversarial search: two players take turns and one player's gain is the other's loss. Tic tac toe is exactly that kind of zero sum game. The route, the 8-puzzle and the timetable each have a single agent and no opponent, so ordinary search (A*, BFS, CSP methods) is used for them.",
+      "why": {
+        "A": "Correct: two opponents taking turns in a zero sum game is what minimax models.",
+        "B": "A route planner has no opponent trying to stop you; it is single-agent search such as A*.",
+        "C": "The 8-puzzle is a one-player puzzle; nobody replies to your moves, so there is no MIN player.",
+        "D": "Exam scheduling is a constraint satisfaction problem with no adversary choosing moves."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "In a zero sum game where the two players' payoffs always add up to 0, MAX receives +7 at a terminal state. What does MIN receive there?",
+      "options": {
+        "A": "+7",
+        "B": "-7",
+        "C": "0",
+        "D": "+1/7"
+      },
+      "answer": "B",
+      "explanation": "Zero sum means MAX's payoff + MIN's payoff = 0 at every terminal state. So MIN's payoff is 0 - 7 = -7. This is why one number per leaf is enough: MAX wants it high, and MIN, who gets the negative of it, wants it low.",
+      "why": {
+        "A": "If both got +7 the payoffs would add to 14; that is a cooperative game, not zero sum.",
+        "B": "Correct: +7 + (-7) = 0, so MIN gets -7.",
+        "C": "0 is the SUM of the two payoffs, not MIN's own payoff.",
+        "D": "Zero sum means the payoffs add to zero, not that they multiply to one."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A MAX root has two MIN children. The left MIN node has leaves 7 and 3; the right MIN node has leaves 5 and 9. What is the minimax value of the root?",
+      "options": {
+        "A": "3",
+        "B": "9",
+        "C": "5",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "Work bottom-up. Left MIN = min(7, 3) = 3. Right MIN = min(5, 9) = 5. The root is MAX, so it takes max(3, 5) = 5. MAX picks the right move because MIN will hold it to 5 there, while the left move lets MIN force 3.",
+      "why": {
+        "A": "3 is what you get by taking the minimum at the root as well; the root is a MAX node.",
+        "B": "9 assumes MIN lets MAX reach the best leaf; MIN plays optimally and takes 5 instead.",
+        "C": "Correct: min(7,3) = 3, min(5,9) = 5, and max(3,5) = 5.",
+        "D": "7 picks the best first leaf, ignoring that MIN chooses 3 in the left subtree."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "This time the root is a MIN node with two MAX children. The left MAX node has leaves 2 and 8; the right MAX node has leaves 6 and 4. What value does minimax give the root?",
+      "options": {
+        "A": "2",
+        "B": "8",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "The roles are swapped, so start from the bottom again. Left MAX = max(2, 8) = 8. Right MAX = max(6, 4) = 6. The MIN root takes min(8, 6) = 6. Always check which player is at the root before backing up values.",
+      "why": {
+        "A": "2 is the smallest leaf; it treats every level as MIN, but the middle level is MAX.",
+        "B": "8 takes the maximum at the root too; the root here is a MIN node.",
+        "C": "4 takes min at the MAX nodes and max at the root, which reverses the two roles.",
+        "D": "Correct: max(2,8) = 8, max(6,4) = 6, and the MIN root takes min(8,6) = 6."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "MAX has three moves. After move L, MIN can reach leaves 4 or 10; after M, leaves 6 or 7; after R, leaves 1 or 20. Which move does minimax choose for MAX?",
+      "options": {
+        "A": "M, whose backed-up value is 6",
+        "B": "R, since it leads to the top leaf 20",
+        "C": "L, since its two leaves add up to 14",
+        "D": "R, whose backed-up value is the 1"
+      },
+      "answer": "A",
+      "explanation": "Each move leads to a MIN node, so back up the minimum: L = min(4,10) = 4, M = min(6,7) = 6, R = min(1,20) = 1. MAX picks the largest backed-up value, which is M with 6. Minimax plans for the reply MIN will actually make, not for the best leaf.",
+      "why": {
+        "A": "Correct: L = 4, M = 6, R = 1, and MAX takes the largest, M.",
+        "B": "MIN will never let MAX reach 20; after R, MIN replies with 1.",
+        "C": "Minimax compares backed-up values, not sums of leaves; L backs up only 4.",
+        "D": "R's backed-up value is indeed 1, but 1 is the worst of the three, not the best."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A game tree has MAX at the root (depth 0) and the players alternate one ply at a time. Which player moves at the nodes at depth 3?",
+      "options": {
+        "A": "MAX",
+        "B": "MIN",
+        "C": "A chance node",
+        "D": "Whichever player is ahead"
+      },
+      "answer": "B",
+      "explanation": "One ply is one move by one player, so the mover alternates every level: depth 0 MAX, depth 1 MIN, depth 2 MAX, depth 3 MIN. Odd depths belong to MIN when MAX is at the root.",
+      "why": {
+        "A": "MAX moves at even depths (0, 2, 4); depth 3 is odd.",
+        "B": "Correct: depth 0 MAX, 1 MIN, 2 MAX, 3 MIN; odd depths are MIN.",
+        "C": "Chance nodes exist only in games with dice or cards; this tree just alternates players.",
+        "D": "Turns follow the rules of the game, not the score; the mover alternates every ply."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A full game tree has branching factor 3 and depth 3. How many nodes does it contain in total, counting the root and the leaves?",
+      "options": {
+        "A": "27",
+        "B": "81",
+        "C": "40",
+        "D": "39"
+      },
+      "answer": "C",
+      "explanation": "Count level by level: depth 0 has 1 node, depth 1 has 3, depth 2 has 3 x 3 = 9, depth 3 has 27. Total = 1 + 3 + 9 + 27 = 40. Only the last level (27) are leaves, but the question asks for all nodes.",
+      "why": {
+        "A": "27 = 3^3 counts only the leaves at depth 3, not the inner nodes.",
+        "B": "81 = 3^4 would be the leaves of a depth 4 tree.",
+        "C": "Correct: 1 + 3 + 9 + 27 = 40 nodes.",
+        "D": "39 forgets to count the root node itself."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Depth-first minimax runs on a tree with branching factor b = 10 and depth m = 6, and it keeps all children of each node on the current path in memory. About how many nodes does it store at most?",
+      "options": {
+        "A": "About 1,000,000",
+        "B": "About 16",
+        "C": "About 6",
+        "D": "About 60"
+      },
+      "answer": "D",
+      "explanation": "Depth-first minimax only remembers the current path from root to leaf. At each of the m levels it keeps up to b sibling nodes, so memory is O(b x m) = 10 x 6 = 60 nodes. Time is O(b^m) = 10^6, but memory stays small.",
+      "why": {
+        "A": "10^6 is the TIME (number of leaves), not the memory of a depth-first search.",
+        "B": "16 adds b and m instead of multiplying them.",
+        "C": "6 counts only the nodes on the path, not the siblings stored at each level.",
+        "D": "Correct: b x m = 10 x 6 = 60 nodes on the path and its siblings."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "During alpha beta search a MAX node currently has alpha = 4 and beta = +infinity. Its next child returns 7. What are the node's alpha and beta now?",
+      "options": {
+        "A": "alpha = 7, beta = +infinity",
+        "B": "alpha = 4, beta = 7",
+        "C": "alpha = 7, beta = 7",
+        "D": "alpha = 4, beta = +infinity"
+      },
+      "answer": "A",
+      "explanation": "A MAX node only ever raises alpha: alpha = max(4, 7) = 7. Beta is MIN's bound and is not changed at a MAX node, so it stays +infinity. Since 7 < +infinity, there is no cut-off yet.",
+      "why": {
+        "A": "Correct: MAX raises alpha to max(4,7) = 7 and leaves beta alone.",
+        "B": "Beta is lowered only at MIN nodes; a MAX node updates alpha.",
+        "C": "Only alpha changes here; beta stays +infinity, so 7 >= 7 never happens.",
+        "D": "7 is better for MAX than the old 4, so alpha must rise to 7."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A MIN node arrives with alpha = 3 and beta = 10. Its first child returns 6. What happens next?",
+      "options": {
+        "A": "alpha becomes 6; search goes on, as 6 < 10",
+        "B": "beta becomes 6; search goes on, as 3 < 6",
+        "C": "beta becomes 6 and its other children are cut",
+        "D": "beta stays at 10, since 6 is bigger than 3"
+      },
+      "answer": "B",
+      "explanation": "A MIN node lowers beta: beta = min(10, 6) = 6. Pruning needs alpha >= beta, and 3 >= 6 is false, so MIN must keep looking at its other children; one of them could still be below 3.",
+      "why": {
+        "A": "Alpha belongs to MAX; a MIN node lowers beta instead.",
+        "B": "Correct: beta drops to 6, and 3 >= 6 is false, so there is no cut-off.",
+        "C": "A cut-off needs alpha >= beta; 3 is less than 6, so nothing is pruned.",
+        "D": "Any child below the current beta lowers it; 6 < 10, so beta becomes 6."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A MIN node arrives with alpha = 5 and beta = 9. Its first child returns exactly 5. Under the rule 'prune when alpha >= beta', what happens?",
+      "options": {
+        "A": "Search on, as a cut needs alpha strictly above beta",
+        "B": "Search on, since beta stays at 9 after the 5",
+        "C": "Prune the rest, as alpha = 5 and beta = 5",
+        "D": "Prune the rest, as the 5 is lower than beta = 9"
+      },
+      "answer": "C",
+      "explanation": "MIN lowers beta to min(9, 5) = 5. Now alpha = 5 and beta = 5, and 5 >= 5 is true, so the remaining children are pruned. This is safe: MIN's value can only be 5 or lower, and MAX already has a move worth 5, so nothing here can improve MAX's choice.",
+      "why": {
+        "A": "The rule is alpha >= beta; equality is enough because MIN can only go lower than 5.",
+        "B": "Beta is updated to the child's value 5; it does not stay at 9.",
+        "C": "Correct: beta drops to 5 and 5 >= 5 meets the pruning rule.",
+        "D": "The cut happens because alpha >= beta, not merely because the child is below beta."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A chance node has two outcomes: value 6 with probability 0.25 and value 2 with probability 0.75. What is its expectiminimax value?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "A chance node takes the probability-weighted average: 0.25 x 6 + 0.75 x 2 = 1.5 + 1.5 = 3. The plain average (6 + 2) / 2 = 4 is wrong because the outcome 2 is three times as likely as 6.",
+      "why": {
+        "A": "4 is the plain average; the probabilities 0.25 and 0.75 are not equal.",
+        "B": "6 is a MAX-style choice; a chance node cannot pick its outcome.",
+        "C": "2 is a MIN-style choice; dice do not play against MAX.",
+        "D": "Correct: 0.25 x 6 + 0.75 x 2 = 3."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A chess evaluation uses material only (Queen 9, Rook 5, Bishop 3, Knight 3, Pawn 1). White gives up a knight and captures one of Black's rooks. By how much does the score (White minus Black) change?",
+      "options": {
+        "A": "+2",
+        "B": "+8",
+        "C": "-2",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "White loses a knight, so White's material drops by 3. Black loses a rook, so Black's material drops by 5. White minus Black changes by -3 - (-5) = +2. Chess players call this 'winning the exchange'.",
+      "why": {
+        "A": "Correct: White -3 and Black -5 give a change of -3 + 5 = +2.",
+        "B": "8 adds the two piece values; White's own loss of 3 must be subtracted.",
+        "C": "-2 has the sign reversed; losing the smaller piece is good for White.",
+        "D": "0 counts pieces (one each) instead of their material values."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A chess program searching 6 ply keeps making pointless checks and pawn sacrifices that only delay the unavoidable capture of its queen until after move 6. Which weakness is this?",
+      "options": {
+        "A": "A wrong pruning rule",
+        "B": "The horizon effect",
+        "C": "Poor move ordering",
+        "D": "A zero sum violation"
+      },
+      "answer": "B",
+      "explanation": "With a fixed depth limit, a loss pushed just beyond the depth looks as if it has been avoided. The program 'hides' the queen loss behind its search horizon with delaying moves. Quiescence search and search extensions are the usual cures.",
+      "why": {
+        "A": "A wrong pruning rule would change values inside the depth; the problem here is beyond it.",
+        "B": "Correct: pushing a loss past the depth limit is the horizon effect.",
+        "C": "Move ordering changes how much is pruned, not which moves look safe.",
+        "D": "Chess is still zero sum; the issue is the limited depth, not the payoffs."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which of these games can be searched with plain minimax, with no chance nodes at all?",
+      "options": {
+        "A": "Ludo",
+        "B": "Backgammon",
+        "C": "Checkers",
+        "D": "Snakes and ladders"
+      },
+      "answer": "C",
+      "explanation": "Plain minimax works for deterministic games with perfect information: every move is chosen by a player and nothing is random. Checkers is such a game. Ludo, backgammon and snakes and ladders all use dice, so their trees need chance nodes (expectiminimax).",
+      "why": {
+        "A": "Ludo uses a die roll each turn, so it needs chance nodes.",
+        "B": "Backgammon's dice are the textbook reason for expectiminimax.",
+        "C": "Correct: checkers has no dice or cards, so MAX and MIN layers are enough.",
+        "D": "Snakes and ladders is decided by dice rolls, so chance nodes are needed."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On the same game tree, with children visited in the same order, a student's minimax returns 7 at the root but their alpha beta code returns 5. What should they conclude?",
+      "options": {
+        "A": "Alpha beta is an approximation, so 5 is expected",
+        "B": "Minimax overestimates; 5 is the true root value",
+        "C": "The gap comes from the order of the children",
+        "D": "The alpha beta code has a bug; both must return 7"
+      },
+      "answer": "D",
+      "explanation": "Alpha beta prunes only branches that cannot change the result, so it always returns exactly the minimax value at the root. Any difference means the alpha beta code is wrong, for example updating alpha at a MIN node or not passing the bounds down.",
+      "why": {
+        "A": "Alpha beta is not approximate; it gives the same root value as minimax.",
+        "B": "Minimax is the definition of the correct value here; it does not overestimate.",
+        "C": "Ordering changes how much is pruned, never the root value.",
+        "D": "Correct: alpha beta is exact, so a different root value proves a bug."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python minimax code print for the three-move tree?",
+      "code": "def minimax(node, is_max):\n    if isinstance(node, int):\n        return node\n    vals = [minimax(c, not is_max) for c in node]\n    return max(vals) if is_max else min(vals)\n\ntree = [[3, 5], [2, 9], [0, 7]]\nprint(minimax(tree, True))",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "9",
+        "C": "0",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "The root is MAX (is_max=True), so each inner list is a MIN node. MIN values: min(3,5) = 3, min(2,9) = 2, min(0,7) = 0. The root takes max(3, 2, 0) = 3.",
+      "why": {
+        "A": "Correct: the MIN values are 3, 2, 0 and MAX takes 3.",
+        "B": "9 is the largest leaf; it ignores that the middle level is MIN.",
+        "C": "0 is the smallest leaf; it treats the root as MIN too.",
+        "D": "5 takes the max inside the first list; the inner lists are MIN nodes."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Using the same minimax function with a MIN root, what does this Python code print?",
+      "code": "def minimax(node, is_max):\n    if isinstance(node, int):\n        return node\n    vals = [minimax(c, not is_max) for c in node]\n    return max(vals) if is_max else min(vals)\n\ntree = [[4, 1], [6, 2]]\nprint(minimax(tree, False))",
+      "lang": "python",
+      "options": {
+        "A": "1",
+        "B": "4",
+        "C": "6",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "is_max=False makes the root MIN, so the inner lists are MAX nodes. MAX values: max(4,1) = 4 and max(6,2) = 6. The MIN root takes min(4, 6) = 4.",
+      "why": {
+        "A": "1 is the smallest leaf; the inner lists are MAX nodes, so 1 is never chosen.",
+        "B": "Correct: MAX values 4 and 6, and the MIN root takes 4.",
+        "C": "6 takes the maximum at the root, but the root is MIN.",
+        "D": "2 takes min inside the lists and max at the root, swapping the roles."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Go has about 250 legal moves per position and no simple, reliable evaluation function. Why did strong Go programs such as AlphaGo use Monte Carlo Tree Search instead of plain depth-limited minimax?",
+      "options": {
+        "A": "MCTS always searches every move to the end of the game",
+        "B": "Minimax cannot be used in any zero sum board game",
+        "C": "Random playouts give win rates without a hand-made evaluation",
+        "D": "MCTS turns Go into a dice game with chance nodes"
+      },
+      "answer": "C",
+      "explanation": "With b around 250, depth-limited minimax reaches only a few ply, and at the cut-off it needs a good evaluation function, which Go lacks. MCTS estimates a move by playing many random games (playouts) from it and using the win rate, spending more playouts on promising moves.",
+      "why": {
+        "A": "MCTS samples a small fraction of the tree; it does not search every move fully.",
+        "B": "Minimax works for chess and checkers; the trouble in Go is size and evaluation.",
+        "C": "Correct: playouts estimate positions from win rates, so no hand-written evaluation is needed.",
+        "D": "Go has no dice; the random playouts are a sampling method, not part of the game."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A game tree has b = 10 and depth d = 4. Plain minimax examines b^d leaves. Using the best-case alpha beta bound O(b^(d/2)), about how many leaves would alpha beta examine?",
+      "options": {
+        "A": "About 5,000",
+        "B": "About 1,000",
+        "C": "About 20",
+        "D": "About 100"
+      },
+      "answer": "D",
+      "explanation": "Minimax examines 10^4 = 10,000 leaves. With perfect move ordering, alpha beta is O(b^(d/2)) = 10^(4/2) = 10^2 = 100. Halving the exponent is far better than halving the count: it is like searching a tree with branching factor sqrt(10) instead of 10.",
+      "why": {
+        "A": "5,000 halves the leaf count; the bound halves the exponent, not the number.",
+        "B": "1,000 is 10^3; it reduces the exponent by one instead of halving it.",
+        "C": "20 multiplies b by d/2 instead of raising b to the power d/2.",
+        "D": "Correct: 10^(4/2) = 10^2 = 100."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "MAX has three moves. The left MIN node has leaves 5, 8, 6; the middle MIN node has 1, 9, 4; the right MIN node has 7, 7, 10. What is the root value and which move does MAX take?",
+      "options": {
+        "A": "7, the right move",
+        "B": "10, the right move",
+        "C": "5, the left move",
+        "D": "9, the middle move"
+      },
+      "answer": "A",
+      "explanation": "MIN values: left = min(5,8,6) = 5, middle = min(1,9,4) = 1, right = min(7,7,10) = 7. The MAX root takes max(5, 1, 7) = 7, so MAX plays the right move.",
+      "why": {
+        "A": "Correct: MIN values 5, 1, 7; MAX takes 7 on the right.",
+        "B": "10 is the best leaf, but MIN on the right replies with 7.",
+        "C": "5 is the left MIN value; the right move is worth more (7).",
+        "D": "9 is the best leaf in the middle, where MIN would choose 1."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A depth-3 tree has a MAX root, two MIN nodes, and four MAX nodes above the leaves. The left MIN node's MAX children hold leaves (3, 17) and (2, 12); the right MIN node's MAX children hold (15, 25) and (0, 2). What is the root's minimax value?",
+      "options": {
+        "A": "25",
+        "B": "12",
+        "C": "17",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "Back up from the leaves. MAX nodes: max(3,17) = 17, max(2,12) = 12, max(15,25) = 25, max(0,2) = 2. MIN nodes: left = min(17,12) = 12, right = min(25,2) = 2. Root MAX = max(12, 2) = 12.",
+      "why": {
+        "A": "25 is reachable only if MIN lets it; the right MIN node chooses 2.",
+        "B": "Correct: MAX level 17, 12, 25, 2; MIN level 12, 2; root 12.",
+        "C": "17 is the left MIN node's first child; MIN prefers the smaller 12.",
+        "D": "2 is the right subtree's value; MAX prefers the left subtree's 12."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Alpha beta (children left to right, prune when alpha >= beta) runs on a MAX root whose three MIN children hold leaves (10, 6, 12), (4, 15, 9) and (11, 13, 8). Which leaves are never evaluated?",
+      "options": {
+        "A": "13 and 8",
+        "B": "12, 15 and 9",
+        "C": "15 and 9",
+        "D": "No leaf is skipped"
+      },
+      "answer": "C",
+      "explanation": "Left MIN: 10, 6, 12 gives 6, so the root's alpha = 6. Middle MIN: first leaf 4 makes beta = 4, and alpha 6 >= 4, so 15 and 9 are pruned. Right MIN: 11 and 13 are above 6, so MIN must also see 8; its value is 8. Root value = 8, with 2 leaves skipped.",
+      "why": {
+        "A": "13 and 8 must be seen: 11 and 13 are both above alpha = 6, so no cut happens there.",
+        "B": "12 belongs to the first subtree, where alpha is still -infinity, so it is always evaluated.",
+        "C": "Correct: after the 4, the middle MIN node is cut, skipping 15 and 9.",
+        "D": "The middle subtree is cut because 4 <= alpha = 6."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "MAX chooses between two chance nodes. Move A gives 10 with probability 0.4 or -2 with probability 0.6. Move B gives 3 or 4, each with probability 0.5. Which move does expectiminimax choose?",
+      "options": {
+        "A": "A, since it holds the best outcome 10",
+        "B": "A, expected value 4 against 3.5",
+        "C": "B, expected value 3.5 against 6",
+        "D": "B, expected value 3.5 against 2.8"
+      },
+      "answer": "D",
+      "explanation": "Expected values: A = 0.4 x 10 + 0.6 x (-2) = 4 - 1.2 = 2.8. B = 0.5 x 3 + 0.5 x 4 = 3.5. MAX picks the higher expectation, B. The big outcome 10 in A is too unlikely to make up for the likely -2.",
+      "why": {
+        "A": "MAX cannot choose the dice outcome; it must weigh 10 by its probability 0.4.",
+        "B": "4 is the plain average of 10 and -2; the probabilities are not equal.",
+        "C": "6 adds 10 and -2 and halves it wrongly; A's expected value is 2.8.",
+        "D": "Correct: A = 2.8 and B = 3.5, so B is better on average."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A chance node has two equally likely outcomes, each leading to a MIN node. The first MIN node has leaves 4 and 8; the second has leaves 2 and 10. What is the chance node's value?",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "First back up the MIN nodes: min(4, 8) = 4 and min(2, 10) = 2. Then the chance node averages them with the probabilities: 0.5 x 4 + 0.5 x 2 = 3.",
+      "why": {
+        "A": "Correct: MIN gives 4 and 2, and the chance node averages to 3.",
+        "B": "6 averages all four leaves, skipping the MIN step.",
+        "C": "4 picks the better MIN node as if the chance node were MAX.",
+        "D": "5 averages the larger leaf of each pair, treating the MIN nodes as MAX."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In alpha beta, the MAX root finishes its first MIN child, which returns 6. With what alpha and beta does the root call its second MIN child?",
+      "options": {
+        "A": "alpha = -infinity, beta = 6",
+        "B": "alpha = 6, beta = +infinity",
+        "C": "alpha = 6, beta = 6",
+        "D": "alpha = -infinity, beta = +infinity"
+      },
+      "answer": "B",
+      "explanation": "After the first child returns 6, the root (MAX) sets alpha = max(-infinity, 6) = 6. Beta at the root is still +infinity because no MIN ancestor has bounded it. The bounds are passed down, so the second child starts with alpha = 6, beta = +infinity.",
+      "why": {
+        "A": "The 6 is MAX's guarantee, so it goes into alpha, not beta.",
+        "B": "Correct: the root's alpha is now 6 and beta is still +infinity.",
+        "C": "Only alpha changes at the MAX root; beta stays +infinity.",
+        "D": "Resetting the bounds for every child throws away the 6 and stops all pruning."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "MAX's three moves lead to MIN nodes with leaves A = (2, 9), B = (5, 6) and C = (8, 11). In which order should the root try the moves so that alpha beta prunes the most leaves?",
+      "options": {
+        "A": "A, then B, then C",
+        "B": "B, then A, then C",
+        "C": "C, then B, then A",
+        "D": "B, then C, then A"
+      },
+      "answer": "C",
+      "explanation": "MIN values are A = 2, B = 5, C = 8. Trying the best move first gives the highest alpha early. Order C, B, A: C sees 8, 11 (alpha = 8); B's first leaf 5 <= 8 prunes 6; A's first leaf 2 <= 8 prunes 9. That skips 2 leaves. A, B, C prunes nothing, and both orders starting with B prune only 1.",
+      "why": {
+        "A": "Worst-first order raises alpha slowly (2, then 5) and prunes nothing.",
+        "B": "Starting with B gives alpha = 5; A is then cut but C must be searched fully: 1 leaf pruned.",
+        "C": "Correct: best move first sets alpha = 8 at once and prunes 2 leaves.",
+        "D": "Starting with B then C prunes only A's second leaf; 1 leaf in total."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student writes the cut-off test in alpha beta as `if alpha > beta: break` instead of `if alpha >= beta: break`. What is the effect?",
+      "options": {
+        "A": "The root value becomes wrong whenever a tie occurs",
+        "B": "The search never prunes anything from then on",
+        "C": "Pruning happens too early and drops the best move",
+        "D": "Root values stay the same, but ties are not cut"
+      },
+      "answer": "D",
+      "explanation": "Pruning when alpha equals beta is safe but not required for correctness. With '>' the search simply keeps looking in tie cases, so it may examine more leaves than needed, yet every value it returns is still the correct minimax value. Cutting too early would need a looser test such as alpha > beta - 1.",
+      "why": {
+        "A": "Searching more never makes minimax values wrong; it only costs time.",
+        "B": "Strict inequality still prunes whenever alpha is strictly greater than beta.",
+        "C": "'>' is stricter than '>=', so it prunes less often, never earlier.",
+        "D": "Correct: the result is unchanged; only the extra cut-offs at equality are lost."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python alpha beta records every leaf it evaluates. What does it print?",
+      "code": "import math\nseen = []\ndef ab(node, is_max, alpha=-math.inf, beta=math.inf):\n    if isinstance(node, int):\n        seen.append(node)\n        return node\n    best = -math.inf if is_max else math.inf\n    for child in node:\n        v = ab(child, not is_max, alpha, beta)\n        if is_max:\n            best = max(best, v)\n            alpha = max(alpha, best)\n        else:\n            best = min(best, v)\n            beta = min(beta, best)\n        if alpha >= beta:\n            break\n    return best\n\nprint(ab([[6, 3], [7, 2], [1, 8]], True), seen)",
+      "lang": "python",
+      "options": {
+        "A": "3 [6, 3, 7, 2, 1]",
+        "B": "3 [6, 3, 7, 2, 1, 8]",
+        "C": "3 [6, 3, 7, 1]",
+        "D": "1 [6, 3, 7, 2, 1]"
+      },
+      "answer": "A",
+      "explanation": "First MIN: 6 then 3, value 3, root alpha = 3. Second MIN: 7 (no cut, 7 > 3), then 2, value 2. Third MIN: 1 makes beta = 1 <= alpha 3, so 8 is pruned. Root = max(3, 2, 1) = 3 and seen holds 6, 3, 7, 2, 1.",
+      "why": {
+        "A": "Correct: the root is 3 and only the leaf 8 is skipped.",
+        "B": "8 is pruned: after 1, beta = 1 <= alpha = 3.",
+        "C": "2 must be evaluated, since 7 is above alpha = 3, so the second MIN node is not cut after 7.",
+        "D": "1 is only the third MIN node's bound; the root takes the maximum, 3."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python minimax has a bug in the recursive call. What does it print?",
+      "code": "def minimax(node, is_max):\n    if isinstance(node, int):\n        return node\n    vals = [minimax(c, is_max) for c in node]\n    return max(vals) if is_max else min(vals)\n\nprint(minimax([[3, 5], [2, 9]], True))",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "9",
+        "C": "5",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "The call passes is_max unchanged instead of `not is_max`, so every level behaves as MAX. The inner lists give max(3,5) = 5 and max(2,9) = 9, and the root takes 9. The correct minimax value would be max(min(3,5), min(2,9)) = 3.",
+      "why": {
+        "A": "3 is the correct minimax value, which needs `not is_max` in the call.",
+        "B": "Correct: with no switching every level is MAX, so the largest leaf 9 comes out.",
+        "C": "5 is only the first inner list's maximum; the root then takes max(5, 9).",
+        "D": "2 would need the MIN level to work, but no level ever becomes MIN."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A chess program stops at its depth limit right after White's bishop captures Black's queen, while Black's rook can recapture the bishop on the next move. The evaluation says White is up 9. Which technique fixes this misleading score?",
+      "options": {
+        "A": "Perfect move ordering for pruning",
+        "B": "A larger transposition table",
+        "C": "Quiescence search past the cut-off",
+        "D": "Switching to expectiminimax"
+      },
+      "answer": "C",
+      "explanation": "The position at the cut-off is 'noisy': a capture is in progress, so a static evaluation is unreliable. Quiescence search keeps expanding such positions (here the recapture) until they are quiet, giving 9 - 3 = +6 instead of +9.",
+      "why": {
+        "A": "Move ordering speeds up alpha beta but evaluates the same cut-off positions.",
+        "B": "A transposition table avoids repeated work; it does not look past the cut-off.",
+        "C": "Correct: quiescence search continues through captures until the position is quiet.",
+        "D": "Chess has no dice, so chance nodes do not apply."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "An evaluation function is (White material - Black material) + 0.1 x (White mobility - Black mobility), using Q 9, R 5, B 3, N 3, P 1. White has Q, R, B and 4 pawns with 30 legal moves; Black has 2 rooks, N and 6 pawns with 22 legal moves. What is the score?",
+      "options": {
+        "A": "+2.0",
+        "B": "+10.0",
+        "C": "-2.8",
+        "D": "+2.8"
+      },
+      "answer": "D",
+      "explanation": "White material = 9 + 5 + 3 + 4 = 21. Black material = 10 + 3 + 6 = 19. Material term = 21 - 19 = 2. Mobility term = 0.1 x (30 - 22) = 0.8. Score = 2 + 0.8 = +2.8.",
+      "why": {
+        "A": "+2.0 leaves out the mobility term 0.1 x 8 = 0.8.",
+        "B": "+10.0 uses weight 1 for mobility (2 + 8), not 0.1.",
+        "C": "-2.8 subtracts in the wrong order; White is ahead here.",
+        "D": "Correct: material +2 plus mobility 0.8 gives +2.8."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Chess has an average branching factor of about 36. With perfect move ordering, alpha beta behaves like minimax on a tree with what effective branching factor?",
+      "options": {
+        "A": "About 6",
+        "B": "About 18",
+        "C": "About 36",
+        "D": "About 1296"
+      },
+      "answer": "A",
+      "explanation": "Best case alpha beta costs O(b^(d/2)) = O((sqrt b)^d). So it is like a tree whose branching factor is sqrt(36) = 6. Halving the exponent is the same as taking the square root of b.",
+      "why": {
+        "A": "Correct: sqrt(36) = 6.",
+        "B": "18 halves b; the square root of 36 is 6, not 36 / 2.",
+        "C": "36 would mean no pruning at all, which is the worst-case ordering.",
+        "D": "1296 = 36^2 squares b instead of taking its root."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Alpha beta runs on a MIN root whose two MAX children hold leaves (3, 5) and (6, 1), visited left to right. Which leaf is pruned?",
+      "options": {
+        "A": "The leaf 6, after the 5 is seen",
+        "B": "The leaf 1, after the 6 is seen",
+        "C": "The leaf 5, after the 3 is seen",
+        "D": "No leaf, because MAX nodes never prune"
+      },
+      "answer": "B",
+      "explanation": "Left MAX: max(3,5) = 5, so the MIN root sets beta = 5. Right MAX starts with beta = 5; its first leaf 6 raises alpha to 6, and 6 >= 5, so the leaf 1 is pruned. MIN will never choose a branch worth at least 6 when it already has 5.",
+      "why": {
+        "A": "6 must be evaluated; the right MAX node has no value until it sees a leaf.",
+        "B": "Correct: after 6, alpha = 6 >= beta = 5, so the right MAX node skips 1.",
+        "C": "5 belongs to the first subtree, where beta is still +infinity, so it is always evaluated.",
+        "D": "MAX nodes prune too, when their alpha reaches the beta handed down by MIN."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "In backgammon, two dice are rolled, and a roll like 5-3 counts the same as 3-5. How many distinct children does each chance node have?",
+      "options": {
+        "A": "36",
+        "B": "12",
+        "C": "21",
+        "D": "11"
+      },
+      "answer": "C",
+      "explanation": "There are 6 doubles (1-1 to 6-6), each with probability 1/36. The non-doubles are unordered pairs: 6 x 5 / 2 = 15, each with probability 2/36 = 1/18. Total distinct rolls = 6 + 15 = 21, and the probabilities add to 6/36 + 15/18 = 1.",
+      "why": {
+        "A": "36 counts ordered rolls; 5-3 and 3-5 are the same here.",
+        "B": "12 adds the faces of the two dice instead of counting pairs.",
+        "C": "Correct: 6 doubles + 15 unordered non-doubles = 21.",
+        "D": "11 counts the possible SUMS (2 to 12), but backgammon moves depend on each die."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "In a dice game, after a fair six-sided roll of r, MAX's best reply is worth 2r, except that a roll of 6 is worth 0. What is the value of the chance node?",
+      "options": {
+        "A": "7",
+        "B": "6",
+        "C": "3.5",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "The outcomes are worth 2, 4, 6, 8, 10 and 0, each with probability 1/6. Expected value = (2 + 4 + 6 + 8 + 10 + 0) / 6 = 30 / 6 = 5.",
+      "why": {
+        "A": "7 = 2 x 3.5 ignores that a 6 is worth 0 instead of 12.",
+        "B": "6 is the median-looking middle value, not the probability-weighted average.",
+        "C": "3.5 is the average die face; the outcomes are worth 2r, not r.",
+        "D": "Correct: (2+4+6+8+10+0) / 6 = 5."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print when it compares two chance moves?",
+      "code": "def chance(outcomes):\n    return sum(p * v for p, v in outcomes)\n\na = chance([(0.25, 8), (0.75, 0)])\nb = chance([(0.5, 7), (0.5, -2)])\nprint(max(a, b))",
+      "lang": "python",
+      "options": {
+        "A": "2.5",
+        "B": "8",
+        "C": "2.0",
+        "D": "4.0"
+      },
+      "answer": "A",
+      "explanation": "a = 0.25 x 8 + 0.75 x 0 = 2.0. b = 0.5 x 7 + 0.5 x (-2) = 3.5 - 1.0 = 2.5. max(2.0, 2.5) = 2.5. Python prints the float 2.5.",
+      "why": {
+        "A": "Correct: a = 2.0, b = 2.5, and the max is 2.5.",
+        "B": "8 is the best single outcome; the function weights it by 0.25.",
+        "C": "2.0 is a, which is smaller than b = 2.5.",
+        "D": "4.0 is the plain average of 8 and 0, ignoring the probabilities."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This Python function counts the nodes of a full game tree. What does the program print?",
+      "code": "def nodes(b, d):\n    return 1 if d == 0 else 1 + b * nodes(b, d - 1)\n\nprint(nodes(4, 2), 4 ** 2)",
+      "lang": "python",
+      "options": {
+        "A": "16 16",
+        "B": "21 16",
+        "C": "20 16",
+        "D": "21 8"
+      },
+      "answer": "B",
+      "explanation": "nodes(4,0) = 1, nodes(4,1) = 1 + 4 x 1 = 5, nodes(4,2) = 1 + 4 x 5 = 21. That is 1 + 4 + 16 nodes in total. 4 ** 2 = 16 is the number of leaves only.",
+      "why": {
+        "A": "16 counts only the leaves, but the function also adds 1 for every inner node.",
+        "B": "Correct: 1 + 4 + 16 = 21 nodes and 16 leaves.",
+        "C": "20 forgets the root's own 1 at the top level.",
+        "D": "4 ** 2 in Python is a power (16), not 4 x 2 = 8."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "After 200 playouts an MCTS program has tried move A 160 times (120 wins) and move B 40 times (36 wins). If it picks the move with the highest win rate, which does it pick?",
+      "options": {
+        "A": "A, win rate 0.75",
+        "B": "A, since it has 120 wins",
+        "C": "B, win rate 0.90",
+        "D": "B, win rate 0.36"
+      },
+      "answer": "C",
+      "explanation": "Win rate = wins / playouts. A = 120 / 160 = 0.75. B = 36 / 40 = 0.90. By win rate B is better. (Some programs choose by visit count instead, which would favour A; the stem fixes the rule as win rate.)",
+      "why": {
+        "A": "0.75 is A's win rate, which is lower than B's 0.90.",
+        "B": "Raw win counts ignore that A was played four times as often.",
+        "C": "Correct: 36 / 40 = 0.90 beats 120 / 160 = 0.75.",
+        "D": "0.36 divides B's wins by 100 instead of by its 40 playouts."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "MAX's moves are L, with MIN leaves 4 and 9, and R, with MIN leaves 6 and 8. Every leaf value v is replaced by 2v + 10. What happens?",
+      "options": {
+        "A": "MAX now picks L, as 2 x 9 + 10 is the top leaf",
+        "B": "MAX still picks R; the root stays at 6",
+        "C": "MAX still picks R; the root becomes 16",
+        "D": "MAX still picks R; the root becomes 22"
+      },
+      "answer": "D",
+      "explanation": "Before: L = min(4,9) = 4, R = min(6,8) = 6, so MAX picks R with value 6. The map 2v + 10 keeps the order of all values, so every min and max picks the same child and the move stays R. The root value is transformed too: 2 x 6 + 10 = 22.",
+      "why": {
+        "A": "MIN still holds L to its smaller leaf (now 18), so R (now 22) is still better.",
+        "B": "The leaves changed, so the backed-up value changes as well.",
+        "C": "16 adds 10 but forgets to double: 2 x 6 + 10 = 22.",
+        "D": "Correct: an order-preserving change keeps the move; the value becomes 2 x 6 + 10 = 22."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A depth-3 binary tree has a MAX root, two MIN nodes and four MAX nodes. The leaves from left to right are 5, 6 | 7, 4 | 3, 2 | 6, 9 (one pair per MAX node). Alpha beta visits children left to right. Which leaves are never evaluated?",
+      "options": {
+        "A": "4, 6 and 9",
+        "B": "2, 6 and 9",
+        "C": "6 and 9 only",
+        "D": "4 and 2 only"
+      },
+      "answer": "A",
+      "explanation": "Left MIN: its first MAX child gives max(5,6) = 6, so beta = 6. Its second MAX child sees 7 >= beta 6, so the leaf 4 is pruned. Left MIN = 6, root alpha = 6. Right MIN: its first MAX child gives max(3,2) = 3, and 3 <= alpha 6, so the whole MAX node (6, 9) is pruned. Root value 6; leaves 4, 6, 9 are skipped.",
+      "why": {
+        "A": "Correct: 4 is cut inside the left subtree, and the pair 6, 9 is cut in the right one.",
+        "B": "2 must be seen: after 3, the MAX node needs its second leaf (beta is still +infinity there).",
+        "C": "This misses the cut of leaf 4, where 7 >= beta = 6 inside the left subtree.",
+        "D": "2 is evaluated, and the last MAX node (6, 9) is skipped entirely."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A MAX root has three MIN children, each with two MAX children holding two leaves. In left-to-right order the leaf pairs are (4,6) (7,9) | (1,2) (0,1) | (8,1) (9,2). How many leaves does alpha beta skip?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "First MIN: max(4,6) = 6 (beta = 6); next MAX sees 7 >= 6 and skips 9 (1 leaf). Root alpha = 6. Second MIN: max(1,2) = 2 <= 6, so (0,1) is skipped (2 leaves). Third MIN: max(8,1) = 8 (beta = 8); next MAX sees 9 >= 8 and skips 2 (1 leaf). Total skipped = 1 + 2 + 1 = 4; root value 8.",
+      "why": {
+        "A": "2 counts only the cut in the second subtree and misses the two single-leaf cuts.",
+        "B": "Correct: 1 + 2 + 1 = 4 leaves are skipped.",
+        "C": "3 misses one of the single-leaf cuts at a MAX node (leaf 9 or leaf 2).",
+        "D": "6 treats the whole third subtree as pruned, but 8 > alpha = 6, so it must be searched."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A depth-3 tree (MAX root, MIN, MAX, leaves) has leaf pairs (2,3) (5,9) under the left MIN node and (0,1) (7,5) under the right one. When alpha beta reaches the MAX node holding 5 and 9, what bounds does it carry and what happens there?",
+      "options": {
+        "A": "alpha = 3, beta = +inf; it sees both 5 and 9",
+        "B": "alpha = -inf, beta = 3; it sees both 5 and 9",
+        "C": "alpha = -inf, beta = 3; it cuts 9 after the 5",
+        "D": "alpha = 3, beta = 3; it cuts both 5 and 9"
+      },
+      "answer": "C",
+      "explanation": "The left MIN node's first MAX child gives max(2,3) = 3, so that MIN node sets beta = 3 (alpha is still -infinity from the root). It passes alpha = -inf, beta = 3 to the MAX node (5, 9). The first leaf 5 raises alpha to 5 >= 3, so 9 is pruned: MIN would never let MAX have 5 or more here.",
+      "why": {
+        "A": "The 3 is MIN's bound, so it is beta; alpha comes only from MAX ancestors.",
+        "B": "The bounds are right, but after 5 the test alpha >= beta (5 >= 3) prunes 9.",
+        "C": "Correct: the bounds are (-inf, 3), and 5 >= 3 cuts the 9.",
+        "D": "Alpha is still -infinity; a MAX node must see at least one leaf before it can cut."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Plain minimax can just finish depth 6 in the time limit. With random move ordering, alpha beta costs about O(b^(3d/4)). About how deep can it search in the same time?",
+      "options": {
+        "A": "About 12",
+        "B": "About 9",
+        "C": "About 4.5",
+        "D": "About 8"
+      },
+      "answer": "D",
+      "explanation": "Equal work means b^(3d/4) = b^6, so 3d/4 = 6 and d = 6 x 4 / 3 = 8. Random ordering gives a gain of one third more depth, not the doubling of perfect ordering.",
+      "why": {
+        "A": "12 is the doubling that only perfect ordering gives (b^(d/2)).",
+        "B": "9 uses 6 x 3 / 2 instead of 6 x 4 / 3.",
+        "C": "4.5 multiplies 6 by 3/4, which makes alpha beta search less deep than minimax.",
+        "D": "Correct: 3d/4 = 6 gives d = 8."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A program evaluates 1,000,000 positions per second and has 3 minutes per move in a game with b = 10. Taking the work as about b^d for minimax and b^(d/2) for perfectly ordered alpha beta, what are the deepest whole depths each can finish?",
+      "options": {
+        "A": "Minimax 8, alpha beta 16",
+        "B": "Minimax 8, alpha beta 9",
+        "C": "Minimax 18, alpha beta 36",
+        "D": "Minimax 6, alpha beta 12"
+      },
+      "answer": "A",
+      "explanation": "Budget = 10^6 x 180 = 1.8 x 10^8 positions. Minimax: 10^8 fits but 10^9 does not, so depth 8. Alpha beta: 10^(d/2) <= 1.8 x 10^8 needs d/2 <= 8.25, so d = 16 (10^8 work) while d = 17 would need about 3.2 x 10^8.",
+      "why": {
+        "A": "Correct: 10^8 <= 1.8 x 10^8 < 10^9 gives 8, and twice that depth gives 16.",
+        "B": "Alpha beta's bound halves the exponent, giving twice the depth, not one extra ply.",
+        "C": "18 counts the 180 seconds as depth; depth is the exponent of b, so take log base 10.",
+        "D": "6 uses 60 seconds instead of the 180 seconds allowed."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The MAX root's left MIN child has leaves 5 and 7; the right MIN child B has leaves 2 and 0. Alpha beta cuts B after its first leaf. What value does alpha beta report for B, and what is B's true minimax value?",
+      "options": {
+        "A": "Reports 0; the true value is 0",
+        "B": "Reports 2; the true value is 0",
+        "C": "Reports 2; the true value is 2",
+        "D": "Reports 5; the true value is 0"
+      },
+      "answer": "B",
+      "explanation": "The left MIN gives 5, so alpha = 5. At B, the first leaf 2 makes beta = 2 <= 5, so 0 is pruned and B returns 2. But B's true value is min(2, 0) = 0. A pruned node's value is only a bound (B <= 2), which is enough because MAX already knows B cannot beat 5. The root value 5 is still exact.",
+      "why": {
+        "A": "The leaf 0 is never seen, so alpha beta cannot report 0 for B.",
+        "B": "Correct: B reports the bound 2, while its exact value min(2,0) is 0.",
+        "C": "2 is only an upper bound; the unseen leaf 0 makes the true value 0.",
+        "D": "5 is the root's alpha, not the value B returns."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Whatever the leaf values and the tree shape, which leaf is evaluated by alpha beta in every left-to-right search?",
+      "options": {
+        "A": "The rightmost leaf of the tree",
+        "B": "The leaf holding the root's value",
+        "C": "The leftmost leaf of the tree",
+        "D": "The largest leaf in the tree"
+      },
+      "answer": "C",
+      "explanation": "On the path to the leftmost leaf every node is visiting its first child, and alpha = -infinity, beta = +infinity are passed down unchanged. A cut needs alpha >= beta, which cannot happen before any leaf is seen. So the leftmost leaf is always evaluated.",
+      "why": {
+        "A": "The rightmost leaf is often pruned, as in the chapter's example where the last MIN node can be cut.",
+        "B": "The leaf that decides the root is always seen, but its position depends on the values.",
+        "C": "Correct: no bound exists before the first leaf, so the leftmost leaf can never be pruned.",
+        "D": "The largest leaf can sit in a pruned subtree, like 15 in a MIN node cut after a small first leaf."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Expectiminimax: chance move A gives 1 or 5, chance move B gives 3 or 4 (all outcomes probability 0.5). Every leaf value is then squared, which keeps their order. Which statement is true?",
+      "options": {
+        "A": "MAX keeps B, as squaring keeps the leaf order",
+        "B": "MAX keeps B, as 3.5 still beats 3 after squaring",
+        "C": "MAX switches to A, as 25 is now the top leaf",
+        "D": "MAX switches from B to A, as 13 beats 12.5"
+      },
+      "answer": "D",
+      "explanation": "Before: A = (1 + 5)/2 = 3, B = (3 + 4)/2 = 3.5, so MAX picks B. After squaring: A = (1 + 25)/2 = 13, B = (9 + 16)/2 = 12.5, so MAX picks A. With chance nodes, only positive LINEAR transformations of the evaluation are safe; an order-preserving but non-linear change can flip the decision, unlike plain minimax.",
+      "why": {
+        "A": "Keeping the order is enough for minimax, but averages depend on the actual sizes.",
+        "B": "3 and 3.5 are the old averages; after squaring they are 13 and 12.5.",
+        "C": "MAX compares averages, not the single largest leaf.",
+        "D": "Correct: the averages become 13 and 12.5, so the choice flips to A."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "MAX's move L leads to MIN leaves 3 and 3; move R leads to MIN leaves 2 and 100. MIN is known to pick uniformly at random. Which move gives MAX the higher expected score, and what does minimax choose?",
+      "options": {
+        "A": "R expects 51, yet minimax picks L (sure 3)",
+        "B": "L expects 3, and minimax also picks L",
+        "C": "R expects 100, and minimax also picks R",
+        "D": "R expects 51, and minimax also picks R"
+      },
+      "answer": "A",
+      "explanation": "Minimax assumes an optimal MIN: L = min(3,3) = 3 and R = min(2,100) = 2, so it picks L. Against a random MIN, L averages (3 + 3)/2 = 3 but R averages (2 + 100)/2 = 51. Minimax guarantees at least 3 against any opponent, but it is not the best choice against a known weak one.",
+      "why": {
+        "A": "Correct: R averages 51, but minimax still picks L for its guaranteed 3.",
+        "B": "L's 3 is lower than R's expected 51 against a random MIN.",
+        "C": "100 is reached only half the time, and minimax picks L, not R.",
+        "D": "Minimax backs up R as min(2,100) = 2, so it does not pick R."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Each inner node below stores (estimate, children). What does this depth-limited Python minimax print for depth limits 1 and 2?",
+      "code": "def minimax(node, depth, is_max):\n    if isinstance(node, int):\n        return node\n    est, kids = node\n    if depth == 0:\n        return est\n    vals = [minimax(k, depth - 1, not is_max) for k in kids]\n    return max(vals) if is_max else min(vals)\n\ntree = (0, [(5, [1, 2]), (4, [6, 7])])\nprint(minimax(tree, 1, True), minimax(tree, 2, True))",
+      "lang": "python",
+      "options": {
+        "A": "6 6",
+        "B": "5 6",
+        "C": "5 5",
+        "D": "0 6"
+      },
+      "answer": "B",
+      "explanation": "Depth 1: the root expands its two children, each now at depth 0, so they return their estimates 5 and 4; MAX takes 5. Depth 2: the MIN nodes are expanded, min(1,2) = 1 and min(6,7) = 6; MAX takes 6. The deeper search reverses the decision: the estimate 5 was too optimistic.",
+      "why": {
+        "A": "At depth 1 the leaves are never reached, so the estimates 5 and 4 are used.",
+        "B": "Correct: depth 1 gives max(5,4) = 5 and depth 2 gives max(1,6) = 6.",
+        "C": "At depth 2 the real leaves replace the estimates, giving max(1, 6) = 6.",
+        "D": "The root's estimate 0 is used only when depth is already 0 at the root."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In this copy of alpha beta the cut-off test has been reversed to `alpha <= beta`. What does the Python program print?",
+      "code": "import math\nseen = []\ndef ab(node, is_max, alpha=-math.inf, beta=math.inf):\n    if isinstance(node, int):\n        seen.append(node)\n        return node\n    best = -math.inf if is_max else math.inf\n    for child in node:\n        v = ab(child, not is_max, alpha, beta)\n        if is_max:\n            best = max(best, v)\n            alpha = max(alpha, best)\n        else:\n            best = min(best, v)\n            beta = min(beta, best)\n        if alpha <= beta:\n            break\n    return best\n\nprint(ab([[6, 3], [7, 2], [1, 8]], True))",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "With the reversed test, the very first child of every node triggers a break, because right after one child alpha <= beta is normally true. The first MIN node returns its first leaf 6, and the root breaks after that child too, returning 6. The correct value is 3.",
+      "why": {
+        "A": "3 is the correct value, which needs the test alpha >= beta.",
+        "B": "1 is the third MIN node's first leaf; the root never reaches it.",
+        "C": "Correct: every node stops after its first child, so the leftmost leaf 6 comes back.",
+        "D": "8 is the last leaf, and the search stops long before reaching it."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This version of alpha beta forgets to pass alpha and beta in its recursive call. What does the Python program print?",
+      "code": "import math\nseen = []\ndef ab(node, is_max, alpha=-math.inf, beta=math.inf):\n    if isinstance(node, int):\n        seen.append(node)\n        return node\n    best = -math.inf if is_max else math.inf\n    for child in node:\n        v = ab(child, not is_max)\n        if is_max:\n            best = max(best, v)\n            alpha = max(alpha, best)\n        else:\n            best = min(best, v)\n            beta = min(beta, best)\n        if alpha >= beta:\n            break\n    return best\n\nprint(ab([[6, 3], [7, 2], [1, 8]], True), len(seen))",
+      "lang": "python",
+      "options": {
+        "A": "3 5",
+        "B": "6 6",
+        "C": "1 5",
+        "D": "3 6"
+      },
+      "answer": "D",
+      "explanation": "Every child starts again with alpha = -inf and beta = +inf, so no node ever learns the bounds of its ancestors. A MIN node then has alpha = -inf and a MAX node has beta = +inf, so alpha >= beta can never hold and all 6 leaves are evaluated. The value is still the correct minimax value, max(3, 2, 1) = 3.",
+      "why": {
+        "A": "5 leaves is what correct alpha beta sees; without the bounds the leaf 8 is not pruned.",
+        "B": "Losing the bounds only loses pruning; the value is still 3, not the first leaf.",
+        "C": "1 is the third MIN node's value; the root still takes the maximum, 3.",
+        "D": "Correct: the value is still 3, but all 6 leaves are seen because no bounds reach the children."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python expectiminimax evaluator print for the tree with MIN, MAX and chance nodes?",
+      "code": "def ev(n):\n    if isinstance(n, (int, float)):\n        return n\n    kind, kids = n\n    if kind == 'max':\n        return max(ev(k) for k in kids)\n    if kind == 'min':\n        return min(ev(k) for k in kids)\n    return sum(p * ev(k) for p, k in kids)\n\nt = ('max', [('chance', [(0.5, ('min', [4, 8])), (0.5, ('min', [2, 10]))]),\n             ('chance', [(0.25, 16), (0.75, 0)])])\nprint(ev(t))",
+      "lang": "python",
+      "options": {
+        "A": "4.0",
+        "B": "3.0",
+        "C": "6.0",
+        "D": "16"
+      },
+      "answer": "A",
+      "explanation": "First chance node: its MIN children give 4 and 2, so 0.5 x 4 + 0.5 x 2 = 3.0. Second chance node: 0.25 x 16 + 0.75 x 0 = 4.0. The MAX root takes max(3.0, 4.0) = 4.0, printed as a float.",
+      "why": {
+        "A": "Correct: the chance values are 3.0 and 4.0, and MAX takes 4.0.",
+        "B": "3.0 is the first chance node; the second one is worth 4.0.",
+        "C": "6.0 averages all four leaves under the first chance node, skipping the MIN step.",
+        "D": "16 is a single outcome with probability only 0.25."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Here the root's moves are sorted by their smallest leaf, best first, before alpha beta runs. What does the Python program print?",
+      "code": "import math\nseen = []\ndef ab(node, is_max, alpha=-math.inf, beta=math.inf):\n    if isinstance(node, int):\n        seen.append(node)\n        return node\n    best = -math.inf if is_max else math.inf\n    for child in node:\n        v = ab(child, not is_max, alpha, beta)\n        if is_max:\n            best = max(best, v)\n            alpha = max(alpha, best)\n        else:\n            best = min(best, v)\n            beta = min(beta, best)\n        if alpha >= beta:\n            break\n    return best\n\ntree = [[2, 9], [5, 6], [8, 11]]\nprint(ab(sorted(tree, key=min, reverse=True), True), seen)",
+      "lang": "python",
+      "options": {
+        "A": "8 [2, 9, 5, 6, 8, 11]",
+        "B": "8 [8, 11, 5, 2]",
+        "C": "8 [8, 11, 5, 6, 2, 9]",
+        "D": "2 [8, 11, 5, 2]"
+      },
+      "answer": "B",
+      "explanation": "sorted(..., key=min, reverse=True) orders the moves as [8, 11], [5, 6], [2, 9]. The first MIN gives 8, so alpha = 8. The next MIN sees 5 <= 8 and cuts 6; the last sees 2 <= 8 and cuts 9. The root is 8 and only 4 leaves are evaluated.",
+      "why": {
+        "A": "This is the unsorted order, which prunes nothing; the code sorts first.",
+        "B": "Correct: best-first ordering sets alpha = 8 at once, so 6 and 9 are cut.",
+        "C": "This sees every leaf; after alpha = 8, the leaves 6 and 9 are pruned.",
+        "D": "Sorting changes only the order; the root value is still 8."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The tree below has an uneven number of moves per node. What does this Python alpha beta print?",
+      "code": "import math\nseen = []\ndef ab(node, is_max, alpha=-math.inf, beta=math.inf):\n    if isinstance(node, int):\n        seen.append(node)\n        return node\n    best = -math.inf if is_max else math.inf\n    for child in node:\n        v = ab(child, not is_max, alpha, beta)\n        if is_max:\n            best = max(best, v)\n            alpha = max(alpha, best)\n        else:\n            best = min(best, v)\n            beta = min(beta, best)\n        if alpha >= beta:\n            break\n    return best\n\nprint(ab([[8], [4, 9], [3, 7, 1]], True), seen)",
+      "lang": "python",
+      "options": {
+        "A": "8 [8, 4, 9, 3]",
+        "B": "1 [8, 4, 3]",
+        "C": "8 [8, 4, 3]",
+        "D": "8 [8, 4, 9, 3, 7, 1]"
+      },
+      "answer": "C",
+      "explanation": "The first MIN node has one leaf, 8, so the root's alpha = 8. The second MIN sees 4 <= 8 and cuts 9. The third MIN sees 3 <= 8 and cuts 7 and 1. The root is 8 and only three leaves are evaluated.",
+      "why": {
+        "A": "9 is pruned: 4 <= alpha = 8 already rules the second move out.",
+        "B": "1 is the third MIN node's true value, but the root takes the maximum, 8.",
+        "C": "Correct: alpha = 8 after the first move, so each later MIN node is cut after one leaf.",
+        "D": "This is plain minimax's work; alpha beta skips 9, 7 and 1."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A team member claims: 'On the same tree, alpha beta finds a better move than minimax because it ignores weak branches.' How should you judge this claim?",
+      "options": {
+        "A": "Right: skipping weak branches lets it find better moves",
+        "B": "Right, but only when the move ordering is perfect",
+        "C": "Wrong: alpha beta gives worse moves because it prunes",
+        "D": "Wrong: it returns the same root value and only saves work"
+      },
+      "answer": "D",
+      "explanation": "Alpha beta prunes only branches that provably cannot change the root's minimax value, so its result equals minimax on the same tree and depth. Its gain is speed: in the same time it can search deeper, which may help in practice, but on the same tree the answer is identical.",
+      "why": {
+        "A": "The pruned branches cannot change the result, so no better move appears.",
+        "B": "Ordering changes how much is pruned, never the root value.",
+        "C": "Pruning never removes the best line, so the moves are not worse.",
+        "D": "Correct: same value, less work; the gain is time, not a better answer."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A MIN node with four MAX children arrives with alpha = 10. Each MAX child is the root of a subtree with 9 leaves. Its first MAX child returns 4. How many leaves below this MIN node are skipped?",
+      "options": {
+        "A": "27",
+        "B": "9",
+        "C": "36",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "After the first child, MIN's beta = 4 <= alpha = 10, so the other three MAX children are cut. Each holds 9 leaves, so 3 x 9 = 27 leaves are never evaluated.",
+      "why": {
+        "A": "Correct: 3 pruned subtrees x 9 leaves = 27.",
+        "B": "9 is only one pruned subtree; all three remaining children are cut.",
+        "C": "36 counts all four subtrees, but the first one was already searched.",
+        "D": "3 counts the pruned subtrees, not the leaves inside them."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "In a backgammon search, MAX has 20 moves, then a chance node has 21 dice outcomes, then MIN has 20 moves, and the search stops there. How many leaf positions does this tree have?",
+      "options": {
+        "A": "400",
+        "B": "8400",
+        "C": "861",
+        "D": "61"
+      },
+      "answer": "B",
+      "explanation": "Each level multiplies the number of paths: 20 MAX moves x 21 dice outcomes x 20 MIN moves = 8400 leaves. Chance nodes add their own branching factor, which is why expectiminimax is so costly.",
+      "why": {
+        "A": "400 leaves out the 21 dice outcomes, which branch like any other level.",
+        "B": "Correct: 20 x 21 x 20 = 8400.",
+        "C": "861 multiplies 21 by 41, mixing addition and multiplication of the levels.",
+        "D": "61 adds the branching factors instead of multiplying them."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Negamax scores every node from the point of view of the player to move. What does this Python negamax print?",
+      "code": "def negamax(node, color):\n    if isinstance(node, int):\n        return color * node\n    return max(-negamax(c, -color) for c in node)\n\nprint(negamax([[3, 5], [2, 9]], 1))",
+      "lang": "python",
+      "options": {
+        "A": "-3",
+        "B": "9",
+        "C": "3",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "The root's children are called with color -1, and their leaves with color 1. For [3, 5]: max(-3, -5) = -3. For [2, 9]: max(-2, -9) = -2. The root negates these: max(3, 2) = 3, the same as minimax: max(min(3,5), min(2,9)) = 3.",
+      "why": {
+        "A": "-3 is the left child's value from MIN's side; the root negates it back to 3.",
+        "B": "9 is the largest leaf, which MIN never allows.",
+        "C": "Correct: negamax gives the same value as minimax, 3.",
+        "D": "2 is the value of the right move, which MAX rejects for the left one."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Take the chapter's tree (MIN nodes 3,12,8 | 2,4,6 | 14,5,2) but reorder the third MIN node's leaves to 2, 5, 14. How many leaves does alpha beta skip now?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "First MIN: 3, 12, 8 gives 3, alpha = 3. Second MIN: 2 <= 3, cut 4 and 6 (2 leaves). Third MIN: its first leaf is now 2 <= 3, so 5 and 14 are cut as well (2 more). Total skipped = 4, and the root value is still 3.",
+      "why": {
+        "A": "2 is the count for the original order, where 14 came first and nothing was cut there.",
+        "B": "3 cuts only 14, but after the leaf 2 both 5 and 14 are skipped.",
+        "C": "5 would also skip a leaf of the first MIN node, which is always searched fully.",
+        "D": "Correct: 2 leaves are cut in each of the last two MIN nodes, 4 in total."
+      },
+      "topic": "Game playing minimax and alpha beta pruning"
+    }
+  ]
+}

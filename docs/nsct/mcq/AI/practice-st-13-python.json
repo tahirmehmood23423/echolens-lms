@@ -1,0 +1,1552 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s13-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In Python 3, what does this line print when it mixes true division and floor division?",
+      "code": "print(7 / 2, 7 // 2)",
+      "lang": "python",
+      "options": {
+        "A": "3.5 3",
+        "B": "3 3",
+        "C": "3.5 3.5",
+        "D": "4 3"
+      },
+      "answer": "A",
+      "explanation": "In Python 3, / is always true division and returns a float, so 7 / 2 is 3.5. The // operator is floor division: it divides and then rounds down to the nearest whole number, so 7 // 2 is 3 (3.5 floored). print puts a space between the two values.",
+      "why": {
+        "A": "Correct: / gives the float 3.5 and // gives the floored whole number 3.",
+        "B": "This is the C/C++ rule for int / int; Python 3's / never throws the fraction away.",
+        "C": "// does not keep the fraction; with two ints it gives the whole number 3.",
+        "D": "Neither operator rounds 3.5 up to 4; // floors it down to 3."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python line print when a negative number is used with // and %?",
+      "code": "print(-9 // 2, -9 % 2)",
+      "lang": "python",
+      "options": {
+        "A": "-4 -1",
+        "B": "-5 1",
+        "C": "-4 1",
+        "D": "-5 -1"
+      },
+      "answer": "B",
+      "explanation": "-9 / 2 is -4.5. Floor division rounds DOWN, and down from -4.5 is -5, so -9 // 2 is -5. Python keeps the rule a == (a // b) * b + a % b, so -9 % 2 = -9 - (-5 * 2) = -9 + 10 = 1. In Python the remainder takes the sign of the divisor (2), so it is positive.",
+      "why": {
+        "A": "-4 and -1 are the C/C++/Java answers, which truncate toward zero.",
+        "B": "Correct: -4.5 floors to -5, and -9 - (-10) leaves remainder 1.",
+        "C": "-4 would be truncation toward zero; Python's // floors down to -5.",
+        "D": "With quotient -5 the remainder must be 1, since -5 * 2 + 1 = -9."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Python's power operator is used twice in one expression here. What is printed?",
+      "code": "print(2 ** 3 ** 2)",
+      "lang": "python",
+      "options": {
+        "A": "64",
+        "B": "36",
+        "C": "512",
+        "D": "18"
+      },
+      "answer": "C",
+      "explanation": "The ** operator groups from right to left, so 2 ** 3 ** 2 means 2 ** (3 ** 2). First 3 ** 2 = 9, then 2 ** 9 = 512. Most other operators (like - and /) group left to right, which is why this one surprises students.",
+      "why": {
+        "A": "64 is (2 ** 3) ** 2, which wrongly groups ** from left to right.",
+        "B": "36 is (2 * 3) ** 2; ** is power, not multiplication followed by a square.",
+        "C": "Correct: 3 ** 2 = 9 is done first, then 2 ** 9 = 512.",
+        "D": "18 is 2 * 3 * 3; ** raises to a power, it does not multiply."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A search program stores already-visited states as dictionary keys. Which of these Python values can be used as a key?",
+      "options": {
+        "A": "[3, 4], a list of two ints",
+        "B": "{3: 4}, a dict with one pair",
+        "C": "{3, 4}, a set of two ints",
+        "D": "(3, 4), a tuple of two ints"
+      },
+      "answer": "D",
+      "explanation": "A dictionary is a hash table, so a key must be hashable: its hash must never change. Immutable values such as int, str and tuples of immutable items are hashable. Lists, dicts and sets are mutable, so Python refuses them as keys with TypeError: unhashable type. This is why search code often stores a puzzle state as a tuple, not a list.",
+      "why": {
+        "A": "A list is mutable, so it is unhashable and cannot be a dict key.",
+        "B": "A dict is mutable and unhashable; it cannot be the key of another dict.",
+        "C": "A set is mutable and unhashable; only frozenset could be used as a key.",
+        "D": "Correct: a tuple of ints is immutable and therefore hashable."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python code slices a list of five numbers and reads one item from the end. What does it print?",
+      "code": "a = [10, 20, 30, 40, 50]\nprint(a[1:3], a[-1])",
+      "lang": "python",
+      "options": {
+        "A": "[20, 30] 50",
+        "B": "[20, 30, 40] 50",
+        "C": "[10, 20, 30] 10",
+        "D": "[20, 30] 10"
+      },
+      "answer": "A",
+      "explanation": "Indexes start at 0, so a[1] is 20. A slice a[1:3] starts at index 1 and stops BEFORE index 3, giving indexes 1 and 2: [20, 30]. A negative index counts from the end, so a[-1] is the last item, 50.",
+      "why": {
+        "A": "Correct: the slice takes indexes 1 and 2, and a[-1] is the last item.",
+        "B": "The stop index 3 is excluded, so 40 (index 3) is not part of the slice.",
+        "C": "This counts from 1 and includes the stop; Python counts from 0 and excludes it.",
+        "D": "a[-1] counts back from the end, so it is 50, not the first item 10."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A text-cleaning step reverses a word and keeps its first three characters. What does this Python code print?",
+      "code": "s = \"python\"\nprint(s[::-1][:3])",
+      "lang": "python",
+      "options": {
+        "A": "pyt",
+        "B": "noh",
+        "C": "hon",
+        "D": "nohtyp"
+      },
+      "answer": "B",
+      "explanation": "s[::-1] uses a step of -1, which walks the string backwards and gives 'nohtyp'. Then [:3] takes the first three characters of that new string: 'noh'. The slices are applied left to right, one after the other.",
+      "why": {
+        "A": "'pyt' is the first three letters of the original, ignoring the reversal.",
+        "B": "Correct: the reversed word is 'nohtyp' and its first three letters are 'noh'.",
+        "C": "'hon' is the last three letters of the original, not reversed.",
+        "D": "'nohtyp' is only the reversal; the [:3] slice still cuts it to three letters."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python list comprehension has both an expression and an if filter. What does it print?",
+      "code": "print([x * 3 for x in range(1, 8) if x % 3 == 1])",
+      "lang": "python",
+      "options": {
+        "A": "[1, 4, 7]",
+        "B": "[3, 12]",
+        "C": "[3, 12, 21]",
+        "D": "[3, 6, 9, 12, 15, 18, 21]"
+      },
+      "answer": "C",
+      "explanation": "range(1, 8) gives 1 to 7. The filter keeps x where x % 3 == 1: that is 1, 4 and 7. The expression x * 3 is then applied to each kept value: 3, 12, 21. The filter chooses which items go in; the expression decides what is stored.",
+      "why": {
+        "A": "These are the filtered values before the expression x * 3 is applied.",
+        "B": "range(1, 8) includes 7, so 7 * 3 = 21 belongs in the list too.",
+        "C": "Correct: 1, 4 and 7 pass the filter and are each multiplied by 3.",
+        "D": "This applies x * 3 to every value and ignores the if filter."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A dictionary of student marks is updated and extended. What does this Python code print afterwards?",
+      "code": "scores = {\"Ali\": 82, \"Sara\": 91}\nscores[\"Ali\"] += 5\nscores[\"Zara\"] = 77\nprint(len(scores), scores[\"Ali\"])",
+      "lang": "python",
+      "options": {
+        "A": "2 87",
+        "B": "3 82",
+        "C": "2 82",
+        "D": "3 87"
+      },
+      "answer": "D",
+      "explanation": "scores['Ali'] += 5 reads 82, adds 5 and stores 87 under the same key. Assigning to a key that does not exist yet ('Zara') adds a new pair. So the dict now has 3 keys and Ali's mark is 87.",
+      "why": {
+        "A": "Assigning to a missing key adds it, so the dict grows to 3 pairs.",
+        "B": "+= changes the value stored in the dict; Ali's mark is now 87.",
+        "C": "Both changes happened: a new key was added and Ali's value was updated.",
+        "D": "Correct: the new key Zara makes 3 pairs, and Ali's mark became 87."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A set is built from a list that contains repeated values. What does this Python code print?",
+      "code": "s = set([3, 1, 3, 2, 1])\nprint(len(s), 2 in s)",
+      "lang": "python",
+      "options": {
+        "A": "3 True",
+        "B": "5 True",
+        "C": "3 False",
+        "D": "5 False"
+      },
+      "answer": "A",
+      "explanation": "A set keeps each value only once, so the duplicates 3 and 1 are dropped and s is {1, 2, 3}, which has 3 items. The test 2 in s checks membership and is True. Membership in a set is fast (O(1) on average) because a set is a hash table.",
+      "why": {
+        "A": "Correct: three unique values remain, and 2 is one of them.",
+        "B": "A set removes duplicates, so it cannot hold all 5 list items.",
+        "C": "2 was in the list, so it is in the set and the test is True.",
+        "D": "Duplicates are removed (3 items, not 5) and 2 is present."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Two separately built lists with equal contents are compared with == and with is. What does this Python code print?",
+      "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "True False",
+        "C": "False False",
+        "D": "False True"
+      },
+      "answer": "B",
+      "explanation": "== compares values: both lists hold 1 and 2 in the same order, so a == b is True. is compares identity, meaning 'are these the same object in memory?'. Each list literal creates a new list object, so a is b is False.",
+      "why": {
+        "A": "is checks for the same object; two list literals make two objects.",
+        "B": "Correct: equal values (==) but two different objects (is).",
+        "C": "== compares contents, and the contents are equal, so it is True.",
+        "D": "This swaps the meanings of == (value) and is (identity)."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What list does this call to Python's range with a step value produce?",
+      "code": "print(list(range(2, 11, 3)))",
+      "lang": "python",
+      "options": {
+        "A": "[2, 5, 8, 11]",
+        "B": "[3, 6, 9]",
+        "C": "[2, 5, 8]",
+        "D": "[2, 3, 4]"
+      },
+      "answer": "C",
+      "explanation": "range(start, stop, step) starts at 2 and adds 3 each time: 2, 5, 8. The next value would be 11, but stop is excluded, so 11 is not included.",
+      "why": {
+        "A": "range stops BEFORE the stop value, so 11 is excluded.",
+        "B": "These are multiples of 3; range starts at the start value 2.",
+        "C": "Correct: 2, 5, 8; the stop value 11 is never included.",
+        "D": "The third argument is the step; this counts by 1 instead of 3."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In Python, how does the interpreter know which statements belong inside an if block?",
+      "options": {
+        "A": "By the curly braces { } around them",
+        "B": "By a semicolon at the end of the block",
+        "C": "By an endif keyword after the block",
+        "D": "By their indentation under the if line"
+      },
+      "answer": "D",
+      "explanation": "Python has no braces or end keywords for blocks. After the colon on the if line, every following line that is indented further belongs to the block, and the block ends at the first line that returns to the outer indentation. Mixing tabs and spaces or mis-indenting a line changes the meaning or raises IndentationError.",
+      "why": {
+        "A": "Braces mark blocks in C, C++ and Java; in Python { } builds a dict or set.",
+        "B": "Semicolons only separate statements on one line; they do not end blocks.",
+        "C": "endif exists in some other languages; Python has no such keyword.",
+        "D": "Correct: in Python the indentation level marks the block."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This Python loop keeps halving n with floor division. How many times does the loop body run?",
+      "code": "n = 37\nsteps = 0\nwhile n > 0:\n    n //= 2\n    steps += 1\nprint(steps)",
+      "lang": "python",
+      "options": {
+        "A": "6",
+        "B": "5",
+        "C": "18",
+        "D": "37"
+      },
+      "answer": "A",
+      "explanation": "Trace n: 37 -> 18 -> 9 -> 4 -> 2 -> 1 -> 0. That is 6 halvings before n reaches 0 and the condition n > 0 fails. In general the count is floor(log2 n) + 1, the number of binary digits of n (37 is 100101, six bits).",
+      "why": {
+        "A": "Correct: 37, 18, 9, 4, 2, 1 each run the body once, then n is 0.",
+        "B": "5 is floor(log2 37); it misses the final step from 1 to 0.",
+        "C": "18 is the value of n after the first step, not the number of steps.",
+        "D": "The loop halves n each time; it does not count down by 1."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A deque is used as the frontier of a search. Items are added and removed at both ends. What does this Python code print?",
+      "code": "from collections import deque\nq = deque([1, 2, 3])\nq.append(4)\nprint(q.popleft(), q.pop())",
+      "lang": "python",
+      "options": {
+        "A": "4 1",
+        "B": "1 4",
+        "C": "1 3",
+        "D": "4 3"
+      },
+      "answer": "B",
+      "explanation": "append adds 4 at the right end, giving deque([1, 2, 3, 4]). popleft removes from the left end, giving 1 (the oldest item, which is what BFS needs). pop removes from the right end, giving 4 (the newest item, which is what DFS needs).",
+      "why": {
+        "A": "This swaps the ends: popleft is the left side, pop is the right side.",
+        "B": "Correct: popleft takes the left end (1) and pop takes the right end (4).",
+        "C": "4 was appended at the right end, so pop returns 4, not 3.",
+        "D": "popleft returns the leftmost item 1, and 4 is still there for pop."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A student must load a CSV file of 5,000 patient records, group them by city and average each column. Which Python library is the natural fit?",
+      "options": {
+        "A": "Matplotlib, using plot and hist",
+        "B": "NLTK, using word_tokenize and stem",
+        "C": "pandas, using read_csv and groupby",
+        "D": "PyTorch, using tensors and autograd"
+      },
+      "answer": "C",
+      "explanation": "pandas is built for tables: pd.read_csv loads the file into a DataFrame, and df.groupby('city').mean() averages each numeric column per city. Matplotlib draws plots, NLTK processes natural-language text and PyTorch builds neural networks.",
+      "why": {
+        "A": "Matplotlib only draws charts; it does not load or group tables.",
+        "B": "NLTK is for text processing such as tokens and stems, not tables.",
+        "C": "Correct: pandas DataFrames handle loading, grouping and averaging tables.",
+        "D": "PyTorch is for training neural networks, not for grouping tabular data."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Python's heapq module is used as a priority queue here. What does this code print?",
+      "code": "import heapq\nh = []\nfor x in [5, 1, 4, 2]:\n    heapq.heappush(h, x)\nprint(heapq.heappop(h), h[0])",
+      "lang": "python",
+      "options": {
+        "A": "5 1",
+        "B": "1 4",
+        "C": "2 1",
+        "D": "1 2"
+      },
+      "answer": "D",
+      "explanation": "heapq keeps a min heap: the smallest item is always at h[0]. heappop removes and returns the smallest, 1. The heap then holds 2, 4, 5, and the new smallest, 2, moves to h[0]. Insertion order does not matter.",
+      "why": {
+        "A": "A heap is not first-in first-out; the first item pushed (5) is not popped first.",
+        "B": "h[0] is always the smallest remaining item, which is 2, not 4.",
+        "C": "heapq is a min heap; it does not pop the last item pushed (a stack).",
+        "D": "Correct: 1 is popped first, then 2 becomes the smallest at h[0]."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python code tries to change one element of a tuple. What happens when it runs?",
+      "code": "t = (3, 4)\nt[0] = 5\nprint(t)",
+      "lang": "python",
+      "options": {
+        "A": "A TypeError is raised, since tuples are immutable",
+        "B": "It prints (5, 4), since the item is replaced",
+        "C": "It prints (3, 4), since the change is silently ignored",
+        "D": "It prints (5, 3, 4), since 5 is inserted at index 0"
+      },
+      "answer": "A",
+      "explanation": "Tuples are immutable: once created, their items cannot be replaced. The line t[0] = 5 raises TypeError ('tuple' object does not support item assignment), so print(t) never runs. To change it you build a new tuple, for example t = (5,) + t[1:].",
+      "why": {
+        "A": "Correct: item assignment on a tuple raises TypeError.",
+        "B": "Replacing an item works for a list, not for an immutable tuple.",
+        "C": "Python never ignores the change silently; it stops with an error.",
+        "D": "Assignment to an index replaces, it never inserts; and tuples allow neither."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Two NumPy arrays are multiplied element-wise and then dotted. What does this Python code print?",
+      "code": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nprint(a * b, a.dot(b))",
+      "lang": "python",
+      "options": {
+        "A": "32 [ 4 10 18]",
+        "B": "[ 4 10 18] 32",
+        "C": "[ 4 10 18] [ 4 10 18]",
+        "D": "[1, 2, 3, 4, 5, 6] 32"
+      },
+      "answer": "B",
+      "explanation": "For NumPy arrays * works element by element: [1*4, 2*5, 3*6] = [4, 10, 18]. dot multiplies matching items and adds them: 4 + 10 + 18 = 32. NumPy prints arrays without commas and pads the numbers to the same width, giving [ 4 10 18].",
+      "why": {
+        "A": "The order is swapped: a * b is the array, a.dot(b) is the number.",
+        "B": "Correct: * gives the element-wise product and dot gives their sum 32.",
+        "C": "dot returns a single number (a sum), not another array.",
+        "D": "Joining items is what + does for Python lists, not * for arrays."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Python's and/or operators return one of their operands rather than a plain bool. What does this line print?",
+      "code": "print(0 or \"default\", 3 and 5)",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "default True",
+        "C": "default 5",
+        "D": "0 3"
+      },
+      "answer": "C",
+      "explanation": "x or y returns x if x is truthy, otherwise y. 0 is falsy, so 0 or 'default' returns 'default'. x and y returns x if x is falsy, otherwise y. 3 is truthy, so 3 and 5 returns 5. This is why code like name = user_input or 'guest' works.",
+      "why": {
+        "A": "and/or return an operand, not a converted True/False value.",
+        "B": "3 and 5 returns its second operand 5, not True.",
+        "C": "Correct: or returns the first truthy operand, and returns the last one when all are truthy.",
+        "D": "0 is falsy, so or moves on to 'default'; and returns 5 because 3 is truthy."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A dataset has 150 rows. It is split with train_test_split(X, y, test_size=0.2). How many rows end up in the test set?",
+      "options": {
+        "A": "120",
+        "B": "20",
+        "C": "15",
+        "D": "30"
+      },
+      "answer": "D",
+      "explanation": "test_size=0.2 means 20% of the rows go to the test set: 0.2 x 150 = 30. The remaining 150 - 30 = 120 rows form the training set. A float test_size is a fraction of the rows, not a count.",
+      "why": {
+        "A": "120 is the size of the training set, the other 80%.",
+        "B": "0.2 is a fraction (20%), not 20 rows.",
+        "C": "15 would be test_size=0.1; 0.2 of 150 is 30.",
+        "D": "Correct: 20% of 150 is 30 test rows."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "An AI assistant wrote this helper with a default list argument. What does the last line print?",
+      "code": "def add(x, bag=[]):\n    bag.append(x)\n    return bag\n\nadd(1)\nprint(add(2))",
+      "lang": "python",
+      "options": {
+        "A": "[1, 2]",
+        "B": "[2]",
+        "C": "[1]",
+        "D": "[2, 1]"
+      },
+      "answer": "A",
+      "explanation": "A default value is created ONCE, when def runs, not on each call. Both calls that omit bag share the same list. add(1) appends 1, so the list is [1]; add(2) appends 2 to that same list, giving [1, 2]. The fix is def add(x, bag=None) and then bag = [] inside when bag is None.",
+      "why": {
+        "A": "Correct: both calls share one default list, so it holds 1 and then 2.",
+        "B": "[2] assumes a fresh list on each call; the default list is created only once.",
+        "C": "The second call appends 2, so the shared list is no longer just [1].",
+        "D": "append adds at the end, so 2 comes after 1, not before it."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "One list is given a second name with = and then appended to through that name. What does this Python code print?",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a), a is b)",
+      "lang": "python",
+      "options": {
+        "A": "3 False",
+        "B": "4 True",
+        "C": "4 False",
+        "D": "3 True"
+      },
+      "answer": "B",
+      "explanation": "b = a does not copy the list; it makes b a second name for the same list object. So b.append(4) changes the one list both names point to: len(a) is 4 and a is b is True. To get an independent copy use b = a.copy() or b = list(a).",
+      "why": {
+        "A": "= does not copy a list; it only adds a second name for it.",
+        "B": "Correct: a and b are one object, so the append shows through a.",
+        "C": "a is b is True because both names refer to the same list.",
+        "D": "a is b is True, so the append through b must also change a."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A 2 x 2 grid for a search problem is built using list multiplication. What does this Python code print?",
+      "code": "grid = [[0] * 2] * 2\ngrid[0][0] = 5\nprint(grid)",
+      "lang": "python",
+      "options": {
+        "A": "[[5, 0], [0, 0]]",
+        "B": "[[5, 5], [0, 0]]",
+        "C": "[[5, 0], [5, 0]]",
+        "D": "[[5, 5], [5, 5]]"
+      },
+      "answer": "C",
+      "explanation": "[0] * 2 makes one row [0, 0]. Multiplying the outer list by 2 copies the REFERENCE to that row, so both rows are the same list object. Changing grid[0][0] changes that shared row, and it appears in both rows: [[5, 0], [5, 0]]. The safe way is grid = [[0] * 2 for _ in range(2)].",
+      "why": {
+        "A": "This would need two separate rows; * 2 repeats one row object.",
+        "B": "Only index 0 of the row was set; index 1 stays 0.",
+        "C": "Correct: both rows are the same list object, so the change shows twice.",
+        "D": "Only one position in the shared row changed, not every cell."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The chapter's breadth-first search function is run on this small graph. What path does it print?",
+      "code": "from collections import deque\n\ndef bfs(graph, start, goal):\n    frontier, visited = deque([[start]]), {start}\n    while frontier:\n        path = frontier.popleft()\n        if path[-1] == goal:\n            return path\n        for nxt in graph[path[-1]]:\n            if nxt not in visited:\n                visited.add(nxt)\n                frontier.append(path + [nxt])\n\ngraph = {\"S\": [\"A\", \"B\"], \"A\": [\"C\", \"G\"], \"B\": [\"G\"], \"C\": [], \"G\": []}\nprint(bfs(graph, \"S\", \"G\"))",
+      "lang": "python",
+      "options": {
+        "A": "['S', 'B', 'G']",
+        "B": "['S', 'A', 'C']",
+        "C": "['S', 'A', 'B', 'C', 'G']",
+        "D": "['S', 'A', 'G']"
+      },
+      "answer": "D",
+      "explanation": "The queue starts with [S]. Pop [S]; push [S,A] and [S,B]. Pop [S,A]; push [S,A,C] and [S,A,G] (G is now visited). Pop [S,B]; its child G is already visited, so nothing is added. Pop [S,A,C]; no children. Pop [S,A,G]; the last node is the goal, so ['S', 'A', 'G'] is returned. BFS returns a path with the fewest edges, and A comes before B in the list.",
+      "why": {
+        "A": "G is marked visited when [S,A,G] is pushed, so [S,B] never adds it.",
+        "B": "C is a dead end and not the goal; BFS returns only a path ending at G.",
+        "C": "This is the order nodes are taken from the queue, not the returned path.",
+        "D": "Correct: [S, A, G] is queued before [S, B] could add G, and it is popped first."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Here the frontier is a plain list and the code calls pop() instead of popleft(). What path is printed?",
+      "code": "def search(graph, start, goal):\n    frontier, visited = [[start]], {start}\n    while frontier:\n        path = frontier.pop()\n        if path[-1] == goal:\n            return path\n        for nxt in graph[path[-1]]:\n            if nxt not in visited:\n                visited.add(nxt)\n                frontier.append(path + [nxt])\n\ngraph = {\"S\": [\"A\", \"B\"], \"A\": [\"C\", \"G\"], \"B\": [\"G\"], \"C\": [], \"G\": []}\nprint(search(graph, \"S\", \"G\"))",
+      "lang": "python",
+      "options": {
+        "A": "['S', 'B', 'G']",
+        "B": "['S', 'A', 'G']",
+        "C": "['S', 'A', 'C']",
+        "D": "None, because C is a dead end"
+      },
+      "answer": "A",
+      "explanation": "list.pop() removes the LAST item, so the frontier is a stack and the search is depth-first. Pop [S]; push [S,A] then [S,B]. pop() takes [S,B], the last pushed. Its child G is not visited, so [S,B,G] is pushed and then popped next: the goal, so ['S', 'B', 'G'] is returned. Swapping popleft() for pop() is exactly the BFS-to-DFS change the chapter mentions.",
+      "why": {
+        "A": "Correct: the stack takes [S,B] (last pushed) and reaches G through B.",
+        "B": "That is the BFS answer; pop() takes the newest path, which goes via B.",
+        "C": "The search only returns when the last node is G, never at a dead end.",
+        "D": "C is never even expanded before G is found, and dead ends are just skipped."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The chapter's A* function is run on this weighted graph with an admissible heuristic. What does it print?",
+      "code": "import heapq\n\ndef a_star(graph, h, start, goal):\n    frontier = [(h[start], 0, start, [start])]\n    best_g = {start: 0}\n    while frontier:\n        f, g, node, path = heapq.heappop(frontier)\n        if node == goal:\n            return path, g\n        for nxt, cost in graph[node]:\n            g2 = g + cost\n            if g2 < best_g.get(nxt, float(\"inf\")):\n                best_g[nxt] = g2\n                heapq.heappush(frontier, (g2 + h[nxt], g2, nxt, path + [nxt]))\n\ngraph = {\"S\": [(\"A\", 1), (\"B\", 4)], \"A\": [(\"B\", 2), (\"G\", 6)],\n         \"B\": [(\"G\", 2)], \"G\": []}\nh = {\"S\": 4, \"A\": 3, \"B\": 2, \"G\": 0}\nprint(a_star(graph, h, \"S\", \"G\"))",
+      "lang": "python",
+      "options": {
+        "A": "(['S', 'B', 'G'], 6)",
+        "B": "(['S', 'A', 'B', 'G'], 5)",
+        "C": "(['S', 'A', 'G'], 7)",
+        "D": "(['S', 'A', 'B', 'G'], 9)"
+      },
+      "answer": "B",
+      "explanation": "Start: pop S (f=4). Push A (g=1, f=1+3=4) and B (g=4, f=4+2=6). Pop A (f=4): B gets a better g=1+2=3, so push B (f=3+2=5); push G (g=7, f=7). Pop B (f=5): push G with g=3+2=5 (f=5). Pop G (f=5): goal, return (['S','A','B','G'], 5). The cost 5 beats S-B-G (6) and S-A-G (7).",
+      "why": {
+        "A": "S-B-G is what greedy search picks using h alone; it costs 6, not the cheapest.",
+        "B": "Correct: S-A-B-G costs 1 + 2 + 2 = 5, the cheapest path.",
+        "C": "S-A-G costs 1 + 6 = 7; A* finds the cheaper route through B.",
+        "D": "9 adds the h values of the nodes; the returned g is only the edge cost 5."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A list of words is sorted by length and also compared alphabetically. What does this Python code print?",
+      "code": "words = [\"tree\", \"a\", \"agent\", \"bfs\"]\nprint(sorted(words, key=len)[-1], max(words))",
+      "lang": "python",
+      "options": {
+        "A": "agent agent",
+        "B": "tree tree",
+        "C": "agent tree",
+        "D": "bfs tree"
+      },
+      "answer": "C",
+      "explanation": "sorted with key=len orders by length: a (1), bfs (3), tree (4), agent (5); [-1] is the longest, 'agent'. max without a key compares strings alphabetically, letter by letter, and 't' comes after 'a' and 'b', so max(words) is 'tree'.",
+      "why": {
+        "A": "max has no key here, so it compares alphabetically, not by length.",
+        "B": "key=len sorts by length, so the last item is the 5-letter 'agent'.",
+        "C": "Correct: the longest word is 'agent' and the alphabetically largest is 'tree'.",
+        "D": "[-1] is the last item after sorting, which is the longest word, not 'bfs'."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Using pandas, a DataFrame of student marks is grouped by city. What value does this code print?",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"Lahore\", \"Karachi\", \"Lahore\", \"Karachi\", \"Lahore\"],\n                   \"marks\": [72, 80, 90, 60, 54]})\nprint(df.groupby(\"city\")[\"marks\"].mean()[\"Lahore\"])",
+      "lang": "python",
+      "options": {
+        "A": "70.0",
+        "B": "71.2",
+        "C": "216",
+        "D": "72.0"
+      },
+      "answer": "D",
+      "explanation": "groupby('city') splits the rows by city. The Lahore rows have marks 72, 90 and 54, so their mean is (72 + 90 + 54) / 3 = 216 / 3 = 72.0. The Karachi mean is (80 + 60) / 2 = 70.0. mean returns a float, so it prints 72.0.",
+      "why": {
+        "A": "70.0 is Karachi's mean, (80 + 60) / 2.",
+        "B": "71.2 is the mean of all five marks; groupby averages each city separately.",
+        "C": "216 is Lahore's sum; mean divides it by the 3 rows.",
+        "D": "Correct: Lahore's three marks average to 216 / 3 = 72.0."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "This Python expression computes the distance between two points, as a k-NN classifier would. What does it print?",
+      "code": "p, q = (1, 2), (4, 6)\nprint(sum((a - b) ** 2 for a, b in zip(p, q)) ** 0.5)",
+      "lang": "python",
+      "options": {
+        "A": "5.0",
+        "B": "25",
+        "C": "7",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "zip pairs the coordinates: (1, 4) and (2, 6). The squared differences are 9 and 16, which sum to 25. Raising to the power 0.5 takes the square root: 5.0. A fractional power always returns a float in Python, so it prints 5.0, not 5.",
+      "why": {
+        "A": "Correct: sqrt(9 + 16) = 5.0, printed as a float.",
+        "B": "25 is the squared distance; ** 0.5 still takes the square root.",
+        "C": "7 is the Manhattan distance |4-1| + |6-2|, not the Euclidean one.",
+        "D": "** 0.5 returns a float, so Python prints 5.0, not the int 5."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "This Python code is a hand-written 3-nearest-neighbour vote for the query point (2, 2). What does it print?",
+      "code": "from collections import Counter\ndata = [((1, 1), \"A\"), ((2, 1), \"A\"), ((4, 4), \"B\"), ((5, 4), \"B\"), ((3, 3), \"B\")]\nq = (2, 2)\nnear = sorted(data, key=lambda d: (d[0][0] - q[0]) ** 2 + (d[0][1] - q[1]) ** 2)[:3]\nprint(Counter(lbl for _, lbl in near).most_common(1))",
+      "lang": "python",
+      "options": {
+        "A": "[('B', 3)]",
+        "B": "[('A', 2)]",
+        "C": "[('A', 3)]",
+        "D": "[('B', 2)]"
+      },
+      "answer": "B",
+      "explanation": "Squared distances from (2, 2): (2,1) -> 1, (1,1) -> 2, (3,3) -> 2, (4,4) -> 8, (5,4) -> 13. The three nearest are (2,1) A, (1,1) A and (3,3) B. The vote is A: 2, B: 1, and most_common(1) returns [('A', 2)]. With all five points (k = 5) B would win 3 to 2, which is why k matters.",
+      "why": {
+        "A": "B has 3 votes only among all 5 points; [:3] keeps the 3 nearest.",
+        "B": "Correct: the 3 nearest labels are A, A, B, so A wins with 2 votes.",
+        "C": "Only two of the three nearest points are labelled A.",
+        "D": "Only one of the three nearest points, (3, 3), is labelled B."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A column array is added to a row array using NumPy broadcasting. What does this code print?",
+      "code": "import numpy as np\na = np.array([[1], [2]])\nb = np.array([10, 20, 30])\nprint((a + b)[1])",
+      "lang": "python",
+      "options": {
+        "A": "[11 21 31]",
+        "B": "[12 20 30]",
+        "C": "[12 22 32]",
+        "D": "A ValueError, as the shapes differ"
+      },
+      "answer": "C",
+      "explanation": "a has shape (2, 1) and b has shape (3,). Broadcasting stretches a across 3 columns and b down 2 rows, giving a (2, 3) result: row 0 is [11 21 31] and row 1 is [12 22 32]. Index [1] selects row 1. Shapes are compatible because each dimension is equal or 1.",
+      "why": {
+        "A": "That is row 0 (adding 1); index [1] picks the second row.",
+        "B": "Broadcasting adds 2 to every column, not only the first one.",
+        "C": "Correct: row 1 adds 2 to every item of b.",
+        "D": "Sizes 1 and 3 are compatible, so NumPy broadcasts instead of failing."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A 2 x 3 NumPy matrix is summed along axis 0 and along axis 1. What does this code print?",
+      "code": "import numpy as np\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m.sum(axis=0), m.sum(axis=1))",
+      "lang": "python",
+      "options": {
+        "A": "[ 6 15] [5 7 9]",
+        "B": "21 21",
+        "C": "[5 7 9] [5 7 9]",
+        "D": "[5 7 9] [ 6 15]"
+      },
+      "answer": "D",
+      "explanation": "axis=0 collapses the rows, adding down each column: [1+4, 2+5, 3+6] = [5 7 9]. axis=1 collapses the columns, adding across each row: [1+2+3, 4+5+6] = [6 15]. NumPy pads 6 to the width of 15, so it prints [ 6 15].",
+      "why": {
+        "A": "This swaps the axes: axis 0 runs down the columns, not across rows.",
+        "B": "21 is the total from m.sum() with no axis; an axis keeps one dimension.",
+        "C": "axis=1 sums each row, giving two values, not the column sums again.",
+        "D": "Correct: axis 0 gives column sums and axis 1 gives row sums."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A boolean mask selects the positive readings before averaging them. What does this NumPy code print?",
+      "code": "import numpy as np\nx = np.array([3, -1, 4, -2, 5])\nprint(x[x > 0].mean())",
+      "lang": "python",
+      "options": {
+        "A": "4.0",
+        "B": "1.8",
+        "C": "2.4",
+        "D": "12"
+      },
+      "answer": "A",
+      "explanation": "x > 0 gives the mask [True, False, True, False, True]. x[mask] keeps only the True positions: [3, 4, 5]. Their mean is 12 / 3 = 4.0. Masking removes the other items; it does not replace them with zeros.",
+      "why": {
+        "A": "Correct: the mask keeps 3, 4, 5, whose mean is 4.0.",
+        "B": "1.8 is the mean of all five values (9 / 5), ignoring the mask.",
+        "C": "2.4 divides 12 by all 5 items, as if negatives became 0 instead of being removed.",
+        "D": "12 is the sum of the selected values; mean divides by the count 3."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "NumPy's reshape is given -1 for one dimension. What shape does this code print?",
+      "code": "import numpy as np\nprint(np.arange(12).reshape(3, -1).shape)",
+      "lang": "python",
+      "options": {
+        "A": "(3, -1)",
+        "B": "(3, 4)",
+        "C": "(4, 3)",
+        "D": "(3, 12)"
+      },
+      "answer": "B",
+      "explanation": "np.arange(12) has 12 items. In reshape, -1 means 'work this size out for me': 12 items in 3 rows need 12 / 3 = 4 columns. So the shape is (3, 4). The total number of items must stay the same.",
+      "why": {
+        "A": "-1 is a placeholder that NumPy replaces with the computed size.",
+        "B": "Correct: 12 items in 3 rows leaves 4 columns.",
+        "C": "The 3 is the number of rows (first dimension), so it comes first.",
+        "D": "3 x 12 would need 36 items; reshape cannot change the item count."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "This NumPy code computes one neuron's output: a weighted sum plus bias, then ReLU. What does it print?",
+      "code": "import numpy as np\nw = np.array([0.5, -1.0, 2.0])\nx = np.array([2, 1, 0.5])\nb = 0.5\nz = w @ x + b\nprint(max(0.0, z))",
+      "lang": "python",
+      "options": {
+        "A": "1.0",
+        "B": "0.0",
+        "C": "1.5",
+        "D": "2.0"
+      },
+      "answer": "C",
+      "explanation": "w @ x is the dot product: 0.5 x 2 + (-1.0) x 1 + 2.0 x 0.5 = 1 - 1 + 1 = 1.0. Adding the bias gives z = 1.5. ReLU is max(0, z), and since 1.5 is positive it passes through unchanged: 1.5.",
+      "why": {
+        "A": "1.0 is the weighted sum before adding the bias b = 0.5.",
+        "B": "ReLU outputs 0 only when z is negative; one negative weight does not decide that.",
+        "C": "Correct: the dot product is 1.0, plus bias 0.5 gives 1.5, which ReLU keeps.",
+        "D": "2.0 is sum(w) + b; the weights must be multiplied by the inputs first."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "An AI tool generated this scikit-learn preprocessing code. What is the main problem with it?",
+      "code": "from sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import train_test_split\nX_scaled = StandardScaler().fit_transform(X)\nX_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2)",
+      "lang": "python",
+      "options": {
+        "A": "train_test_split needs shuffle=False here, or scaled rows get out of step with y",
+        "B": "StandardScaler should also be applied to y, or the labels stay on another scale",
+        "C": "A second scaler must be fit on X_test alone, so each set uses its own mean",
+        "D": "The scaler learns its mean and std from the test rows too, so test scores leak"
+      },
+      "answer": "D",
+      "explanation": "fit_transform on the whole X computes the mean and standard deviation from ALL rows, including those that later become the test set. Information about the test data has leaked into training, so the test score is optimistic. The fix: split first, then scaler.fit(X_train), and use that same fitted scaler to transform both X_train and X_test.",
+      "why": {
+        "A": "train_test_split shuffles X and y together, so rows stay paired with labels.",
+        "B": "Class labels for a classifier are not scaled; the leak is the real problem.",
+        "C": "The test set must use the training scaler; fitting on X_test is another leak.",
+        "D": "Correct: fitting before the split is data leakage from the test set."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Labels y and predictions p are compared to count true positives and compute precision. What does this Python code print?",
+      "code": "y = [1, 0, 1, 1, 0, 1, 1]\np = [1, 1, 1, 0, 0, 1, 0]\ntp = sum(1 for a, b in zip(y, p) if a == b == 1)\nprint(tp, tp / sum(p))",
+      "lang": "python",
+      "options": {
+        "A": "3 0.75",
+        "B": "4 1.0",
+        "C": "3 0.6",
+        "D": "4 0.75"
+      },
+      "answer": "A",
+      "explanation": "a == b == 1 is a chained comparison meaning a == b and b == 1, so it counts pairs where both are 1: positions 0, 2 and 5, so tp = 3. sum(p) = 4 is the number of predicted positives. Precision = tp / predicted positives = 3 / 4 = 0.75.",
+      "why": {
+        "A": "Correct: 3 true positives out of 4 predicted positives is 0.75.",
+        "B": "This counts the (0, 0) match too; the chain also requires b == 1.",
+        "C": "0.6 is 3 / 5, dividing by actual positives sum(y): that is recall.",
+        "D": "The (0, 0) pair fails b == 1, so tp is 3, not 4."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Word frequencies for a bag-of-words model are counted with dict.get. What does this Python code print?",
+      "code": "text = \"to be or not to be\"\nfreq = {}\nfor w in text.split():\n    freq[w] = freq.get(w, 0) + 1\nprint(freq[\"to\"], len(freq))",
+      "lang": "python",
+      "options": {
+        "A": "2 6",
+        "B": "2 4",
+        "C": "1 4",
+        "D": "1 6"
+      },
+      "answer": "B",
+      "explanation": "split() gives six words: to, be, or, not, to, be. freq.get(w, 0) returns the current count, or 0 for a new word, and 1 is added. 'to' appears twice, so freq['to'] is 2. The distinct words are to, be, or, not, so len(freq) is 4.",
+      "why": {
+        "A": "len(freq) counts distinct keys (4), not all 6 words.",
+        "B": "Correct: 'to' occurs twice and there are 4 distinct words.",
+        "C": "get returns the existing count, so the second 'to' raises it to 2.",
+        "D": "Repeated words share one key, so there are 4 keys and 'to' has 2."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A sentence is cleaned with strip and lower, then split on commas. What does this Python code print?",
+      "code": "s = \"  Hello, AI World  \"\nprint(s.strip().lower().split(\",\"))",
+      "lang": "python",
+      "options": {
+        "A": "['hello', 'ai world']",
+        "B": "['Hello', ' AI World']",
+        "C": "['hello', ' ai world']",
+        "D": "['hello,', 'ai', 'world']"
+      },
+      "answer": "C",
+      "explanation": "strip() removes spaces only at the two ends: 'Hello, AI World'. lower() gives 'hello, ai world'. split(',') cuts at the comma and keeps everything else, including the space after the comma: ['hello', ' ai world'].",
+      "why": {
+        "A": "strip ran before the split, so the inner space after the comma is kept.",
+        "B": "lower() converted the whole string to lowercase before splitting.",
+        "C": "Correct: the space after the comma stays at the start of the second piece.",
+        "D": "split(',') cuts only at commas; split() with no argument cuts at spaces."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt2-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python line print about the type of an exact division and a floor division by a float?",
+      "code": "print(type(10 / 5).__name__, 10 // 4.0)",
+      "lang": "python",
+      "options": {
+        "A": "int 2",
+        "B": "int 2.5",
+        "C": "float 2.5",
+        "D": "float 2.0"
+      },
+      "answer": "D",
+      "explanation": "/ always returns a float, even when the answer is a whole number, so 10 / 5 is 2.0 and its type is float. // floors the result (2.5 becomes 2), and because one operand is a float the result is the float 2.0.",
+      "why": {
+        "A": "10 / 5 is 2.0, a float, even though it divides exactly.",
+        "B": "// floors 2.5 to 2.0; it never keeps the .5.",
+        "C": "// throws away the fraction, so 10 // 4.0 is 2.0, not 2.5.",
+        "D": "Correct: / always gives a float, and // with a float operand gives 2.0."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "These Python lambdas are created inside a list comprehension and called afterwards. What does the last line print?",
+      "code": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])",
+      "lang": "python",
+      "options": {
+        "A": "[2, 2, 2]",
+        "B": "[0, 1, 2]",
+        "C": "[0, 0, 0]",
+        "D": "[3, 3, 3]"
+      },
+      "answer": "A",
+      "explanation": "Each lambda refers to the variable i, not to its value at creation time (late binding). The lambdas run only after the comprehension has finished, when i holds its last value, 2. So all three return 2. To freeze each value, write lambda i=i: i.",
+      "why": {
+        "A": "Correct: all lambdas read i after the loop ends, when i is 2.",
+        "B": "That would need each lambda to capture i's value when it was made.",
+        "C": "i is looked up when each lambda is called, after the loop, not at the start.",
+        "D": "range(3) ends with i = 2; i never takes the stop value 3."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A generator expression is passed to sum twice in a row. What does this Python code print?",
+      "code": "g = (x * x for x in range(4))\nprint(sum(g), sum(g))",
+      "lang": "python",
+      "options": {
+        "A": "14 14",
+        "B": "14 0",
+        "C": "30 0",
+        "D": "30 30"
+      },
+      "answer": "B",
+      "explanation": "A generator produces its values once. The first sum consumes 0, 1, 4, 9 and gives 14. The generator is then exhausted, so the second sum sees no values and returns 0. A list comprehension [x * x ...] would give 14 both times.",
+      "why": {
+        "A": "A generator cannot be restarted; that would need a list.",
+        "B": "Correct: the first sum uses up the generator; the second gets nothing.",
+        "C": "30 is 1 + 4 + 9 + 16; range(4) is 0 to 3, so the squares sum to 14.",
+        "D": "range(4) stops at 3 and the generator is empty the second time."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A nested list is copied with .copy() and then the copy is changed in two ways. What does this Python code print for the original?",
+      "code": "a = [[1, 2], [3]]\nb = a.copy()\nb[0].append(9)\nb.append([7])\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "[[1, 2], [3]]",
+        "B": "[[1, 2, 9], [3], [7]]",
+        "C": "[[1, 2, 9], [3]]",
+        "D": "[[1, 2], [3], [7]]"
+      },
+      "answer": "C",
+      "explanation": "a.copy() is a shallow copy: b is a new outer list, but its items are the SAME inner lists as in a. b[0].append(9) changes the inner list shared with a, so a sees [1, 2, 9]. b.append([7]) changes only the outer list b, so a does not get [7]. Use copy.deepcopy(a) for fully independent copies.",
+      "why": {
+        "A": "A shallow copy shares the inner lists, so the 9 appears in a too.",
+        "B": "b is a separate outer list, so appending [7] to b does not touch a.",
+        "C": "Correct: the shared inner list changes, but the new outer item stays in b.",
+        "D": "This mixes both up: the inner change is shared, the outer one is not."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An AI tool changed the push line of the chapter's A* function to the one shown, so the heap is ordered by g alone. With non-negative edge costs, what is the effect?",
+      "code": "heapq.heappush(frontier, (g2, g2, nxt, path + [nxt]))",
+      "lang": "python",
+      "options": {
+        "A": "It becomes greedy best-first search: faster, but it may return a costlier path",
+        "B": "It becomes breadth-first search: it now returns the path with the fewest edges",
+        "C": "It becomes depth-first search: it may loop forever on graphs that have cycles",
+        "D": "It becomes uniform-cost search: still the cheapest path, but more expansions"
+      },
+      "answer": "D",
+      "explanation": "Ordering the frontier by g = path cost so far, with h ignored, is exactly uniform-cost search. UCS is still optimal for non-negative costs, so the returned path is still the cheapest. What is lost is the heuristic's guidance toward the goal, so it usually expands more nodes than A*. Greedy search would order by h alone.",
+      "why": {
+        "A": "Greedy best-first orders by h alone; this line orders by g alone.",
+        "B": "BFS counts edges; ordering by g counts edge costs, not edge numbers.",
+        "C": "The heap still pops the smallest g; nothing turns it into a stack.",
+        "D": "Correct: f = g is uniform-cost search, which is optimal but less focused."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Tuples with equal priorities are pushed onto a heapq priority queue. What does this Python code print?",
+      "code": "import heapq\nh = []\nfor item in [(2, \"B\"), (1, \"Z\"), (2, \"A\")]:\n    heapq.heappush(h, item)\nprint(heapq.heappop(h), heapq.heappop(h))",
+      "lang": "python",
+      "options": {
+        "A": "(1, 'Z') (2, 'A')",
+        "B": "(1, 'Z') (2, 'B')",
+        "C": "(2, 'B') (1, 'Z')",
+        "D": "(2, 'A') (1, 'Z')"
+      },
+      "answer": "A",
+      "explanation": "Tuples compare item by item. The first items decide first: 1 is smallest, so (1, 'Z') pops first. (2, 'B') and (2, 'A') tie on 2, so the second items break the tie and 'A' < 'B'. So (2, 'A') pops next, even though (2, 'B') was pushed earlier.",
+      "why": {
+        "A": "Correct: 1 is the lowest priority value, then 'A' breaks the tie at 2.",
+        "B": "A tie is broken by the next tuple item, not by insertion order.",
+        "C": "A heap pops the smallest first, not in the order items were pushed.",
+        "D": "(1, 'Z') is smaller than any tuple starting with 2, so it pops first."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A float is assigned into a NumPy array that was created from integers. What does this code print?",
+      "code": "import numpy as np\na = np.array([1, 2, 3])\na[0] = 2.7\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "[2.7 2.  3. ]",
+        "B": "[2 2 3]",
+        "C": "[3 2 3]",
+        "D": "[2.7 2 3]"
+      },
+      "answer": "B",
+      "explanation": "np.array([1, 2, 3]) has an integer dtype, and a NumPy array has one fixed dtype for all items. Assigning 2.7 converts it to that dtype by truncation, so 2 is stored. The array does not change to float. Create it with dtype=float (or [1.0, 2, 3]) if decimals are needed.",
+      "why": {
+        "A": "An existing array's dtype never changes on assignment; it stays int.",
+        "B": "Correct: the int array truncates 2.7 to 2.",
+        "C": "Conversion to int truncates; it does not round 2.7 up to 3.",
+        "D": "All items in a NumPy array share one dtype, unlike a Python list."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A NumPy slice is stored in b and then changed. What does this code print for the original array?",
+      "code": "import numpy as np\na = np.arange(5)\nb = a[1:3]\nb[0] = 99\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "[0 1 2 3 4]",
+        "B": "[99  1  2  3  4]",
+        "C": "[ 0 99  2  3  4]",
+        "D": "[ 0 99 99  3  4]"
+      },
+      "answer": "C",
+      "explanation": "Basic slicing of a NumPy array returns a VIEW that shares memory with the original, not a copy. b[0] is the same element as a[1], so setting it to 99 changes a. This differs from Python lists, where a slice is a new list. Use a[1:3].copy() for an independent copy.",
+      "why": {
+        "A": "This is the Python list behaviour; NumPy slices share memory.",
+        "B": "b starts at a[1], so b[0] is a[1], not a[0].",
+        "C": "Correct: b is a view, so b[0] = 99 changes a[1].",
+        "D": "Only b[0] was assigned; b[1] (which is a[2]) keeps the value 2."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The + operator is used on a Python list and on a NumPy array in the same line. What does it print?",
+      "code": "import numpy as np\nprint([1, 2] + [3], np.array([1, 2]) + 3)",
+      "lang": "python",
+      "options": {
+        "A": "[4, 5] [4 5]",
+        "B": "[1, 2, 3] [1 2 3]",
+        "C": "[4, 5] [1 2 3]",
+        "D": "[1, 2, 3] [4 5]"
+      },
+      "answer": "D",
+      "explanation": "For lists, + joins two lists: [1, 2] + [3] is [1, 2, 3]. For a NumPy array, + with a number is element-wise and the 3 is broadcast to every item: [1+3, 2+3] = [4 5]. The same symbol means different things for the two types.",
+      "why": {
+        "A": "List + list joins the lists; it does not add numbers element-wise.",
+        "B": "Array + number adds to each item; it does not append the number.",
+        "C": "This swaps the two rules: lists join, arrays add element-wise.",
+        "D": "Correct: lists concatenate, while arrays add the number to every item."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A 2 x 2 matrix is combined with the identity matrix using * and using @. What does this NumPy code print?",
+      "code": "import numpy as np\nA = np.array([[1, 2], [3, 4]])\nI = np.eye(2, dtype=int)\nprint((A * I).sum(), (A @ I).sum())",
+      "lang": "python",
+      "options": {
+        "A": "5 10",
+        "B": "10 10",
+        "C": "10 5",
+        "D": "5 5"
+      },
+      "answer": "A",
+      "explanation": "* is element-wise, so A * I keeps only the diagonal of A: [[1, 0], [0, 4]], which sums to 5. @ is matrix multiplication, and A @ I = A, which sums to 1 + 2 + 3 + 4 = 10. In NumPy, * is NOT matrix multiplication.",
+      "why": {
+        "A": "Correct: * keeps the diagonal (sum 5) and @ keeps all of A (sum 10).",
+        "B": "A * I is element-wise, which zeroes the off-diagonal items.",
+        "C": "This swaps the operators: @ is the matrix product that returns A.",
+        "D": "A @ I equals A itself, so its sum is the full 10."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "This NumPy code applies softmax to three scores and checks the result. What does it print?",
+      "code": "import numpy as np\nz = np.array([1.0, 2.0, 3.0])\np = np.exp(z) / np.exp(z).sum()\nprint(p.argmax(), round(p.sum(), 3))",
+      "lang": "python",
+      "options": {
+        "A": "3 1.0",
+        "B": "2 1.0",
+        "C": "2 6.0",
+        "D": "3 6.0"
+      },
+      "answer": "B",
+      "explanation": "Softmax turns scores into probabilities that add up to 1, so p.sum() is 1.0. exp grows with its input, so the largest score keeps the largest probability; it is at index 2 (indexes start at 0). argmax returns that index, 2, not the value.",
+      "why": {
+        "A": "argmax returns a 0-based index; the third item is index 2.",
+        "B": "Correct: index 2 has the largest probability, and they sum to 1.0.",
+        "C": "6.0 is the sum of the raw scores; softmax outputs always sum to 1.",
+        "D": "argmax is 0-based (2), and softmax probabilities sum to 1, not 6."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A BFS over a graph of about 100,000 nodes keeps visited as a Python list and runs `if nxt not in visited` for every edge. How does this scale, and what is the fix?",
+      "options": {
+        "A": "Each check is O(1) on average, so the list is already the fastest choice",
+        "B": "Each check is O(log V) by binary search, so sort the list first to help",
+        "C": "Each check scans the list, about O(V^2) in total (~10^10 steps); use a set",
+        "D": "Each check is O(V), but the total stays O(V + E), so no fix is needed"
+      },
+      "answer": "C",
+      "explanation": "x in list compares items one by one, which is O(n). With up to V = 100,000 visited nodes and a check for each of roughly V nodes, the total is about V^2 = 10^10 comparisons, far too slow. A set is a hash table, so x in set is O(1) on average, bringing BFS back to O(V + E).",
+      "why": {
+        "A": "O(1) average membership belongs to sets and dicts, not lists.",
+        "B": "in on a list never uses binary search, even when the list is sorted.",
+        "C": "Correct: list membership is a linear scan; a set makes each check O(1).",
+        "D": "An O(V) check done about V times adds up to O(V^2), not O(V + E)."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A BFS frontier is a plain list and the code calls frontier.pop(0) to take the oldest path. Why does the chapter use deque.popleft() instead?",
+      "options": {
+        "A": "pop(0) removes the newest item, which would turn BFS into DFS",
+        "B": "pop(0) raises an error on lists, so only deque can remove from the front",
+        "C": "popleft() sorts the frontier by cost, which BFS needs to stay optimal",
+        "D": "pop(0) shifts every remaining item, O(n) each time; popleft() is O(1)"
+      },
+      "answer": "D",
+      "explanation": "A Python list stores items in one block, so removing index 0 moves every other item one place left: O(n) per pop. A deque is built for both ends, so popleft() is O(1). Both remove the oldest item, so both give BFS order; the difference is speed on large frontiers.",
+      "why": {
+        "A": "pop(0) removes the FIRST (oldest) item, so the order is still BFS.",
+        "B": "list.pop(0) is valid Python; it is just slow for long lists.",
+        "C": "A deque keeps insertion order; it never sorts by cost (heapq does that).",
+        "D": "Correct: both give FIFO order, but only popleft() avoids shifting items."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Floating-point sums are compared with == directly and after rounding. What does this Python line print?",
+      "code": "print(0.1 + 0.2 == 0.3, round(0.1 + 0.2, 2) == 0.3)",
+      "lang": "python",
+      "options": {
+        "A": "False True",
+        "B": "True True",
+        "C": "False False",
+        "D": "True False"
+      },
+      "answer": "A",
+      "explanation": "0.1 and 0.2 cannot be stored exactly in binary, so 0.1 + 0.2 is 0.30000000000000004, which is not equal to 0.3. Rounding to 2 decimal places gives 0.3, which compares equal. In real code compare floats with a tolerance, for example math.isclose(a, b).",
+      "why": {
+        "A": "Correct: the raw sum is slightly off 0.3, but the rounded sum equals 0.3.",
+        "B": "Binary floats cannot hold 0.1 exactly, so the raw sum is not exactly 0.3.",
+        "C": "round(..., 2) removes the tiny error, so that comparison is True.",
+        "D": "This reverses the two results: rounding fixes the comparison."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student ports Python arithmetic to C++, where both operands are int. What does this C++ line print?",
+      "code": "cout << -7 / 2 << \" \" << -7 % 2;",
+      "lang": "cpp",
+      "options": {
+        "A": "-4 1",
+        "B": "-3 -1",
+        "C": "-3.5 -1",
+        "D": "-4 -1"
+      },
+      "answer": "B",
+      "explanation": "In C++, int / int truncates toward zero, so -3.5 becomes -3. The remainder takes the sign of the dividend: -7 - (-3 x 2) = -1. Python gives -4 and 1 for -7 // 2 and -7 % 2 because it floors instead, so porting such code can change results for negative numbers.",
+      "why": {
+        "A": "-4 and 1 are Python's floor-division answers, not C++'s.",
+        "B": "Correct: C++ truncates toward zero, giving quotient -3 and remainder -1.",
+        "C": "int / int in C++ is integer division and never gives -3.5.",
+        "D": "With quotient -4 the remainder would be 1; C++ uses quotient -3."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A student tries 50 values of n_neighbors, keeps the one with the best accuracy on X_test, and reports that accuracy. What is the best fix?",
+      "options": {
+        "A": "Report the training accuracy instead, as it is measured on more of the rows",
+        "B": "Keep the method but set random_state=42 so that the result is reproducible",
+        "C": "Choose k by cross-validation on the training set; use X_test once at the end",
+        "D": "Try even more values of k so that the best test accuracy is more reliable"
+      },
+      "answer": "C",
+      "explanation": "Picking k by test accuracy means the test set has been used for tuning, so the reported score is optimistically biased: the test set no longer measures performance on unseen data. Tune with cross-validation (or a separate validation set) built from the training data, then evaluate the final model once on X_test.",
+      "why": {
+        "A": "Training accuracy is even more optimistic; the model has seen those rows.",
+        "B": "A fixed seed makes the biased result repeatable, not unbiased.",
+        "C": "Correct: tuning must not touch the test set; validate on training folds.",
+        "D": "More tries on the test set make the selection bias worse, not better."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Python's built-in round is applied to three values that end in .5. What does this line print?",
+      "code": "print(round(2.5), round(3.5), round(-2.5))",
+      "lang": "python",
+      "options": {
+        "A": "3 4 -3",
+        "B": "2 3 -2",
+        "C": "3 4 -2",
+        "D": "2 4 -2"
+      },
+      "answer": "D",
+      "explanation": "Python 3's round uses 'round half to even' (banker's rounding): a value exactly halfway goes to the nearest EVEN integer. 2.5 -> 2, 3.5 -> 4, -2.5 -> -2. C++'s round sends halves away from zero instead (3, 4, -3), so the two languages differ here.",
+      "why": {
+        "A": "Halves away from zero is C++'s round; Python rounds halves to even.",
+        "B": "3.5 rounds to the even number 4, not down to 3.",
+        "C": "2.5 rounds to the even 2; Python does not always round halves up.",
+        "D": "Correct: each half goes to the nearest even integer."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Dictionary keys are sorted using their values as the sort key. What does this Python code print?",
+      "code": "ranks = {\"bfs\": 3, \"dfs\": 1, \"astar\": 2}\nprint(sorted(ranks, key=ranks.get))",
+      "lang": "python",
+      "options": {
+        "A": "['dfs', 'astar', 'bfs']",
+        "B": "['astar', 'bfs', 'dfs']",
+        "C": "[1, 2, 3]",
+        "D": "['bfs', 'astar', 'dfs']"
+      },
+      "answer": "A",
+      "explanation": "Iterating a dict gives its keys, so sorted returns a list of keys. key=ranks.get makes each key sort by its value: dfs (1), astar (2), bfs (3). So the result is ['dfs', 'astar', 'bfs'].",
+      "why": {
+        "A": "Correct: the keys are ordered by their values 1, 2, 3.",
+        "B": "This is alphabetical order, which is what sorted does without the key.",
+        "C": "sorted over a dict returns keys; the values are only used for ordering.",
+        "D": "This is descending order; sorted is ascending unless reverse=True."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This recursive Python minimax evaluates a two-level game tree where MAX moves first. What does it print?",
+      "code": "def minimax(node, maximizing):\n    if isinstance(node, int):\n        return node\n    vals = [minimax(c, not maximizing) for c in node]\n    return max(vals) if maximizing else min(vals)\n\nprint(minimax([[3, 5], [2, 9], [0, 7]], True))",
+      "lang": "python",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "9",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "The root is MAX, so its children are MIN nodes. Each MIN node takes the smallest leaf: min(3, 5) = 3, min(2, 9) = 2, min(0, 7) = 0. The root then takes the largest of these: max(3, 2, 0) = 3.",
+      "why": {
+        "A": "5 is min of the row maxima (5, 9, 7): the MAX and MIN roles are swapped.",
+        "B": "Correct: the MIN values are 3, 2, 0 and MAX picks 3.",
+        "C": "9 is the largest leaf; MIN would never let MAX reach it.",
+        "D": "0 is the smallest MIN value; the root is MAX, so it picks the largest."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "This Python loop runs gradient descent on (w - 4)^2 with learning rate 0.25. What is printed after 3 steps?",
+      "code": "w = 0.0\nfor _ in range(3):\n    grad = 2 * (w - 4)\n    w -= 0.25 * grad\nprint(w)",
+      "lang": "python",
+      "options": {
+        "A": "4.0",
+        "B": "2.0",
+        "C": "3.5",
+        "D": "3.75"
+      },
+      "answer": "C",
+      "explanation": "Step 1: grad = 2(0 - 4) = -8, w = 0 + 2 = 2.0. Step 2: grad = 2(2 - 4) = -4, w = 2 + 1 = 3.0. Step 3: grad = 2(3 - 4) = -2, w = 3 + 0.5 = 3.5. Each step halves the distance to the minimum at 4, so w approaches 4 but does not reach it in 3 steps.",
+      "why": {
+        "A": "4.0 is the minimum, but 3 steps only close the gap to 0.5.",
+        "B": "2.0 is the value after the first step only.",
+        "C": "Correct: w goes 2.0, 3.0, 3.5, halving the gap to 4 each time.",
+        "D": "3.75 is the value after a fourth step; range(3) runs three times."
+      },
+      "topic": "Python for AI"
+    },
+    {
+      "id": "s13-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "An AI-generated cleanup loop removes negative values from the list it is iterating over. What does this Python code print?",
+      "code": "a = [-1, -2, 3, -4]\nfor x in a:\n    if x < 0:\n        a.remove(x)\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "[3]",
+        "B": "[-2, 3, -4]",
+        "C": "[3, -4]",
+        "D": "[-2, 3]"
+      },
+      "answer": "D",
+      "explanation": "The for loop walks by index. Index 0: x = -1, removed, so a = [-2, 3, -4] and -2 slides into index 0. Index 1: x = 3, kept. Index 2: x = -4, removed, so a = [-2, 3]. The loop ends, and -2 was skipped. Build a new list instead: a = [x for x in a if x >= 0].",
+      "why": {
+        "A": "That is the intended result; changing the list mid-loop skips -2.",
+        "B": "-4 is reached at index 2 and is removed.",
+        "C": "-1 at index 0 is visited and removed; it is -2 that gets skipped.",
+        "D": "Correct: removing -1 shifts -2 into a slot the loop has already passed."
+      },
+      "topic": "Python for AI"
+    }
+  ]
+}

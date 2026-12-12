@@ -1,0 +1,1464 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A home-assistant agent stores the sentence 'Raining' in its knowledge base. Later it checks whether 'TakeUmbrella' follows from what it knows. Which two knowledge-base operations did it perform, in order?",
+      "options": {
+        "A": "TELL, then ASK",
+        "B": "ASK, then TELL",
+        "C": "TELL, then TELL again",
+        "D": "UNIFY, then RESOLVE"
+      },
+      "answer": "A",
+      "explanation": "Adding a sentence to the KB is TELL. Querying whether a sentence follows from the KB is ASK. The agent first stored 'Raining' (TELL) and then asked about 'TakeUmbrella' (ASK).",
+      "why": {
+        "A": "Correct: storing a fact is TELL; checking what follows is ASK.",
+        "B": "The order is reversed: the fact was stored first, and only then was a question asked.",
+        "C": "The second action did not add anything to the KB; it was a query, which is ASK.",
+        "D": "Unification and resolution are inference techniques, not the two basic KB operations."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Let P = true, Q = false and R = true. Which of these sentences is FALSE?",
+      "options": {
+        "A": "Q → P",
+        "B": "(P → Q) ∨ ¬R",
+        "C": "¬P ∨ (Q → R)",
+        "D": "P ∧ (Q ∨ R)"
+      },
+      "answer": "B",
+      "explanation": "(P → Q) is T → F = false, and ¬R is false, so false ∨ false = false. The others are true: Q → P has a false premise (true); in ¬P ∨ (Q → R), Q → R has a false premise so it is true; P ∧ (Q ∨ R) is T ∧ (F ∨ T) = true.",
+      "why": {
+        "A": "Q is false, and an implication with a false premise is true.",
+        "B": "Correct: P → Q is false (T → F) and ¬R is false, so the OR is false.",
+        "C": "Q → R is true because Q is false, so the whole OR is true even though ¬P is false.",
+        "D": "Q ∨ R is true because R is true, and P is true, so the AND is true."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A club states the rule 'If it rains (R), the match is cancelled (C)', written R → C. On Saturday it did not rain, but the match was cancelled anyway. Is the rule R → C true or false for Saturday?",
+      "options": {
+        "A": "False, because the match was cancelled without any rain",
+        "B": "False, because R and C have different truth values",
+        "C": "True, because R → C is false only when R is true and C is false",
+        "D": "Unknown, because an implication is undefined when R is false"
+      },
+      "answer": "C",
+      "explanation": "R → C can only be broken when R is true and C is false. On Saturday R is false and C is true. A false premise makes an implication true, so the rule still holds. The rule never promised that rain is the only reason to cancel.",
+      "why": {
+        "A": "The rule does not say rain is the ONLY cause of cancellation; that would be C → R.",
+        "B": "Different values make R ↔ C false, not R → C; with R false the implication is true.",
+        "C": "Correct: with R false, R → C is true whatever C is.",
+        "D": "Implication is defined for every row of the truth table; with R false it is true."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "implies = lambda p, q: (not p) or q\ncount = 0\nfor p in (True, False):\n    for q in (True, False):\n        if implies(p, q):\n            count += 1\nprint(count)",
+      "lang": "python",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "The function computes ¬p ∨ q, which is p → q. It is false only for p = True, q = False. The loops visit all 4 models, so 3 of them make the implication true and count ends at 3.",
+      "why": {
+        "A": "1 is the count for p ∧ q, which is true only when both are True.",
+        "B": "2 would count only the rows where q is True, ignoring that a false p also makes the implication true.",
+        "C": "4 would mean p → q is a tautology, but the row p = True, q = False makes it false.",
+        "D": "Correct: p → q is true in 3 of the 4 rows; only (True, False) fails."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A university rule says: 'If a student is enrolled in AI, the student has a Python account.' Which statement is logically equivalent to this rule?",
+      "options": {
+        "A": "If a student has no Python account, the student is not enrolled in AI",
+        "B": "If a student has a Python account, the student is enrolled in AI",
+        "C": "If a student is not enrolled in AI, the student has no Python account",
+        "D": "A student is enrolled in AI exactly when the student has a Python account"
+      },
+      "answer": "A",
+      "explanation": "The rule is E → P. Its contrapositive ¬P → ¬E is always equivalent: if someone lacked an account but were enrolled, the rule would be broken. The converse P → E and the inverse ¬E → ¬P are not equivalent, and E ↔ P claims much more.",
+      "why": {
+        "A": "Correct: this is the contrapositive ¬P → ¬E, which always matches E → P.",
+        "B": "This is the converse P → E; other students (e.g. from ML) may also have accounts.",
+        "C": "This is the inverse ¬E → ¬P; the rule says nothing about students who are not enrolled.",
+        "D": "This is the biconditional E ↔ P, which adds the converse that the rule never stated."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "How should the sentence (P ∧ Q) → P be classified?",
+      "options": {
+        "A": "Satisfiable but not valid: it fails when Q is false",
+        "B": "Valid: it is true in every model",
+        "C": "Unsatisfiable: it is false in every model",
+        "D": "Valid only in the models where P is true"
+      },
+      "answer": "B",
+      "explanation": "If P ∧ Q is true then P is true, so the implication holds. If P ∧ Q is false, the premise is false and the implication is true. All 4 rows give true, so it is valid (a tautology).",
+      "why": {
+        "A": "When Q is false, P ∧ Q is false, and a false premise makes the implication true.",
+        "B": "Correct: all 4 rows of the truth table give true.",
+        "C": "An unsatisfiable sentence is false everywhere; this one is true everywhere.",
+        "D": "When P is false the premise P ∧ Q is also false, so the sentence is still true; validity covers all models."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A knowledge base uses 5 propositional symbols. A truth-table (model-checking) algorithm tests entailment by listing every model. How many models must it consider?",
+      "options": {
+        "A": "25",
+        "B": "10",
+        "C": "32",
+        "D": "120"
+      },
+      "answer": "C",
+      "explanation": "Each symbol is independently true or false, so there are 2 choices per symbol: 2 x 2 x 2 x 2 x 2 = 2^5 = 32 models.",
+      "why": {
+        "A": "25 is 5^2; the count is 2 to the power of the number of symbols, not the square of it.",
+        "B": "10 is 2 x 5; the choices multiply for each symbol rather than add.",
+        "C": "Correct: 2^5 = 32 truth assignments.",
+        "D": "120 is 5!, the number of orderings of the symbols, which is not what a model is."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A monitoring KB contains 'If the server is up (U), the page loads (L)', i.e. U → L. A user reports that the page did not load (¬L). What may the agent conclude, and by which rule?",
+      "options": {
+        "A": "¬U, by Modus Ponens",
+        "B": "U, by Modus Ponens",
+        "C": "Nothing, because ¬L does not match the premise U",
+        "D": "¬U, by Modus Tollens"
+      },
+      "answer": "D",
+      "explanation": "Modus Tollens: from U → L and ¬L, infer ¬U. If the server were up, the page would have loaded; it did not, so the server is not up. Modus Ponens needs the premise U itself.",
+      "why": {
+        "A": "Modus Ponens goes from U to L; here we start from ¬L, so the rule is Modus Tollens.",
+        "B": "Concluding U would contradict U → L together with ¬L.",
+        "C": "Modus Tollens uses the negated conclusion; it does not need the premise U to be known.",
+        "D": "Correct: U → L with ¬L gives ¬U; this is Modus Tollens."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A KB contains 'If a fruit is a mango (M), it is sweet (S)', i.e. M → S. It is told that this fruit is NOT a mango (¬M). What does a sound inference procedure conclude about S?",
+      "options": {
+        "A": "Nothing: S is true in some models of the KB and false in others",
+        "B": "¬S, by Modus Tollens on M → S",
+        "C": "¬S, because the rule fails when M is false",
+        "D": "S, because M → S is true whenever M is false"
+      },
+      "answer": "A",
+      "explanation": "The models of {M → S, ¬M} are (M=F, S=T) and (M=F, S=F). S differs between them, so neither S nor ¬S is entailed. Concluding ¬S would be the fallacy of denying the antecedent.",
+      "why": {
+        "A": "Correct: both S and ¬S are possible, so a sound procedure concludes neither.",
+        "B": "Modus Tollens needs ¬S as input to give ¬M; using ¬M to get ¬S is denying the antecedent.",
+        "C": "The rule does not fail when M is false; it simply says nothing about S in that case.",
+        "D": "The SENTENCE M → S is true when M is false, but that does not make S itself true."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which of these clauses is NOT a Horn clause?",
+      "options": {
+        "A": "¬P ∨ ¬Q ∨ R",
+        "B": "P ∨ Q ∨ ¬R",
+        "C": "¬P ∨ ¬Q",
+        "D": "R"
+      },
+      "answer": "B",
+      "explanation": "A Horn clause has at most one positive literal. P ∨ Q ∨ ¬R has two positive literals (P and Q), so it is not Horn. ¬P ∨ ¬Q ∨ R has one (a rule), ¬P ∨ ¬Q has none (a goal clause), and R has one (a fact).",
+      "why": {
+        "A": "Only R is positive; this is the Horn rule P ∧ Q → R.",
+        "B": "Correct: P and Q are both positive, so there are two positive literals.",
+        "C": "Zero positive literals is allowed ('at most one'); this is a goal or constraint clause.",
+        "D": "A single positive literal is a fact, which is a Horn clause."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "An expert system is asked 'Does the patient have flu?'. It looks for rules whose conclusion is Flu, then tries to prove each premise of those rules in turn. Which reasoning method is this?",
+      "options": {
+        "A": "Forward chaining",
+        "B": "Model checking",
+        "C": "Backward chaining",
+        "D": "Bayesian updating"
+      },
+      "answer": "C",
+      "explanation": "Starting from the goal (Flu) and working back to the premises that would prove it is backward chaining, which is goal driven. Prolog works this way.",
+      "why": {
+        "A": "Forward chaining starts from known facts and fires rules until the goal appears.",
+        "B": "Model checking enumerates truth assignments; it does not search rules from the goal.",
+        "C": "Correct: it starts from the goal and works back to supporting facts.",
+        "D": "Bayesian updating revises probabilities; this system is following IF-THEN rules."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which first-order logic sentence correctly says 'No student failed'?",
+      "options": {
+        "A": "∀x Student(x) ∧ ¬Failed(x)",
+        "B": "∃x Student(x) ∧ ¬Failed(x)",
+        "C": "¬∀x Student(x) → Failed(x)",
+        "D": "∀x Student(x) → ¬Failed(x)"
+      },
+      "answer": "D",
+      "explanation": "'No student failed' means every student did not fail: ∀x Student(x) → ¬Failed(x). It is equivalent to ¬∃x Student(x) ∧ Failed(x). With ∀ we use →, so non-students do not make the sentence false.",
+      "why": {
+        "A": "Using ∧ with ∀ claims every object in the domain is a student, which is far too strong.",
+        "B": "This only says at least one student did not fail; others might have failed.",
+        "C": "This says 'not every student failed', i.e. some student did not fail, which is weaker.",
+        "D": "Correct: for every x, being a student implies not failing."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which sentence is equivalent to ¬∀x Passed(x)?",
+      "options": {
+        "A": "∃x ¬Passed(x)",
+        "B": "∀x ¬Passed(x)",
+        "C": "¬∃x Passed(x)",
+        "D": "∃x Passed(x)"
+      },
+      "answer": "A",
+      "explanation": "Moving a negation past a quantifier flips the quantifier: ¬∀x P(x) ≡ ∃x ¬P(x). 'Not everyone passed' means 'someone did not pass'.",
+      "why": {
+        "A": "Correct: 'not all passed' is the same as 'at least one did not pass'.",
+        "B": "This says nobody passed, which is much stronger than 'not everyone passed'.",
+        "C": "¬∃x Passed(x) also says nobody passed; it equals ∀x ¬Passed(x), not ¬∀x Passed(x).",
+        "D": "This says someone passed, which is not implied: possibly no one passed."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A semantic network has the links: Sparrow is-a Bird, Bird has-part Wings, Bird can Fly. No link starts at Sparrow except is-a. What does the network conclude about Sparrow?",
+      "options": {
+        "A": "Nothing, because no has-part link starts at the Sparrow node",
+        "B": "Sparrow has wings and can fly, inherited through the is-a link",
+        "C": "Sparrow is a Wings object, because links can be chained in any order",
+        "D": "Bird is-a Sparrow, because is-a links work in both directions"
+      },
+      "answer": "B",
+      "explanation": "Properties flow down is-a links. Since Sparrow is-a Bird, every property of Bird (has wings, can fly) is inherited by Sparrow without storing it again. Inheritance only goes from the general class to the specific one.",
+      "why": {
+        "A": "Inheritance is the whole point of is-a; Sparrow does not need its own copy of each link.",
+        "B": "Correct: Sparrow inherits Bird's properties along the is-a link.",
+        "C": "has-part means Bird has wings as a part; it does not make anything a kind of wings.",
+        "D": "is-a points from the specific class to the general one; Bird is not a kind of Sparrow."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A frame Vehicle has the slot wheels with default value 4. A frame Rickshaw is-a Vehicle and sets wheels = 3. An instance R1 is-a Rickshaw and has no wheels slot of its own. What value of wheels does the system give for R1?",
+      "options": {
+        "A": "4",
+        "B": "7",
+        "C": "3",
+        "D": "No value, because R1 has no wheels slot"
+      },
+      "answer": "C",
+      "explanation": "A frame looks for a slot value first in itself, then up the is-a chain, and the most specific value wins. R1 has none, so it checks Rickshaw, which says 3. The default 4 in Vehicle is only used when nothing more specific overrides it.",
+      "why": {
+        "A": "The default 4 is overridden by the more specific Rickshaw frame.",
+        "B": "Slot values are not added along the chain; the most specific one replaces the others.",
+        "C": "Correct: the nearest frame up the chain (Rickshaw) gives 3, overriding the default.",
+        "D": "Slots are inherited; R1 does not need its own wheels slot to get a value."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A clinic wants a system that links diseases to symptoms, where each link has a probability such as P(Fever | Flu) = 0.8, and that can compute how likely Flu is after seeing symptoms. Which representation fits best?",
+      "options": {
+        "A": "A semantic network",
+        "B": "A set of Horn clauses",
+        "C": "A frame hierarchy",
+        "D": "A Bayesian network"
+      },
+      "answer": "D",
+      "explanation": "A Bayesian network is a directed acyclic graph whose nodes are random variables and whose nodes carry conditional probability tables. It is built for reasoning under uncertainty, such as updating the probability of Flu from observed symptoms.",
+      "why": {
+        "A": "A semantic network stores categories and relations (is-a, has-part), not probabilities.",
+        "B": "Horn clauses are strict true/false rules; they cannot express 'Fever with probability 0.8'.",
+        "C": "Frames store slots and default values for objects, not probabilistic cause and effect.",
+        "D": "Correct: it stores conditional probabilities and supports updating beliefs from evidence."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A notice says: 'It is not true that the lab is open or the library is open.' Using De Morgan's law, what does the notice mean?",
+      "options": {
+        "A": "The lab is closed and the library is closed",
+        "B": "The lab is closed or the library is closed",
+        "C": "Exactly one of the lab and the library is open",
+        "D": "The lab is open and the library is closed"
+      },
+      "answer": "A",
+      "explanation": "The sentence is ¬(L ∨ B). De Morgan gives ¬L ∧ ¬B: when the NOT moves inside, OR becomes AND. So both buildings are closed.",
+      "why": {
+        "A": "Correct: ¬(L ∨ B) ≡ ¬L ∧ ¬B, so both are closed.",
+        "B": "This is ¬L ∨ ¬B, which equals ¬(L ∧ B); the OR must flip to AND.",
+        "C": "'Exactly one open' is L XOR B; the notice says neither is open.",
+        "D": "This keeps L positive; the negation applies to both parts of the OR."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "An inference procedure derives a sentence α from a KB, but α turns out to be false in one of the models where the KB is true. What does this show about the procedure?",
+      "options": {
+        "A": "It is not complete",
+        "B": "It is not sound",
+        "C": "The KB is unsatisfiable",
+        "D": "α must be a tautology"
+      },
+      "answer": "B",
+      "explanation": "Soundness means every derived sentence is entailed, i.e. true in every model of the KB. α is false in a model of the KB, so it is not entailed, and deriving it breaks soundness. Completeness is about failing to derive entailed sentences, which is a different fault.",
+      "why": {
+        "A": "Incompleteness means missing an entailed sentence; here a non-entailed one was produced.",
+        "B": "Correct: it derived a sentence that is not entailed, so it is unsound.",
+        "C": "The KB has at least one model (the one where α is false), so it is satisfiable.",
+        "D": "A tautology is true in every model; α is false in at least one."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "for p in (True, False):\n    print(p or not p, p and not p, end=' ')",
+      "lang": "python",
+      "options": {
+        "A": "True True False False",
+        "B": "True False False True",
+        "C": "True False True False",
+        "D": "False True False True"
+      },
+      "answer": "C",
+      "explanation": "p or not p is a tautology, so it is True for both values of p. p and not p is a contradiction, so it is False for both. Each loop pass prints 'True False ', giving True False True False.",
+      "why": {
+        "A": "This treats each expression as if it simply followed p, but neither depends on p.",
+        "B": "p or not p never becomes False; it is true in every model.",
+        "C": "Correct: the tautology prints True and the contradiction prints False in both passes.",
+        "D": "This swaps the two: OR with a negation is the tautology, AND with it is the contradiction."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "P is false and Q is false. What is the value of P ↔ Q?",
+      "options": {
+        "A": "False, because both of the parts are false",
+        "B": "False, because ↔ needs P to be true",
+        "C": "True, because a false P makes ↔ vacuously true",
+        "D": "True, because P and Q have the same value"
+      },
+      "answer": "D",
+      "explanation": "P ↔ Q is true exactly when P and Q have the same truth value. Both are false, so the biconditional is true. It is equivalent to (P → Q) ∧ (Q → P), and both implications are true here.",
+      "why": {
+        "A": "↔ is not AND; it is false only when the two values differ.",
+        "B": "↔ has no requirement that P be true; (F, F) is one of its two true rows.",
+        "C": "The answer is true, but the reason is wrong: with P false and Q true, ↔ is false, so a false P alone does not decide it.",
+        "D": "Correct: ↔ only checks that both sides agree, and F agrees with F."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which of these is the CNF of P ↔ Q?",
+      "options": {
+        "A": "(¬P ∨ Q) ∧ (¬Q ∨ P)",
+        "B": "(P ∨ Q) ∧ (¬P ∨ ¬Q)",
+        "C": "(¬P ∧ Q) ∨ (P ∧ ¬Q)",
+        "D": "¬P ∨ Q"
+      },
+      "answer": "A",
+      "explanation": "First remove ↔: (P → Q) ∧ (Q → P). Then remove →: (¬P ∨ Q) ∧ (¬Q ∨ P). This is an AND of ORs, so it is already in CNF. A truth table confirms it matches P ↔ Q in all 4 rows.",
+      "why": {
+        "A": "Correct: (P → Q) ∧ (Q → P) with each → rewritten as ¬A ∨ B.",
+        "B": "This is the CNF of P XOR Q, which is true exactly when P ↔ Q is false.",
+        "C": "This is an OR of ANDs (DNF) and it describes XOR, the opposite of ↔.",
+        "D": "This is only P → Q; it drops the second half, Q → P."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Convert the rule (A ∧ B) → C to CNF. Which answer is correct?",
+      "options": {
+        "A": "(¬A ∨ C) ∧ (¬B ∨ C)",
+        "B": "¬A ∨ ¬B ∨ C",
+        "C": "A ∨ B ∨ ¬C",
+        "D": "¬A ∧ ¬B ∧ C"
+      },
+      "answer": "B",
+      "explanation": "Remove →: ¬(A ∧ B) ∨ C. De Morgan: ¬A ∨ ¬B ∨ C. This is one clause, and it is a Horn clause with one positive literal (C).",
+      "why": {
+        "A": "This is the CNF of (A ∨ B) → C, which fires when either A or B holds alone.",
+        "B": "Correct: ¬(A ∧ B) ∨ C becomes ¬A ∨ ¬B ∨ C by De Morgan.",
+        "C": "The signs are reversed; that clause says C → (A ∨ B).",
+        "D": "De Morgan turns ¬(A ∧ B) into ¬A ∨ ¬B, with OR, not AND; this sentence is far stronger."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Resolve the clause (P ∨ Q ∨ ¬R) with the clause (R ∨ S). What is the resolvent?",
+      "options": {
+        "A": "P ∨ Q ∨ R ∨ S",
+        "B": "P ∨ Q",
+        "C": "P ∨ Q ∨ S",
+        "D": "¬R ∨ S"
+      },
+      "answer": "C",
+      "explanation": "The complementary pair is ¬R and R. Remove both and join what is left: (P ∨ Q) from the first clause and S from the second, giving P ∨ Q ∨ S.",
+      "why": {
+        "A": "Both members of the pair must be removed; R cannot stay in the resolvent.",
+        "B": "S from the second clause must be kept; only the complementary pair is removed.",
+        "C": "Correct: cancel ¬R with R and keep all remaining literals.",
+        "D": "¬R is the literal that is cancelled; P and Q must remain."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "KB = {P ∨ Q, ¬P}. Using model checking over the symbols P and Q, does KB ⊨ Q?",
+      "options": {
+        "A": "No: in the model P = true, Q = false the KB is true",
+        "B": "No: Q is false in two of the four models",
+        "C": "Yes: Q is true in two of the four models",
+        "D": "Yes: the only model of the KB has Q true"
+      },
+      "answer": "D",
+      "explanation": "¬P forces P = false. Then P ∨ Q needs Q = true. So the KB has exactly one model, (P = F, Q = T), and Q is true in it. Entailment only looks at models of the KB, so KB ⊨ Q.",
+      "why": {
+        "A": "P = true makes ¬P false, so that model does not satisfy the KB.",
+        "B": "Models where the KB is false do not matter for entailment.",
+        "C": "Entailment needs Q true in every model of the KB, not in some of all models; the answer is yes for that reason.",
+        "D": "Correct: the single model of the KB is P = F, Q = T."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Horn KB rules: P → Q, L ∧ M → P, B ∧ L → M, A ∧ P → L, A ∧ B → L. Facts: A, B. Forward chaining fires every rule whose premises are all known. In what order are the new facts derived?",
+      "options": {
+        "A": "L, M, P, Q",
+        "B": "L, P, M, Q",
+        "C": "Q, P, M, L",
+        "D": "M, L, P, Q"
+      },
+      "answer": "A",
+      "explanation": "Only A ∧ B → L can fire at first, giving L. Now B ∧ L → M fires, giving M. Then L ∧ M → P gives P, and finally P → Q gives Q. A ∧ P → L adds nothing new because L is already known.",
+      "why": {
+        "A": "Correct: L (from A, B), then M (B, L), then P (L, M), then Q (P).",
+        "B": "P needs both L and M, so P cannot come before M.",
+        "C": "This is the order backward chaining would explore from goal Q, not the forward order.",
+        "D": "M needs L as a premise, so L must be derived first."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Horn KB: C ∧ D → G, A → C, B → D, E → F. Facts: A, B, E. Backward chaining is asked to prove G. Which subgoals does it set up immediately after G?",
+      "options": {
+        "A": "A, B and E",
+        "B": "C and D",
+        "C": "F",
+        "D": "G again, through A → C"
+      },
+      "answer": "B",
+      "explanation": "Backward chaining finds a rule whose conclusion is G: C ∧ D → G. Its premises C and D become the next subgoals. Only later does it reach A and B (to prove C and D). The rule E → F is never used because F is not needed.",
+      "why": {
+        "A": "A and B are only reached one level later; E is never needed for G.",
+        "B": "Correct: the premises of the rule that concludes G become the subgoals.",
+        "C": "F does not appear in any rule leading to G, so backward chaining ignores it.",
+        "D": "A → C concludes C, not G; it is used to prove the subgoal C."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Over the symbols P, Q and R, how many models satisfy (P ∨ Q) ∧ ¬R?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "3",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "¬R forces R = false, leaving the 4 combinations of P and Q. P ∨ Q is false only when both are false, so 3 of the 4 work. Total: 3 x 1 = 3 models.",
+      "why": {
+        "A": "4 forgets that P ∨ Q fails when P and Q are both false.",
+        "B": "6 lets R be either value, but ¬R forces R to be false.",
+        "C": "Correct: 3 choices of (P, Q) times 1 choice of R.",
+        "D": "7 is the count for P ∨ Q ∨ ¬R, an OR instead of an AND."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "from itertools import product\nimp = lambda a, b: (not a) or b\nn = sum(1 for p, q, r in product([True, False], repeat=3)\n        if imp(p, q) and imp(q, r))\nprint(n)",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "8",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "The code counts models of (P → Q) ∧ (Q → R). Once a symbol is true, every later one must be true, so the valid rows are FFF, FFT, FTT and TTT: 4 models out of 8.",
+      "why": {
+        "A": "3 misses FFF; with all symbols false both implications have false premises and are true.",
+        "B": "6 is the count for P → Q alone, which ignores the second condition.",
+        "C": "8 is every row; rows like TFT break P → Q.",
+        "D": "Correct: the four rows FFF, FFT, FTT, TTT satisfy both implications."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "from itertools import product\nimp = lambda a, b: (not a) or b\ndef entails(kb, alpha):\n    return all(alpha(*m) for m in product([True, False], repeat=3) if kb(*m))\nkb = lambda p, q, r: imp(p, q) and imp(q, r)\nprint(entails(kb, lambda p, q, r: imp(p, r)), entails(kb, lambda p, q, r: imp(r, p)))",
+      "lang": "python",
+      "options": {
+        "A": "True False",
+        "B": "True True",
+        "C": "False True",
+        "D": "False False"
+      },
+      "answer": "A",
+      "explanation": "The KB is {P → Q, Q → R}. In every model of it, P → R holds (chaining the two rules), so the first call is True. R → P fails in the model P = F, Q = F, R = T, which satisfies the KB, so the second call is False.",
+      "why": {
+        "A": "Correct: P → R follows by chaining; R → P fails at P = F, Q = F, R = T.",
+        "B": "R → P is the converse of what the chain gives; it is not entailed.",
+        "C": "This swaps the two; chaining P → Q and Q → R does give P → R.",
+        "D": "P → R is true in all 4 models of the KB, so the first call is True."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which first-order sentence says 'Every student likes some course' (the course may be different for each student)?",
+      "options": {
+        "A": "∃y Course(y) ∧ ∀x (Student(x) → Likes(x, y))",
+        "B": "∀x Student(x) → ∃y (Course(y) ∧ Likes(x, y))",
+        "C": "∀x ∃y Student(x) ∧ Course(y) ∧ Likes(x, y)",
+        "D": "∀x Student(x) → ∀y (Course(y) → Likes(x, y))"
+      },
+      "answer": "B",
+      "explanation": "For each student x there must be some course y that x likes, so ∀x comes first and ∃y sits inside: ∀x Student(x) → ∃y (Course(y) ∧ Likes(x, y)). The ∀ uses → and the ∃ uses ∧.",
+      "why": {
+        "A": "Putting ∃y first claims ONE course that every student likes, which is stronger.",
+        "B": "Correct: ∀ with → for students, ∃ with ∧ for the course, ∃ inside the ∀.",
+        "C": "Using ∧ under ∀x forces every object in the domain to be a student.",
+        "D": "∀y says each student likes EVERY course, not just some course."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Unify Knows(Ali, x) with Knows(y, FatherOf(y)). What is the most general unifier?",
+      "options": {
+        "A": "{x/Ali, y/FatherOf(Ali)}",
+        "B": "{y/Ali, x/FatherOf(x)}",
+        "C": "{y/Ali, x/FatherOf(Ali)}",
+        "D": "Unification fails, since x cannot be a function term"
+      },
+      "answer": "C",
+      "explanation": "Compare argument 1: Ali with y gives y/Ali. Apply it, so the second expression becomes Knows(Ali, FatherOf(Ali)). Compare argument 2: x with FatherOf(Ali) gives x/FatherOf(Ali). Both expressions become Knows(Ali, FatherOf(Ali)).",
+      "why": {
+        "A": "The variables are matched to the wrong positions; y is in position 1, opposite Ali.",
+        "B": "x cannot be bound to a term containing x itself (occurs check), and y/Ali was not applied.",
+        "C": "Correct: y/Ali first, then x/FatherOf(Ali) after applying y/Ali.",
+        "D": "A variable may be bound to any term, including a function term like FatherOf(Ali)."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Can Likes(x, x) be unified with Likes(Ali, Sara)?",
+      "options": {
+        "A": "Yes, with the substitution {x/Ali, x/Sara}",
+        "B": "Yes, with {x/Ali}, ignoring the second argument",
+        "C": "No: two constants can never appear in one unifier",
+        "D": "No: x would have to be both Ali and Sara"
+      },
+      "answer": "D",
+      "explanation": "Argument 1 gives x/Ali. Applying it turns the first expression into Likes(Ali, Ali). Argument 2 now compares the constants Ali and Sara, which differ, so unification fails.",
+      "why": {
+        "A": "A substitution can bind each variable to only one value.",
+        "B": "Every argument must match; Likes(Ali, Ali) is not identical to Likes(Ali, Sara).",
+        "C": "Unifiers often involve several constants (e.g. {x/Ali, y/Sara}); the failure here is because x is shared.",
+        "D": "Correct: after x/Ali the second arguments are Ali vs Sara, which clash."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A disease affects 2% of a population. A test detects it in 95% of sick people and gives a false positive for 10% of healthy people. A person tests positive. What is the probability that the person has the disease, to two decimal places?",
+      "options": {
+        "A": "0.16",
+        "B": "0.95",
+        "C": "0.12",
+        "D": "0.02"
+      },
+      "answer": "A",
+      "explanation": "P(+) = 0.95 x 0.02 + 0.10 x 0.98 = 0.019 + 0.098 = 0.117. Bayes: P(D | +) = 0.019 / 0.117 = 0.162, so about 0.16. Most positives come from the large healthy group.",
+      "why": {
+        "A": "Correct: 0.019 / 0.117 = 0.16.",
+        "B": "0.95 is P(+ | D), the detection rate; Bayes' rule asks for P(D | +).",
+        "C": "0.12 is about P(+) = 0.117, the overall chance of a positive, not the posterior.",
+        "D": "0.02 is the prior; a positive result must raise the probability above it."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "30% of emails are spam. The word 'free' appears in 60% of spam emails and 5% of non-spam emails. An email contains 'free'. What is P(spam | 'free'), to two decimal places?",
+      "options": {
+        "A": "0.60",
+        "B": "0.84",
+        "C": "0.18",
+        "D": "0.92"
+      },
+      "answer": "B",
+      "explanation": "P(free) = 0.6 x 0.3 + 0.05 x 0.7 = 0.18 + 0.035 = 0.215. P(spam | free) = 0.18 / 0.215 = 0.837, so 0.84.",
+      "why": {
+        "A": "0.60 is P(free | spam), the likelihood, not the posterior.",
+        "B": "Correct: 0.18 / 0.215 = 0.84.",
+        "C": "0.18 is the joint P(free and spam); it must still be divided by P(free).",
+        "D": "0.92 comes from dividing 0.6 by (0.6 + 0.05), which ignores the 30% / 70% priors."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In Python, False < True for booleans. What does this Python code print?",
+      "code": "for p in (True, False):\n    for q in (True, False):\n        print(int(p <= q), end='')",
+      "lang": "python",
+      "options": {
+        "A": "1101",
+        "B": "1001",
+        "C": "1011",
+        "D": "0100"
+      },
+      "answer": "C",
+      "explanation": "With False < True, p <= q is false only for p = True, q = False. That is exactly the truth table of p → q. The rows are (T,T), (T,F), (F,T), (F,F), giving 1, 0, 1, 1 → 1011.",
+      "why": {
+        "A": "This is the column for q → p (false when p = F, q = T), i.e. p >= q.",
+        "B": "This is the column for p ↔ q (p == q), which is also false in row 3.",
+        "C": "Correct: p <= q matches p → q, which is false only in the second row.",
+        "D": "This is the column for p and not q, the only row where p <= q fails."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which sentence is equivalent to ¬(P → Q)?",
+      "options": {
+        "A": "¬P → ¬Q",
+        "B": "¬P ∧ Q",
+        "C": "¬P ∨ ¬Q",
+        "D": "P ∧ ¬Q"
+      },
+      "answer": "D",
+      "explanation": "P → Q ≡ ¬P ∨ Q. Negating with De Morgan: ¬(¬P ∨ Q) ≡ P ∧ ¬Q. This matches the only row where P → Q is false: P true and Q false.",
+      "why": {
+        "A": "This is the inverse of P → Q; it is not the negation and is true in 3 of 4 rows.",
+        "B": "The signs are swapped; ¬P ∧ Q is a row where P → Q is true.",
+        "C": "This forgets to flip Q's sign and the OR when applying De Morgan.",
+        "D": "Correct: ¬(¬P ∨ Q) = P ∧ ¬Q, the one way to break an implication."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A KB contains ∀x Man(x) → Mortal(x) and Man(Ahmed). Which inference step derives Mortal(Ahmed) in one move?",
+      "options": {
+        "A": "Generalised Modus Ponens with the substitution {x/Ahmed}",
+        "B": "Modus Tollens with the substitution {x/Ahmed}",
+        "C": "Existential instantiation of x as a new constant",
+        "D": "And elimination on the two sentences of the KB"
+      },
+      "answer": "A",
+      "explanation": "Man(x) unifies with Man(Ahmed) using {x/Ahmed}. Generalised Modus Ponens then applies the rule to Ahmed and concludes Mortal(Ahmed). It combines universal instantiation and Modus Ponens in one step.",
+      "why": {
+        "A": "Correct: unify Man(x) with Man(Ahmed), then fire the rule.",
+        "B": "Modus Tollens needs ¬Mortal(Ahmed) to conclude ¬Man(Ahmed); here the premise is given.",
+        "C": "The variable is universally quantified; existential instantiation applies to ∃.",
+        "D": "And elimination splits a conjunction P ∧ Q; it cannot use an implication."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In Python, `not` binds more tightly than `and`. What does this Python code print?",
+      "code": "p, q = True, False\nprint(not p and q, not (p and q), not p or not q)",
+      "lang": "python",
+      "options": {
+        "A": "True True True",
+        "B": "False True True",
+        "C": "False False True",
+        "D": "True True False"
+      },
+      "answer": "B",
+      "explanation": "not p and q is (not p) and q = False and False = False. not (p and q) = not False = True. not p or not q = False or True = True. The last two agree, as De Morgan says.",
+      "why": {
+        "A": "The first expression is (not p) and q, not not (p and q), because not binds first.",
+        "B": "Correct: (not p) and q is False; the other two are equal by De Morgan and both True.",
+        "C": "not (p and q) is not False, which is True.",
+        "D": "not p or not q is False or True, which is True."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "10% of machines in a factory are faulty. A sensor alarm goes off for 80% of faulty machines and for 20% of good machines. What is the probability that the alarm goes off for a randomly chosen machine?",
+      "options": {
+        "A": "0.08",
+        "B": "0.50",
+        "C": "0.26",
+        "D": "0.31"
+      },
+      "answer": "C",
+      "explanation": "Total probability: P(alarm) = 0.8 x 0.1 + 0.2 x 0.9 = 0.08 + 0.18 = 0.26.",
+      "why": {
+        "A": "0.08 counts only the faulty machines and forgets alarms from good machines.",
+        "B": "0.50 averages 0.8 and 0.2 without weighting by how many machines are faulty.",
+        "C": "Correct: 0.08 from faulty machines plus 0.18 from good ones.",
+        "D": "0.31 is P(faulty | alarm) = 0.08 / 0.26, which answers a different question."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A semantic network has: Bird can Fly = Yes; Penguin is-a Bird; Penguin can Fly = No; Pingu is-a Penguin. What does the network answer for 'Can Pingu fly?'",
+      "options": {
+        "A": "Yes, because every Bird can fly and Pingu is a Bird",
+        "B": "Both Yes and No, so the network is inconsistent",
+        "C": "Unknown, because Pingu has no can-fly link",
+        "D": "No, because the more specific Penguin link overrides Bird"
+      },
+      "answer": "D",
+      "explanation": "Inheritance searches up from Pingu: first Penguin, then Bird. Penguin already gives can Fly = No, so the search stops there. A more specific value overrides an inherited default.",
+      "why": {
+        "A": "The Bird value is only a default; the more specific Penguin value takes priority.",
+        "B": "Defaults with exceptions are a normal feature, not an inconsistency.",
+        "C": "Pingu inherits the property from Penguin; it needs no link of its own.",
+        "D": "Correct: the nearest value (Penguin: No) wins over the general default."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "KB: A ∨ B, A → C, B → C. To prove C by resolution refutation, which set of clauses should you start resolving?",
+      "options": {
+        "A": "{A ∨ B, ¬A ∨ C, ¬B ∨ C, ¬C}",
+        "B": "{A ∨ B, ¬A ∨ C, ¬B ∨ C, C}",
+        "C": "{A ∨ B, A ∨ ¬C, B ∨ ¬C, ¬C}",
+        "D": "{A ∧ B, ¬A ∨ C, ¬B ∨ C, ¬C}"
+      },
+      "answer": "A",
+      "explanation": "Convert the KB to CNF: A → C becomes ¬A ∨ C and B → C becomes ¬B ∨ C. Then add the NEGATED goal ¬C. From this set the empty clause can be derived (e.g. A ∨ B with ¬A ∨ C gives B ∨ C, with ¬B ∨ C gives C, with ¬C gives the empty clause).",
+      "why": {
+        "A": "Correct: KB in CNF plus the negated goal ¬C.",
+        "B": "Adding C itself can never produce a contradiction; refutation adds ¬C.",
+        "C": "A → C converts to ¬A ∨ C, not A ∨ ¬C (that would be C → A).",
+        "D": "A ∨ B means at least one holds; A ∧ B claims both, which changes the KB."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Clauses: (1) A ∨ B, (2) ¬A ∨ C, (3) ¬B ∨ C, (4) ¬C. What is the fewest number of resolution steps needed to derive the empty clause?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "One shortest proof: (1)+(2) on A gives B ∨ C; that with (3) on B gives C ∨ C = C; C with (4) gives the empty clause. That is 3 steps. No 2-step proof exists, because no pair of original clauses resolves to a single literal that clashes with another clause in one more step.",
+      "why": {
+        "A": "After one step every resolvent still has two literals or does not clash with a unit clause, so 2 steps are not enough.",
+        "B": "Correct: B ∨ C, then C, then the empty clause: 3 steps.",
+        "C": "4 steps works (¬A, ¬B, B, then empty) but is not the shortest.",
+        "D": "5 counts the 4 starting clauses plus one step; starting clauses are not resolution steps."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A student resolves (¬A ∨ B) with (A ∨ ¬B) by cancelling both A/¬A and B/¬B at once, gets the empty clause, and concludes the two clauses are contradictory. What is wrong?",
+      "options": {
+        "A": "Nothing; cancelling every complementary pair at once is allowed",
+        "B": "The clauses must first be converted to DNF before any resolving",
+        "C": "Only one pair may be cancelled per step; the real resolvents are tautologies",
+        "D": "Resolution only works on Horn clauses, and A ∨ ¬B is not Horn"
+      },
+      "answer": "C",
+      "explanation": "Resolution removes exactly one complementary pair. On A it gives B ∨ ¬B, and on B it gives A ∨ ¬A; both are tautologies. The two clauses are actually satisfiable together (A = B = true, or A = B = false), so there is no contradiction.",
+      "why": {
+        "A": "Cancelling two pairs is unsound; it 'proves' a contradiction from a satisfiable set.",
+        "B": "Resolution works on CNF clauses, which these already are.",
+        "C": "Correct: one pair per step gives B ∨ ¬B or A ∨ ¬A, never the empty clause.",
+        "D": "A ∨ ¬B has only one positive literal, so it IS Horn; and resolution works on any clauses."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Is the clause set {P ∨ Q, ¬P ∨ Q, P ∨ ¬Q, ¬P ∨ ¬Q} satisfiable?",
+      "options": {
+        "A": "Yes: the model P = true, Q = true satisfies it",
+        "B": "Yes: every clause on its own is satisfiable",
+        "C": "No: it contains a literal and its negation",
+        "D": "No: each of the 4 models falsifies one clause"
+      },
+      "answer": "D",
+      "explanation": "Each clause rules out exactly one model: P ∨ Q rules out (F,F), ¬P ∨ Q rules out (T,F), P ∨ ¬Q rules out (F,T), ¬P ∨ ¬Q rules out (T,T). All 4 models are ruled out, so the set is unsatisfiable.",
+      "why": {
+        "A": "P = Q = true makes ¬P ∨ ¬Q false.",
+        "B": "Each clause being satisfiable alone does not make the whole set satisfiable together.",
+        "C": "Containing both P and ¬P somewhere is normal (e.g. {P ∨ Q, ¬P}); the reason is that every model fails.",
+        "D": "Correct: the four clauses together rule out all four models."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "KB = {P → Q} and nothing else. Which sentence is entailed by the KB?",
+      "options": {
+        "A": "¬Q → ¬P",
+        "B": "Q",
+        "C": "Q → P",
+        "D": "¬P → ¬Q"
+      },
+      "answer": "A",
+      "explanation": "The contrapositive ¬Q → ¬P is equivalent to P → Q, so it is true in every model of the KB. Q alone fails in the model P = F, Q = F. The converse Q → P and the inverse ¬P → ¬Q both fail in the model P = F, Q = T.",
+      "why": {
+        "A": "Correct: the contrapositive has exactly the same models as P → Q.",
+        "B": "The model P = F, Q = F satisfies the KB but makes Q false.",
+        "C": "The converse fails at P = F, Q = T, which is a model of the KB.",
+        "D": "The inverse also fails at P = F, Q = T."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Which of these sentences is valid (true in every model)?",
+      "options": {
+        "A": "(P → Q) → (Q → P)",
+        "B": "(P → Q) ∨ (Q → P)",
+        "C": "(P ∨ Q) → (P ∧ Q)",
+        "D": "P → (P ∧ Q)"
+      },
+      "answer": "B",
+      "explanation": "If Q is true, P → Q is true; if Q is false, Q → P is true (false premise). So one of the two disjuncts is always true and the sentence is valid. Each other option fails in some row: (P → Q) → (Q → P) fails at P = F, Q = T; (P ∨ Q) → (P ∧ Q) fails at P = T, Q = F; P → (P ∧ Q) fails at P = T, Q = F.",
+      "why": {
+        "A": "Fails at P = F, Q = T: the premise P → Q is true but Q → P is false.",
+        "B": "Correct: whatever Q is, one of the two implications must be true.",
+        "C": "Fails when exactly one of P, Q is true: the OR holds but the AND does not.",
+        "D": "Fails at P = T, Q = F: P is true but P ∧ Q is false."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "KB = {P ∨ Q, P → R, Q → R}. An engine uses only Modus Ponens (forward chaining) on this KB. Which statement about proving R is correct?",
+      "options": {
+        "A": "R is not entailed, so no sound engine could derive it",
+        "B": "Modus Ponens derives R once it fires P → R",
+        "C": "R is entailed, but Modus Ponens alone cannot derive it",
+        "D": "R is entailed, and forward chaining derives it in linear time"
+      },
+      "answer": "C",
+      "explanation": "In every model of the KB, P or Q is true, and each implies R, so R is entailed (a truth table confirms it). But Modus Ponens needs P or Q as a known fact, and the KB only has P ∨ Q, which is not a Horn clause. So the engine is sound but incomplete here; resolution would prove R.",
+      "why": {
+        "A": "R is true in every model of the KB, so it is entailed.",
+        "B": "P → R can only fire if P is known; the KB knows only P ∨ Q.",
+        "C": "Correct: R is entailed, yet MP has no single known premise to fire.",
+        "D": "Forward chaining is complete only for Horn KBs, and P ∨ Q is not Horn."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Horn knowledge base has 40 propositional symbols and 200 rules. Why is forward chaining preferred over truth-table model checking for answering a query?",
+      "options": {
+        "A": "Model checking is unsound for Horn clauses, while forward chaining is sound",
+        "B": "Forward chaining needs 40 x 200 = 8,000 models, far fewer than model checking",
+        "C": "Model checking needs 40^2 = 1,600 models, which is slower than chaining's 200 steps",
+        "D": "Model checking needs 2^40 (about 1.1 trillion) models; chaining is linear in KB size"
+      },
+      "answer": "D",
+      "explanation": "Truth-table checking enumerates every assignment: 2^40 = 1,099,511,627,776 models. Forward chaining on a Horn KB fires each rule at most once, so its work grows linearly with the size of the KB. Both are sound; the difference is cost.",
+      "why": {
+        "A": "Model checking is sound and complete; it is just exponentially slow.",
+        "B": "Forward chaining does not enumerate models at all.",
+        "C": "The number of models is 2^n, not n^2.",
+        "D": "Correct: 2^40 is about 1.1 x 10^12, while chaining is linear."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which first-order sentence correctly says 'Not every student passed'?",
+      "options": {
+        "A": "∃x Student(x) ∧ ¬Passed(x)",
+        "B": "∀x Student(x) → ¬Passed(x)",
+        "C": "∃x Student(x) → ¬Passed(x)",
+        "D": "¬∃x Student(x) ∧ Passed(x)"
+      },
+      "answer": "A",
+      "explanation": "'Not every student passed' is ¬∀x (Student(x) → Passed(x)). Push the negation in: ∃x ¬(Student(x) → Passed(x)) ≡ ∃x Student(x) ∧ ¬Passed(x). There is at least one student who did not pass.",
+      "why": {
+        "A": "Correct: the negation of ∀ with → becomes ∃ with ∧ and a negated conclusion.",
+        "B": "This says NO student passed, which is stronger than 'not every'.",
+        "C": "∃ with → is true whenever any object is not a student, so it says almost nothing.",
+        "D": "This also says no student passed."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Domain: {Ali, Rover}. Ali is a student who does not study AI; Rover is a dog (not a student). What are the truth values of S1: ∃x Student(x) → StudiesAI(x) and S2: ∃x Student(x) ∧ StudiesAI(x)?",
+      "options": {
+        "A": "S1 false, S2 false",
+        "B": "S1 true, S2 false",
+        "C": "S1 false, S2 true",
+        "D": "S1 true, S2 true"
+      },
+      "answer": "B",
+      "explanation": "For S1, try x = Rover: Student(Rover) is false, so the implication is true, and ∃ only needs one such x. So S1 is true even though no student studies AI. For S2, Ali is a student but does not study AI and Rover is not a student, so S2 is false. This is why ∃ should go with ∧.",
+      "why": {
+        "A": "S1 is satisfied by Rover, because a false premise makes the implication true.",
+        "B": "Correct: Rover makes S1 vacuously true; no x makes S2 true.",
+        "C": "No object is both a student and studies AI, so S2 is false.",
+        "D": "S2 needs an actual student who studies AI, and there is none."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Domain: {A, B}. The only true facts are Loves(A, A) and Loves(B, B). Which statement is correct?",
+      "options": {
+        "A": "∀x ∃y Loves(x, y) is false; ∃y ∀x Loves(x, y) is true",
+        "B": "Both sentences are true, because quantifier order does not matter",
+        "C": "∀x ∃y Loves(x, y) is true; ∃y ∀x Loves(x, y) is false",
+        "D": "Both sentences are false, because no one loves another person"
+      },
+      "answer": "C",
+      "explanation": "∀x ∃y: for A pick y = A, for B pick y = B, so it is true. ∃y ∀x: y = A fails because Loves(B, A) is false; y = B fails because Loves(A, B) is false. So it is false. Swapping ∀ and ∃ changes the meaning.",
+      "why": {
+        "A": "This swaps the two; no single y is loved by both A and B.",
+        "B": "Quantifier order does matter: 'everyone loves someone' is not 'someone is loved by everyone'.",
+        "C": "Correct: each person loves someone (themselves), but no one is loved by everyone.",
+        "D": "∃y may pick the same person as x; Loves(A, A) counts as loving someone."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python forward-chaining code print?",
+      "code": "rules = [({'D', 'E'}, 'F'), ({'C'}, 'D'), ({'A', 'B'}, 'C'), ({'F'}, 'G'), ({'H'}, 'A')]\nfacts = ['A', 'B', 'E']\npasses, changed = 0, True\nwhile changed:\n    changed = False\n    passes += 1\n    for prem, concl in rules:\n        if prem <= set(facts) and concl not in facts:\n            facts.append(concl)\n            changed = True\nprint(facts[3:], passes)",
+      "lang": "python",
+      "options": {
+        "A": "['C', 'D', 'F', 'G'] 3",
+        "B": "['F', 'D', 'C', 'G'] 4",
+        "C": "['C', 'D', 'F', 'G', 'A'] 4",
+        "D": "['C', 'D', 'F', 'G'] 4"
+      },
+      "answer": "D",
+      "explanation": "Pass 1: only {A,B} → C fires (D and F are not ready yet). Pass 2: C → D fires. Pass 3: D ∧ E → F fires, and later in the same pass F → G fires. Pass 4 changes nothing, so the loop stops. H → A never fires because H is unknown, and A was already a fact. Output: ['C', 'D', 'F', 'G'] 4.",
+      "why": {
+        "A": "The loop needs one extra pass with no change before changed stays False.",
+        "B": "Facts are appended when they are derived, not in the order the rules are listed.",
+        "C": "H is never known, so H → A never fires; A was a starting fact anyway.",
+        "D": "Correct: C, D, F, G are added over 3 passes and a 4th pass confirms nothing changes."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Clauses are Python sets of literals, with '~' for NOT. What does this Python code print?",
+      "code": "def resolve(c1, c2):\n    out = []\n    for lit in sorted(c1):\n        neg = lit[1:] if lit.startswith('~') else '~' + lit\n        if neg in c2:\n            out.append(sorted((set(c1) - {lit}) | (set(c2) - {neg})))\n    return out\nprint(resolve({'A', '~B'}, {'B', 'C'}), resolve({'D'}, {'~D'}))",
+      "lang": "python",
+      "options": {
+        "A": "[['A', 'C']] [[]]",
+        "B": "[['A', 'B', 'C', '~B']] [[]]",
+        "C": "[['A', 'C']] []",
+        "D": "[] [['D', '~D']]"
+      },
+      "answer": "A",
+      "explanation": "For {A, ~B} and {B, C}, the pair ~B / B cancels, leaving A and C, so the first result is [['A', 'C']]. For {D} and {~D}, D / ~D cancels and nothing is left, so the resolvent is the empty clause, printed as [] inside the list: [[]].",
+      "why": {
+        "A": "Correct: one resolvent {A, C}, and the empty clause from D and ~D.",
+        "B": "The complementary pair is removed, not kept, in the resolvent.",
+        "C": "D and ~D do resolve; the result is one EMPTY clause, so the outer list is [[]], not [].",
+        "D": "A and ~B vs B and C do resolve on B; and D, ~D produce the empty clause, not a tautology."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A disease has prior 1%. A test has P(+ | D) = 0.9 and P(+ | ¬D) = 0.05, so after one positive result P(D | +) ≈ 0.154. The person takes a second, independent test of the same kind and it is also positive. What is the new probability of disease, to two decimal places?",
+      "options": {
+        "A": "0.31",
+        "B": "0.77",
+        "C": "0.99",
+        "D": "0.15"
+      },
+      "answer": "B",
+      "explanation": "Use 0.154 (exactly 0.009 / 0.0585) as the new prior. P(+) = 0.9 x 0.154 + 0.05 x 0.846 = 0.1385 + 0.0423 = 0.1808. Posterior = 0.1385 / 0.1808 ≈ 0.766, so 0.77.",
+      "why": {
+        "A": "Doubling 0.154 is not how evidence combines; Bayes' rule must be re-applied.",
+        "B": "Correct: re-apply Bayes with 0.154 as the prior: 0.1385 / 0.1808 ≈ 0.77.",
+        "C": "Two positives raise the probability a lot, but false positives keep it well below 0.99.",
+        "D": "The second result is new evidence, so the probability must change from 0.15."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A test is advertised as '99% accurate': P(+ | D) = 0.99 and P(+ | ¬D) = 0.01. The disease affects 1 person in 1,000. Roughly what is P(D | +)?",
+      "options": {
+        "A": "About 99%",
+        "B": "About 50%",
+        "C": "About 9%",
+        "D": "About 1%"
+      },
+      "answer": "C",
+      "explanation": "P(+) = 0.99 x 0.001 + 0.01 x 0.999 = 0.00099 + 0.00999 = 0.01098. P(D | +) = 0.00099 / 0.01098 ≈ 0.090, about 9%. In 1,000 people, about 1 sick person tests positive but about 10 healthy people do too.",
+      "why": {
+        "A": "99% is P(+ | D); it ignores how rare the disease is (base-rate neglect).",
+        "B": "50% would need equal numbers of true and false positives; false positives are 10 times more.",
+        "C": "Correct: 0.00099 / 0.01098 ≈ 0.09.",
+        "D": "1% is the false positive rate; the posterior is the share of positives who are actually sick."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A Bayesian network has 5 Boolean variables: Burglary and Earthquake (no parents), Alarm (parents Burglary and Earthquake), JohnCalls and MaryCalls (each with parent Alarm). How many independent probabilities must be stored, compared with a full joint table?",
+      "options": {
+        "A": "5 for the network, versus 32 for the full joint",
+        "B": "8 for the network, versus 31 for the full joint",
+        "C": "20 for the network, versus 31 for the full joint",
+        "D": "10 for the network, versus 31 for the full joint"
+      },
+      "answer": "D",
+      "explanation": "A Boolean node needs one number per combination of its parents' values: Burglary 1, Earthquake 1, Alarm 2^2 = 4, JohnCalls 2, MaryCalls 2, total 10. A full joint over 5 Boolean variables has 2^5 = 32 entries, of which 31 are independent because they sum to 1.",
+      "why": {
+        "A": "One number per node ignores that Alarm and the call nodes depend on their parents' values.",
+        "B": "8 gives Alarm only 2 numbers, as if it had one parent; with two Boolean parents it needs 4.",
+        "C": "20 counts P(true) and P(false) separately for every row; the false value is 1 minus the true one.",
+        "D": "Correct: 1 + 1 + 4 + 2 + 2 = 10, versus 2^5 - 1 = 31."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A factory system receives sensor readings every second and must raise every alarm that follows from its rules as soon as new readings arrive. Which reasoning strategy suits it best?",
+      "options": {
+        "A": "Forward chaining, since it is driven by newly arriving facts",
+        "B": "Backward chaining, since it explores only the rules for one goal",
+        "C": "Resolution refutation, run once for each alarm in the rule base",
+        "D": "Truth-table model checking over all of the sensor symbols"
+      },
+      "answer": "A",
+      "explanation": "The task is data driven: new facts arrive and the system must derive all their consequences. Forward chaining starts from facts and fires every rule whose premises are met. Backward chaining is better for answering one specific question.",
+      "why": {
+        "A": "Correct: new data in, all consequences out is exactly forward chaining.",
+        "B": "Backward chaining needs a goal to start from; here there are many alarms and no single query.",
+        "C": "Running a separate refutation proof for every possible alarm, every second, wastes work.",
+        "D": "Model checking costs 2^n per query, far too slow for many sensors every second."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Domain: {Tweety, Rex}. Tweety is a bird that flies; Rex is a dog (not a bird, does not fly). A student writes 'All birds fly' as S1: ∀x Bird(x) ∧ Flies(x). Compare S1 with S2: ∀x Bird(x) → Flies(x).",
+      "options": {
+        "A": "Both are true, because the only bird, Tweety, flies",
+        "B": "S1 is false because Rex is not a bird; S2 is true",
+        "C": "S1 is true and S2 is false, because Rex does not fly",
+        "D": "Both are false, because Rex is not a flying bird"
+      },
+      "answer": "B",
+      "explanation": "S1 must hold for every object, including Rex, and Bird(Rex) ∧ Flies(Rex) is false, so S1 is false. In S2, Rex has a false premise, so the implication is true for Rex, and Tweety satisfies it too, so S2 is true. S2 is the correct translation.",
+      "why": {
+        "A": "S1 is also checked on Rex, and Rex is not a flying bird.",
+        "B": "Correct: ∧ under ∀ fails on Rex; → under ∀ is true for Rex and Tweety.",
+        "C": "This swaps them; Rex's false premise makes S2 true for Rex.",
+        "D": "For S2, Rex not being a bird makes Bird(Rex) → Flies(Rex) true."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A rule-based system has rules of the form 'IF symptoms THEN disease', and it must also express 'the patient has malaria OR typhoid' as one fact. Why can it not keep using only Horn clauses with forward chaining?",
+      "options": {
+        "A": "Forward chaining cannot handle rules with more than one premise",
+        "B": "Horn clauses cannot contain any negative literals at all",
+        "C": "Malaria ∨ Typhoid has two positive literals, so it is not a Horn clause",
+        "D": "A disjunction must be stored as Malaria ∧ Typhoid in a Horn KB"
+      },
+      "answer": "C",
+      "explanation": "A Horn clause allows at most one positive literal. Malaria ∨ Typhoid has two, so it cannot be written as a fact or an IF-THEN rule. Handling it needs a more general method such as resolution.",
+      "why": {
+        "A": "Rules like A ∧ B → C have several premises and are fine for forward chaining.",
+        "B": "Horn clauses usually contain negative literals; a rule A ∧ B → C is ¬A ∨ ¬B ∨ C.",
+        "C": "Correct: two positive literals break the Horn restriction.",
+        "D": "Changing OR to AND changes the meaning: it claims the patient has both diseases."
+      },
+      "topic": "Knowledge representation and reasoning"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "p_d, sens, fpr = 0.005, 0.98, 0.03\np_pos = sens * p_d + fpr * (1 - p_d)\nprint(round(sens * p_d / p_pos, 3))",
+      "lang": "python",
+      "options": {
+        "A": "0.98",
+        "B": "0.035",
+        "C": "0.005",
+        "D": "0.141"
+      },
+      "answer": "D",
+      "explanation": "p_pos = 0.98 x 0.005 + 0.03 x 0.995 = 0.0049 + 0.02985 = 0.03475. The posterior is 0.0049 / 0.03475 = 0.141. Because the condition is rare (0.5%), most positives are false positives.",
+      "why": {
+        "A": "0.98 is the sensitivity P(+ | D), not P(D | +).",
+        "B": "0.035 is about p_pos, the overall chance of a positive result.",
+        "C": "0.005 is the prior; the code divides the joint probability by p_pos.",
+        "D": "Correct: 0.0049 / 0.03475 rounds to 0.141."
+      },
+      "topic": "Knowledge representation and reasoning"
+    }
+  ]
+}

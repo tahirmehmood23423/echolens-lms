@@ -1,0 +1,1456 @@
+{
+  "course": "IS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A researcher is handed an intercepted message and tries to recover the plaintext without knowing the key. What is this activity called?",
+      "options": {
+        "A": "Cryptanalysis",
+        "B": "Cryptography",
+        "C": "Steganography",
+        "D": "Key distribution"
+      },
+      "answer": "A",
+      "explanation": "Cryptography is the art of making secret messages; cryptanalysis is the art of breaking them without the key. Cryptology is the name for both together. Recovering plaintext from a captured ciphertext without the key is breaking, so it is cryptanalysis.",
+      "why": {
+        "A": "Correct: breaking a cipher without the key is cryptanalysis.",
+        "B": "Cryptography designs and uses ciphers; it is the defender's side, not the breaking.",
+        "C": "Steganography hides that a message exists at all, e.g. inside an image; it is not code-breaking.",
+        "D": "Key distribution is the problem of sharing a key safely; no key is being shared here."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A cipher turns the plaintext HELLO into LOHLE. The ciphertext uses exactly the same letters, only in a different order. What kind of cipher is it?",
+      "options": {
+        "A": "A substitution cipher",
+        "B": "A transposition cipher",
+        "C": "A Caesar shift cipher",
+        "D": "A polyalphabetic cipher"
+      },
+      "answer": "B",
+      "explanation": "Count the letters: HELLO has H, E, L, L, O and LOHLE has L, O, H, L, E. Nothing was replaced; only the positions changed. Rearranging positions is transposition. Substitution (Caesar, Vigenere, monoalphabetic) would replace letters with other letters.",
+      "why": {
+        "A": "Substitution replaces letters with different ones; here every letter survives unchanged.",
+        "B": "Correct: same letters, new positions means transposition.",
+        "C": "A Caesar shift replaces each letter with the one k places later, so H would not stay H.",
+        "D": "A polyalphabetic cipher (like Vigenere) is still substitution and would change the letters."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A DES key is supplied as 8 bytes (64 bits). How many of those bits give security, and what are the rest for?",
+      "options": {
+        "A": "64 key bits; DES uses the whole 8 bytes",
+        "B": "48 key bits; 16 bits hold the round count",
+        "C": "56 key bits; the other 8 are parity bits",
+        "D": "112 key bits; DES doubles the 8 bytes"
+      },
+      "answer": "C",
+      "explanation": "DES takes a 64-bit key, but 1 bit of each byte is a parity (error-check) bit. 8 bytes x 1 bit = 8 parity bits, so 64 - 8 = 56 bits are real key bits. That 56-bit key space (2^56 keys) is small enough to brute-force today.",
+      "why": {
+        "A": "Counting all 64 bits ignores the 8 parity bits, which add no secrecy.",
+        "B": "48 bits is the size of each DES round subkey, not the key's strength.",
+        "C": "Correct: 64 - 8 parity bits = 56 effective key bits.",
+        "D": "112 bits is two-key 3DES, which uses two separate DES keys, not one."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "How many rounds does AES perform when used with a 192-bit key?",
+      "options": {
+        "A": "10",
+        "B": "14",
+        "C": "16",
+        "D": "12"
+      },
+      "answer": "D",
+      "explanation": "AES always uses a 128-bit block, but the number of rounds grows with the key: 128-bit key = 10 rounds, 192-bit key = 12 rounds, 256-bit key = 14 rounds. So AES-192 runs 12 rounds. 16 rounds belongs to DES.",
+      "why": {
+        "A": "10 rounds is AES with a 128-bit key.",
+        "B": "14 rounds is AES with a 256-bit key.",
+        "C": "16 rounds is the DES Feistel network, not AES.",
+        "D": "Correct: AES-128/192/256 use 10/12/14 rounds."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which of the four AES round steps is left out of the final round?",
+      "options": {
+        "A": "MixColumns",
+        "B": "SubBytes",
+        "C": "ShiftRows",
+        "D": "AddRoundKey"
+      },
+      "answer": "A",
+      "explanation": "A normal AES round is SubBytes -> ShiftRows -> MixColumns -> AddRoundKey. In the last round MixColumns is skipped, because mixing after the final key addition would add no security and would make decryption less symmetric. AddRoundKey is never skipped: without it the last steps would be keyless and easy to undo.",
+      "why": {
+        "A": "Correct: the final round is SubBytes, ShiftRows, AddRoundKey only.",
+        "B": "SubBytes is the only non-linear step and appears in every round.",
+        "C": "ShiftRows is kept in the final round; only the column mixing is dropped.",
+        "D": "AddRoundKey is the step that brings in the key; dropping it would make the last round keyless."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which of these algorithms is a stream cipher?",
+      "options": {
+        "A": "Blowfish",
+        "B": "ChaCha20",
+        "C": "3DES",
+        "D": "Twofish"
+      },
+      "answer": "B",
+      "explanation": "A stream cipher produces a keystream and XORs it with the data one byte (or bit) at a time. ChaCha20 (and the older RC4 and A5/1) work this way. Blowfish, 3DES and Twofish all encrypt fixed-size blocks (64 or 128 bits), so they are block ciphers.",
+      "why": {
+        "A": "Blowfish is a 64-bit block cipher with a Feistel structure.",
+        "B": "Correct: ChaCha20 generates a keystream and is a stream cipher.",
+        "C": "3DES applies the 64-bit DES block cipher three times; still a block cipher.",
+        "D": "Twofish was an AES finalist with a 128-bit block, so it is a block cipher."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A developer's AES routine encrypts exactly one 16-byte block. To encrypt a 1 MB file with it, what else must the developer choose?",
+      "options": {
+        "A": "A larger AES block size of 1 MB for the file",
+        "B": "A different AES key for every 16-byte block",
+        "C": "A mode of operation, such as CBC, CTR or GCM",
+        "D": "A switch to DES, which handles long files"
+      },
+      "answer": "C",
+      "explanation": "A block cipher only defines how to encrypt one fixed-size block (128 bits for AES). A mode of operation says how to apply it to many blocks: how blocks are chained (CBC), turned into a keystream (CTR) or also authenticated (GCM). The block size of AES is fixed at 128 bits and cannot be raised.",
+      "why": {
+        "A": "AES's block size is always 128 bits; it cannot be set to 1 MB.",
+        "B": "Thousands of separate keys would create a key management disaster; one key plus a mode is used.",
+        "C": "Correct: a mode of operation applies the block cipher to a long message.",
+        "D": "DES is also a block cipher (64-bit blocks) and needs a mode too; it is also insecure."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Kasiski examination looks for repeated letter groups in a ciphertext and measures the distances between them. Which cipher is it designed to attack?",
+      "options": {
+        "A": "Caesar",
+        "B": "One-time pad",
+        "C": "Rail fence",
+        "D": "Vigenere"
+      },
+      "answer": "D",
+      "explanation": "In Vigenere the keyword repeats. When the same plaintext word lines up with the same part of the keyword, the same ciphertext group appears again, and the distance between the repeats is a multiple of the key length. Kasiski finds the key length this way; each column is then a simple Caesar cipher.",
+      "why": {
+        "A": "Caesar has only 25 keys, so it is simply brute-forced; no key length needs finding.",
+        "B": "A one-time pad key never repeats, so there are no meaningful repeats to measure.",
+        "C": "Rail fence is transposition; letters keep their identity, so it is attacked by rearranging, not by Kasiski.",
+        "D": "Correct: repeated groups reveal the length of Vigenere's repeating keyword."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "What is the size of the key matrix in the Playfair cipher?",
+      "options": {
+        "A": "5 x 5 letters",
+        "B": "6 x 6 letters",
+        "C": "26 x 26 letters",
+        "D": "4 x 4 bytes"
+      },
+      "answer": "A",
+      "explanation": "Playfair writes a keyword and the rest of the alphabet into a 5 x 5 grid. That gives 25 cells, so two letters (usually I and J) share one cell. Pairs of plaintext letters (digraphs) are then replaced using their positions in the grid.",
+      "why": {
+        "A": "Correct: 25 cells, with I and J usually sharing one.",
+        "B": "A 6 x 6 grid (36 cells) is a variant that adds digits; the classic Playfair uses 5 x 5.",
+        "C": "26 x 26 is the Vigenere tableau (one row per shift), not the Playfair key.",
+        "D": "4 x 4 bytes is the AES state array, a modern cipher's internal layout."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A tester changes one bit of the plaintext and sees about half of the ciphertext bits flip. Which of Shannon's two properties does this show?",
+      "options": {
+        "A": "Confusion",
+        "B": "Diffusion",
+        "C": "Perfect secrecy",
+        "D": "Key whitening"
+      },
+      "answer": "B",
+      "explanation": "Diffusion means each plaintext bit influences many ciphertext bits, so statistical patterns in the plaintext are spread out. One plaintext bit flipping about half the output bits is exactly that spreading. Confusion is about hiding how the key relates to the ciphertext.",
+      "why": {
+        "A": "Confusion hides the key-ciphertext relationship; this test changed the plaintext, not the key.",
+        "B": "Correct: one plaintext bit spreading over many ciphertext bits is diffusion.",
+        "C": "Perfect secrecy (one-time pad) means the ciphertext reveals nothing at all; this test does not show that.",
+        "D": "Key whitening is XORing extra key material in and out; it is a design trick, not one of Shannon's two properties."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The ciphertext KHOOR was made with a Caesar cipher using shift 3 (A=0, wrap from Z to A). What is the plaintext?",
+      "options": {
+        "A": "NKRRU",
+        "B": "JGNNQ",
+        "C": "HELLO",
+        "D": "GDKKN"
+      },
+      "answer": "C",
+      "explanation": "To decrypt, shift each letter 3 places back: K -> H, H -> E, O -> L, O -> L, R -> O, giving HELLO. Check by encrypting: H + 3 = K, E + 3 = H, L + 3 = O, O + 3 = R.",
+      "why": {
+        "A": "NKRRU is the ciphertext shifted forward 3 more, i.e. encrypting twice instead of decrypting.",
+        "B": "JGNNQ is shift 2 forward of HELLO; the shift amount was misread.",
+        "C": "Correct: moving each letter back 3 places gives HELLO.",
+        "D": "GDKKN shifts back 4 places, one too many."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "ROT13 is a Caesar cipher with shift 13. What is ROT13 applied to NSCT?",
+      "options": {
+        "A": "QVFW",
+        "B": "ZEOF",
+        "C": "BGQH",
+        "D": "AFPG"
+      },
+      "answer": "D",
+      "explanation": "Add 13 to each letter position, mod 26: N(13) + 13 = 26 mod 26 = 0 = A; S(18) + 13 = 31 mod 26 = 5 = F; C(2) + 13 = 15 = P; T(19) + 13 = 32 mod 26 = 6 = G. So NSCT becomes AFPG. Because 13 + 13 = 26, applying ROT13 twice gives the original back.",
+      "why": {
+        "A": "QVFW uses shift 3, the classic Caesar shift, not 13.",
+        "B": "ZEOF is off by one: it adds 12 instead of 13.",
+        "C": "BGQH is off by one in the other direction: it adds 14.",
+        "D": "Correct: N->A, S->F, C->P, T->G after adding 13 mod 26."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Alice and Bob use a one-time pad. Alice has 100 unused bytes of pad left and must send a 150-byte message. What should she do?",
+      "options": {
+        "A": "Get new truly random pad material that covers all 150 bytes",
+        "B": "Use the 100 bytes, then repeat the first 50 bytes of pad",
+        "C": "Repeat the 100-byte pad like a Vigenere keyword over the text",
+        "D": "Stretch the 100 bytes to 150 with a hash, then use the result"
+      },
+      "answer": "A",
+      "explanation": "The one-time pad is unbreakable only when the key is truly random, at least as long as the message and never reused. Repeating any part of the pad makes two ciphertext parts share key bytes, so XORing them cancels the key. Stretching with a hash makes the key pseudo-random, so it becomes a stream cipher, not a one-time pad.",
+      "why": {
+        "A": "Correct: a one-time pad needs fresh random key for every byte of message.",
+        "B": "Reusing 50 pad bytes lets an attacker XOR two ciphertext parts and cancel the key.",
+        "C": "A repeating key turns the pad into a Vigenere-style cipher that Kasiski-type attacks can break.",
+        "D": "A hash-stretched key is no longer truly random, so the perfect-secrecy proof no longer holds."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Stream ciphers combine data and keystream with XOR. What is 1011 XOR 0110?",
+      "options": {
+        "A": "0010",
+        "B": "1101",
+        "C": "1111",
+        "D": "1001"
+      },
+      "answer": "B",
+      "explanation": "XOR gives 1 when the two bits differ and 0 when they are the same. Bit by bit: 1^0 = 1, 0^1 = 1, 1^1 = 0, 1^0 = 1, so the result is 1101. XOR is used because applying the same key again undoes it: 1101 XOR 0110 = 1011.",
+      "why": {
+        "A": "0010 is 1011 AND 0110 (1 only where both are 1).",
+        "B": "Correct: bits that differ give 1, so the result is 1101.",
+        "C": "1111 is 1011 OR 0110 (1 where either is 1).",
+        "D": "1001 gets the second bit wrong: 0 XOR 1 is 1, not 0."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An attacker has several ciphertexts and also knows the matching plaintexts (standard file headers), but cannot pick which messages get encrypted. Which attack model is this?",
+      "options": {
+        "A": "Chosen-plaintext attack",
+        "B": "Ciphertext-only attack",
+        "C": "Known-plaintext attack",
+        "D": "Chosen-ciphertext attack"
+      },
+      "answer": "C",
+      "explanation": "The four models differ in what the attacker holds. Ciphertext only: just ciphertext. Known plaintext: some plaintext-ciphertext pairs, but not chosen by the attacker. Chosen plaintext: the attacker picks plaintexts and sees their encryption. Chosen ciphertext: the attacker picks ciphertexts and sees their decryption. Known pairs that were not chosen = known-plaintext.",
+      "why": {
+        "A": "Chosen-plaintext needs the attacker to pick the messages; here they cannot.",
+        "B": "Ciphertext-only means no plaintext is known; here the headers are known.",
+        "C": "Correct: the attacker knows pairs but did not choose them.",
+        "D": "Chosen-ciphertext needs the attacker to get chosen ciphertexts decrypted."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An attacker measures how many microseconds a smart card takes to decrypt different inputs and uses the differences to learn key bits. What kind of attack is this?",
+      "options": {
+        "A": "A brute-force key search",
+        "B": "A meet-in-the-middle attack",
+        "C": "A frequency analysis attack",
+        "D": "A timing side-channel attack"
+      },
+      "answer": "D",
+      "explanation": "A side-channel attack learns secrets from the physical behaviour of the device (time taken, power drawn, radiation), not from weaknesses in the maths. Measuring decryption time is a timing side channel. The algorithm (e.g. AES) can be perfectly sound and still leak this way.",
+      "why": {
+        "A": "Brute force tries every key; it does not use the device's timing at all.",
+        "B": "Meet-in-the-middle attacks double encryption by matching tables; no timing is involved.",
+        "C": "Frequency analysis counts letters in classical ciphertexts, not device timing.",
+        "D": "Correct: learning key bits from execution time is a timing side channel."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Compared with a 56-bit key, how many times larger is the key space of a 64-bit key?",
+      "options": {
+        "A": "256 times larger",
+        "B": "8 times larger",
+        "C": "About 1.14 times larger",
+        "D": "2^64 times larger"
+      },
+      "answer": "A",
+      "explanation": "An n-bit key has 2^n possible keys. The ratio is 2^64 / 2^56 = 2^(64-56) = 2^8 = 256. Each extra bit doubles the key space, and 8 extra bits double it 8 times: 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 = 256.",
+      "why": {
+        "A": "Correct: 2^64 / 2^56 = 2^8 = 256.",
+        "B": "8 is the number of extra bits, not the growth; each bit doubles the space.",
+        "C": "64 / 56 = 1.14 compares bit counts as if keys grew linearly; they grow exponentially.",
+        "D": "2^64 is the whole 64-bit key space, not the ratio to the 56-bit space."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Triple DES in EDE form uses keys K1, K2 and K3. In what order are the DES operations applied to encrypt a block?",
+      "options": {
+        "A": "Encrypt with K1, encrypt with K2, encrypt with K3",
+        "B": "Encrypt with K1, decrypt with K2, encrypt with K3",
+        "C": "Decrypt with K1, encrypt with K2, decrypt with K3",
+        "D": "Encrypt with K3, decrypt with K2, encrypt with K1"
+      },
+      "answer": "B",
+      "explanation": "EDE stands for Encrypt-Decrypt-Encrypt: C = E_K3(D_K2(E_K1(P))). The middle step is a decryption so that, when all three keys are equal, the first two steps cancel and 3DES behaves like single DES, which kept old systems compatible. Decryption runs the reverse: D_K1(E_K2(D_K3(C))).",
+      "why": {
+        "A": "Three encryptions (EEE) is a different variant; the standard form is EDE.",
+        "B": "Correct: EDE means E with K1, D with K2, E with K3.",
+        "C": "DED is the shape of 3DES decryption, not encryption.",
+        "D": "The keys are applied K1 first; starting with K3 describes nothing standard."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which of these ciphers is built on a Feistel structure?",
+      "options": {
+        "A": "AES",
+        "B": "ChaCha20",
+        "C": "DES",
+        "D": "RC4"
+      },
+      "answer": "C",
+      "explanation": "A Feistel network splits the block into left and right halves and in each round swaps them while XORing one half with a function of the other. DES (16 rounds) and Blowfish use it. AES uses a substitution-permutation network (SPN), and ChaCha20 and RC4 are stream ciphers.",
+      "why": {
+        "A": "AES is a substitution-permutation network, not a Feistel network.",
+        "B": "ChaCha20 is a stream cipher built from add-rotate-XOR steps.",
+        "C": "Correct: DES is the classic 16-round Feistel cipher.",
+        "D": "RC4 is a stream cipher that shuffles a byte array; it has no Feistel rounds."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "The Hill cipher encrypts letter pairs by multiplying them with a key matrix mod 26. Which attack breaks it most easily?",
+      "options": {
+        "A": "A timing side-channel attack",
+        "B": "A meet-in-the-middle attack",
+        "C": "Simple letter frequency counts",
+        "D": "A known-plaintext attack"
+      },
+      "answer": "D",
+      "explanation": "The Hill cipher is linear: C = K x P mod 26. With enough known plaintext-ciphertext pairs, the attacker writes them as matrices and solves for K with linear algebra (K = C x P^-1 mod 26). Because it encrypts groups of letters together, single-letter frequency counts work poorly against it.",
+      "why": {
+        "A": "Timing attacks target hardware running modern ciphers, not a pen-and-paper matrix cipher.",
+        "B": "Meet-in-the-middle targets double encryption, such as Double DES.",
+        "C": "Hill mixes letters in blocks, so single-letter frequencies are hidden much better than in Caesar.",
+        "D": "Correct: its linear maths lets known pairs be solved for the key matrix."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A company has 50 staff. Every pair of staff must have its own symmetric key. How many keys are needed?",
+      "options": {
+        "A": "1225",
+        "B": "2450",
+        "C": "2500",
+        "D": "100"
+      },
+      "answer": "A",
+      "explanation": "Each key is shared by one pair, so count the pairs: n(n - 1)/2 = 50 x 49 / 2 = 2450 / 2 = 1225. Dividing by 2 matters because the key for Ali-Sara is the same as for Sara-Ali.",
+      "why": {
+        "A": "Correct: 50 x 49 / 2 = 1225 pairs.",
+        "B": "2450 forgets to divide by 2, counting each pair twice.",
+        "C": "2500 is 50 x 50, which also pairs each person with themselves.",
+        "D": "100 is 2n, the key count for public-key crypto (one key pair each)."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An office uses separate symmetric keys for every pair of users and currently manages exactly 66 keys. How many users does it have?",
+      "options": {
+        "A": "11",
+        "B": "12",
+        "C": "33",
+        "D": "66"
+      },
+      "answer": "B",
+      "explanation": "Solve n(n - 1)/2 = 66, so n(n - 1) = 132. Try n = 12: 12 x 11 = 132. So there are 12 users. Check: 12 x 11 / 2 = 66.",
+      "why": {
+        "A": "11 users give 11 x 10 / 2 = 55 keys, not 66.",
+        "B": "Correct: 12 x 11 / 2 = 66.",
+        "C": "33 is 66 / 2, treating the formula as if keys = 2n.",
+        "D": "66 assumes one key per user; pairwise keys grow much faster than the users."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A team of 30 people already has a separate symmetric key for every pair. One new person joins. How many new keys must be created?",
+      "options": {
+        "A": "31",
+        "B": "465",
+        "C": "30",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "The newcomer must share one key with each existing member, and existing pairs keep their keys, so 30 new keys. Check with the formula: 31 x 30 / 2 - 30 x 29 / 2 = 465 - 435 = 30.",
+      "why": {
+        "A": "31 counts the newcomer as needing a key with themselves.",
+        "B": "465 is the new total for 31 people, not the number of new keys.",
+        "C": "Correct: one new key with each of the 30 existing members.",
+        "D": "1 would be enough only with a central server; pairwise keys need one per partner."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Encrypt ATTACK with the Vigenere cipher and key LEMON (A=0, add letters mod 26, repeat the key as needed).",
+      "options": {
+        "A": "LXFOPK",
+        "B": "MYGPQW",
+        "C": "LXFOPL",
+        "D": "LXFOPV"
+      },
+      "answer": "D",
+      "explanation": "Line the key under the text: A T T A C K over L E M O N L. Add positions mod 26: A(0)+L(11) = L; T(19)+E(4) = 23 = X; T(19)+M(12) = 31 mod 26 = 5 = F; A(0)+O(14) = O; C(2)+N(13) = 15 = P; K(10)+L(11) = 21 = V. Result: LXFOPV.",
+      "why": {
+        "A": "LXFOPK leaves the sixth letter unencrypted; the key must repeat, so K is shifted by L.",
+        "B": "MYGPQW adds one extra to every letter, as if A counted as 1 instead of 0.",
+        "C": "LXFOPL just copies the key letter L into the last position instead of adding K + L.",
+        "D": "Correct: adding the repeating key LEMONL gives LXFOPV."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Decrypt RIJVS, which was made with the Vigenere cipher and key KEY (A=0, subtract the key letter mod 26).",
+      "options": {
+        "A": "HELLO",
+        "B": "BMHFW",
+        "C": "HELLC",
+        "D": "HEYLO"
+      },
+      "answer": "A",
+      "explanation": "Repeat the key: K E Y K E. Subtract: R(17)-K(10) = 7 = H; I(8)-E(4) = 4 = E; J(9)-Y(24) = -15, +26 = 11 = L; V(21)-K(10) = 11 = L; S(18)-E(4) = 14 = O. Plaintext: HELLO. The third letter needs the wrap-around: a negative result gets 26 added.",
+      "why": {
+        "A": "Correct: subtracting KEYKE mod 26 gives HELLO.",
+        "B": "BMHFW adds the key instead of subtracting it, i.e. encrypts again.",
+        "C": "HELLC reuses K for the last letter instead of continuing the key cycle to E.",
+        "D": "HEYLO skips the mod 26 step on the third letter and mishandles the negative value."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python rail fence (2 rails) program print?",
+      "code": "msg = \"HELLOWORLD\"\nprint(msg[0::2] + msg[1::2])",
+      "lang": "python",
+      "options": {
+        "A": "HELLOWORLD",
+        "B": "HLOOLELWRD",
+        "C": "ELWRDHLOOL",
+        "D": "HLOOLWELRD"
+      },
+      "answer": "B",
+      "explanation": "With 2 rails, letters at even positions go on the top rail and letters at odd positions go on the bottom rail. msg[0::2] takes positions 0, 2, 4, 6, 8: H, L, O, O, L. msg[1::2] takes 1, 3, 5, 7, 9: E, L, W, R, D. Joining the top rail then the bottom rail gives HLOOLELWRD.",
+      "why": {
+        "A": "Slicing with step 2 rearranges the letters, so the output cannot equal the input.",
+        "B": "Correct: top rail HLOOL followed by bottom rail ELWRD.",
+        "C": "This puts the bottom rail (odd positions) first; the code adds msg[0::2] first.",
+        "D": "This mixes up the order inside the bottom rail; slicing keeps the original left-to-right order."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Encrypt DEFENDTHEEAST with a 3-rail rail fence cipher (write the letters in a zigzag down and up the 3 rails, then read rail 1, rail 2, rail 3).",
+      "options": {
+        "A": "FTAEEDHESDNET",
+        "B": "DNETFTAEEDHES",
+        "C": "DNETEEDHESFTA",
+        "D": "DETETENHAFDES"
+      },
+      "answer": "C",
+      "explanation": "Rails visited: 1,2,3,2,1,2,3,2,1,2,3,2,1. Rail 1 gets D(1st) N(5th) E(9th) T(13th) = DNET. Rail 2 gets E, E, D, H, E, S = EEDHES. Rail 3 gets F, T, A = FTA. Read rail 1, 2, 3: DNET + EEDHES + FTA = DNETEEDHESFTA.",
+      "why": {
+        "A": "This reads the rails from bottom to top; rail 1 must come first.",
+        "B": "This reads rail 3 before rail 2; the rails must be read top to bottom.",
+        "C": "Correct: DNET + EEDHES + FTA.",
+        "D": "This writes 1,2,3 then jumps back to rail 1, skipping the climb back up through rail 2."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python program print?",
+      "code": "msg = b\"HI\"\nkey = 0x2A\nct = bytes(b ^ key for b in msg)\nprint(ct.hex())",
+      "lang": "python",
+      "options": {
+        "A": "4849",
+        "B": "7273",
+        "C": "2a2a",
+        "D": "6263"
+      },
+      "answer": "D",
+      "explanation": "H is 0x48 and I is 0x49. XOR each with 0x2A: 0x48 ^ 0x2A = 0100 1000 ^ 0010 1010 = 0110 0010 = 0x62; 0x49 ^ 0x2A = 0110 0011 = 0x63. hex() prints the bytes as 6263.",
+      "why": {
+        "A": "4849 is the plaintext in hex; the XOR step was ignored.",
+        "B": "7273 adds 0x2A instead of XORing (0x48 + 0x2A = 0x72).",
+        "C": "2a2a is only the key repeated; XOR combines key and message.",
+        "D": "Correct: 0x48^0x2A = 0x62 and 0x49^0x2A = 0x63."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Two messages were encrypted with the same keystream. What does this Python program print?",
+      "code": "p1, p2 = b\"ATTACK\", b\"RETIRE\"\nks = b\"\\x13\\x37\\x42\\x99\\x07\\x5c\"\nc1 = bytes(a ^ k for a, k in zip(p1, ks))\nc2 = bytes(a ^ k for a, k in zip(p2, ks))\nx = bytes(a ^ b for a, b in zip(c1, c2))\nprint(x == bytes(a ^ b for a, b in zip(p1, p2)))",
+      "lang": "python",
+      "options": {
+        "A": "True",
+        "B": "False",
+        "C": "b'ATTACK'",
+        "D": "b'RETIRE'"
+      },
+      "answer": "A",
+      "explanation": "c1 XOR c2 = (p1 XOR ks) XOR (p2 XOR ks) = p1 XOR p2 XOR (ks XOR ks) = p1 XOR p2, because ks XOR ks = 0. So the comparison is True: the keystream has cancelled out. This is why a keystream (or one-time pad) must never be reused: the attacker gets p1 XOR p2 without knowing the key.",
+      "why": {
+        "A": "Correct: the keystream cancels, so c1 XOR c2 equals p1 XOR p2.",
+        "B": "False would mean the key still hides something; XORing the same key twice removes it.",
+        "C": "The program prints the result of a comparison, a Boolean, not a plaintext.",
+        "D": "Recovering RETIRE would also need p1; the program only compares two XOR values."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python Caesar cipher program print?",
+      "code": "def caesar(s, k):\n    return \"\".join(chr((ord(c) - 65 + k) % 26 + 65) for c in s)\nprint(caesar(\"WXYZ\", 5))",
+      "lang": "python",
+      "options": {
+        "A": "ABCD",
+        "B": "BCDE",
+        "C": "\\]^_",
+        "D": "RSTU"
+      },
+      "answer": "B",
+      "explanation": "ord(c) - 65 turns A..Z into 0..25. W = 22: (22 + 5) % 26 = 1 = B. X = 23 -> 28 % 26 = 2 = C. Y -> D, Z -> E. The % 26 makes the alphabet wrap round from Z to A, so the output is BCDE.",
+      "why": {
+        "A": "ABCD is a shift of 4, one place short.",
+        "B": "Correct: 22+5 = 27, and 27 % 26 = 1 gives B, then C, D, E.",
+        "C": "These symbols are what you get without % 26: chr(92) is a backslash.",
+        "D": "RSTU shifts backwards by 5 (decryption), but the code adds k."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An attacker can test 10^12 DES keys per second. About how long does it take, in the worst case, to try the whole 56-bit key space?",
+      "options": {
+        "A": "About 10 minutes",
+        "B": "About 2,000 years",
+        "C": "About 20 hours",
+        "D": "About 56 seconds"
+      },
+      "answer": "C",
+      "explanation": "The key space is 2^56 = about 7.2 x 10^16 keys. Time = 7.2 x 10^16 / 10^12 = 7.2 x 10^4 seconds = 72,000 s. Divide by 3600: about 20 hours. On average the key is found halfway, after about 10 hours. This is why DES is considered broken.",
+      "why": {
+        "A": "10 minutes would need about 10^14 keys per second, 100 times faster.",
+        "B": "2,000 years treats 56 bits as far larger; 2^56 is only about 7 x 10^16.",
+        "C": "Correct: 2^56 / 10^12 = 72,000 s, which is about 20 hours.",
+        "D": "56 seconds confuses the number of key bits with the number of keys."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A future machine tests 10^18 keys per second. Roughly how long would it need to try every AES-128 key?",
+      "options": {
+        "A": "About 10^3 years",
+        "B": "About 3 days",
+        "C": "About 10^128 years",
+        "D": "About 10^13 years"
+      },
+      "answer": "D",
+      "explanation": "2^128 is about 3.4 x 10^38 keys. 3.4 x 10^38 / 10^18 = 3.4 x 10^20 seconds. A year is about 3.16 x 10^7 seconds, so 3.4 x 10^20 / 3.16 x 10^7 = about 1.1 x 10^13 years, roughly a thousand times the age of the universe.",
+      "why": {
+        "A": "10^3 years badly under-counts; 2^128 is about 10^38, not 10^28.",
+        "B": "3 days would apply to a key space around 2^78, not 2^128.",
+        "C": "10^128 confuses 2^128 with 10^128; 2^128 is only about 10^38.",
+        "D": "Correct: 2^128 / 10^18 = 3.4 x 10^20 s, which is about 10^13 years."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 37-byte message is encrypted with AES in CBC mode using PKCS#7 padding. How long is the ciphertext, not counting the IV?",
+      "options": {
+        "A": "48 bytes",
+        "B": "37 bytes",
+        "C": "32 bytes",
+        "D": "64 bytes"
+      },
+      "answer": "A",
+      "explanation": "AES blocks are 16 bytes. 37 bytes = 2 full blocks (32 bytes) + 5 bytes. PKCS#7 adds 11 bytes, each of value 11, to fill the third block, giving 48 bytes = 3 blocks. Ciphertext in CBC is the same length as the padded plaintext: 48 bytes.",
+      "why": {
+        "A": "Correct: 37 is padded up to the next multiple of 16, which is 48.",
+        "B": "37 bytes would be right for CTR or a stream cipher, which need no padding.",
+        "C": "32 bytes would cut off the last 5 bytes of the message.",
+        "D": "64 bytes counts the 16-byte IV, which the question leaves out."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A message of exactly 32 bytes is encrypted with AES-CBC and PKCS#7 padding. How long is the ciphertext, not counting the IV?",
+      "options": {
+        "A": "32 bytes",
+        "B": "48 bytes",
+        "C": "33 bytes",
+        "D": "16 bytes"
+      },
+      "answer": "B",
+      "explanation": "PKCS#7 always adds padding, 1 to 16 bytes. When the message already fills whole blocks, a full extra block of 16 bytes (each of value 16) is added, so the receiver can always remove the padding without guessing. 32 + 16 = 48 bytes.",
+      "why": {
+        "A": "32 assumes no padding is needed; PKCS#7 still adds a whole block so it can be removed safely.",
+        "B": "Correct: a full 16-byte padding block is added to 32 bytes.",
+        "C": "33 adds only one byte; CBC output must be a whole number of 16-byte blocks.",
+        "D": "16 bytes is a single block and would lose half of the message."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The same 37-byte message is encrypted with AES in CTR mode instead. How long is the ciphertext, not counting the nonce?",
+      "options": {
+        "A": "48 bytes",
+        "B": "32 bytes",
+        "C": "37 bytes",
+        "D": "53 bytes"
+      },
+      "answer": "C",
+      "explanation": "CTR encrypts counter values to make a keystream and XORs it with the plaintext. For the last partial block, only the first 5 keystream bytes are used and the rest is thrown away. So no padding is needed and the ciphertext has the same length as the plaintext: 37 bytes.",
+      "why": {
+        "A": "48 bytes is the padded length for CBC or ECB, not CTR.",
+        "B": "32 bytes would drop the last 5 bytes of the message.",
+        "C": "Correct: CTR acts like a stream cipher, so length is unchanged.",
+        "D": "53 adds a full 16-byte block, as if CTR used PKCS#7 padding."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "During transmission, one bit of ciphertext block C2 is flipped. The message was encrypted with AES-CBC. What happens to the decrypted plaintext blocks?",
+      "options": {
+        "A": "Only P2 is affected and all of the other blocks are correct",
+        "B": "P2 and every block after it are garbled to the very end",
+        "C": "Only P3 changes, in one bit, while P2 decrypts correctly",
+        "D": "P2 is fully garbled and P3 has the same single bit flipped"
+      },
+      "answer": "D",
+      "explanation": "CBC decryption is P_i = D(C_i) XOR C_(i-1). P2 = D(C2) XOR C1: the damaged C2 goes through the block cipher, so P2 becomes random-looking. P3 = D(C3) XOR C2: C3 is fine, but the flipped bit of C2 is XORed in, so exactly the same bit flips in P3. P4 uses C3 and C4, which are untouched, so it is correct.",
+      "why": {
+        "A": "This forgets that C2 is also XORed into P3 when P3 is decrypted.",
+        "B": "Errors do not run on: P4 depends only on C3 and C4, which are intact.",
+        "C": "P2 cannot be correct: the damaged C2 passes straight through the block decryption.",
+        "D": "Correct: P2 is scrambled by D(), and P3 gets the same bit flip through the XOR."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In CBC mode, which operation can be split across many CPU cores working on different blocks at once?",
+      "options": {
+        "A": "Decryption, since each P_i needs only C_i and C_(i-1)",
+        "B": "Encryption, since each block uses the same AES key",
+        "C": "Neither, since every CBC block depends on the one before",
+        "D": "Both, since CBC was designed for parallel hardware"
+      },
+      "answer": "A",
+      "explanation": "Encryption: C_i = E(P_i XOR C_(i-1)), so C_i cannot start until C_(i-1) is finished; it is sequential. Decryption: P_i = D(C_i) XOR C_(i-1), and all ciphertext blocks are already available, so every block can be decrypted at the same time.",
+      "why": {
+        "A": "Correct: during decryption all ciphertext blocks are known in advance.",
+        "B": "Sharing a key does not help; each encryption step waits for the previous ciphertext block.",
+        "C": "Decryption depends on the previous ciphertext block, which is already known, not on a result still being computed.",
+        "D": "Encryption is strictly sequential, so CBC is not parallel in both directions."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An encrypted disk must let the system read block 1000 directly, without processing blocks 1 to 999 first. Which mode from this list fits best?",
+      "options": {
+        "A": "CBC, as each block is chained to the previous block",
+        "B": "CTR, as block i's keystream needs only the nonce and i",
+        "C": "OFB, as its keystream is independent of the plaintext",
+        "D": "CFB, as it feeds each ciphertext block back into AES"
+      },
+      "answer": "B",
+      "explanation": "In CTR the keystream for block i is E_K(nonce || i). To read block 1000 you compute E_K(nonce || 1000) and XOR, with no earlier work. OFB's keystream does not depend on the plaintext, but each keystream block is made from the previous one, so block 1000 needs all 999 before it. CBC and CFB encryption chain the blocks.",
+      "why": {
+        "A": "Chaining is exactly what prevents jumping straight to block 1000 when writing.",
+        "B": "Correct: CTR can compute any block's keystream directly from its counter.",
+        "C": "OFB's keystream is plaintext-independent but still sequential: each block comes from the one before.",
+        "D": "CFB feedback chains the blocks, so encryption must go in order."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Double DES encrypts twice with two independent 56-bit keys: C = E_K2(E_K1(P)). With one known plaintext-ciphertext pair, about how much work does an attacker need?",
+      "options": {
+        "A": "About 2^112 operations, by brute force of both keys",
+        "B": "About 2^56 operations, as both keys are found at once",
+        "C": "About 2^57 operations, by meet-in-the-middle",
+        "D": "About 2^128 operations, the same as AES-128"
+      },
+      "answer": "C",
+      "explanation": "Meet-in-the-middle: encrypt P under all 2^56 values of K1 and store the results; decrypt C under all 2^56 values of K2 and look each result up in the table. A match gives the key pair. Work is 2^56 + 2^56 = 2^57 (plus memory), far below 2^112. That is why 3DES, not 2DES, was adopted.",
+      "why": {
+        "A": "2^112 is the naive count; meeting in the middle avoids trying every key pair.",
+        "B": "2^56 is half the work: the attacker must work from both ends, so it is 2 x 2^56.",
+        "C": "Correct: 2^56 encryptions + 2^56 decryptions = 2^57.",
+        "D": "Two 56-bit keys never give 128 bits; 56 + 56 = 112 at most, and the attack cuts it to 57."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A legacy system configures 3DES (EDE) with K1 = K2 = K3. What security does it really get?",
+      "options": {
+        "A": "The same as two-key 3DES, about 112 bits",
+        "B": "Three times DES, a full 168-bit key strength",
+        "C": "No encryption, as the steps cancel to plaintext",
+        "D": "The same as single DES, with a 56-bit key"
+      },
+      "answer": "D",
+      "explanation": "With equal keys, C = E_K(D_K(E_K(P))). The middle decryption undoes the first encryption, leaving C = E_K(P), which is plain single DES. This was designed on purpose so 3DES hardware could talk to old DES systems, but it means the strength is only 56 bits.",
+      "why": {
+        "A": "112 bits needs K1 and K2 to be different (two-key 3DES).",
+        "B": "168 bits needs three different keys, and meet-in-the-middle cuts even that to about 112.",
+        "C": "Only the first two steps cancel; the final E_K still encrypts the block.",
+        "D": "Correct: E then D with the same key cancel, leaving single DES."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A low-cost phone chip has no AES hardware instructions. The team needs fast, modern encryption for a messaging app. Which choice fits best?",
+      "options": {
+        "A": "ChaCha20 (with Poly1305 for integrity)",
+        "B": "RC4, as it is a very fast stream cipher",
+        "C": "DES, as its small 56-bit key runs quickly",
+        "D": "3DES, as three DES passes add strength"
+      },
+      "answer": "A",
+      "explanation": "ChaCha20 is built from simple add, rotate and XOR steps, so it is fast in software even without AES hardware support, and it is used in TLS and on mobile devices. Paired with Poly1305 it also detects tampering. RC4 and DES are insecure, and 3DES is slow and deprecated.",
+      "why": {
+        "A": "Correct: ChaCha20 is fast in pure software and is a current standard.",
+        "B": "RC4 is fast but has known keystream biases and is considered insecure.",
+        "C": "DES's 56-bit key can be brute-forced in hours, so speed does not matter.",
+        "D": "3DES is three times slower than DES and deprecated; it is a poor fit for a phone."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A message is encrypted with AES-CTR and no MAC. An attacker flips bit 3 of byte 10 in the ciphertext. What does the receiver get after decryption?",
+      "options": {
+        "A": "Byte 10's whole block is garbled, and the receiver rejects the message",
+        "B": "Bit 3 of byte 10 flips; nothing else changes, and no error is raised",
+        "C": "Every byte after byte 10 is garbled, because the counter goes out of step",
+        "D": "The decryption fails because the ciphertext no longer matches the key"
+      },
+      "answer": "B",
+      "explanation": "CTR decryption is P = C XOR keystream, byte by byte. Flipping one ciphertext bit flips exactly the same plaintext bit, and nothing else is affected. Without a MAC or an authenticated mode like GCM, nothing checks integrity, so the change goes unnoticed. This 'malleability' lets an attacker edit, for example, an amount field whose position they know.",
+      "why": {
+        "A": "Blocks are not run through AES on decryption in CTR, so nothing gets garbled; plain CTR rejects nothing.",
+        "B": "Correct: CTR is bit-for-bit XOR, so the flip passes straight through undetected.",
+        "C": "The counter depends on the block position, not on the ciphertext contents, so it stays in step.",
+        "D": "Symmetric decryption does not check anything by itself; any ciphertext decrypts to some plaintext."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Two one-byte messages were encrypted with the same one-time pad byte. The attacker knows the first plaintext is 'A' (0x41), and sees ciphertexts 0x5C and 0x4F. What is the second plaintext? (In ASCII, 0x52 is 'R'.)",
+      "options": {
+        "A": "'O' (0x4F)",
+        "B": "'A' (0x41)",
+        "C": "'R' (0x52)",
+        "D": "'S' (0x53)"
+      },
+      "answer": "C",
+      "explanation": "Key = plaintext XOR ciphertext = 0x41 XOR 0x5C = 0x1D. The same key was reused, so P2 = 0x4F XOR 0x1D = 0100 1111 XOR 0001 1101 = 0101 0010 = 0x52 = 'R'. One known plaintext plus a reused pad gives away every other message.",
+      "why": {
+        "A": "0x4F is the second ciphertext itself; it still has to be XORed with the key.",
+        "B": "'A' is the first plaintext; the two plaintexts need not be the same.",
+        "C": "Correct: key 0x41^0x5C = 0x1D, then 0x4F^0x1D = 0x52 = 'R'.",
+        "D": "0x53 adds an extra 1 in the lowest bit; check 1111 XOR 1101 = 0010, ending in 0."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An attacker knows that THE encrypts to XLI under a Caesar cipher. Using this, what is the plaintext of the intercepted word PSRK?",
+      "options": {
+        "A": "TWVO",
+        "B": "MPOH",
+        "C": "KNMF",
+        "D": "LONG"
+      },
+      "answer": "D",
+      "explanation": "Find the key from the known pair: X(23) - T(19) = 4, L - H = 4, I - E = 4. So the shift is 4. Decrypt PSRK by subtracting 4: P(15) -> L(11), S(18) -> O(14), R(17) -> N(13), K(10) -> G(6). Plaintext: LONG. One known plaintext letter is enough to break Caesar.",
+      "why": {
+        "A": "TWVO adds 4 again, encrypting instead of decrypting.",
+        "B": "MPOH subtracts 3, the classic Caesar shift, instead of the 4 shown by the pair.",
+        "C": "KNMF subtracts 5, one place too far.",
+        "D": "Correct: the shift is 4, and PSRK minus 4 is LONG."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Known plaintext CODE encrypts to MSBO under a Vigenere cipher whose key has 3 letters (A=0). What is the key?",
+      "options": {
+        "A": "KEY",
+        "B": "KEYK",
+        "C": "YEK",
+        "D": "OSB"
+      },
+      "answer": "A",
+      "explanation": "Key letter = ciphertext - plaintext mod 26. M(12)-C(2) = 10 = K; S(18)-O(14) = 4 = E; B(1)-D(3) = -2, +26 = 24 = Y; O(14)-E(4) = 10 = K. The key stream is KEYK; since the key has 3 letters and repeats, the key is KEY.",
+      "why": {
+        "A": "Correct: the key stream KEYK repeats with period 3, so the key is KEY.",
+        "B": "KEYK is the key stream for 4 letters; the stated key has only 3 letters and repeats.",
+        "C": "YEK is the right letters in reverse order; the key is read left to right.",
+        "D": "OSB just copies ciphertext letters; the key is ciphertext minus plaintext."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In a long English text encrypted with a Caesar cipher, the most frequent ciphertext letter is H. Assuming it stands for E, what shift was most likely used to encrypt?",
+      "options": {
+        "A": "7",
+        "B": "3",
+        "C": "4",
+        "D": "11"
+      },
+      "answer": "B",
+      "explanation": "E is the most common letter in English. If E became H, the shift is H - E = 7 - 4 = 3 (A=0). This is frequency analysis: a substitution cipher keeps the letter frequencies, just under new names.",
+      "why": {
+        "A": "7 is just H's position in the alphabet, not the distance from E.",
+        "B": "Correct: H(7) - E(4) = 3.",
+        "C": "4 is E's position, not the shift between E and H.",
+        "D": "11 adds the two positions instead of subtracting them."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Two embassies want to protect 1 GB of traffic every day for a year with a one-time pad. How much pad material must be delivered securely in advance?",
+      "options": {
+        "A": "1 GB",
+        "B": "256 bits",
+        "C": "365 GB",
+        "D": "730 GB"
+      },
+      "answer": "C",
+      "explanation": "A one-time pad needs as much random key as the total message and can never be reused. 1 GB a day x 365 days = 365 GB of pad, delivered over a secure channel before use. This key management burden is why the one-time pad is impractical, even though it is unbreakable.",
+      "why": {
+        "A": "Using 1 GB of pad every day would reuse it 365 times, which breaks the cipher.",
+        "B": "256 bits is an AES or ChaCha20 key size; a one-time pad needs key as long as the data.",
+        "C": "Correct: 1 GB/day x 365 days = 365 GB of fresh pad.",
+        "D": "730 GB counts the pad twice; both sides hold copies of the same 365 GB."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A monoalphabetic substitution cipher has 26! (about 2^88) possible keys, far more than DES's 2^56. Why is it still easy to break?",
+      "options": {
+        "A": "Its 26! keys are few enough to brute-force in a few seconds",
+        "B": "Every substitution alphabet is really a Caesar shift of the original",
+        "C": "Its keys are not random, since they must follow a fixed keyword",
+        "D": "Frequency analysis reads the key from preserved letter statistics"
+      },
+      "answer": "D",
+      "explanation": "Each plaintext letter always maps to the same ciphertext letter, so letter frequencies survive: the most common ciphertext letter is probably E, then T, A and so on. The attacker reconstructs the key letter by letter without trying keys at all. A big key space is necessary but not sufficient for security.",
+      "why": {
+        "A": "26! is about 4 x 10^26 keys; trying them all is not practical, and is not how it is broken.",
+        "B": "Only 25 of the 26! alphabets are shifts; most substitutions are not Caesar shifts.",
+        "C": "Any permutation of the alphabet can be the key; a keyword is just one way to pick it.",
+        "D": "Correct: patterns leak, so the attacker never needs to search the key space."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "How many times more work is brute-forcing an AES-256 key than an AES-128 key?",
+      "options": {
+        "A": "2^128 times more",
+        "B": "2 times more",
+        "C": "128 times more",
+        "D": "2^256 times more"
+      },
+      "answer": "A",
+      "explanation": "Brute-force work grows as 2^(key bits). 2^256 / 2^128 = 2^(256-128) = 2^128. Doubling the key length squares the work: AES-256's key space is the square of AES-128's.",
+      "why": {
+        "A": "Correct: 2^256 / 2^128 = 2^128.",
+        "B": "Doubling the bit count does not double the work; each bit doubles it.",
+        "C": "128 is the difference in bits, not the ratio of key spaces.",
+        "D": "2^256 is the whole AES-256 key space, not the ratio to AES-128."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A file was encrypted with AES-ECB. Its 4 ciphertext blocks are: 9f3a..., 51c0..., 9f3a..., e27b... (blocks 1 and 3 are identical). What can an attacker conclude without the key?",
+      "options": {
+        "A": "The key can be read from the repeated block",
+        "B": "Plaintext blocks 1 and 3 are identical",
+        "C": "Blocks 1 and 3 are padding, so the file is short",
+        "D": "Plaintext blocks 2 and 4 must be identical"
+      },
+      "answer": "B",
+      "explanation": "ECB encrypts each block on its own with the same key, so equal ciphertext blocks mean equal plaintext blocks. The attacker learns that blocks 1 and 3 hold the same 16 bytes, which can reveal structure (repeated records, image outlines). The key itself is not revealed by this.",
+      "why": {
+        "A": "Repeated blocks leak plaintext patterns, not the AES key.",
+        "B": "Correct: in ECB, equal ciphertext blocks come only from equal plaintext blocks.",
+        "C": "Padding is only in the last block; blocks 1 and 3 are ordinary data.",
+        "D": "Blocks 2 and 4 have different ciphertexts, so their plaintexts are different."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A serial link sometimes loses a whole byte. The team wants decryption to recover by itself shortly after a lost byte, using a block cipher. Which mode fits best?",
+      "options": {
+        "A": "OFB, as its keystream ignores the ciphertext",
+        "B": "CTR, as each counter block is independent",
+        "C": "8-bit CFB, as it is self-synchronising",
+        "D": "ECB, as each block is encrypted alone"
+      },
+      "answer": "C",
+      "explanation": "In 8-bit CFB the keystream is made from the last few ciphertext bytes. After a lost byte, once enough correct ciphertext has arrived to refill the shift register, the receiver produces the right keystream again; this is what self-synchronising means. OFB and CTR keep counting from their own position, so after a lost byte every later byte is XORed with the wrong keystream. ECB block boundaries also shift.",
+      "why": {
+        "A": "OFB's keystream does not depend on the ciphertext, so it cannot re-align after a loss.",
+        "B": "CTR depends on position; after a lost byte every later byte uses the wrong keystream.",
+        "C": "Correct: CFB rebuilds its state from received ciphertext, so it resynchronises.",
+        "D": "A lost byte shifts every later ECB block boundary, so all later blocks decrypt wrongly."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "1000 users each share one long-term symmetric key with a trusted Key Distribution Centre (KDC), which hands out session keys. How many long-term keys exist, compared with pairwise keys for everyone?",
+      "options": {
+        "A": "2000 with the KDC, against 999,000 pairwise",
+        "B": "1000 with the KDC, against 1,000,000 pairwise",
+        "C": "499,500 with the KDC, against 1000 pairwise",
+        "D": "1000 with the KDC, against 499,500 pairwise"
+      },
+      "answer": "D",
+      "explanation": "With a KDC, each user holds one key shared with the centre: 1000 keys. Pairwise needs n(n - 1)/2 = 1000 x 999 / 2 = 499,500 keys. The KDC turns quadratic growth into linear growth, at the cost of trusting one central server.",
+      "why": {
+        "A": "This doubles both counts; each key is shared, not held separately by two parties.",
+        "B": "1,000,000 is n x n; the pairwise formula is n(n-1)/2.",
+        "C": "This swaps the two counts; the KDC is the scheme that saves keys.",
+        "D": "Correct: n = 1000 keys with a KDC, n(n-1)/2 = 499,500 pairwise."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "In a Feistel cipher such as DES, why does the round function F not need to be invertible?",
+      "options": {
+        "A": "Decryption recomputes F on the same half and XORs it off again",
+        "B": "F is only applied to the key, never to any of the block's data",
+        "C": "F is reversed by the S-boxes, which form a lookup table back",
+        "D": "Decryption is a separate algorithm that uses the inverse of F"
+      },
+      "answer": "A",
+      "explanation": "One round: L1 = R0, R1 = L0 XOR F(R0, K). To undo it you know R0 (it is L1), so you compute F(R0, K) again and XOR: L0 = R1 XOR F(L1, K). F is only ever computed forwards; XOR does the undoing. That is why DES decryption is the same network with the subkeys used in reverse order.",
+      "why": {
+        "A": "Correct: F is recomputed forwards and cancelled by XOR.",
+        "B": "F takes the right half of the data as input together with the round key.",
+        "C": "DES S-boxes map 6 bits to 4 bits, so they cannot be inverted; they do not need to be.",
+        "D": "Feistel decryption reuses the same structure with reversed subkeys; no F inverse exists."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python program runs one round of a toy 8-bit Feistel cipher with round function F(R, K) = R XOR K. What does it print?",
+      "code": "L, R, K = 0x5, 0x9, 0x3\nF = lambda r, k: r ^ k\nL, R = R, L ^ F(R, K)\nprint(hex(L), hex(R))",
+      "lang": "python",
+      "options": {
+        "A": "0x9 0xa",
+        "B": "0x9 0xf",
+        "C": "0xf 0x9",
+        "D": "0x5 0xf"
+      },
+      "answer": "B",
+      "explanation": "The tuple assignment uses the old values. New L = old R = 0x9. New R = old L XOR F(old R, K) = 0x5 XOR (0x9 XOR 0x3) = 0x5 XOR 0xA = 0101 XOR 1010 = 1111 = 0xF. So it prints 0x9 0xf.",
+      "why": {
+        "A": "0xa is only F(R, K); the round also XORs it with the old L.",
+        "B": "Correct: L becomes 0x9 and R becomes 0x5 ^ 0xA = 0xF.",
+        "C": "This swaps the halves the wrong way round; the new left is the old right.",
+        "D": "The new left half is the old right half (0x9), not the old left (0x5)."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In AES, ShiftRows rotates row r of the 4 x 4 state left by r bytes (rows numbered 0 to 3). If row 2 holds bytes [a b c d], what does it hold after ShiftRows?",
+      "options": {
+        "A": "[b c d a]",
+        "B": "[d a b c]",
+        "C": "[c d a b]",
+        "D": "[a b c d]"
+      },
+      "answer": "C",
+      "explanation": "Row 2 is rotated left by 2 positions. Moving each byte two places left, with wrap-around: [a b c d] -> [b c d a] -> [c d a b]. Row 0 stays, row 1 moves 1, row 3 moves 3. ShiftRows spreads each column's bytes across different columns, giving diffusion.",
+      "why": {
+        "A": "[b c d a] is a rotation by 1, which is what happens to row 1.",
+        "B": "[d a b c] is a rotation by 3 to the left, which is row 3's shift.",
+        "C": "Correct: a left rotation by 2 gives [c d a b].",
+        "D": "Only row 0 stays unchanged; row 2 does move."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "An attacker encrypts many chosen pairs of plaintexts that differ by a fixed XOR pattern, then studies how that difference shows up in the ciphertext pairs. Which technique is this?",
+      "options": {
+        "A": "Linear cryptanalysis",
+        "B": "Frequency analysis",
+        "C": "Meet-in-the-middle",
+        "D": "Differential cryptanalysis"
+      },
+      "answer": "D",
+      "explanation": "Differential cryptanalysis tracks how a chosen input difference (an XOR pattern) propagates through the rounds and uses biased output differences to recover key bits; it is a chosen-plaintext technique. Linear cryptanalysis instead uses many known plaintexts and looks for linear equations between plaintext, ciphertext and key bits that hold with a bias.",
+      "why": {
+        "A": "Linear cryptanalysis uses known plaintexts and linear approximations, not chosen differences.",
+        "B": "Frequency analysis counts symbols in classical ciphertexts; no plaintext pairs are chosen.",
+        "C": "Meet-in-the-middle matches tables from both ends of double encryption.",
+        "D": "Correct: chosen input differences and their propagation define differential cryptanalysis."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A message of 5 blocks was encrypted with AES-CBC. Ciphertext block C2 is lost completely, and the receiver decrypts C1, C3, C4, C5 in that order. Which recovered plaintext blocks are wrong?",
+      "options": {
+        "A": "Only P3; P4 and P5 decrypt correctly",
+        "B": "P3, P4 and P5, since the chain is broken",
+        "C": "None, since each block has its own key",
+        "D": "Only P2, the block that went missing"
+      },
+      "answer": "A",
+      "explanation": "The receiver computes P3 = D(C3) XOR C1, because C1 is now the block before C3, but the real formula needs C2. So P3 is wrong. P4 = D(C4) XOR C3 and P5 = D(C5) XOR C4 use the correct neighbours, so they are right. P2 is simply missing, not wrong. CBC recovers after one block.",
+      "why": {
+        "A": "Correct: only P3 uses the wrong previous block (C1 instead of C2).",
+        "B": "CBC decryption needs only the previous ciphertext block, so it recovers after one block.",
+        "C": "CBC uses one key for all blocks; the missing chaining value still corrupts P3.",
+        "D": "P2 is not produced at all; the error shows up in P3."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "An attacker can test 2^80 keys per year and will keep trying for 100 years (about 2^87 keys in total). Which key is the smallest one here that stays safe?",
+      "options": {
+        "A": "An 80-bit key",
+        "B": "AES-128 (128-bit key)",
+        "C": "DES (56-bit key)",
+        "D": "A 64-bit key"
+      },
+      "answer": "B",
+      "explanation": "Total effort: 2^80 x 100 = about 2^80 x 2^6.64 = 2^86.6, so about 2^87 keys. A key space must be well above that. 56, 64 and 80 bits are all below 2^87 and would be exhausted. 2^128 is about 2^41 times larger than 2^87, so AES-128 stays safe.",
+      "why": {
+        "A": "An 80-bit key space is used up in the first year of 2^80 tests.",
+        "B": "Correct: 2^128 is far above the 2^87 keys the attacker can try.",
+        "C": "2^56 keys would fall in a tiny fraction of the first year.",
+        "D": "2^64 is still far below 2^80 per year, so it falls almost at once."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In a Vigenere ciphertext, repeated letter groups appear at distances of 15, 35 and 50 letters. Assuming the key is longer than 1 letter, what is the most likely key length?",
+      "options": {
+        "A": "10",
+        "B": "15",
+        "C": "5",
+        "D": "50"
+      },
+      "answer": "C",
+      "explanation": "Each distance is a multiple of the key length, so the key length divides all of them. gcd(15, 35) = 5 and gcd(5, 50) = 5. The divisors of 5 are 1 and 5; since the key is longer than 1, the key length is 5.",
+      "why": {
+        "A": "10 does not divide 15 or 35.",
+        "B": "15 does not divide 35 or 50.",
+        "C": "Correct: gcd(15, 35, 50) = 5.",
+        "D": "50 is just the largest distance; it does not divide 15 or 35."
+      },
+      "topic": "Symmetric cryptography"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A Hill cipher uses key matrix K = [[3, 3], [2, 5]] and computes C = K x P mod 26, with P as a column vector and A=0. What is the encryption of HI?",
+      "options": {
+        "A": "HI",
+        "B": "CT",
+        "C": "LJ",
+        "D": "TC"
+      },
+      "answer": "D",
+      "explanation": "H = 7, I = 8. First letter: 3 x 7 + 3 x 8 = 21 + 24 = 45, and 45 mod 26 = 19 = T. Second letter: 2 x 7 + 5 x 8 = 14 + 40 = 54, and 54 mod 26 = 2 = C. Ciphertext: TC.",
+      "why": {
+        "A": "The matrix multiplication changes the letters; HI cannot map to itself here.",
+        "B": "CT swaps the two results; the first row of K gives the first letter.",
+        "C": "LJ multiplies P as a row vector (P x K) instead of K x P as stated.",
+        "D": "Correct: (45 mod 26, 54 mod 26) = (19, 2) = TC."
+      },
+      "topic": "Symmetric cryptography"
+    }
+  ]
+}

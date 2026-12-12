@@ -1,0 +1,1466 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A bank has 10,000 past loan applications, each marked 'repaid' or 'defaulted'. It wants a model that predicts which of these two outcomes a new applicant will have. What kind of problem is this?",
+      "options": {
+        "A": "Supervised learning, classification",
+        "B": "Supervised learning, regression",
+        "C": "Unsupervised learning, clustering",
+        "D": "Reinforcement learning with rewards"
+      },
+      "answer": "A",
+      "explanation": "Two questions settle it. Are there labels? Yes: every past application is marked repaid or defaulted, so this is supervised learning. Is the output a category or a number? It is one of two categories, so it is classification. Regression would be predicting a number, such as the amount that will be repaid.",
+      "why": {
+        "A": "Correct: labelled examples and a category as the output.",
+        "B": "Regression predicts a number; here the output is one of two categories.",
+        "C": "Clustering is for data without labels; these applications are already labelled.",
+        "D": "No agent acts and collects rewards here; the bank learns from fixed labelled records."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A food delivery app wants to predict how many minutes an order will take to arrive, using distance, time of day and restaurant. Which type of supervised problem is this?",
+      "options": {
+        "A": "Classification, because each order has its own restaurant",
+        "B": "Regression, because the output is a number of minutes",
+        "C": "Clustering, because orders fall into natural delivery zones",
+        "D": "Classification, because time of day is a category input"
+      },
+      "answer": "B",
+      "explanation": "The type of problem is decided by the output, not the inputs. The output here is a quantity (for example 27.5 minutes) that can take many values, so it is regression. Inputs can be categories (restaurant, time of day) in either kind of problem.",
+      "why": {
+        "A": "The restaurant is an input; the type of problem depends on the output.",
+        "B": "Correct: predicting a quantity on a continuous scale is regression.",
+        "C": "Clustering has no target to predict; here each past order has a known delivery time.",
+        "D": "A categorical input does not make the task classification; the target is still minutes."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A telecom company has usage records for 50,000 customers but no labels of any kind. It wants to find groups of customers with similar habits to design new packages. Which algorithm from this chapter fits best?",
+      "options": {
+        "A": "k nearest neighbours",
+        "B": "Logistic regression",
+        "C": "k-means clustering",
+        "D": "Naive Bayes classifier"
+      },
+      "answer": "C",
+      "explanation": "With no labels and the goal of finding groups, this is unsupervised learning, and k-means is the clustering algorithm in this chapter. kNN sounds similar because of the k, but it is a supervised classifier: it needs labelled neighbours to vote. Logistic regression and Naive Bayes also need labels.",
+      "why": {
+        "A": "kNN is supervised; its neighbours must already carry class labels to vote with.",
+        "B": "Logistic regression needs a labelled yes/no target to learn its weights.",
+        "C": "Correct: k-means finds k groups in unlabelled data.",
+        "D": "Naive Bayes estimates P(feature | class), which needs labelled classes."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A robot dog learns to walk by trial and error. It gets +1 for every metre it moves forward and -10 every time it falls. Nobody shows it correct leg movements. Which type of learning is this?",
+      "options": {
+        "A": "Supervised learning",
+        "B": "Unsupervised learning",
+        "C": "Self-supervised learning",
+        "D": "Reinforcement learning"
+      },
+      "answer": "D",
+      "explanation": "The robot acts, receives rewards and penalties, and learns a policy (which action to take in each state) that earns the most reward. That is reinforcement learning. In supervised learning someone would supply the correct movement for each situation, which does not happen here.",
+      "why": {
+        "A": "Supervised learning needs the correct answer for each input; the robot only gets scores.",
+        "B": "Unsupervised learning finds structure in fixed data; here the agent acts and gets feedback.",
+        "C": "Self-supervised learning makes labels from the data itself, such as hidden words.",
+        "D": "Correct: learning a policy from rewards and penalties for actions."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A language model is pre-trained by hiding the next word in billions of sentences and predicting it. No person labels anything; the hidden word itself is the target. Which type of learning is this?",
+      "options": {
+        "A": "Self-supervised learning",
+        "B": "Unsupervised clustering",
+        "C": "Semi-supervised learning",
+        "D": "Reinforcement learning"
+      },
+      "answer": "A",
+      "explanation": "The labels (the next word) are made automatically from the raw text, so no human labelling is needed. That is self-supervised learning, the standard pre-training method for large language models. It is not plain unsupervised learning, because there is a definite target to predict.",
+      "why": {
+        "A": "Correct: the targets are made from the data itself.",
+        "B": "Clustering has no target at all; here every sentence gives an exact word to predict.",
+        "C": "Semi-supervised means a few human labels plus many unlabelled items; there are no human labels here.",
+        "D": "There is no agent taking actions and collecting rewards during pre-training."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A photo app has 200 photos tagged with people's names and 50,000 untagged photos. It trains one model that uses both sets to tag faces. Which type of learning is this?",
+      "options": {
+        "A": "Self-supervised learning",
+        "B": "Semi-supervised learning",
+        "C": "Fully supervised learning",
+        "D": "Reinforcement learning"
+      },
+      "answer": "B",
+      "explanation": "A small labelled set plus a large unlabelled set, both used together, is the definition of semi-supervised learning. Labelling is expensive, so the unlabelled photos help the model learn what faces look like, and the few labels attach names.",
+      "why": {
+        "A": "Self-supervised learning makes all its targets from raw data; here humans tagged 200 photos.",
+        "B": "Correct: a few labels and many unlabelled examples are used together.",
+        "C": "Fully supervised learning would use labelled examples only, ignoring the 50,000 untagged photos.",
+        "D": "There are no actions or rewards; the model learns from a fixed photo collection."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A student says: 'Logistic regression cannot be used for spam detection because it is a regression method.' Which reply is correct?",
+      "options": {
+        "A": "The student is right: it predicts a number, so it is only for prices and amounts",
+        "B": "It works only if spam is first converted into a score, like a house price",
+        "C": "It is a classification method: the sigmoid gives a class probability",
+        "D": "It is a clustering method, so it groups emails without needing any labels"
+      },
+      "answer": "C",
+      "explanation": "Despite its name, logistic regression is a classification method. It computes z = w.x + b, passes z through the sigmoid 1 / (1 + e^-z) to get a probability between 0 and 1, and then applies a threshold (usually 0.5) to pick a class, such as spam or not spam.",
+      "why": {
+        "A": "The name misleads; its output is a class probability, not a free number like a price.",
+        "B": "No conversion is needed; it already outputs P(spam), which is thresholded.",
+        "C": "Correct: the sigmoid output is a probability, thresholded into a class.",
+        "D": "It is supervised; it needs emails labelled spam or not spam to learn its weights."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "import math\n\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\n\nprint(sigmoid(0), sigmoid(0) >= 0.5)",
+      "lang": "python",
+      "options": {
+        "A": "0 False",
+        "B": "1.0 True",
+        "C": "0.5 False",
+        "D": "0.5 True"
+      },
+      "answer": "D",
+      "explanation": "At z = 0, e^0 = 1, so sigmoid(0) = 1 / (1 + 1) = 0.5. The comparison 0.5 >= 0.5 is True. So z = 0 sits exactly on the decision boundary of logistic regression: positive z gives more than 0.5, negative z gives less.",
+      "why": {
+        "A": "e^0 is 1, not 0, so the denominator is 2 and the result is 0.5.",
+        "B": "1.0 would need e^0 to be 0; the sigmoid only reaches 1 as z grows very large.",
+        "C": ">= includes equality, so 0.5 >= 0.5 is True, not False.",
+        "D": "Correct: 1 / (1 + e^0) = 1 / 2 = 0.5, and 0.5 >= 0.5 is True."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A linear regression model is: price = 50,000 x (size in marla) + 200,000. What price does it predict for a 7 marla house?",
+      "options": {
+        "A": "Rs 550,000",
+        "B": "Rs 350,000",
+        "C": "Rs 1,450,000",
+        "D": "Rs 1,750,000"
+      },
+      "answer": "A",
+      "explanation": "Use y = w.x + b with w = 50,000 and b = 200,000. For x = 7: 50,000 x 7 = 350,000, then add the intercept 200,000 to get 550,000. The intercept is the base price added to every prediction.",
+      "why": {
+        "A": "Correct: 50,000 x 7 + 200,000 = 550,000.",
+        "B": "This is only w.x; the intercept b = 200,000 was not added.",
+        "C": "This swaps w and b: 50,000 + 200,000 x 7.",
+        "D": "This multiplies both terms by 7: (50,000 + 200,000) x 7."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Fitting a kNN classifier on 1 million examples finishes almost instantly, but every single prediction is slow. Why?",
+      "options": {
+        "A": "kNN trains a huge model in the background, so predictions wait for training to end",
+        "B": "kNN just stores the data; each prediction measures distances to stored points",
+        "C": "kNN retrains from scratch on all 1 million examples every time it makes a prediction",
+        "D": "kNN predictions are slow because the sigmoid must be computed for every stored point"
+      },
+      "answer": "B",
+      "explanation": "kNN is a lazy learner. 'Training' just stores the examples, so it is instant. All the work happens at prediction time: the distance from the new point to the stored points must be computed (1 million distances with a brute-force search), then the k closest are found and vote.",
+      "why": {
+        "A": "There is no background model; storing the data is the whole of kNN training.",
+        "B": "Correct: lazy learner, all distance work is done at prediction time.",
+        "C": "Nothing is retrained; the cost is computing distances, not fitting a model.",
+        "D": "kNN uses distances and a vote; the sigmoid belongs to logistic regression."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Four decision tree nodes have these class counts. Which node has the highest entropy?",
+      "options": {
+        "A": "7 Yes, 3 No",
+        "B": "9 Yes, 1 No",
+        "C": "5 Yes, 5 No",
+        "D": "10 Yes, 0 No"
+      },
+      "answer": "C",
+      "explanation": "Entropy measures how mixed a node is. For two classes it is largest (1 bit) at a 50/50 split and 0 for a pure node. The values are: 5/5 gives 1, 7/3 gives about 0.881, 9/1 gives about 0.469, 10/0 gives 0. The more even the split, the higher the entropy.",
+      "why": {
+        "A": "7/3 is mixed but not even; its entropy is about 0.881.",
+        "B": "9/1 is nearly pure; its entropy is only about 0.469.",
+        "C": "Correct: a 50/50 node is the most mixed, so its entropy is 1.",
+        "D": "A pure node has entropy 0, the lowest possible value."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Three models are trained on the same data. Model A: 62% training accuracy, 60% test accuracy. Model B: 91% training, 89% test. Model C: 100% training, 70% test. Which model is underfitting?",
+      "options": {
+        "A": "Model B",
+        "B": "Model C",
+        "C": "Models A and C",
+        "D": "Model A"
+      },
+      "answer": "D",
+      "explanation": "Underfitting means the model is too simple to capture the pattern, so it does badly even on the data it learnt from: training and test accuracy are both low. That is Model A. Model C is the opposite case, overfitting: perfect on training data but much worse on new data. Model B fits well.",
+      "why": {
+        "A": "B scores high on both sets with a small gap; that is a good fit.",
+        "B": "C has a large train-test gap; that is overfitting, not underfitting.",
+        "C": "C memorised its training data, which is overfitting; only A is underfitting.",
+        "D": "Correct: both training and test accuracy are low, so the model is too simple."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A linear model for house prices has high training error and high test error. Which change is most likely to help?",
+      "options": {
+        "A": "Add more useful features or use a more flexible model",
+        "B": "Collect more rows of the same two features and retrain",
+        "C": "Increase regularisation so the weights become smaller",
+        "D": "Stop training earlier, after fewer passes over the data"
+      },
+      "answer": "A",
+      "explanation": "High error on both sets means underfitting (high bias): the model is too simple. The fix is to give it more power, through more informative features (location, age, rooms) or a more complex model. More data, stronger regularisation and early stopping are cures for overfitting; they do not make a too-simple model smarter.",
+      "why": {
+        "A": "Correct: an underfitting model needs more capacity or better features.",
+        "B": "More data mainly helps overfitting; a too-simple model stays too simple.",
+        "C": "Regularisation restricts the model further, which makes underfitting worse.",
+        "D": "Early stopping limits learning; it is a fix for overfitting, not for underfitting."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "You want to choose the value of k for a kNN classifier from 1, 3, 5, 7 and 9. Which data should you use to compare the choices?",
+      "options": {
+        "A": "The test set",
+        "B": "The validation set",
+        "C": "The training set",
+        "D": "All of the labelled data"
+      },
+      "answer": "B",
+      "explanation": "Hyperparameters such as k are tuned on the validation set. The test set must be kept untouched for the final, unbiased score. Training accuracy is useless for choosing k: with k = 1 each training point is its own nearest neighbour, so training accuracy is always about 100%.",
+      "why": {
+        "A": "Tuning on the test set makes the final score optimistic; it must stay unseen.",
+        "B": "Correct: the validation set is for tuning hyperparameters like k.",
+        "C": "On training data k = 1 always looks perfect, because each point finds itself.",
+        "D": "Scoring on all the data includes the training rows, with the same k = 1 trap."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "In a spam filter, the words 'free' and 'winner' often appear together in the same email. How does a Naive Bayes classifier treat these two words?",
+      "options": {
+        "A": "As one combined feature, because they appear together so often in emails",
+        "B": "It drops one of the two words, since correlated words carry the same information",
+        "C": "As independent given the class: P(free | spam) x P(winner | spam)",
+        "D": "It learns how strongly the two words are linked and adds that as an extra weight"
+      },
+      "answer": "C",
+      "explanation": "The 'naive' assumption is that features are independent of each other once the class is known. So the score for spam is P(spam) x P(free | spam) x P(winner | spam), even though the two words are related in reality. The assumption is often false, yet Naive Bayes still classifies text well and is very fast.",
+      "why": {
+        "A": "Naive Bayes does not merge features; each word stays a separate factor.",
+        "B": "Nothing is dropped; every word in the vocabulary contributes its own factor.",
+        "C": "Correct: each word's probability is multiplied in as if independent.",
+        "D": "Modelling links between features is exactly what the naive assumption leaves out."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A linear SVM has been trained. You delete one training point that lies far from the boundary, on the correct side, and retrain. What happens to the boundary?",
+      "options": {
+        "A": "It moves towards the deleted point's class, as that class lost a member",
+        "B": "It moves away from the deleted point, because the margin always shrinks",
+        "C": "It changes a little, because every point pulls on the boundary equally",
+        "D": "It stays the same, because only the support vectors fix the boundary"
+      },
+      "answer": "D",
+      "explanation": "The SVM boundary is the hyperplane with the largest margin, and it is fixed only by the support vectors, the points closest to it. A point far from the boundary on the correct side has no effect on the solution, so deleting it leaves the boundary exactly where it was.",
+      "why": {
+        "A": "Class size does not move an SVM boundary; only the closest points matter.",
+        "B": "The margin is set by the nearest points; removing a far point cannot change it.",
+        "C": "Points do not pull equally; that idea fits averaging methods, not SVMs.",
+        "D": "Correct: far points are not support vectors, so they do not shape the boundary."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "You run k-means for k = 1 to 8 and plot the within-cluster sum of squared distances. It drops sharply up to k = 4 and then falls only slightly. Which k does the elbow method suggest?",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "8",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "The error always falls as k grows (with k equal to the number of points it reaches 0), so you cannot just pick the smallest error. The elbow method picks the point where adding clusters stops giving a big improvement. Here the curve bends at k = 4.",
+      "why": {
+        "A": "Correct: k = 4 is where the big drops end and the curve flattens.",
+        "B": "k = 1 has the largest error; the curve is still falling steeply there.",
+        "C": "k = 8 has the smallest error only because more clusters always fit tighter.",
+        "D": "k = 5 is past the bend; the extra cluster brings only a small gain."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A kNN model uses two raw features: age (20 to 60 years) and monthly income (Rs 20,000 to 500,000). Features are not scaled. What happens to the Euclidean distance?",
+      "options": {
+        "A": "Age dominates, since it changes more slowly and so it is the more stable feature",
+        "B": "Income dominates, since its differences are thousands of times larger than age",
+        "C": "Both count equally, since Euclidean distance gives every feature the same weight",
+        "D": "Neither counts, since raw features are ignored until they are converted to labels"
+      },
+      "answer": "B",
+      "explanation": "Euclidean distance adds squared differences. Two people may differ by 30 years in age but by Rs 100,000 in income, so the income term is 100,000 squared against 30 squared. Age has almost no effect. Scaling both features to a similar range (for example 0 to 1) fixes this.",
+      "why": {
+        "A": "Stability has nothing to do with it; age's small range makes it count for little.",
+        "B": "Correct: the feature with the larger numeric range swamps the distance.",
+        "C": "Euclidean distance weights raw differences, so large-range features count more.",
+        "D": "kNN uses the raw numbers directly; that is exactly why scaling matters."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which pair describes where the randomness in a random forest comes from?",
+      "options": {
+        "A": "Each tree gets random starting weights and is trained with a random learning rate",
+        "B": "Each tree is grown to a random depth and then pruned back at a random node",
+        "C": "Each tree gets a random sample of rows and considers a random subset of features",
+        "D": "Each tree uses all rows and features, but the trees vote in a random order"
+      },
+      "answer": "C",
+      "explanation": "A random forest trains many trees, each on a random sample of the training rows (drawn with replacement), and each split only looks at a random subset of features. This makes the trees different from each other, so their errors partly cancel when they vote, which reduces overfitting compared with one deep tree.",
+      "why": {
+        "A": "Decision trees have no weights or learning rate; those belong to neural networks.",
+        "B": "Random depth is not how forests work; the diversity comes from random data and features.",
+        "C": "Correct: random rows (bootstrap samples) and random feature subsets.",
+        "D": "Identical data would give identical trees; the order of voting changes nothing."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "In 5-fold cross validation, how many times is each example used as test data?",
+      "options": {
+        "A": "Once in every round",
+        "B": "Four times",
+        "C": "Never",
+        "D": "Exactly once"
+      },
+      "answer": "D",
+      "explanation": "The data is split into 5 parts. In each of the 5 rounds, one part is the test fold and the other 4 are for training. Each part is the test fold in exactly one round, so each example is tested exactly once and used for training in the other 4 rounds.",
+      "why": {
+        "A": "That would be 5 times; an example sits in the test fold in only one round.",
+        "B": "4 is the number of rounds in which each example is used for training.",
+        "C": "Every example gets tested once; that is what makes the average score fair.",
+        "D": "Correct: every fold is held out for testing in exactly one round."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A decision tree node holds 2 Yes and 3 No examples. What is its entropy (to 3 decimal places)?",
+      "options": {
+        "A": "0.971",
+        "B": "0.400",
+        "C": "1.000",
+        "D": "0.673"
+      },
+      "answer": "A",
+      "explanation": "p(Yes) = 2/5 = 0.4 and p(No) = 3/5 = 0.6. H = -(0.4 x log2 0.4 + 0.6 x log2 0.6) = -(0.4 x -1.322 + 0.6 x -0.737) = 0.529 + 0.442 = 0.971. The node is nearly 50/50, so its entropy is close to 1.",
+      "why": {
+        "A": "Correct: 0.529 + 0.442 = 0.971.",
+        "B": "0.4 is just p(Yes); entropy needs -p log2 p summed over both classes.",
+        "C": "1.000 is the entropy of an exact 50/50 split; 2/3 is close but not equal.",
+        "D": "0.673 is what natural log gives; entropy in bits uses log base 2."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A node has 5 Yes and 5 No (entropy 1). Splitting on 'Outlook' gives a left child with 4 Yes, 0 No and a right child with 1 Yes, 5 No (entropy 0.650). What is the information gain?",
+      "options": {
+        "A": "0.350",
+        "B": "0.610",
+        "C": "0.675",
+        "D": "0.390"
+      },
+      "answer": "B",
+      "explanation": "Information gain = parent entropy - weighted average of child entropies. Left child: 4 of 10 examples, entropy 0. Right child: 6 of 10 examples, entropy 0.650. Weighted average = 0.4 x 0 + 0.6 x 0.650 = 0.390. Gain = 1 - 0.390 = 0.610.",
+      "why": {
+        "A": "This subtracts 0.650 without weighting it by the 6/10 share of examples.",
+        "B": "Correct: 1 - (0.4 x 0 + 0.6 x 0.650) = 0.610.",
+        "C": "This uses a plain average of 0 and 0.650 (0.325) instead of weighting by size.",
+        "D": "0.390 is the weighted child entropy; the gain is 1 minus this."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A node has 8 Yes and 8 No. Split A gives children (7 Yes, 1 No) and (1 Yes, 7 No). Split B gives children (4 Yes, 0 No) and (4 Yes, 8 No). Entropies: H(7,1) = 0.544, H(4,8) = 0.918. Which split does ID3 choose?",
+      "options": {
+        "A": "B, because it creates a completely pure child",
+        "B": "B, with gain 0.689 against 0.456 for A",
+        "C": "A, with gain 0.456 against 0.311 for B",
+        "D": "A and B tie, because both split 16 examples"
+      },
+      "answer": "C",
+      "explanation": "Gain A = 1 - (8/16 x 0.544 + 8/16 x 0.544) = 1 - 0.544 = 0.456. Gain B = 1 - (4/16 x 0 + 12/16 x 0.918) = 1 - 0.689 = 0.311. ID3 picks the larger gain, so A. B's pure child is small, and its large child is still very mixed.",
+      "why": {
+        "A": "A pure child helps only in proportion to its size; B's big child is still very mixed.",
+        "B": "0.689 is B's weighted child entropy, not its gain; the gain is 1 - 0.689 = 0.311.",
+        "C": "Correct: 0.456 is larger than 0.311.",
+        "D": "Equal sizes do not mean equal gain; the class mix in each child decides it."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python kNN code print?",
+      "code": "from collections import Counter\nfrom math import dist\n\ntrain = [((2, 3), 'Red'), ((4, 4), 'Blue'), ((5, 3), 'Blue'),\n         ((1, 2), 'Red'), ((1, 1), 'Red'), ((6, 6), 'Blue')]\np = (3, 3)\nnear = sorted(train, key=lambda t: dist(t[0], p))\nout = []\nfor k in (1, 3, 5):\n    votes = Counter(c for _, c in near[:k])\n    out.append(votes.most_common(1)[0][0])\nprint(' '.join(out))",
+      "lang": "python",
+      "options": {
+        "A": "Red Blue Blue",
+        "B": "Red Red Red",
+        "C": "Blue Blue Red",
+        "D": "Red Blue Red"
+      },
+      "answer": "D",
+      "explanation": "Distances from (3, 3): (2,3) = 1 Red, (4,4) = 1.41 Blue, (5,3) = 2 Blue, (1,2) = 2.24 Red, (1,1) = 2.83 Red, (6,6) = 4.24 Blue. k = 1: Red. k = 3: Red, Blue, Blue gives Blue. k = 5 adds two Reds: 3 Red against 2 Blue gives Red. The answer can change with k.",
+      "why": {
+        "A": "At k = 5 the 4th and 5th nearest points are both Red, which flips the vote.",
+        "B": "At k = 3 the two Blue points at 1.41 and 2 outvote the single Red.",
+        "C": "The single nearest point (2, 3) is Red, so k = 1 gives Red.",
+        "D": "Correct: the votes are Red, then 2-1 Blue, then 3-2 Red."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A 1-NN classifier must label P = (0, 0). Training points: A = (3, 3), class Red, and B = (5, 0), class Blue. Using Euclidean distance, what does it predict?",
+      "options": {
+        "A": "Red, because the distance to A is about 4.24 and to B is 5",
+        "B": "Blue, because the distance to B is 5 and to A is 6",
+        "C": "Blue, because B lies on the same axis as the point P",
+        "D": "Red, because the distance to A is only 3 and to B is 5 units"
+      },
+      "answer": "A",
+      "explanation": "Euclidean distance to A = sqrt(3^2 + 3^2) = sqrt(18) = 4.24. To B = sqrt(5^2 + 0^2) = 5. A is nearer, so 1-NN predicts Red. With Manhattan distance (|dx| + |dy|) A would be 6 and B 5, and the answer would flip to Blue, so the choice of distance matters.",
+      "why": {
+        "A": "Correct: sqrt(18) = 4.24 is less than 5.",
+        "B": "6 is the Manhattan distance to A; the question asks for Euclidean distance.",
+        "C": "Sharing an axis does not matter; only the computed distance does.",
+        "D": "3 counts only one coordinate; both differences must be squared and added."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Income ranges from Rs 20,000 to Rs 500,000 in the training data. Using min-max scaling to the range 0 to 1, what is the scaled value of Rs 140,000?",
+      "options": {
+        "A": "0.28",
+        "B": "0.25",
+        "C": "0.24",
+        "D": "0.29"
+      },
+      "answer": "B",
+      "explanation": "Min-max scaling: x' = (x - min) / (max - min) = (140,000 - 20,000) / (500,000 - 20,000) = 120,000 / 480,000 = 0.25. Subtracting the minimum first makes the smallest value 0 and the largest 1.",
+      "why": {
+        "A": "This divides by max alone (140,000 / 500,000) and forgets to subtract the minimum.",
+        "B": "Correct: 120,000 / 480,000 = 0.25.",
+        "C": "This subtracts the minimum but then divides by the maximum 500,000 instead of the range.",
+        "D": "This divides 140,000 by the range 480,000 without first subtracting the minimum."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A spam filter uses kNN with k = 4. For one email the four nearest neighbours are 2 spam and 2 not spam. What is the problem, and what is the usual fix?",
+      "options": {
+        "A": "k is too small; with two classes k must be at least ten",
+        "B": "The email is an outlier; it should be deleted from the dataset",
+        "C": "The vote is tied; with two classes use an odd k such as 3 or 5",
+        "D": "The distances are wrong; switch from Euclidean to cosine distance"
+      },
+      "answer": "C",
+      "explanation": "With two classes, an even k can split the vote evenly, as here (2 against 2), and the classifier has no majority. Choosing an odd k (3, 5, 7) makes a tie between two classes impossible. Weighting votes by distance is another common fix.",
+      "why": {
+        "A": "A large even k can still tie; the issue is even versus odd, not size.",
+        "B": "The email is a normal new input; the problem is in the voting rule.",
+        "C": "Correct: an even k can tie 2-2; an odd k cannot tie between two classes.",
+        "D": "Any distance measure can give a tied vote; the tie comes from even k."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Naive Bayes spam filter: P(spam) = 0.3, P(not spam) = 0.7. P('free' | spam) = 0.6, P('free' | not spam) = 0.1. P('meeting' | spam) = 0.1, P('meeting' | not spam) = 0.4. An email contains both words. What does the filter predict?",
+      "options": {
+        "A": "Spam, because 'free' is six times more likely in spam",
+        "B": "Spam, with score 0.060 against 0.040 for not spam",
+        "C": "Not spam, with score 0.040 against 0.018 for spam",
+        "D": "Not spam, with score 0.028 against 0.018 for spam"
+      },
+      "answer": "D",
+      "explanation": "Multiply the prior by each word's likelihood. Spam: 0.3 x 0.6 x 0.1 = 0.018. Not spam: 0.7 x 0.1 x 0.4 = 0.028. The larger score wins, so the email is not spam. The word 'meeting' and the higher prior for not spam outweigh the strong spam signal from 'free'.",
+      "why": {
+        "A": "One word cannot decide alone; all the factors and the prior are multiplied together.",
+        "B": "This leaves out the priors: 0.6 x 0.1 = 0.06 and 0.1 x 0.4 = 0.04.",
+        "C": "This drops the prior from the not spam side only (0.1 x 0.4 = 0.04).",
+        "D": "Correct: 0.7 x 0.1 x 0.4 = 0.028 beats 0.3 x 0.6 x 0.1 = 0.018."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "In a mailbox, P(spam) = 0.2. The word 'lottery' appears in 30% of spam emails and 1% of normal emails. Using Bayes' rule, what is P(spam | 'lottery') to 2 decimal places?",
+      "options": {
+        "A": "0.88",
+        "B": "0.30",
+        "C": "0.06",
+        "D": "0.97"
+      },
+      "answer": "A",
+      "explanation": "P(spam | w) = P(w | spam) P(spam) / P(w). Top: 0.3 x 0.2 = 0.06. P(w) = 0.06 + P(w | normal) P(normal) = 0.06 + 0.01 x 0.8 = 0.068. So P(spam | w) = 0.06 / 0.068 = 0.88. Even with a low prior, a strongly spam-linked word makes spam very likely.",
+      "why": {
+        "A": "Correct: 0.06 / 0.068 = 0.88.",
+        "B": "0.30 is P(lottery | spam); Bayes' rule turns it around into P(spam | lottery).",
+        "C": "0.06 is only the numerator; it must be divided by P(lottery) = 0.068.",
+        "D": "0.97 ignores the prior: 0.30 / (0.30 + 0.01); the 0.2 and 0.8 priors must be used."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "actual = [3, 5, 7]\npred = [2, 5, 9]\nmse = sum((a - p) ** 2 for a, p in zip(actual, pred)) / len(actual)\nprint(round(mse, 2))",
+      "lang": "python",
+      "options": {
+        "A": "1.0",
+        "B": "1.67",
+        "C": "-0.33",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "Errors: 3 - 2 = 1, 5 - 5 = 0, 7 - 9 = -2. Squares: 1, 0, 4. Sum = 5. Mean = 5 / 3 = 1.667, which rounds to 1.67. Squaring stops positive and negative errors cancelling and punishes big errors more.",
+      "why": {
+        "A": "1.0 is the mean absolute error (1 + 0 + 2) / 3; the code squares the errors.",
+        "B": "Correct: (1 + 0 + 4) / 3 = 1.67.",
+        "C": "-0.33 is the mean of the raw errors (1 + 0 - 2) / 3; squaring removes the signs.",
+        "D": "5 is the sum of squared errors before dividing by len(actual)."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A logistic regression model predicts whether a student passes from hours studied x: z = 0.8x - 4. For a student who studied 3 hours, what are the predicted probability (about) and the class at threshold 0.5?",
+      "options": {
+        "A": "0.83, so the prediction is 'pass'",
+        "B": "-1.6, so the prediction is 'fail'",
+        "C": "0.17, so the prediction is 'fail'",
+        "D": "0.50, so the prediction is 'pass'"
+      },
+      "answer": "C",
+      "explanation": "z = 0.8 x 3 - 4 = -1.6. Sigmoid: 1 / (1 + e^1.6) = 1 / (1 + 4.95) = 0.17. This is below 0.5, so the class is fail. Any negative z gives a probability below 0.5.",
+      "why": {
+        "A": "0.83 is sigmoid(+1.6); the sign of z was dropped.",
+        "B": "-1.6 is z itself; it must go through the sigmoid to become a probability.",
+        "C": "Correct: sigmoid(-1.6) is about 0.17, below the 0.5 threshold.",
+        "D": "0.5 happens only at z = 0, which needs x = 5 hours."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "k-means with k = 2 on 1-D points 2, 4, 10, 12, 20. Initial centroids: c1 = 2, c2 = 12. After one assignment step and one update step, where are the centroids?",
+      "options": {
+        "A": "c1 = 3, c2 = 11",
+        "B": "c1 = 4, c2 = 12",
+        "C": "c1 = 2, c2 = 14",
+        "D": "c1 = 3, c2 = 14"
+      },
+      "answer": "D",
+      "explanation": "Assign each point to the nearer centroid: 2 and 4 go to c1 (4 is 2 from c1, 8 from c2); 10, 12 and 20 go to c2. Update each centroid to the mean of its points: c1 = (2 + 4) / 2 = 3, c2 = (10 + 12 + 20) / 3 = 14.",
+      "why": {
+        "A": "11 leaves 20 out of c2's cluster; 20 is nearer to 12 than to 2, so it belongs there.",
+        "B": "These are data points, not means; the update moves each centroid to its cluster mean.",
+        "C": "c1 must move too: its cluster {2, 4} has mean 3, not 2.",
+        "D": "Correct: means of {2, 4} and {10, 12, 20}."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "You run 5-fold cross validation on 1,000 examples. How many examples are used for training in each round, and how many models are trained in total?",
+      "options": {
+        "A": "800 per round, 5 models",
+        "B": "200 per round, 5 models",
+        "C": "800 per round, 1 model",
+        "D": "750 per round, 4 models"
+      },
+      "answer": "A",
+      "explanation": "1,000 / 5 = 200 examples per fold. Each round holds out one fold (200) for testing and trains on the other 4 folds: 4 x 200 = 800. There is one round per fold, so 5 models are trained, and their 5 scores are averaged.",
+      "why": {
+        "A": "Correct: train on 4 folds of 200 = 800, five times.",
+        "B": "200 is the size of the test fold, not of the training part.",
+        "C": "A new model is trained in every round, so there are 5, not 1.",
+        "D": "This treats 5-fold as 4 rounds of 250 test examples; there are 5 folds of 200."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A team tries 20 tree depths, picks the depth with the best test set accuracy (91%) and reports 91% as the expected accuracy on new data. What is wrong?",
+      "options": {
+        "A": "Nothing is wrong, since the test set is new data that the trees never trained on",
+        "B": "The test set was used for tuning, so 91% is optimistic; tune on a validation set",
+        "C": "They should have picked the depth with the best training accuracy, not test accuracy",
+        "D": "Twenty depths is too few; trying more depths on the test set would give a fair score"
+      },
+      "answer": "B",
+      "explanation": "By choosing the best of 20 test scores, the team let the test set influence the model, so the test set is no longer an unbiased judge. The 91% is likely higher than the true accuracy. The right method: tune depth on a validation set (or with cross validation), then score the chosen model once on the untouched test set.",
+      "why": {
+        "A": "The trees did not train on it, but the choice of depth did, which leaks information.",
+        "B": "Correct: picking the best of many test scores biases the reported score upward.",
+        "C": "Training accuracy favours the deepest tree, which overfits; that is worse.",
+        "D": "More tries on the test set make the bias larger, not smaller."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Decision trees of different maximum depth give (training %, validation %): depth 2: (70, 68), depth 4: (85, 83), depth 8: (95, 80), depth 16: (100, 72). Which depth should be chosen?",
+      "options": {
+        "A": "Depth 16",
+        "B": "Depth 8",
+        "C": "Depth 4",
+        "D": "Depth 2"
+      },
+      "answer": "C",
+      "explanation": "Choose by validation accuracy, which estimates performance on new data. Depth 4 has the highest validation score (83%). Deeper trees keep improving on training data but get worse on validation data: they are overfitting. Depth 2 is underfitting (both scores low).",
+      "why": {
+        "A": "100% training accuracy with 72% validation is clear overfitting.",
+        "B": "Depth 8 has higher training accuracy, but validation already drops to 80%.",
+        "C": "Correct: depth 4 has the best validation accuracy, 83%.",
+        "D": "Depth 2 has low scores on both sets, which is underfitting."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A kNN classifier has 500 training points: 300 of class A and 200 of class B. It is used with k = 500. What does it predict for every new point?",
+      "options": {
+        "A": "The class of the single closest point, as in a 1-NN classifier",
+        "B": "Class B always, since the minority class gets the extra weight",
+        "C": "A random class each time, since every point is equally near",
+        "D": "Class A always, since all 500 points vote and A has the majority"
+      },
+      "answer": "D",
+      "explanation": "With k equal to the whole training set, every new point gets the same 500 neighbours, so the vote is always 300 A against 200 B. The model predicts A for everything and ignores the input: extreme underfitting. Very large k is too smooth; very small k is too sensitive to noise.",
+      "why": {
+        "A": "That describes k = 1; with k = 500 the closest point is outvoted by all the rest.",
+        "B": "Plain kNN gives every neighbour one equal vote; the minority gets no extra weight.",
+        "C": "The vote is decided by counts, not chance; A wins every time.",
+        "D": "Correct: the same 300-200 vote happens for every point."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Class A points lie inside a circle and class B points form a ring around it. A linear SVM gets about 50% accuracy. What is the best next step?",
+      "options": {
+        "A": "Use a kernel (for example RBF) so the data becomes separable in a higher dimension",
+        "B": "Train the same linear SVM longer so that the straight line can bend around the circle",
+        "C": "Delete the support vectors, since the points near the boundary are confusing it",
+        "D": "Switch to linear regression and treat the two classes as the numbers 0 and 1"
+      },
+      "answer": "A",
+      "explanation": "No straight line can separate a circle from a ring around it. The kernel trick maps the points into a higher-dimensional space (for example adding x^2 + y^2) where a flat boundary can separate them, which looks like a circle in the original space. More training cannot make a linear boundary curve.",
+      "why": {
+        "A": "Correct: a kernel lets the SVM draw a non-linear boundary.",
+        "B": "A linear SVM's boundary is always straight, however long it trains.",
+        "C": "Without support vectors there is no boundary; the problem is the linear shape.",
+        "D": "Linear regression is still a straight-line model and is not meant for classes."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "from collections import Counter\nfrom math import log2\n\ndef entropy(labels):\n    n = len(labels)\n    return -sum(c / n * log2(c / n) for c in Counter(labels).values())\n\nprint(entropy(['cat', 'cat', 'dog', 'fish']))",
+      "lang": "python",
+      "options": {
+        "A": "1.0",
+        "B": "1.5",
+        "C": "1.585",
+        "D": "2.0"
+      },
+      "answer": "B",
+      "explanation": "Counts: cat 2, dog 1, fish 1, so p = 0.5, 0.25, 0.25. H = -(0.5 x -1 + 0.25 x -2 + 0.25 x -2) = 0.5 + 0.5 + 0.5 = 1.5. With more than two classes entropy can exceed 1; the maximum for 3 classes is log2 3 = 1.585.",
+      "why": {
+        "A": "1 is the maximum only for two classes; three classes can go higher.",
+        "B": "Correct: 0.5 + 0.5 + 0.5 = 1.5 bits.",
+        "C": "1.585 = log2 3 is the maximum, reached only if the 3 classes were equally common.",
+        "D": "2.0 = log2 4 would need 4 equally common classes; there are only 3."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python kNN code has a bug. What does it print?",
+      "code": "from collections import Counter\nfrom math import dist\n\ntrain = [((1, 1), 'A'), ((2, 1), 'A'), ((1, 2), 'A'),\n         ((8, 8), 'B'), ((9, 8), 'B')]\np = (2, 2)\nnear = sorted(train, key=lambda t: dist(t[0], p), reverse=True)\nprint(Counter(c for _, c in near[:3]).most_common(1)[0][0])",
+      "lang": "python",
+      "options": {
+        "A": "A, because the 3 nearest points to (2, 2) are all class A",
+        "B": "A, because reverse=True only reverses the order of printing",
+        "C": "B, because reverse=True puts the 3 farthest points first",
+        "D": "B, because the class B points come last in the training list"
+      },
+      "answer": "C",
+      "explanation": "reverse=True sorts from largest to smallest distance, so near[:3] holds the three farthest points: (9,8) at 9.22, (8,8) at 8.49 and (1,1) at 1.41. Votes: B, B, A, so it prints B. Without reverse=True the 3 nearest points are all A, which is the correct kNN answer.",
+      "why": {
+        "A": "That is what correct kNN would print; this code sorts in descending order.",
+        "B": "reverse=True changes the sort order, so the slice takes different points.",
+        "C": "Correct: the slice takes the farthest points, which vote B 2 to 1.",
+        "D": "List order does not matter after sorting; the reversed distances do."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python min-max scaling code print?",
+      "code": "data = [10, 20, 30, 50]\nlo, hi = min(data), max(data)\nprint([(x - lo) / (hi - lo) for x in data])",
+      "lang": "python",
+      "options": {
+        "A": "[0.2, 0.4, 0.6, 1.0]",
+        "B": "[0.0, 0.33, 0.67, 1.0]",
+        "C": "[0.1, 0.2, 0.3, 0.5]",
+        "D": "[0.0, 0.25, 0.5, 1.0]"
+      },
+      "answer": "D",
+      "explanation": "lo = 10, hi = 50, range = 40. (10-10)/40 = 0.0, (20-10)/40 = 0.25, (30-10)/40 = 0.5, (50-10)/40 = 1.0. Min-max scaling keeps the spacing of the values: 50 is far from 30, so it stays far after scaling.",
+      "why": {
+        "A": "This is x / max; min-max scaling subtracts the minimum first.",
+        "B": "This spaces the values evenly by rank; the real gaps (10, 10, 20) are kept.",
+        "C": "This divides by 100; the formula divides by the range hi - lo = 40.",
+        "D": "Correct: each value minus 10, divided by 40."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A dataset has 9 Play = Yes and 5 Play = No (entropy 0.940). Outlook splits it into Sunny (2 Yes, 3 No), Overcast (4 Yes, 0 No) and Rain (3 Yes, 2 No). H(2,3) = H(3,2) = 0.971. What is the information gain of Outlook?",
+      "options": {
+        "A": "0.247",
+        "B": "0.694",
+        "C": "0.293",
+        "D": "0.000"
+      },
+      "answer": "A",
+      "explanation": "Weighted child entropy = 5/14 x 0.971 + 4/14 x 0 + 5/14 x 0.971 = 0.347 + 0 + 0.347 = 0.694. Gain = 0.940 - 0.694 = 0.247 (computed without rounding). The pure Overcast branch is what gives Outlook its gain.",
+      "why": {
+        "A": "Correct: 0.940 - 0.694 = 0.247.",
+        "B": "0.694 is the weighted child entropy, not the gain; subtract it from 0.940.",
+        "C": "This averages the three child entropies equally ((0.971 + 0 + 0.971) / 3 = 0.647) instead of weighting by size.",
+        "D": "Sunny and Rain mirror each other, but the pure Overcast branch still lowers entropy."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "While building a decision tree, the attribute CustomerID gives the highest information gain, because every child holds exactly one customer. Why is splitting on it a bad idea?",
+      "options": {
+        "A": "IDs are numbers, and decision trees can only split on attributes that are categories",
+        "B": "Each child is pure only by memorising one row; it says nothing about new customers",
+        "C": "Its gain is actually zero, because every child node contains only a single example",
+        "D": "It is fine, since the highest gain always gives the most accurate tree on new data"
+      },
+      "answer": "B",
+      "explanation": "With one example per child, every child is pure (entropy 0), so the gain equals the parent's entropy, the maximum possible. But a new customer has a new ID that matches no branch, so the split cannot generalise. This is overfitting in its purest form. Remove identifier columns, or use a measure such as gain ratio that penalises many-valued attributes.",
+      "why": {
+        "A": "Trees can split numeric attributes with thresholds; the problem is uniqueness, not type.",
+        "B": "Correct: perfect purity here is memorisation, not a pattern.",
+        "C": "Pure children have entropy 0, so the gain is the largest possible, not zero.",
+        "D": "High gain on training data can be overfitting, exactly as in this case."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "1-NN with Euclidean distance. New point P: age 30, income 50,000. A: age 32, income 80,000 (class X). B: age 60, income 52,000 (class Y). Ages range 20 to 60, incomes 20,000 to 120,000. What does 1-NN predict without scaling and after min-max scaling?",
+      "options": {
+        "A": "X without scaling, Y after scaling",
+        "B": "Y in both cases, since B's income is closer",
+        "C": "Y without scaling, X after scaling",
+        "D": "X in both cases, since A's age is closer"
+      },
+      "answer": "C",
+      "explanation": "Unscaled: d(P,A) = sqrt(2^2 + 30,000^2) = about 30,000; d(P,B) = sqrt(30^2 + 2,000^2) = about 2,000. B is nearer, so Y. Scaled (age / 40, income / 100,000): d(P,A) = sqrt(0.05^2 + 0.30^2) = 0.304; d(P,B) = sqrt(0.75^2 + 0.02^2) = 0.750. A is nearer, so X. Scaling lets the 30-year age gap count.",
+      "why": {
+        "A": "This swaps the two cases; unscaled, the 30,000 income gap makes A far away.",
+        "B": "After scaling, B's 30-year age gap (0.75) outweighs its small income gap.",
+        "C": "Correct: income dominates before scaling; age counts after scaling.",
+        "D": "Before scaling the age gap is invisible next to a 30,000 income difference."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A Naive Bayes spam filter meets the word 'bitcoin', which never appeared in any non-spam training email, so P('bitcoin' | not spam) = 0. What problem does this cause, and what is the standard fix?",
+      "options": {
+        "A": "The word is ignored, which slightly lowers accuracy; collect more spam emails to fix it",
+        "B": "The independence assumption breaks for this word; replace Naive Bayes with a decision tree",
+        "C": "Division by zero crashes the filter; remove every word that appears in only one class",
+        "D": "The not spam score becomes 0 whatever else is in the email; use Laplace (add-one) smoothing"
+      },
+      "answer": "D",
+      "explanation": "Naive Bayes multiplies the likelihoods, so one zero factor makes the whole not spam score 0, and no amount of evidence from other words can save it. Laplace smoothing adds 1 to every word count (and the vocabulary size to the total), so no probability is ever exactly 0.",
+      "why": {
+        "A": "The word is not ignored; its zero probability is multiplied in and dominates.",
+        "B": "Independence is about features given the class; the issue here is a zero count.",
+        "C": "The likelihoods are multiplied, not divided, so it does not crash; it silently gives 0.",
+        "D": "Correct: one zero factor wipes out the product; add-one smoothing avoids zeros."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Naive Bayes for 'play outside?': P(yes) = 9/14, P(no) = 5/14. P(sunny | yes) = 2/9, P(sunny | no) = 3/5, P(cool | yes) = 3/9, P(cool | no) = 1/5. For a day that is sunny and cool, what is the normalised P(yes) (to 2 decimal places)?",
+      "options": {
+        "A": "0.53",
+        "B": "0.64",
+        "C": "0.05",
+        "D": "0.47"
+      },
+      "answer": "A",
+      "explanation": "Score(yes) = 9/14 x 2/9 x 3/9 = 0.0476. Score(no) = 5/14 x 3/5 x 1/5 = 0.0429. Normalise: P(yes) = 0.0476 / (0.0476 + 0.0429) = 0.53. The prediction is yes, but only just.",
+      "why": {
+        "A": "Correct: 0.0476 / 0.0905 = 0.53.",
+        "B": "0.64 is the prior 9/14; the evidence (sunny, cool) must be multiplied in.",
+        "C": "0.05 is the raw yes score; it must be divided by the sum of both scores.",
+        "D": "0.47 is the normalised P(no), the other class."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "kNN with k = 1 scores 100% on training data and 65% on validation data. With k = 15 it scores 88% on training and 84% on validation. Which explanation is correct?",
+      "options": {
+        "A": "Larger k fits the training data more closely, so both training and validation improve",
+        "B": "Larger k smooths the boundary: variance falls a lot while bias rises only a little",
+        "C": "With k = 15 the model memorises more neighbours, so it overfits less by memorising",
+        "D": "The validation set must have changed; k cannot affect the train-test gap of a model"
+      },
+      "answer": "B",
+      "explanation": "With k = 1 every training point is its own nearest neighbour (100% training accuracy), and the boundary follows every noisy point: high variance, overfitting. Voting over 15 neighbours averages out noise, giving a smoother boundary. Training accuracy drops (a bit more bias), but validation accuracy rises because variance falls.",
+      "why": {
+        "A": "Training accuracy fell from 100% to 88%, so k = 15 fits the training data less closely.",
+        "B": "Correct: the bias-variance trade-off; this trade is worth it.",
+        "C": "kNN memorises the same stored data for any k; k only changes how many neighbours vote.",
+        "D": "k directly controls how smooth the boundary is, and so the train-validation gap."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A model predicts tomorrow's share price from the last 30 days of prices (2015 to 2024). The team shuffles all days randomly into 80% training and 20% test and gets excellent test scores. What is the main flaw?",
+      "options": {
+        "A": "The split should be 50/50 for time series data, so that both parts get equal numbers of days",
+        "B": "Random shuffling is correct, but 5-fold cross validation must be used instead of one split",
+        "C": "Future days leak into training; split by time, e.g. train on 2015-2022 and test on later years",
+        "D": "The test set is too small; with 20% test data the scores are always unreliably high"
+      },
+      "answer": "C",
+      "explanation": "With a random split, the model trains on days that come after many test days, so it effectively sees the future. Neighbouring days are very similar, so test rows are almost copies of training rows. This is data leakage. For time-ordered data, train on the past and test on a later period, as happens in real use.",
+      "why": {
+        "A": "The ratio is not the problem; any random split leaks the future.",
+        "B": "Ordinary k-fold also shuffles in future days; it needs a time-ordered version.",
+        "C": "Correct: random shuffling leaks future information; time series need a time-based split.",
+        "D": "20% is a normal test share; the high score comes from leakage, not from size."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A churn model (will a customer leave next month?) reaches 99% test accuracy. One input feature is 'account_closure_date', which is filled in only after a customer has left. What is going on?",
+      "options": {
+        "A": "Overfitting: the model memorised the training rows and must be pruned to fix it",
+        "B": "Underfitting: one strong feature hides the others, so add more features to fix it",
+        "C": "Nothing: a feature that strongly predicts the label is exactly what a model needs",
+        "D": "Target leakage: the feature reveals the answer, which is not known at prediction time"
+      },
+      "answer": "D",
+      "explanation": "The feature is recorded only after the event that the model is supposed to predict, so it encodes the label itself. In real use, when we want to predict churn, the closure date does not exist yet. Scores look excellent but are fake. Remove any feature that would not be available at prediction time.",
+      "why": {
+        "A": "The test score is also high, so this is not overfitting; it is leaked information.",
+        "B": "Underfitting gives low scores; 99% here comes from a leaked feature.",
+        "C": "A useful feature must be known before the outcome; this one is not.",
+        "D": "Correct: the feature carries the label and would not exist at prediction time."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Running k-means twice on the same data with k = 3 gives two different clusterings with different total squared error. What explains this, and what is a standard remedy?",
+      "options": {
+        "A": "Random initial centroids reach different local optima; keep the best of several runs",
+        "B": "The data must contain errors; k-means always gives one clustering for any fixed value of k",
+        "C": "k = 3 is wrong; only the correct k gives the same clustering on every run of the algorithm",
+        "D": "k-means is a lazy learner, so it rebuilds its clusters differently at prediction time"
+      },
+      "answer": "A",
+      "explanation": "k-means starts from randomly chosen centroids and only improves step by step, so it can settle in a local optimum that depends on the start. Standard remedies: run it several times with different random starts and keep the clustering with the lowest total squared error, or use a smarter start such as k-means++.",
+      "why": {
+        "A": "Correct: sensitivity to initial centroids; multiple restarts or k-means++ help.",
+        "B": "k-means is not deterministic when the starting centroids are random.",
+        "C": "Even with the best k, a bad start can give a worse local optimum.",
+        "D": "Lazy learning describes kNN; k-means does its work in the iterations."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "k-means with k = 2 on points A(1,1), B(2,1), C(4,3), D(5,4). Initial centroids: c1 = (1,1), c2 = (2,1). Which clusters remain after the second assignment step?",
+      "options": {
+        "A": "{A} and {B, C, D}",
+        "B": "{A, B} and {C, D}",
+        "C": "{A, B, C} and {D}",
+        "D": "{A, C} and {B, D}"
+      },
+      "answer": "B",
+      "explanation": "Step 1: A goes to c1; B, C and D are nearer c2 (C: 2.83 against 3.61). Update: c1 = (1,1), c2 = mean of B, C, D = (3.67, 2.67). Step 2: B is now 1 from c1 and 2.36 from c2, so it moves to c1; C and D stay with c2. Clusters {A, B} and {C, D}, and further steps change nothing.",
+      "why": {
+        "A": "That is the result of the first assignment only; B moves after c2 is updated.",
+        "B": "Correct: B switches to c1 once c2 moves towards C and D.",
+        "C": "C is much nearer the new c2 (3.67, 2.67) than c1 (1, 1).",
+        "D": "This mixes far-apart points; each point goes to its nearest centroid."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python k-means code print?",
+      "code": "points = [1, 2, 6, 7, 8, 20]\ncents = [1, 2]\nfor step in range(2):\n    groups = [[], []]\n    for x in points:\n        i = 0 if abs(x - cents[0]) <= abs(x - cents[1]) else 1\n        groups[i].append(x)\n    cents = [sum(g) / len(g) for g in groups]\nprint(cents)",
+      "lang": "python",
+      "options": {
+        "A": "[1.0, 8.6]",
+        "B": "[1.5, 7.0]",
+        "C": "[1.5, 10.25]",
+        "D": "[1.5, 8.6]"
+      },
+      "answer": "C",
+      "explanation": "Step 1: only 1 is nearer 1; 2, 6, 7, 8, 20 go to centroid 2. New cents = [1.0, 43/5 = 8.6]. Step 2: 2 is now 1 from 1.0 and 6.6 from 8.6, so it joins group 0; 6, 7, 8, 20 stay. New cents = [(1 + 2)/2, (6 + 7 + 8 + 20)/4] = [1.5, 10.25].",
+      "why": {
+        "A": "This is after only one step; the loop runs twice.",
+        "B": "This leaves out 20; k-means has no outlier rule, so 20 still joins a group.",
+        "C": "Correct: after two steps the groups are {1, 2} and {6, 7, 8, 20}.",
+        "D": "Both centroids are recomputed in step 2, not only the first."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A logistic regression model with one feature has z = 2x - 6. For which value of x is the predicted probability exactly 0.5?",
+      "options": {
+        "A": "x = 0",
+        "B": "x = 6",
+        "C": "x = -3",
+        "D": "x = 3"
+      },
+      "answer": "D",
+      "explanation": "The sigmoid equals 0.5 exactly when z = 0. Solve 2x - 6 = 0, which gives x = 3. This is the decision boundary: for x > 3 the probability is above 0.5 (class 1), for x < 3 it is below 0.5 (class 0).",
+      "why": {
+        "A": "At x = 0, z = -6, giving a probability of about 0.0025, not 0.5.",
+        "B": "6 is the size of the intercept; z = 2 x 6 - 6 = 6, a probability near 1.",
+        "C": "The sign is wrong; at x = -3, z = -12, far below the boundary.",
+        "D": "Correct: z = 0 at x = 3, and sigmoid(0) = 0.5."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code fits simple linear regression by least squares and predicts for x = 5. What does it print?",
+      "code": "xs = [1, 2, 3, 4]\nys = [3, 5, 6, 10]\nmx = sum(xs) / len(xs)\nmy = sum(ys) / len(ys)\nw = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)\nb = my - w * mx\nprint(round(w, 2), round(b, 2), round(w * 5 + b, 2))",
+      "lang": "python",
+      "options": {
+        "A": "2.2 0.5 11.5",
+        "B": "2.33 0.67 12.33",
+        "C": "2.2 6.0 17.0",
+        "D": "2.2 0.5 11.0"
+      },
+      "answer": "A",
+      "explanation": "mx = 2.5, my = 6. Deviations of x: -1.5, -0.5, 0.5, 1.5; of y: -3, -1, 0, 4. Numerator = 4.5 + 0.5 + 0 + 6 = 11; denominator = 2.25 + 0.25 + 0.25 + 2.25 = 5. w = 2.2. b = 6 - 2.2 x 2.5 = 0.5. Prediction: 2.2 x 5 + 0.5 = 11.5.",
+      "why": {
+        "A": "Correct: w = 11/5 = 2.2, b = 0.5, prediction 11.5.",
+        "B": "This is the line through the first and last points only; least squares uses all four.",
+        "C": "This uses the mean of y as the intercept, forgetting to subtract w x mx.",
+        "D": "2.2 x 5 = 11, but the intercept 0.5 must still be added."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A bank's regulator requires that every loan rejection be explained with simple rules a customer can follow. Which model from this chapter fits this requirement best?",
+      "options": {
+        "A": "A kNN classifier with k = 7",
+        "B": "A shallow decision tree",
+        "C": "An SVM with an RBF kernel",
+        "D": "A 500-tree random forest"
+      },
+      "answer": "B",
+      "explanation": "A shallow decision tree turns directly into readable rules, for example 'if income < 40,000 and existing loans > 2 then reject'. kNN only says 'similar past customers were rejected', an RBF-kernel SVM works in a hidden high-dimensional space, and a forest of 500 trees is too large for a person to follow, even if it is accurate.",
+      "why": {
+        "A": "kNN has no rules; it can only point to similar past cases.",
+        "B": "Correct: each path from root to leaf is a plain if-then rule.",
+        "C": "The kernel boundary lives in a transformed space that people cannot read as rules.",
+        "D": "Hundreds of voting trees are accurate but far too many rules to explain one decision."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A small startup must classify 2 million short customer messages into 5 topics, using a cheap laptop, with retraining every night as new labelled messages arrive. Which model from this chapter fits best?",
+      "options": {
+        "A": "kNN on word-count vectors",
+        "B": "A single very deep decision tree",
+        "C": "Naive Bayes on word counts",
+        "D": "An RBF-kernel SVM"
+      },
+      "answer": "C",
+      "explanation": "Naive Bayes trains in a single pass that just counts words per topic, so nightly retraining on millions of messages is cheap, and it works well on text. kNN would compare every new message with 2 million stored ones at prediction time, a kernel SVM scales badly with millions of examples, and a very deep tree overfits sparse word features.",
+      "why": {
+        "A": "Training is instant, but each prediction scans 2 million stored messages.",
+        "B": "A very deep tree on thousands of sparse word features tends to overfit.",
+        "C": "Correct: fast counting-based training and strong on text classification.",
+        "D": "Kernel SVM training becomes very slow as the number of examples grows into millions."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A brute-force kNN stores 1,000,000 training points with 100 features each. To classify one new point with Euclidean distance, roughly how many squared differences must be computed?",
+      "options": {
+        "A": "1 million",
+        "B": "100 thousand",
+        "C": "1 trillion",
+        "D": "100 million"
+      },
+      "answer": "D",
+      "explanation": "One distance needs one squared difference per feature: 100. The new point is compared with every stored point: 1,000,000 distances. Total = 1,000,000 x 100 = 100,000,000 = 100 million, for a single prediction. This is why kNN is slow at prediction time and why indexes such as k-d trees are used.",
+      "why": {
+        "A": "This counts the distances but forgets that each one needs 100 feature terms.",
+        "B": "This is far too small: it is 1,000 points x 100 features, not 1,000,000 points.",
+        "C": "This squares the number of points; one query is compared with each point once.",
+        "D": "Correct: 10^6 points x 100 features = 10^8."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A linear SVM is in canonical form: the support vectors satisfy w.x + b = +1 or -1. If w = (3, 4), what is the width of the margin between the two classes?",
+      "options": {
+        "A": "0.4",
+        "B": "0.2",
+        "C": "5",
+        "D": "2.5"
+      },
+      "answer": "A",
+      "explanation": "The margin width is 2 / ||w||. ||w|| = sqrt(3^2 + 4^2) = 5, so the width = 2 / 5 = 0.4. The distance from the boundary to each side is 1 / ||w|| = 0.2. Training an SVM means making ||w|| as small as possible, which makes this margin as large as possible.",
+      "why": {
+        "A": "Correct: 2 / ||w|| = 2 / 5 = 0.4.",
+        "B": "0.2 is 1 / ||w||, the distance to one side only; the full width is twice that.",
+        "C": "5 is ||w|| itself; the margin is 2 divided by it.",
+        "D": "This is ||w|| / 2, the formula turned upside down."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "As the training set grows from 1,000 to 100,000 rows, training error rises from 20% to 24% and validation error falls from 28% to 25%. Both curves flatten close to each other, far above the 5% error the team needs. What should they do?",
+      "options": {
+        "A": "Collect another million rows, since validation error is still falling with more data",
+        "B": "Use a more complex model or better features; more rows will not help this high bias",
+        "C": "Add stronger regularisation, since the small gap between the curves shows overfitting",
+        "D": "Stop early, since rising training error shows the model is learning noise as it trains"
+      },
+      "answer": "B",
+      "explanation": "Curves that meet at a high error are the sign of high bias (underfitting). The model has already learnt all it can; the gap between training and validation error is small, so it is not overfitting. More data mainly fixes high variance. To get down to 5%, the model needs more capacity or more informative features.",
+      "why": {
+        "A": "The curves have flattened; more data barely moves an underfitting model.",
+        "B": "Correct: both errors are high and close together, which is underfitting.",
+        "C": "A small gap means low variance; regularisation would make the model even simpler.",
+        "D": "Training error rises because more rows are harder to fit, not because of noise."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python information gain code print?",
+      "code": "from math import log2\n\ndef H(pos, neg):\n    t = pos + neg\n    return -sum(c / t * log2(c / t) for c in (pos, neg) if c)\n\nparent = H(5, 3)\nleft, right = (4, 0), (1, 3)\nchild = sum((p + n) / 8 * H(p, n) for p, n in (left, right))\nprint(round(parent - child, 3))",
+      "lang": "python",
+      "options": {
+        "A": "0.954",
+        "B": "0.406",
+        "C": "0.549",
+        "D": "0.143"
+      },
+      "answer": "C",
+      "explanation": "Parent: H(5,3) = 0.954. Left (4,0) is pure, entropy 0. Right (1,3): entropy 0.811. Weighted child entropy = 4/8 x 0 + 4/8 x 0.811 = 0.406. Gain = 0.954 - 0.406 = 0.549. The 'if c' skips zero counts, because 0 x log2 0 is treated as 0.",
+      "why": {
+        "A": "0.954 is the parent entropy alone; the child entropy must be subtracted.",
+        "B": "0.406 is the weighted child entropy, not the gain.",
+        "C": "Correct: 0.954 - 0.406 = 0.549.",
+        "D": "This subtracts the right child's 0.811 without weighting it by 4/8."
+      },
+      "topic": "Learning from examples"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "X is a NumPy array of features and y the labels. What is wrong with this Python pipeline?",
+      "code": "X = (X - X.mean(axis=0)) / X.std(axis=0)   # scale every row\nX_train, X_test = X[:800], X[800:]\ny_train, y_test = y[:800], y[800:]\nmodel.fit(X_train, y_train)\nprint(model.score(X_test, y_test))",
+      "lang": "python",
+      "options": {
+        "A": "The model is scored on X_test before being fitted on the training rows",
+        "B": "Scaling should be applied to the labels y, not to the feature matrix X",
+        "C": "The split must come after fitting, so the model can see all the data",
+        "D": "The mean and std include the test rows, leaking test data into training"
+      },
+      "answer": "D",
+      "explanation": "The scaling statistics are computed from all rows, including the 200 test rows, so information about the test set shapes the training data. This is data leakage and makes the score slightly optimistic. Fix: split first, compute mean and std on X_train only, then apply those same numbers to X_test.",
+      "why": {
+        "A": "fit is called on the line before score, so the order of these calls is right.",
+        "B": "Features are scaled for distance and gradient methods; class labels are not scaled.",
+        "C": "Fitting on all data would leak even more; the split must come first.",
+        "D": "Correct: fit the scaler on the training rows only, then apply it to the test rows."
+      },
+      "topic": "Learning from examples"
+    }
+  ]
+}

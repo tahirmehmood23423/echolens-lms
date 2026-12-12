@@ -1,0 +1,1484 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s11-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "text = \"NLP is fun, and NLP is useful.\"\nprint(text.split())",
+      "lang": "python",
+      "options": {
+        "A": "['NLP', 'is', 'fun,', 'and', 'NLP', 'is', 'useful.']",
+        "B": "['NLP', 'is', 'fun', ',', 'and', 'NLP', 'is', 'useful', '.']",
+        "C": "['NLP', 'is', 'fun', 'and', 'NLP', 'is', 'useful']",
+        "D": "['NLP', 'is', 'fun,', 'and', 'useful.']"
+      },
+      "answer": "A",
+      "explanation": "str.split() with no argument cuts the text only at whitespace. Punctuation is not a separator, so the comma stays glued to 'fun,' and the full stop stays glued to 'useful.'. Repeated words are kept, so 'NLP' and 'is' each appear twice. This is why real tokenisers handle punctuation separately.",
+      "why": {
+        "A": "Correct: split() cuts only at spaces, so punctuation stays attached and repeats are kept.",
+        "B": "Splitting punctuation into its own tokens needs a smarter tokeniser, not plain split().",
+        "C": "split() does not delete punctuation; 'fun,' and 'useful.' keep their marks.",
+        "D": "split() keeps every occurrence; it does not remove repeated words like a set would."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "stop = {\"the\", \"is\", \"a\", \"on\"}\nwords = \"The cat is on the mat\".split()\nprint([w for w in words if w not in stop])",
+      "lang": "python",
+      "options": {
+        "A": "['cat', 'mat']",
+        "B": "['The', 'cat', 'mat']",
+        "C": "['cat', 'on', 'mat']",
+        "D": "['The', 'cat', 'the', 'mat']"
+      },
+      "answer": "B",
+      "explanation": "The words are 'The', 'cat', 'is', 'on', 'the', 'mat'. 'is', 'on' and lowercase 'the' are in the stop set and are dropped. 'The' with a capital T is a different string from 'the', so it survives. Lowercasing before stop-word removal would fix this.",
+      "why": {
+        "A": "This would need the text lowercased first; 'The' does not match 'the'.",
+        "B": "Correct: capital 'The' is not in the lowercase stop set, so it is kept.",
+        "C": "'on' is in the stop set, so it is removed like 'is'.",
+        "D": "Lowercase 'the' is in the stop set and is removed; only the capital one stays."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which word reduction can only come from lemmatisation, never from a rule-based suffix-chopping stemmer?",
+      "options": {
+        "A": "studies → studi",
+        "B": "connected → connect",
+        "C": "better → good",
+        "D": "running → run"
+      },
+      "answer": "C",
+      "explanation": "A stemmer only removes or rewrites endings by fixed rules, so it can never turn 'better' into a completely different word. A lemmatiser looks the word up in a vocabulary with its part of speech and knows that 'better' is the comparative of the adjective 'good'. 'studi' is a typical stemmer output that is not even a real word.",
+      "why": {
+        "A": "'studi' is not a dictionary word; it is the classic output of a suffix-chopping stemmer.",
+        "B": "Cutting '-ed' is a simple suffix rule, so a stemmer can produce 'connect' too.",
+        "C": "Correct: changing 'better' to 'good' needs a dictionary, which only lemmatisation uses.",
+        "D": "Removing '-ing' (and the doubled n) is a rule a stemmer like Porter applies."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A named entity recogniser reads \"Ayesha joined Habib Bank in Multan in March 2024.\" Which labelling is correct?",
+      "options": {
+        "A": "Ayesha = PERSON, Habib Bank = LOCATION, Multan = ORGANISATION, March 2024 = DATE",
+        "B": "Ayesha = ORGANISATION, Habib Bank = PERSON, Multan = LOCATION, March 2024 = DATE",
+        "C": "Ayesha = PERSON, Habib Bank = ORGANISATION, Multan = DATE, March 2024 = LOCATION",
+        "D": "Ayesha = PERSON, Habib Bank = ORGANISATION, Multan = LOCATION, March 2024 = DATE"
+      },
+      "answer": "D",
+      "explanation": "NER finds names and puts each in a class. Ayesha is a person, Habib Bank is a company (organisation) even though 'Bank' can also name a place, Multan is a city (location), and March 2024 is a date. Multi-word names like 'Habib Bank' are tagged as one entity.",
+      "why": {
+        "A": "A bank here is a company that someone joins, not a place; and Multan is a city.",
+        "B": "A person's name and a company name are swapped.",
+        "C": "A city is a LOCATION and a month with a year is a DATE, not the other way round.",
+        "D": "Correct: each span gets the class of thing it names."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which pair of sentences gets exactly the same bag-of-words vector (word counts, no preprocessing)?",
+      "options": {
+        "A": "\"dog bites man\" and \"man bites dog\"",
+        "B": "\"dog bites man\" and \"dog bit man\"",
+        "C": "\"the dog runs\" and \"the dogs run\"",
+        "D": "\"a man bites\" and \"a man bites a dog\""
+      },
+      "answer": "A",
+      "explanation": "Bag of words only counts how many times each word occurs and throws away order. 'dog bites man' and 'man bites dog' both contain dog = 1, bites = 1, man = 1, so their vectors are identical even though the meanings are opposite. In the other pairs at least one word is different or has a different count.",
+      "why": {
+        "A": "Correct: same three words once each; only the order differs, and BoW ignores order.",
+        "B": "'bites' and 'bit' are different tokens unless a stemmer or lemmatiser is applied.",
+        "C": "'dog'/'dogs' and 'runs'/'run' are different strings without preprocessing.",
+        "D": "The second sentence has an extra 'dog' and a second 'a', so the counts differ."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "w = \"I love Lahore food\".split()\nprint(list(zip(w, w[1:])))",
+      "lang": "python",
+      "options": {
+        "A": "[('I', 'love'), ('Lahore', 'food')]",
+        "B": "[('I', 'love'), ('love', 'Lahore'), ('Lahore', 'food')]",
+        "C": "[('I', 'love', 'Lahore'), ('love', 'Lahore', 'food')]",
+        "D": "[('I', 'love'), ('love', 'Lahore'), ('Lahore', 'food'), ('food',)]"
+      },
+      "answer": "B",
+      "explanation": "zip(w, w[1:]) pairs each word with the word after it: (I, love), (love, Lahore), (Lahore, food). zip stops when the shorter list w[1:] runs out, so there is no pair starting with 'food'. These overlapping pairs are the bigrams: 4 words give 4 - 2 + 1 = 3 bigrams.",
+      "why": {
+        "A": "Bigrams overlap; they are not cut into separate non-overlapping pairs.",
+        "B": "Correct: overlapping pairs of neighbours are the 3 bigrams of a 4-word sentence.",
+        "C": "Three-word tuples would be trigrams; zipping two lists gives pairs.",
+        "D": "zip stops at the shorter list, so no one-word tuple for 'food' is made."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "How many trigrams (3-word sequences, overlapping) does the 6-word sentence \"we will win the final match\" contain?",
+      "options": {
+        "A": "6",
+        "B": "2",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "A sentence of N words has N - n + 1 overlapping n-grams. Here 6 - 3 + 1 = 4: 'we will win', 'will win the', 'win the final', 'the final match'. The window of 3 words slides one word at a time and stops when its right end reaches the last word.",
+      "why": {
+        "A": "6 counts one trigram per word, but the last two words cannot start a full trigram.",
+        "B": "2 cuts the sentence into non-overlapping blocks (6 / 3); n-grams overlap.",
+        "C": "Correct: 6 - 3 + 1 = 4 sliding windows of three words.",
+        "D": "3 uses N - n instead of N - n + 1, an off-by-one error."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A corpus has 50 documents and the word \"the\" appears in all 50. Using IDF = log10(N / df), what is the TF-IDF of \"the\" in any document?",
+      "options": {
+        "A": "1, because it is in every document",
+        "B": "Its TF multiplied by 50",
+        "C": "log10(50), about 1.7",
+        "D": "0, whatever its TF is"
+      },
+      "answer": "D",
+      "explanation": "IDF = log10(50 / 50) = log10(1) = 0. TF-IDF = TF x IDF, and anything multiplied by 0 is 0. So a word found in every document gets zero weight, however many times it appears, because it cannot tell documents apart.",
+      "why": {
+        "A": "N / df = 1, and log10(1) is 0, not 1.",
+        "B": "IDF divides N by df and takes a log; it never multiplies TF by N.",
+        "C": "log10(50) is the IDF of a word in only ONE document, not in all of them.",
+        "D": "Correct: log10(1) = 0, so TF x 0 = 0."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "On the same test text, language model A has perplexity 45 and model B has perplexity 120. Which statement is correct?",
+      "options": {
+        "A": "A is better: it is less surprised by real text",
+        "B": "B is better: a higher perplexity means more confidence",
+        "C": "They cannot be compared because the values differ",
+        "D": "B is better: it has seen a wider range of words"
+      },
+      "answer": "A",
+      "explanation": "Perplexity measures how surprised a model is by real text. Lower perplexity means the model gave higher probability to the words that actually came next. On the same test text, 45 beats 120. Roughly, model A is as unsure as choosing among 45 words, model B among 120.",
+      "why": {
+        "A": "Correct: lower perplexity is better when both use the same test text.",
+        "B": "Perplexity is the opposite of confidence; higher means more surprised.",
+        "C": "Comparing perplexities on the same test text is exactly how LMs are compared.",
+        "D": "A high perplexity reflects poor predictions, not a wider vocabulary."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A team scores its news summariser by checking how much of the human reference summary's words and n-grams appear in the generated summary (a recall-oriented overlap). Which metric is this?",
+      "options": {
+        "A": "BLEU",
+        "B": "ROUGE",
+        "C": "Perplexity",
+        "D": "F1 of a spam filter"
+      },
+      "answer": "B",
+      "explanation": "ROUGE measures n-gram overlap with reference summaries and is recall oriented: what share of the reference's content did the system capture? BLEU is the precision-oriented overlap metric used for machine translation, and perplexity scores a language model, not a summary against a reference.",
+      "why": {
+        "A": "BLEU is precision oriented and built for machine translation.",
+        "B": "Correct: ROUGE is the recall-oriented n-gram overlap metric for summarisation.",
+        "C": "Perplexity scores how well a language model predicts text; it uses no reference summary.",
+        "D": "A spam filter's F1 measures classification, not overlap with a reference text."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A company wants to sort support tickets into categories. The model should read each whole ticket and use words on both sides of every word. Which model family fits best?",
+      "options": {
+        "A": "GPT, a decoder-only Transformer",
+        "B": "Word2Vec, a static embedding model",
+        "C": "BERT, an encoder-only Transformer",
+        "D": "A bigram language model"
+      },
+      "answer": "C",
+      "explanation": "BERT is an encoder-only Transformer that reads in both directions, so every word's representation uses the words before and after it. That makes it strong for understanding tasks such as classification, NER and question answering. GPT reads left to right to predict the next token, which suits generation.",
+      "why": {
+        "A": "GPT only looks at earlier tokens; it is designed for generating the next token.",
+        "B": "Word2Vec gives each word one fixed vector and does not read the whole ticket in context.",
+        "C": "Correct: BERT reads both directions and is built for understanding tasks like classification.",
+        "D": "A bigram model only looks at the previous one word."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Word2Vec is used on \"I sat by the river bank\" and \"I opened a bank account\". What does it give for \"bank\"?",
+      "options": {
+        "A": "Two different vectors, one per meaning",
+        "B": "A vector for the money sense only",
+        "C": "A zero vector because bank is ambiguous",
+        "D": "The same vector in both sentences"
+      },
+      "answer": "D",
+      "explanation": "Word2Vec and GloVe are static embeddings: each word in the vocabulary has exactly one vector, learned from all its uses mixed together. The sentence does not change it. Contextual models such as BERT and GPT give 'bank' a different vector in each sentence.",
+      "why": {
+        "A": "Different vectors per context is what contextual models like BERT do.",
+        "B": "Word2Vec does not choose one sense; its single vector mixes all uses.",
+        "C": "Ambiguous words still get a normal learned vector, not zeros.",
+        "D": "Correct: static embeddings store one vector per word, whatever the sentence."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A program removes stop words by comparing each token with a stop list. Which step must already have run?",
+      "options": {
+        "A": "Tokenisation",
+        "B": "Named entity recognition",
+        "C": "Parsing into a dependency tree",
+        "D": "Lemmatisation"
+      },
+      "answer": "A",
+      "explanation": "A stop list holds single words such as 'the' and 'is'. To compare text against it, the text must first be split into tokens. Tokenisation is the first step of the classic pipeline; NER, parsing and lemmatisation are optional extras that are not needed to drop stop words.",
+      "why": {
+        "A": "Correct: you cannot compare words with a list until the text is split into words.",
+        "B": "NER finds names; stop-word removal works without it.",
+        "C": "Parsing gives sentence structure and normally runs later, if at all.",
+        "D": "Lemmatisation is optional; a stop list can be matched against raw tokens."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A bank wants each incoming email marked as \"fraud report\", \"loan query\" or \"complaint\". Which NLP task is this?",
+      "options": {
+        "A": "Sentiment analysis",
+        "B": "Text classification",
+        "C": "Named entity recognition",
+        "D": "Text summarisation"
+      },
+      "answer": "B",
+      "explanation": "The input is a whole text and the output is one label from a fixed set of topics. That is text classification (like spam detection or topic labelling). Sentiment analysis is a special case whose labels are opinions (positive, negative, neutral), not topics.",
+      "why": {
+        "A": "Sentiment labels are positive/negative/neutral, not business topics.",
+        "B": "Correct: text in, one category from a fixed list out.",
+        "C": "NER tags spans such as names and dates inside the text; it does not label the whole email.",
+        "D": "Summarisation outputs shorter text, not a category."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import string\ns = \"Hello, hello! HELLO world.\"\nt = s.lower().translate(str.maketrans(\"\", \"\", string.punctuation)).split()\nprint(sorted(set(t)))",
+      "lang": "python",
+      "options": {
+        "A": "['HELLO', 'Hello', 'hello', 'world']",
+        "B": "['hello', 'hello', 'hello', 'world']",
+        "C": "['hello', 'world']",
+        "D": "['hello,', 'hello!', 'world.']"
+      },
+      "answer": "C",
+      "explanation": "lower() turns every form into 'hello'. translate() with string.punctuation deletes the comma, '!' and '.'. split() gives ['hello', 'hello', 'hello', 'world']. set() keeps one copy of each, and sorted() returns them as a list: ['hello', 'world']. This is text normalisation.",
+      "why": {
+        "A": "lower() runs first, so the three case variants become one word.",
+        "B": "set() removes the repeats; three copies of 'hello' cannot remain.",
+        "C": "Correct: after lowercasing and stripping punctuation only two distinct words remain.",
+        "D": "translate() has already removed the punctuation before split()."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Compared with an RNN, why can a Transformer be trained much faster on GPUs?",
+      "options": {
+        "A": "Attention layers have no weights to learn, so there is less to update",
+        "B": "It still reads one word at a time but uses a much bigger hidden state",
+        "C": "It replaces neural layers with fast n-gram counting tables instead",
+        "D": "Self-attention looks at all positions at once, so they run in parallel"
+      },
+      "answer": "D",
+      "explanation": "An RNN must process word 1 before word 2 before word 3, so its steps cannot run side by side. Self-attention compares every token with every other token in one matrix operation, so all positions are computed in parallel, which GPUs do very well. That is the key idea of 'Attention Is All You Need' (2017).",
+      "why": {
+        "A": "Attention has learned weight matrices (queries, keys, values); it is not weight-free.",
+        "B": "Reading one word at a time is the RNN's bottleneck, which Transformers remove.",
+        "C": "Transformers are neural networks; they do not use n-gram count tables.",
+        "D": "Correct: no recurrence means all positions can be processed in parallel."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Why might a large language model miscount the letter \"r\" in \"strawberry\"?",
+      "options": {
+        "A": "It sees sub-word tokens like \"straw\" and \"berry\", not single letters",
+        "B": "Its vocabulary has no letter r, so that letter is always dropped",
+        "C": "It deletes repeated letters during lowercasing and normalisation",
+        "D": "It treats every word as one character in its internal alphabet"
+      },
+      "answer": "A",
+      "explanation": "LLMs read text as sub-word tokens. 'strawberry' may become a few tokens such as 'straw' + 'berry', and each token is one ID. The model never sees the letters one by one, so counting characters is an indirect, error-prone task for it.",
+      "why": {
+        "A": "Correct: the model works on token IDs, so letters inside a token are not directly visible.",
+        "B": "Single letters exist in the vocabulary; the issue is that whole chunks are usually used.",
+        "C": "Lowercasing does not remove repeated letters.",
+        "D": "Words are split into sub-word tokens, not squeezed into one character."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A lemmatiser receives the word \"saw\". Why does it need the part-of-speech tag?",
+      "options": {
+        "A": "Without a tag it cannot remove the stop word \"saw\"",
+        "B": "As a verb its lemma is \"see\", as a noun it stays \"saw\"",
+        "C": "The tag tells it how many letters it should chop off",
+        "D": "The tag is needed only to find named entities later"
+      },
+      "answer": "B",
+      "explanation": "Lemmatisation returns the dictionary form, and that depends on grammar. 'saw' as a verb is the past tense of 'see', so its lemma is 'see'. 'saw' as a noun is the cutting tool, whose lemma is 'saw'. A stemmer does not use POS tags; a good lemmatiser does.",
+      "why": {
+        "A": "'saw' is not a stop word, and stop-word removal does not need POS tags.",
+        "B": "Correct: the same spelling has different lemmas for different parts of speech.",
+        "C": "Chopping a fixed number of letters is stemming, not lemmatisation.",
+        "D": "The POS tag directly changes the lemma here, not just later NER."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Toy 2-D word vectors are used for the analogy king − man + woman. What does this Python code print?",
+      "code": "king, man, woman = (5, 7), (3, 2), (3, 6)\nv = tuple(k - m + w for k, m, w in zip(king, man, woman))\nprint(v)",
+      "lang": "python",
+      "options": {
+        "A": "(11, 15)",
+        "B": "(5, 3)",
+        "C": "(5, 11)",
+        "D": "(-1, -1)"
+      },
+      "answer": "C",
+      "explanation": "Work each coordinate separately: x = 5 - 3 + 3 = 5 and y = 7 - 2 + 6 = 11, so v = (5, 11). In a good embedding space the vector nearest to v would be 'queen': removing 'man' and adding 'woman' moves along the gender direction.",
+      "why": {
+        "A": "(11, 15) adds all three vectors instead of subtracting man.",
+        "B": "(5, 3) is king + man - woman, with the signs swapped.",
+        "C": "Correct: (5 - 3 + 3, 7 - 2 + 6) = (5, 11).",
+        "D": "(-1, -1) subtracts both man and woman."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python function is a tiny rule-based stemmer. What does the code print?",
+      "code": "def stem(w):\n    for suf in (\"ing\", \"ly\", \"es\", \"s\"):\n        if w.endswith(suf):\n            return w[:-len(suf)]\n    return w\nprint([stem(w) for w in [\"studies\", \"running\", \"happily\", \"cats\"]])",
+      "lang": "python",
+      "options": {
+        "A": "['study', 'run', 'happy', 'cat']",
+        "B": "['studie', 'runn', 'happi', 'cat']",
+        "C": "['studi', 'run', 'happi', 'cats']",
+        "D": "['studi', 'runn', 'happi', 'cat']"
+      },
+      "answer": "D",
+      "explanation": "Check the suffixes in order and cut the first match. 'studies' ends in 'es' → 'studi'. 'running' ends in 'ing' → 'runn'. 'happily' ends in 'ly' → 'happi'. 'cats' ends in 's' → 'cat'. The results are not always real words: rule-based chopping does not look anything up.",
+      "why": {
+        "A": "Real dictionary forms come from lemmatisation; this code only cuts endings.",
+        "B": "'es' is tested before 's', so 'studies' loses two letters, not one.",
+        "C": "The code does not undouble 'nn', and 'cats' does end in 's'.",
+        "D": "Correct: each word loses its first matching suffix, real word or not."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A word appears 3 times in a 60-word document and in 10 of the corpus's 1000 documents. With TF = count / length and IDF = log10(N / df), what is its TF-IDF?",
+      "options": {
+        "A": "0.1",
+        "B": "0.05",
+        "C": "6",
+        "D": "2.05"
+      },
+      "answer": "A",
+      "explanation": "TF = 3 / 60 = 0.05. IDF = log10(1000 / 10) = log10(100) = 2. TF-IDF = 0.05 x 2 = 0.1.",
+      "why": {
+        "A": "Correct: 0.05 x 2 = 0.1.",
+        "B": "0.05 is only the TF; it still has to be multiplied by the IDF of 2.",
+        "C": "6 multiplies the raw count 3 by the IDF instead of the normalised TF.",
+        "D": "2.05 adds TF and IDF; TF-IDF is their product."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In a 200-word sports article, \"cricket\" occurs 4 times and is in 20 of 1000 documents; \"match\" occurs 10 times and is in 500 of 1000 documents. Using TF = count / length and IDF = log10(N / df), which is true?",
+      "options": {
+        "A": "match ≈ 0.050 beats cricket ≈ 0.020",
+        "B": "cricket ≈ 0.034 beats match ≈ 0.015",
+        "C": "match ≈ 0.034 beats cricket ≈ 0.015",
+        "D": "They tie, as both are in the article"
+      },
+      "answer": "B",
+      "explanation": "cricket: TF = 4 / 200 = 0.02, IDF = log10(1000 / 20) = log10(50) ≈ 1.699, TF-IDF ≈ 0.034. match: TF = 10 / 200 = 0.05, IDF = log10(1000 / 500) = log10(2) ≈ 0.301, TF-IDF ≈ 0.015. 'match' is more frequent here, but it is in half of all documents, so its IDF is small.",
+      "why": {
+        "A": "These are just the TF values; the IDF step is skipped.",
+        "B": "Correct: the rarer word wins because its IDF is much larger.",
+        "C": "The two scores are swapped; the common word 'match' has the small IDF.",
+        "D": "Appearing in the article does not make scores equal; TF and IDF both differ."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import math\ndocs = [[\"ai\", \"is\", \"fun\"], [\"ai\", \"is\", \"hard\"], [\"cats\", \"are\", \"fun\"]]\ndef idf(t):\n    df = sum(1 for d in docs if t in d)\n    return math.log10(len(docs) / df)\nprint(round(idf(\"ai\"), 3), round(idf(\"cats\"), 3))",
+      "lang": "python",
+      "options": {
+        "A": "0.477 0.176",
+        "B": "0.667 0.333",
+        "C": "0.176 0.477",
+        "D": "1.5 3.0"
+      },
+      "answer": "C",
+      "explanation": "'ai' is in 2 of 3 documents: log10(3 / 2) = log10(1.5) ≈ 0.176. 'cats' is in 1 of 3: log10(3) ≈ 0.477. The rarer word gets the larger IDF.",
+      "why": {
+        "A": "The values are swapped; the rarer word 'cats' gets the bigger IDF.",
+        "B": "These are df / N, the share of documents, not log(N / df).",
+        "C": "Correct: log10(1.5) ≈ 0.176 and log10(3) ≈ 0.477.",
+        "D": "These are N / df before the log is taken."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "vocab = [\"cat\", \"dog\", \"sat\", \"the\"]\ndoc = \"the dog sat and the cat sat\".split()\nprint([doc.count(w) for w in vocab])",
+      "lang": "python",
+      "options": {
+        "A": "[1, 1, 1, 1]",
+        "B": "[1, 1, 2, 2, 1]",
+        "C": "[2, 2, 1, 1]",
+        "D": "[1, 1, 2, 2]"
+      },
+      "answer": "D",
+      "explanation": "The vector has one slot per vocabulary word, in vocab order: cat = 1, dog = 1, sat = 2, the = 2. 'and' is not in the vocabulary, so it has no slot. This is a bag-of-words count vector.",
+      "why": {
+        "A": "That is a binary (present or absent) vector; count() gives real counts.",
+        "B": "'and' is not in vocab, so no fifth slot is created.",
+        "C": "The counts are in the wrong order; the vector follows vocab order.",
+        "D": "Correct: counts in vocab order are cat 1, dog 1, sat 2, the 2."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A bigram model is trained (no smoothing) on: \"<s> I am Ali </s>\", \"<s> Ali I am </s>\", \"<s> I like tea </s>\". What is P(am | I)?",
+      "options": {
+        "A": "2/3",
+        "B": "1/3",
+        "C": "1/6",
+        "D": "2/15"
+      },
+      "answer": "A",
+      "explanation": "Maximum likelihood bigram estimate: P(am | I) = count(I am) / count(I). 'I am' occurs twice (sentences 1 and 2). 'I' occurs 3 times. So P = 2/3. 'I like' takes the remaining 1/3.",
+      "why": {
+        "A": "Correct: count(I am) = 2 divided by count(I) = 3.",
+        "B": "1/3 is P(like | I), the other word that follows I.",
+        "C": "1/6 divides by all 12 bigrams instead of by count(I).",
+        "D": "2/15 divides by all 15 tokens instead of by count(I)."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "from collections import Counter\ntokens = \"the cat sat the cat ran the dog sat\".split()\nbi = Counter(zip(tokens, tokens[1:]))\nuni = Counter(tokens)\nprint(round(bi[(\"the\", \"cat\")] / uni[\"the\"], 2))",
+      "lang": "python",
+      "options": {
+        "A": "0.25",
+        "B": "0.67",
+        "C": "0.22",
+        "D": "1.0"
+      },
+      "answer": "B",
+      "explanation": "'the cat' appears twice and 'the' appears 3 times, so P(cat | the) = 2 / 3 ≈ 0.67. There are 8 bigrams and 9 tokens in total, but the bigram probability divides by the count of the previous word only.",
+      "why": {
+        "A": "0.25 is 2 / 8, dividing by the total number of bigrams.",
+        "B": "Correct: 2 / 3 rounded to two places is 0.67.",
+        "C": "0.22 is 2 / 9, dividing by the total number of tokens.",
+        "D": "1.0 would mean 'the' is always followed by 'cat', but once it is followed by 'dog'."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A bigram model gives P(I | <s>) = 0.5, P(like | I) = 0.4, P(tea | like) = 0.25 and P(</s> | tea) = 0.8. What is P(<s> I like tea </s>)?",
+      "options": {
+        "A": "0.05",
+        "B": "1.95",
+        "C": "0.04",
+        "D": "0.4875"
+      },
+      "answer": "C",
+      "explanation": "Under the Markov assumption the sentence probability is the product of the bigram probabilities: 0.5 x 0.4 = 0.2, x 0.25 = 0.05, x 0.8 = 0.04. Every factor, including the end-of-sentence one, must be multiplied in.",
+      "why": {
+        "A": "0.05 forgets the final factor P(</s> | tea) = 0.8.",
+        "B": "1.95 adds the probabilities; a joint probability multiplies them.",
+        "C": "Correct: 0.5 x 0.4 x 0.25 x 0.8 = 0.04.",
+        "D": "0.4875 is the average of the four values, not their product."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "An unsmoothed bigram model meets a test sentence containing \"Karachi biryani\", a bigram it never saw in training. What happens?",
+      "options": {
+        "A": "The unseen bigram is skipped and the other bigrams decide the score",
+        "B": "The model gives it the average bigram probability automatically",
+        "C": "It gets probability 1, as nothing in training argues against it",
+        "D": "The sentence gets probability 0 and its perplexity becomes infinite"
+      },
+      "answer": "D",
+      "explanation": "Without smoothing, P(biryani | Karachi) = 0 / count(Karachi) = 0. Because the sentence probability is a product, one zero makes the whole product 0, and perplexity (1 / P to the power 1/N) becomes infinite. Smoothing, such as add-one, reserves some probability for unseen bigrams.",
+      "why": {
+        "A": "Nothing is skipped; every bigram's probability is multiplied in.",
+        "B": "Giving unseen events some probability is what smoothing does; plain MLE does not.",
+        "C": "An unseen event gets count 0, so its MLE probability is 0, not 1.",
+        "D": "Correct: one zero factor makes the product 0; smoothing is the fix."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In training data, \"like\" appears 7 times and \"like tea\" 3 times; the vocabulary has 10 words. With add-one (Laplace) smoothing, what is P(tea | like)?",
+      "options": {
+        "A": "4/17",
+        "B": "3/7",
+        "C": "4/8",
+        "D": "3/17"
+      },
+      "answer": "A",
+      "explanation": "Add-one smoothing adds 1 to every bigram count and V to the denominator: P = (count(like tea) + 1) / (count(like) + V) = (3 + 1) / (7 + 10) = 4/17 ≈ 0.235.",
+      "why": {
+        "A": "Correct: (3 + 1) / (7 + 10) = 4/17.",
+        "B": "3/7 is the unsmoothed MLE estimate.",
+        "C": "4/8 adds 1 to the denominator instead of the vocabulary size V.",
+        "D": "3/17 adds V below but forgets to add 1 to the bigram count above."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import math\na = [1, 0, 1]\nb = [0, 1, 1]\ndot = sum(x * y for x, y in zip(a, b))\nna = math.sqrt(sum(x * x for x in a))\nnb = math.sqrt(sum(y * y for y in b))\nprint(round(dot / (na * nb), 2))",
+      "lang": "python",
+      "options": {
+        "A": "1",
+        "B": "0.5",
+        "C": "0.0",
+        "D": "0.71"
+      },
+      "answer": "B",
+      "explanation": "dot = 1x0 + 0x1 + 1x1 = 1. |a| = sqrt(2) and |b| = sqrt(2), so |a||b| = 2. Cosine = 1 / 2 = 0.5. The vectors share one of their two words, so they point partly the same way.",
+      "why": {
+        "A": "1 is the raw dot product; cosine divides it by the two lengths.",
+        "B": "Correct: 1 / (sqrt 2 x sqrt 2) = 1 / 2 = 0.5.",
+        "C": "0 would need no shared dimension, but both have a 1 in the last slot.",
+        "D": "0.71 divides by only one length (1 / sqrt 2)."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A search system compares a 2000-word report with its 100-word abstract, which uses the same words in the same proportions. Why is cosine similarity preferred over Euclidean distance here?",
+      "options": {
+        "A": "Euclidean distance cannot be computed on word count vectors at all",
+        "B": "Cosine gives a high score to the longer document of the two",
+        "C": "Cosine ignores vector length, so same proportions score close to 1",
+        "D": "Cosine adds up the raw counts, so a longer text counts more"
+      },
+      "answer": "C",
+      "explanation": "Count vectors of a long and a short text point in the same direction but have very different lengths. Euclidean distance is large because of the length gap. Cosine similarity measures only the angle, so two texts with the same word proportions score near 1 whatever their sizes.",
+      "why": {
+        "A": "Euclidean distance can be computed; it is just distorted by document length.",
+        "B": "Cosine is symmetric and length-free; it does not favour the longer text.",
+        "C": "Correct: cosine depends on direction (proportions), not on length.",
+        "D": "Adding raw counts would make length matter, which is what cosine avoids."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A sentiment pipeline removes stop words using a list that includes \"not\". What happens to \"This movie is not good\"?",
+      "options": {
+        "A": "Nothing changes, because \"not\" is too short to be removed",
+        "B": "It shrinks to \"not good\", which keeps the negative meaning",
+        "C": "The review is dropped, because most of its words are stop words",
+        "D": "It shrinks to \"movie good\", so a negative review looks positive"
+      },
+      "answer": "D",
+      "explanation": "Removing 'this', 'is' and 'not' leaves 'movie good'. The negation that flipped the meaning is gone, so the classifier sees a positive review. For sentiment analysis, negation words should be kept off the stop list.",
+      "why": {
+        "A": "Stop words are matched by the list, not by length; 'not' is on the list here.",
+        "B": "'not' is on the list, so it is removed, not kept.",
+        "C": "Stop-word removal drops words, not whole documents.",
+        "D": "Correct: dropping 'not' deletes the negation and flips the sentiment."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A bag-of-words sentiment model gives the same score to \"not bad, actually good\" and \"not good, actually bad\". What explains this, and what simple change helps?",
+      "options": {
+        "A": "Same word counts; adding bigrams like \"not bad\" separates them",
+        "B": "Both texts are too short; adding more stop words separates them",
+        "C": "Stemming merged the words; switching to lemmatisation fixes it",
+        "D": "TF-IDF failed; using raw counts instead of TF-IDF separates them"
+      },
+      "answer": "A",
+      "explanation": "Both texts contain not, bad, actually and good once each. Bag of words ignores order, so the vectors are identical. Adding bigram features ('not bad' versus 'not good') captures local order and lets the model tell them apart.",
+      "why": {
+        "A": "Correct: identical counts; bigrams capture the word pairs that differ.",
+        "B": "Removing more words cannot recover the lost order.",
+        "C": "No word was merged here; the problem is lost order, not word forms.",
+        "D": "Raw counts are just as order-blind as TF-IDF weights."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A search index must merge \"connect\", \"connected\" and \"connecting\" as cheaply as possible; the reduced words are never shown to users. Which step fits best?",
+      "options": {
+        "A": "Lemmatisation with a POS tagger",
+        "B": "Stemming with a rule-based stemmer",
+        "C": "Named entity recognition",
+        "D": "Contextual embeddings from BERT"
+      },
+      "answer": "B",
+      "explanation": "All three words share the stem 'connect', which a rule-based stemmer finds by cutting suffixes, with no dictionary or tagger. Lemmatisation would also work but needs a vocabulary and POS tags, so it costs more, and its advantage (real words) is not needed when users never see the output.",
+      "why": {
+        "A": "It works, but the dictionary look-up and tagging cost more for no benefit here.",
+        "B": "Correct: suffix rules merge these forms cheaply, and readability does not matter here.",
+        "C": "NER finds names of people and places; it does not merge word forms.",
+        "D": "Running a large neural model is far more expensive than needed to merge word forms."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "from collections import Counter\nstop = {\"the\", \"a\", \"is\", \"of\"}\ntext = \"the price of the phone is high and the phone is new\"\nwords = [w for w in text.split() if w not in stop]\nprint(Counter(words).most_common(1))",
+      "lang": "python",
+      "options": {
+        "A": "[('the', 3)]",
+        "B": "[('phone', 3)]",
+        "C": "[('phone', 2)]",
+        "D": "[('price', 1)]"
+      },
+      "answer": "C",
+      "explanation": "After removing 'the', 'of' and 'is', the words left are price, phone, high, and, phone, new. 'phone' appears twice and every other word once, so most_common(1) returns [('phone', 2)]. Without stop-word removal 'the' (3 times) would have won.",
+      "why": {
+        "A": "'the' was removed as a stop word before counting.",
+        "B": "'phone' occurs only twice in the text.",
+        "C": "Correct: 'phone' is the only remaining word that occurs twice.",
+        "D": "'price' occurs once; 'phone' occurs more often."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import re\nprint(re.findall(r\"\\w+\", \"Don't stop-learning, 2024!\"))",
+      "lang": "python",
+      "options": {
+        "A": "[\"Don't\", 'stop-learning', '2024']",
+        "B": "['Don', 't', 'stop', 'learning']",
+        "C": "[\"Don't\", 'stop', 'learning', '2024']",
+        "D": "['Don', 't', 'stop', 'learning', '2024']"
+      },
+      "answer": "D",
+      "explanation": "\\w+ matches runs of letters, digits and underscore. The apostrophe, hyphen, comma and '!' are not word characters, so they split the text: 'Don', 't', 'stop', 'learning', '2024'. Digits count as word characters, so '2024' is kept. Contractions need special rules to stay together.",
+      "why": {
+        "A": "The apostrophe and hyphen are not matched by \\w, so these cannot stay whole.",
+        "B": "\\w includes digits, so '2024' is a token too.",
+        "C": "The apostrophe is not a word character, so \"Don't\" is split in two.",
+        "D": "Correct: every non-word character acts as a separator, and digits are word characters."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python function is a greedy longest-match sub-word tokeniser. What does the code print?",
+      "code": "vocab = {\"un\", \"happy\", \"happi\", \"ness\", \"h\", \"a\", \"p\", \"i\", \"n\", \"e\", \"s\", \"u\", \"y\"}\ndef tok(word):\n    out, i = [], 0\n    while i < len(word):\n        for j in range(len(word), i, -1):\n            if word[i:j] in vocab:\n                out.append(word[i:j]); i = j; break\n    return out\nprint(tok(\"unhappiness\"))",
+      "lang": "python",
+      "options": {
+        "A": "['un', 'happi', 'ness']",
+        "B": "['unhappiness']",
+        "C": "['un', 'happy', 'ness']",
+        "D": "['un', 'h', 'a', 'p', 'p', 'i', 'ness']"
+      },
+      "answer": "A",
+      "explanation": "At each position the loop tries the longest piece first. From 0 the longest vocab prefix is 'un'. From 2 the text is 'happiness'; 'happy' does not match (the text has 'happi'), so the longest match is 'happi'. From 7 the rest, 'ness', is in vocab. The unseen word is built from known pieces, which is how sub-word tokenisers handle rare words.",
+      "why": {
+        "A": "Correct: the longest matching vocab piece is taken at each step.",
+        "B": "'unhappiness' itself is not in the vocabulary.",
+        "C": "The text contains 'happi', not 'happy', so 'happy' cannot match here.",
+        "D": "The tokeniser takes the longest match, so 'happi' wins over single letters."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A language model gives each of the 4 words of a test sentence probability 1/8. Using perplexity = P(w1..wN)^(−1/N), what is the perplexity?",
+      "options": {
+        "A": "1/8",
+        "B": "8",
+        "C": "32",
+        "D": "4096"
+      },
+      "answer": "B",
+      "explanation": "P(sentence) = (1/8)^4 = 1/4096. Perplexity = (1/4096)^(-1/4) = 4096^(1/4) = 8. When every word gets probability 1/k, perplexity is k: the model is as unsure as picking uniformly among 8 words.",
+      "why": {
+        "A": "1/8 is the per-word probability; perplexity is its inverse.",
+        "B": "Correct: 4096 to the power 1/4 is 8.",
+        "C": "32 multiplies 8 by 4 instead of taking the 4th root.",
+        "D": "4096 is 1 / P(sentence) without taking the 4th root."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Candidate translation: \"the cat sat on mat\". Reference: \"the cat is on the mat\". What is the clipped unigram precision used inside BLEU?",
+      "options": {
+        "A": "4/6",
+        "B": "5/5",
+        "C": "4/5",
+        "D": "3/5"
+      },
+      "answer": "C",
+      "explanation": "Check each candidate word against the reference, counting a word at most as often as it appears in the reference: the (1, reference has 2), cat (1), sat (0), on (1), mat (1). Matches = 4 out of 5 candidate words, so precision = 4/5 = 0.8. BLEU is precision oriented: it divides by the candidate's length.",
+      "why": {
+        "A": "4/6 divides by the reference length, which is recall, not precision.",
+        "B": "'sat' does not appear in the reference, so not every word matches.",
+        "C": "Correct: 4 of the 5 candidate words appear in the reference.",
+        "D": "'the' does appear in the reference and counts as a match."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A travel bot must know that \"book\" in \"Book a flight to Quetta\" is a verb, not a noun. Which pipeline step gives that label?",
+      "options": {
+        "A": "Named entity recognition",
+        "B": "Stop-word removal",
+        "C": "Stemming",
+        "D": "Part-of-speech tagging"
+      },
+      "answer": "D",
+      "explanation": "POS tagging labels each word with its grammatical category, such as noun, verb or adjective, using the context around it. Here 'Book' at the start of a command is tagged as a verb. NER would label 'Quetta' as a location, but it does not give word classes.",
+      "why": {
+        "A": "NER labels names like Quetta (LOCATION), not grammatical roles.",
+        "B": "Stop-word removal only drops common words; it gives no labels.",
+        "C": "Stemming cuts endings; 'book' stays 'book' and gets no word class.",
+        "D": "Correct: POS tagging assigns noun, verb, adjective and so on."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "import math\nD = [d.split() for d in [\"ai ai data\", \"data model\", \"ai model model\"]]\ndef tfidf(t, d):\n    tf = d.count(t) / len(d)\n    df = sum(t in x for x in D)\n    return tf * math.log10(len(D) / df)\nprint(round(tfidf(\"model\", D[2]), 3), round(tfidf(\"data\", D[2]), 3))",
+      "lang": "python",
+      "options": {
+        "A": "0.117 0.0",
+        "B": "0.667 0.0",
+        "C": "0.27 0.0",
+        "D": "0.117 0.059"
+      },
+      "answer": "A",
+      "explanation": "For 'model' in D[2] ('ai model model'): TF = 2 / 3, df = 2 of 3 documents, IDF = log10(3 / 2) ≈ 0.176, so TF-IDF ≈ 0.667 x 0.176 ≈ 0.117. 'data' does not occur in D[2], so TF = 0 and TF-IDF = 0.0, even though 'data' appears elsewhere in the corpus.",
+      "why": {
+        "A": "Correct: (2/3) x log10(1.5) ≈ 0.117, and a word absent from the document scores 0.",
+        "B": "0.667 is the TF alone; the IDF factor 0.176 is missing.",
+        "C": "0.27 uses the natural log (ln 1.5 ≈ 0.405); the code uses log10.",
+        "D": "TF is counted inside D[2] only, where 'data' never occurs, so its score is 0."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A 500-word medical article from a 10,000-document corpus contains: \"the\" 40 times (df = 10,000), \"patient\" 15 times (df = 2,000), \"insulin\" 5 times (df = 50). Using TF = count / length and IDF = log10(N / df), which word has the highest TF-IDF?",
+      "options": {
+        "A": "patient (≈ 0.0210)",
+        "B": "insulin (≈ 0.0230)",
+        "C": "the (≈ 0.0800)",
+        "D": "patient and insulin tie"
+      },
+      "answer": "B",
+      "explanation": "the: TF = 0.08, IDF = log10(1) = 0, score 0. patient: TF = 0.03, IDF = log10(5) ≈ 0.699, score ≈ 0.0210. insulin: TF = 0.01, IDF = log10(200) ≈ 2.301, score ≈ 0.0230. 'insulin' wins narrowly: it is three times rarer in the article than 'patient', but 40 times rarer in the corpus.",
+      "why": {
+        "A": "patient's score is close, but its IDF is much smaller than insulin's.",
+        "B": "Correct: 0.01 x 2.301 ≈ 0.0230 is just above 0.03 x 0.699 ≈ 0.0210.",
+        "C": "0.08 is only the TF of 'the'; its IDF is 0, so its TF-IDF is 0.",
+        "D": "The scores are close but not equal: 0.0230 against 0.0210."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code builds a bigram model and generates text by always choosing the most frequent next word. What does it print?",
+      "code": "from collections import Counter, defaultdict\ncorpus = \"<s> i like tea </s> <s> i like milk </s> <s> i drink tea </s> <s> you like tea </s>\".split()\nnxt = defaultdict(Counter)\nfor a, b in zip(corpus, corpus[1:]):\n    nxt[a][b] += 1\nw, out = \"<s>\", []\nwhile True:\n    w = nxt[w].most_common(1)[0][0]\n    if w == \"</s>\":\n        break\n    out.append(w)\nprint(\" \".join(out))",
+      "lang": "python",
+      "options": {
+        "A": "i like milk",
+        "B": "you like tea",
+        "C": "i like tea",
+        "D": "i drink tea"
+      },
+      "answer": "C",
+      "explanation": "After <s>: i (3) beats you (1). After i: like (2) beats drink (1). After like: tea (2) beats milk (1). After tea: </s> (3), so generation stops. Greedy decoding gives 'i like tea'.",
+      "why": {
+        "A": "After 'like', 'tea' (2) is more frequent than 'milk' (1).",
+        "B": "After <s>, 'i' (3) is more frequent than 'you' (1).",
+        "C": "Correct: the most frequent follower is chosen at each of the four steps.",
+        "D": "After 'i', 'like' (2) is more frequent than 'drink' (1)."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An unsmoothed bigram model is trained on \"<s> we read books </s>\", \"<s> we read news </s>\", \"<s> they read books </s>\" and \"<s> we write books </s>\". What is P(<s> we read books </s>)?",
+      "options": {
+        "A": "1/2",
+        "B": "1/4",
+        "C": "4/9",
+        "D": "1/3"
+      },
+      "answer": "D",
+      "explanation": "P(we | <s>) = 3/4. P(read | we) = 2/3 (we read twice, we write once). P(books | read) = 2/3 (read books twice, read news once). P(</s> | books) = 3/3 = 1. Product = 3/4 x 2/3 x 2/3 x 1 = 1/3. The bigram model gives this sentence more than the 1/4 share it has in the training data because it reuses pieces from other sentences.",
+      "why": {
+        "A": "1/2 stops after 3/4 x 2/3 and forgets P(books | read).",
+        "B": "1/4 is the share of training sentences that match exactly; a bigram model multiplies pair probabilities.",
+        "C": "4/9 forgets P(we | <s>) = 3/4 and multiplies only 2/3 x 2/3.",
+        "D": "Correct: 3/4 x 2/3 x 2/3 x 1 = 1/3."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A language model assigns the 4 words of a test sentence probabilities 0.5, 0.25, 0.5 and 0.25. Using perplexity = P(w1..wN)^(−1/N), what is the perplexity?",
+      "options": {
+        "A": "About 2.83",
+        "B": "About 2.67",
+        "C": "64",
+        "D": "About 0.35"
+      },
+      "answer": "A",
+      "explanation": "P(sentence) = 0.5 x 0.25 x 0.5 x 0.25 = 1/64. Perplexity = (1/64)^(-1/4) = 64^(1/4) = 2 x sqrt(2) ≈ 2.83. This is the geometric mean of 1/p over the words (2, 4, 2, 4), not the inverse of the average probability.",
+      "why": {
+        "A": "Correct: 64 to the power 1/4 is about 2.83.",
+        "B": "2.67 is 1 / (average probability 0.375); perplexity uses the geometric mean.",
+        "C": "64 is 1 / P(sentence) before taking the 4th root.",
+        "D": "0.35 is P^(1/4), the per-word geometric mean probability, without inverting it."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Reference summary: \"rain caused floods in lahore\". System summary: \"heavy rain caused floods\". What is the ROUGE-1 recall?",
+      "options": {
+        "A": "0.75",
+        "B": "0.6",
+        "C": "0.5",
+        "D": "0.8"
+      },
+      "answer": "B",
+      "explanation": "Overlapping unigrams: rain, caused, floods = 3. ROUGE-1 recall divides by the reference length: 3 / 5 = 0.6. Precision would divide by the system length: 3 / 4 = 0.75. ROUGE is recall oriented because a summary should cover the reference's content.",
+      "why": {
+        "A": "0.75 is 3 / 4, the precision, which divides by the system summary's length.",
+        "B": "Correct: 3 shared words out of 5 reference words.",
+        "C": "0.5 divides by the 6 distinct words of both summaries together.",
+        "D": "0.8 would need 4 of the 5 reference words; 'in' and 'lahore' are both missing."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code computes attention weights for one query over two keys (dot product, then softmax). What does it print?",
+      "code": "import math\nq = [1, 0]\nkeys = [[1, 0], [0, 1]]\ns = [sum(a * b for a, b in zip(q, k)) for k in keys]\nw = [math.exp(x) / sum(math.exp(y) for y in s) for x in s]\nprint([round(x, 2) for x in w])",
+      "lang": "python",
+      "options": {
+        "A": "[1.0, 0.0]",
+        "B": "[0.5, 0.5]",
+        "C": "[0.73, 0.27]",
+        "D": "[0.27, 0.73]"
+      },
+      "answer": "C",
+      "explanation": "Scores: q·k1 = 1 and q·k2 = 0. Softmax: e^1 / (e^1 + e^0) = 2.718 / 3.718 ≈ 0.73 and 1 / 3.718 ≈ 0.27. Softmax turns scores into positive weights that sum to 1; the key more similar to the query gets more attention but the other key is not ignored.",
+      "why": {
+        "A": "Softmax is soft: it never gives exactly 1 and 0 for finite scores.",
+        "B": "Equal weights would need equal scores, but the scores are 1 and 0.",
+        "C": "Correct: softmax of scores (1, 0) is about (0.73, 0.27).",
+        "D": "The weights are swapped; the first key matches the query and gets more."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An email app must suggest the next few words as the user types, left to right. Which model design fits best?",
+      "options": {
+        "A": "An encoder-only model like BERT that reads both directions",
+        "B": "A bag-of-words classifier trained on the whole mailbox",
+        "C": "A static Word2Vec model that looks up one vector per word",
+        "D": "A decoder-only model like GPT that predicts the next token"
+      },
+      "answer": "D",
+      "explanation": "Autocomplete is generation: given the words so far, predict what comes next. A decoder-only model such as GPT is trained exactly to predict the next token from the earlier ones. BERT is built for understanding and relies on seeing words on both sides, which do not exist yet while typing.",
+      "why": {
+        "A": "BERT needs the words to the right as well, which are not typed yet.",
+        "B": "A bag-of-words classifier outputs a label and ignores order; it cannot generate text.",
+        "C": "Static embeddings give word vectors; they do not predict the next word on their own.",
+        "D": "Correct: next-token prediction is what decoder-only models are trained for."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A model is pre-trained by hiding about 15% of the words in each sentence and predicting them from the words on both sides. Which model family uses this objective?",
+      "options": {
+        "A": "BERT (masked language modelling)",
+        "B": "GPT (next-token prediction)",
+        "C": "Word2Vec skip-gram with one vector",
+        "D": "A bigram language model with counts"
+      },
+      "answer": "A",
+      "explanation": "Masked language modelling is BERT's pre-training task: random words are replaced by a [MASK] token and the encoder predicts them using context from both the left and the right. GPT instead predicts each next token from the earlier tokens only.",
+      "why": {
+        "A": "Correct: filling in masked words from both sides is BERT's objective.",
+        "B": "GPT predicts the next token from left context only, with nothing masked.",
+        "C": "Skip-gram predicts nearby words from a centre word with a small shallow model, not a masked Transformer.",
+        "D": "A bigram model uses only the single previous word, not both sides."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "In what order is a typical chat assistant LLM built?",
+      "options": {
+        "A": "Instruction tuning, then self-supervised pre-training, then RLHF",
+        "B": "Self-supervised pre-training, then instruction tuning, then RLHF",
+        "C": "RLHF, then self-supervised pre-training, then instruction tuning",
+        "D": "Self-supervised pre-training, then RLHF, then building the vocabulary"
+      },
+      "answer": "B",
+      "explanation": "First the model is pre-trained on huge amounts of raw text to predict the next token (self-supervised; no human labels). Then it is fine-tuned on instruction and answer examples so it follows requests. Finally it is aligned with human preferences, for example with RLHF. The tokeniser vocabulary is fixed before any training.",
+      "why": {
+        "A": "Instruction tuning refines a model that already knows language, so pre-training comes first.",
+        "B": "Correct: broad pre-training first, then instruction tuning, then preference alignment.",
+        "C": "RLHF fine-tunes an existing model; it cannot come before pre-training.",
+        "D": "The vocabulary must exist before pre-training, since the model reads token IDs."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Why is next-token pre-training of an LLM called self-supervised learning?",
+      "options": {
+        "A": "Human annotators label every training sentence before training",
+        "B": "The model learns with no loss function or target of any kind",
+        "C": "The labels are the next tokens, taken from the raw text itself",
+        "D": "Users reward or punish the model's answers during pre-training"
+      },
+      "answer": "C",
+      "explanation": "In 'the cat sat on the', the target is simply the next word in the real text, 'mat'. Every position in the corpus supplies its own target, so billions of examples come free without human labelling. That is self-supervision: supervised-style learning with labels generated from the data.",
+      "why": {
+        "A": "Human labelling of every sentence is ordinary supervised learning and would not scale.",
+        "B": "There is a loss: the error in predicting the true next token.",
+        "C": "Correct: the text supplies its own targets, so no human labels are needed.",
+        "D": "Learning from user rewards describes RLHF, a later stage."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An embedding table stores a 300-dimensional vector for each word in a 50,000-word vocabulary, as 32-bit floats. How much memory does the table need?",
+      "options": {
+        "A": "About 15 MB",
+        "B": "About 480 MB",
+        "C": "About 6 MB",
+        "D": "About 60 MB"
+      },
+      "answer": "D",
+      "explanation": "Number of values = 50,000 x 300 = 15,000,000. Each 32-bit float takes 4 bytes, so 15,000,000 x 4 = 60,000,000 bytes ≈ 60 MB.",
+      "why": {
+        "A": "15 MB counts one byte per number; a 32-bit float is 4 bytes.",
+        "B": "480 is the size in megabits (15 million x 32 bits), not megabytes.",
+        "C": "6 MB drops a factor of 10 in the multiplication.",
+        "D": "Correct: 15 million floats x 4 bytes = 60 million bytes."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "With a 20,000-word vocabulary, what does the one-hot vector for one word look like?",
+      "options": {
+        "A": "Length 20,000 with a single 1 and all other entries 0",
+        "B": "Length 300 with a single 1 and all other entries 0",
+        "C": "Length 20,000 with every entry a small non-zero real",
+        "D": "Length 1, holding the word's index in the vocabulary"
+      },
+      "answer": "A",
+      "explanation": "A one-hot vector has one slot per vocabulary word, so its length is 20,000, and only the slot for this word is 1. Every pair of different words is equally far apart, so one-hot vectors carry no similarity. Dense embeddings (for example 300 non-zero reals) fix both the size and the similarity problem.",
+      "why": {
+        "A": "Correct: one slot per word, with a single 1.",
+        "B": "300 is a typical dense embedding size, not the one-hot length.",
+        "C": "Many non-zero reals describe a dense embedding, not one-hot.",
+        "D": "A single index number is an integer ID, not a one-hot vector."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code solves king − man + woman with toy vectors and returns the most cosine-similar remaining word. What does it print?",
+      "code": "import math\nvec = {\"king\": (6, 8), \"man\": (4, 2), \"woman\": (4, 6),\n       \"queen\": (6, 12), \"prince\": (7, 7), \"girl\": (2, 6)}\nt = [k - m + w for k, m, w in zip(vec[\"king\"], vec[\"man\"], vec[\"woman\"])]\ndef cos(a, b):\n    return sum(x * y for x, y in zip(a, b)) / (math.hypot(*a) * math.hypot(*b))\ncands = [w for w in vec if w not in (\"king\", \"man\", \"woman\")]\nprint(max(cands, key=lambda w: cos(t, vec[w])))",
+      "lang": "python",
+      "options": {
+        "A": "prince",
+        "B": "queen",
+        "C": "girl",
+        "D": "king"
+      },
+      "answer": "B",
+      "explanation": "t = (6 - 4 + 4, 8 - 2 + 6) = (6, 12). Cosine with queen (6, 12) is exactly 1 (same direction). girl (2, 6) gives about 0.99 and prince (7, 7) about 0.95. The input words are excluded from the candidates, as is standard in analogy tests, so 'queen' is printed.",
+      "why": {
+        "A": "prince (7, 7) points at 45 degrees, further from (6, 12) than queen.",
+        "B": "Correct: queen points in exactly the same direction as t.",
+        "C": "girl is close (≈ 0.99) but queen matches t exactly.",
+        "D": "king is an input word and is excluded from the candidate list."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A search engine mixes apple-pie recipes and iPhone news for queries that use \"apple\" in clearly different ways. Which change most directly fixes this?",
+      "options": {
+        "A": "Add \"apple\" to the stop list so it no longer affects ranking",
+        "B": "Apply stemming so that \"apple\" and \"apples\" become one term",
+        "C": "Use contextual embeddings, e.g. BERT, for queries and documents",
+        "D": "Raise the bag-of-words vocabulary from 10,000 to 50,000 words"
+      },
+      "answer": "C",
+      "explanation": "The problem is ambiguity: 'apple' has two senses. Bag of words and static embeddings give it one representation in every context. A contextual model gives 'apple' a different vector in 'apple pie recipe' and 'apple phone price', so matching follows the intended sense.",
+      "why": {
+        "A": "Removing 'apple' throws away the key query word instead of disambiguating it.",
+        "B": "Stemming merges word forms; both senses would still share one term.",
+        "C": "Correct: contextual vectors separate the fruit sense from the company sense.",
+        "D": "A bigger vocabulary still gives 'apple' one slot, so the senses stay mixed."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this Python code runs?",
+      "code": "import math\ndocs = [[\"a\", \"b\"], [\"b\", \"c\"]]\ndef idf(t):\n    df = sum(t in d for d in docs)\n    return math.log(len(docs) / df)\nprint(idf(\"z\"))",
+      "lang": "python",
+      "options": {
+        "A": "It prints 0.0 because z is in no document",
+        "B": "It prints inf because z is infinitely rare",
+        "C": "It prints 0.693, the IDF of a rare word",
+        "D": "It raises ZeroDivisionError because df is 0"
+      },
+      "answer": "D",
+      "explanation": "'z' is in neither document, so df = 0 and len(docs) / df divides by zero. Python raises ZeroDivisionError before math.log is even called. Real systems use a smoothed IDF such as log(N / (1 + df)) or only score words that occur in the corpus.",
+      "why": {
+        "A": "The function never returns; the division fails first.",
+        "B": "Python integer and float division by zero raises an error; it does not give inf.",
+        "C": "0.693 = ln 2 is the IDF for df = 1, but here df is 0.",
+        "D": "Correct: 2 / 0 raises ZeroDivisionError in Python."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A team lowercases all text before running named entity recognition. Recall for company names such as \"Apple\" and person names such as \"Rose\" drops sharply. What is the most likely reason?",
+      "options": {
+        "A": "Capital letters are a strong clue for names, and lowercasing removes it",
+        "B": "Lowercasing deletes the names because they become stop words",
+        "C": "Named entity recognition only works on tokens that are all capitals",
+        "D": "Lowercasing splits multi-word names into separate sentences"
+      },
+      "answer": "A",
+      "explanation": "Capitalisation is one of the strongest signals that a word is a proper name: 'Apple' versus 'apple', 'Rose' versus 'rose'. Lowercasing makes the name look like the common noun, so the model misses it. Preprocessing should suit the task: lowercasing helps BoW counting but hurts NER.",
+      "why": {
+        "A": "Correct: the capital letter separating a name from a common word is lost.",
+        "B": "Lowercasing changes case only; it does not remove words.",
+        "C": "NER handles normal capitalised words, not only all-capital tokens.",
+        "D": "Changing case does not change sentence boundaries."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Why is a 5-gram language model with a 10,000-word vocabulary hard to estimate from data?",
+      "options": {
+        "A": "There are only 50,000 possible 5-grams, too few to learn grammar",
+        "B": "There are 10^20 possible 5-grams, so most never occur in training",
+        "C": "Each 5-gram needs a 10,000-dimensional embedding of its own",
+        "D": "A 5-gram model can look back only one word, losing context"
+      },
+      "answer": "B",
+      "explanation": "Each of the 5 positions can be any of 10^4 words, giving (10^4)^5 = 10^20 possible 5-grams. Even a huge corpus contains only a tiny fraction of them, so most counts are 0 (data sparsity). That is why higher n needs heavy smoothing, and why neural models replaced large n-gram models.",
+      "why": {
+        "A": "50,000 multiplies 10,000 by 5; the number of sequences grows as a power.",
+        "B": "Correct: (10^4)^5 = 10^20 possible sequences makes the counts extremely sparse.",
+        "C": "Count-based n-gram models store counts, not embeddings.",
+        "D": "A 5-gram model looks back four words, not one."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "After more training, a language model's perplexity on held-out text falls from 80 to 40. What is the best interpretation?",
+      "options": {
+        "A": "It is now twice as uncertain, as unsure as choosing among about 80 words each time",
+        "B": "It has learned exactly 40 new words, so its vocabulary grew by about one half",
+        "C": "It now gives real text higher probability, as unsure as choosing among about 40 words",
+        "D": "It must be overfitting, because a falling perplexity on any text is a warning sign"
+      },
+      "answer": "C",
+      "explanation": "Lower perplexity on held-out (unseen) text means the model predicts real text better. Perplexity can be read as an effective branching factor: on average the model is as uncertain as if it were choosing uniformly among about 40 words, down from 80. Overfitting would show as falling training perplexity while held-out perplexity rises.",
+      "why": {
+        "A": "This reverses the meaning; a fall from 80 to 40 means less uncertainty.",
+        "B": "Perplexity measures prediction quality, not the number of words learned.",
+        "C": "Correct: lower held-out perplexity means better prediction, about 40 effective choices.",
+        "D": "Held-out perplexity falling is improvement; overfitting makes held-out perplexity rise."
+      },
+      "topic": "Natural language processing basics"
+    },
+    {
+      "id": "s11-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "BLEU clips each word's count by its count in the reference. What does this Python code print?",
+      "code": "from collections import Counter\ncand = \"the the the the\".split()\nref = \"the cat is on the mat\".split()\nc, r = Counter(cand), Counter(ref)\nclipped = sum(min(n, r[w]) for w, n in c.items())\nprint(clipped, \"/\", len(cand))",
+      "lang": "python",
+      "options": {
+        "A": "4 / 4",
+        "B": "1 / 4",
+        "C": "2 / 6",
+        "D": "2 / 4"
+      },
+      "answer": "D",
+      "explanation": "The candidate has 'the' 4 times; the reference has 'the' 2 times, so the clipped count is min(4, 2) = 2. Precision = 2 / 4. Without clipping a candidate of repeated 'the' would get a perfect 4 / 4, which is why BLEU clips.",
+      "why": {
+        "A": "4 / 4 is the unclipped precision that clipping exists to prevent.",
+        "B": "The reference contains 'the' twice, so up to 2 matches count, not 1.",
+        "C": "Precision divides by the candidate length (4), not the reference length (6).",
+        "D": "Correct: min(4, 2) = 2 matches out of 4 candidate words."
+      },
+      "topic": "Natural language processing basics"
+    }
+  ]
+}

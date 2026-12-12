@@ -1,0 +1,1476 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A route-finding problem goes from Lahore to Islamabad. The problem definition stores \"the number of kilometres of each road\". Which of the five parts of a search problem is this?",
+      "options": {
+        "A": "The path cost (built from step costs)",
+        "B": "The transition model of the problem",
+        "C": "The goal test of the problem",
+        "D": "The set of actions available in each city"
+      },
+      "answer": "A",
+      "explanation": "A search problem has five parts: initial state, actions, transition model, goal test and path cost. The kilometres of each road are step costs, and the path cost of a route is the sum of its step costs (for example 120 km + 95 km = 215 km). They say how expensive a route is, not where a road leads.",
+      "why": {
+        "A": "Correct: road lengths are step costs, and their sum along a route is the path cost.",
+        "B": "The transition model says WHERE a road leads (A to B), not how long it is.",
+        "C": "The goal test only answers 'am I in Islamabad?'; it holds no distances.",
+        "D": "Actions list which roads can be taken from a city, not their lengths."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "In the two-room vacuum world, the problem definition says: \"if the robot is in room A and does Suck, the result is the same state but with room A clean\". Which part of the problem definition is this?",
+      "options": {
+        "A": "The list of available actions",
+        "B": "The transition model",
+        "C": "The goal test",
+        "D": "The initial state"
+      },
+      "answer": "B",
+      "explanation": "The transition model answers 'if I do action a in state s, which state do I get?'. Here s = (robot in A, A dirty, ...) and a = Suck give the new state (robot in A, A clean, ...). The list of actions only says Left, Right and Suck exist; it does not say what they do.",
+      "why": {
+        "A": "The actions part only names Left, Right and Suck; it does not give their result.",
+        "B": "Correct: it maps (state, action) to the resulting state, which is the transition model.",
+        "C": "The goal test would be 'are both rooms clean?', a yes/no check on one state.",
+        "D": "The initial state is the single state the search starts from, not a rule for moves."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "During a graph search, node K has just been created as a child of an expanded node, but K's own children have not been created yet. Where is K kept?",
+      "options": {
+        "A": "In the explored set (closed list)",
+        "B": "In both the frontier and the explored set",
+        "C": "In the frontier (open list)",
+        "D": "Nowhere until K itself is expanded"
+      },
+      "answer": "C",
+      "explanation": "A generated node waits in the frontier (open list) until the algorithm picks it for expansion. Only when K is removed and its children are created does it move to the explored set (closed list). So 'generated but not expanded' always means 'on the frontier'.",
+      "why": {
+        "A": "The explored set holds nodes that have ALREADY been expanded; K has not.",
+        "B": "A node leaves the frontier when it is expanded, so it is not in both at once.",
+        "C": "Correct: generated but not yet expanded nodes are exactly the frontier.",
+        "D": "K exists as soon as it is generated; that is why it can be stored on the frontier."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In a puzzle's search tree, every state has at most 4 legal moves, the shallowest goal is 6 moves from the start, and the longest path in the tree is 15 moves. What are b, d and m?",
+      "options": {
+        "A": "b = 6, d = 4, m = 15",
+        "B": "b = 4, d = 15, m = 6",
+        "C": "b = 15, d = 6, m = 4",
+        "D": "b = 4, d = 6, m = 15"
+      },
+      "answer": "D",
+      "explanation": "b is the branching factor (most children per node) = 4. d is the depth of the shallowest goal = 6. m is the maximum depth of the tree = 15. BFS cost depends on b and d (O(4^6)); DFS cost depends on b and m (O(4^15)).",
+      "why": {
+        "A": "This swaps b and d: 6 is a depth, while 4 is the number of moves per state.",
+        "B": "This swaps d and m: d is the SHALLOWEST goal depth (6), m is the longest path (15).",
+        "C": "15 is a depth, not a number of children; b counts moves per state.",
+        "D": "Correct: 4 moves per state is b, the nearest goal at 6 is d, the longest path 15 is m."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "On a problem that does have a solution, a search algorithm sometimes keeps running forever and never returns any answer. Which property does the algorithm lack?",
+      "options": {
+        "A": "Completeness",
+        "B": "Optimality",
+        "C": "Admissibility",
+        "D": "Low space complexity"
+      },
+      "answer": "A",
+      "explanation": "An algorithm is complete if it is guaranteed to find a solution whenever one exists. Running forever on a solvable problem breaks exactly that guarantee. Optimality is about the QUALITY of a solution once one is returned.",
+      "why": {
+        "A": "Correct: never returning a solution that exists means the algorithm is not complete.",
+        "B": "Optimality asks whether the returned answer is the cheapest; here nothing is returned.",
+        "C": "Admissibility is a property of heuristics in informed search, not of a blind algorithm.",
+        "D": "Memory use is a separate measure; an algorithm can use little memory and still loop."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "An algorithm returns a route of 3 roads that is 40 km long, although a route of 5 roads that is only 25 km long also exists. Which property has failed?",
+      "options": {
+        "A": "Completeness",
+        "B": "Optimality",
+        "C": "Time complexity",
+        "D": "Space complexity"
+      },
+      "answer": "B",
+      "explanation": "The algorithm did return a solution, so it was complete on this problem. But the solution costs 40 km when a 25 km one exists, so it is not optimal (lowest path cost). Fewer roads does not mean cheaper; this is what BFS does when step costs differ.",
+      "why": {
+        "A": "A solution WAS found, so completeness did not fail on this problem.",
+        "B": "Correct: a cheaper solution (25 km) exists, so the returned one is not optimal.",
+        "C": "Time complexity measures how many nodes are generated, not answer quality.",
+        "D": "Space complexity measures memory, not whether the answer is the cheapest."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python BFS print?",
+      "code": "from collections import deque\ng = {'S': ['A', 'B'], 'A': ['C', 'D'], 'B': ['E'], 'C': [], 'D': ['G'], 'E': ['G'], 'G': []}\nq = deque(['S'])\nseen = {'S'}\norder = []\nwhile q:\n    n = q.popleft()\n    order.append(n)\n    if n == 'G':\n        break\n    for m in g[n]:\n        if m not in seen:\n            seen.add(m)\n            q.append(m)\nprint(' '.join(order))",
+      "lang": "python",
+      "options": {
+        "A": "S A C D G",
+        "B": "S A B C D G",
+        "C": "S A B C D E G",
+        "D": "S A B C D E G G"
+      },
+      "answer": "C",
+      "explanation": "popleft() makes the deque a FIFO queue, so nodes leave in the order they arrived. S adds A, B. A adds C, D. B adds E. C adds nothing. D adds G. E's child G is already in seen, so it is not added again. Then G is popped and the loop stops: S A B C D E G.",
+      "why": {
+        "A": "S A C D G is a depth-first order; popleft() gives breadth-first order.",
+        "B": "G was added after E, so E must be popped before G.",
+        "C": "Correct: FIFO order expands level by level, and G is popped only after E.",
+        "D": "The seen set stops E from adding G a second time, so G appears once."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python stack-based search print?",
+      "code": "tree = {'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F', 'G'],\n        'D': [], 'E': [], 'F': [], 'G': []}\nstack = ['A']\norder = []\nwhile stack:\n    n = stack.pop()\n    order.append(n)\n    stack.extend(tree[n])\nprint(' '.join(order))",
+      "lang": "python",
+      "options": {
+        "A": "A B D E C F G",
+        "B": "A B C D E F G",
+        "C": "A C B G F E D",
+        "D": "A C G F B E D"
+      },
+      "answer": "D",
+      "explanation": "list.pop() removes the LAST item, so the list is a LIFO stack and the search is depth-first. After A, the stack is [B, C]; C is on top, so C is expanded first, pushing F, G. G is on top, then F, then B (pushing D, E), then E, then D. Children pushed left-to-right come off right-to-left.",
+      "why": {
+        "A": "A B D E C F G needs the children pushed in reverse order so the left child is on top.",
+        "B": "A B C D E F G is BFS order, which needs pop(0) or a deque with popleft().",
+        "C": "After C is expanded, its children F and G sit on top of B, so B cannot come next.",
+        "D": "Correct: a stack fed left-to-right expands the rightmost child first: A C G F B E D."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Why do Python BFS implementations use collections.deque with popleft() for the frontier instead of a plain list with pop(0)?",
+      "options": {
+        "A": "popleft() takes O(1) time, while list.pop(0) shifts every element (O(n))",
+        "B": "A deque keeps the frontier sorted by path cost g(n)",
+        "C": "list.pop(0) removes the last item, which gives DFS order",
+        "D": "A deque refuses duplicates, so no explored set is needed"
+      },
+      "answer": "A",
+      "explanation": "Both give the same FIFO order. The difference is speed: a list stores items in one block, so removing item 0 moves every other item one place left, which is O(n). A deque is built for fast removal at both ends, so popleft() is O(1). With a frontier of a million nodes this matters a lot.",
+      "why": {
+        "A": "Correct: same FIFO order, but popleft() is O(1) and pop(0) is O(n).",
+        "B": "A deque keeps insertion order; sorting by g(n) needs a priority queue (heapq).",
+        "C": "pop(0) removes the FIRST item; pop() with no argument removes the last.",
+        "D": "A deque happily stores duplicates; repeated states still need a seen or explored set."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Tree: A has children B, C; B has children D, E; C has children F, G. BFS adds children left to right. After A and then B have been expanded, what does the frontier queue hold?",
+      "options": {
+        "A": "D, E, C with D at the front",
+        "B": "C, D, E with C at the front",
+        "C": "D, E only, since C was removed",
+        "D": "B, C, D, E with B at the front"
+      },
+      "answer": "B",
+      "explanation": "Start: [A]. Expand A: remove A, add B, C, giving [B, C]. Expand B: remove B from the front, add D, E at the back, giving [C, D, E]. C was added before D and E, so it stays at the front and will be expanded next.",
+      "why": {
+        "A": "New children go to the BACK of a FIFO queue, so C stays ahead of D and E.",
+        "B": "Correct: [A] becomes [B, C], then [C, D, E].",
+        "C": "C has not been expanded yet; only A and B have left the queue.",
+        "D": "B was removed when it was expanded, so it is no longer on the frontier."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Same tree: A has children B, C; B has children D, E; C has children F, G. Both BFS and left-first DFS have expanded A and then B. Which node does each expand next?",
+      "options": {
+        "A": "BFS expands D; DFS expands C",
+        "B": "Both expand C next",
+        "C": "BFS expands C; DFS expands D",
+        "D": "Both expand D next"
+      },
+      "answer": "C",
+      "explanation": "Both frontiers hold the same three nodes C, D, E, but in a different order. BFS uses a FIFO queue [C, D, E], so the oldest node C comes next (finish depth 1 first). DFS uses a stack with D on top, so it goes deeper to D (B's first child).",
+      "why": {
+        "A": "This swaps the two: BFS finishes a level before going deeper, DFS goes deeper first.",
+        "B": "DFS takes B's children before returning to C, so it does not expand C next.",
+        "C": "Correct: FIFO picks the oldest node C; LIFO picks the newest, deepest node D.",
+        "D": "BFS must finish depth 1 (C) before any depth-2 node such as D."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The UCS frontier holds P (g = 7, added first), Q (g = 4), R (g = 9) and S (g = 5, added last). Which node does uniform cost search expand next?",
+      "options": {
+        "A": "P, since it was added first",
+        "B": "S, since it was added last",
+        "C": "R, since g = 9 is the highest",
+        "D": "Q, since g = 4 is the lowest"
+      },
+      "answer": "D",
+      "explanation": "UCS keeps the frontier in a priority queue ordered by g(n), the path cost from the start. The smallest value is Q's 4 (compared with 5, 7 and 9), so Q is expanded next. The order in which nodes were added does not matter.",
+      "why": {
+        "A": "Taking the first-added node is FIFO behaviour (BFS), not UCS.",
+        "B": "Taking the last-added node is LIFO behaviour (DFS), not UCS.",
+        "C": "UCS picks the CHEAPEST path so far, never the most expensive one.",
+        "D": "Correct: UCS always expands the frontier node with the smallest g(n), here 4."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "BFS runs on a tree with b = 3 and applies the goal test when each node is generated. In the worst case the goal is the last node at depth d = 3. How many nodes are generated, not counting the root?",
+      "options": {
+        "A": "39",
+        "B": "27",
+        "C": "40",
+        "D": "117"
+      },
+      "answer": "A",
+      "explanation": "Level by level BFS generates 3 nodes at depth 1, 9 at depth 2 and 27 at depth 3. The goal is the last one at depth 3, so the total is 3 + 9 + 27 = 39. Testing at generation means no depth-4 children are created.",
+      "why": {
+        "A": "Correct: 3 + 9 + 27 = 39.",
+        "B": "27 counts only depth 3; depths 1 and 2 were generated first.",
+        "C": "40 also counts the root, which the question excludes.",
+        "D": "117 is the count if the goal test waited until expansion: the other 26 depth-3 nodes would add 78 children."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A tree has b = 10 and maximum depth m = 12. Using the usual b x m estimate, roughly how many nodes does DFS keep in memory at once?",
+      "options": {
+        "A": "About 10^12",
+        "B": "About 120",
+        "C": "About 22",
+        "D": "About 1,200"
+      },
+      "answer": "B",
+      "explanation": "DFS only stores the current path from the root (at most m nodes) plus the unexpanded siblings at each level (at most b per level). That is about b x m = 10 x 12 = 120 nodes. A full BFS to that depth would need on the order of 10^12.",
+      "why": {
+        "A": "10^12 is b^m, the TIME bound (or BFS-like memory), not DFS memory.",
+        "B": "Correct: b x m = 10 x 12 = 120 nodes.",
+        "C": "22 adds b and m; the estimate multiplies them.",
+        "D": "1,200 is ten times too large; it multiplies b x m by b again."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A delivery app must find the route with the fewest total kilometres. Roads have very different lengths, and no estimate of distance-to-goal is available. Which uninformed algorithm fits?",
+      "options": {
+        "A": "Breadth first search",
+        "B": "Iterative deepening DFS",
+        "C": "Uniform cost search",
+        "D": "Depth first search"
+      },
+      "answer": "C",
+      "explanation": "With unequal step costs only UCS is optimal among the uninformed methods: it always expands the frontier node with the lowest total distance g(n). BFS and IDS find the route with the fewest roads, which may be longer in km. DFS is not optimal at all.",
+      "why": {
+        "A": "BFS minimises the NUMBER of roads, which is only optimal when every road costs the same.",
+        "B": "IDS also returns the shallowest route (fewest roads), not the shortest in km.",
+        "C": "Correct: UCS expands by lowest path cost, so it returns the shortest-km route.",
+        "D": "DFS returns whatever route it meets first down one branch; it is not optimal."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "UCS first reaches node C by S-B-C with step costs 3 and 5. Later, before C is expanded, it finds S-A-C with step costs 2 and 4. Which g(C) does UCS keep for C?",
+      "options": {
+        "A": "8, through B, the first path found",
+        "B": "7, the average of the two paths",
+        "C": "14, the two paths added together",
+        "D": "6, through A, the cheaper path"
+      },
+      "answer": "D",
+      "explanation": "Via B: g = 3 + 5 = 8. Via A: g = 2 + 4 = 6. Because C is still on the frontier, UCS replaces the old entry (or lets the cheaper copy come out first), so C is expanded with g = 6. UCS always keeps the cheapest known path to a node.",
+      "why": {
+        "A": "Keeping the first path found would break optimality; UCS keeps the cheaper one.",
+        "B": "Path costs are never averaged; each path has its own exact cost.",
+        "C": "The two paths are alternatives, not one longer path, so their costs are not added.",
+        "D": "Correct: 2 + 4 = 6 beats 3 + 5 = 8, so the cheaper path replaces the old one."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A word-ladder game changes COLD into WARM one letter at a time. Both words are known, every move can be undone and costs 1. You want the shortest ladder while generating as few nodes as possible. Which search fits best?",
+      "options": {
+        "A": "Bidirectional BFS",
+        "B": "Iterative deepening DFS",
+        "C": "Depth first search",
+        "D": "Uniform cost search"
+      },
+      "answer": "A",
+      "explanation": "Unit costs mean BFS-style search gives the shortest ladder. The goal word is known and moves are reversible, so one BFS can run forward from COLD and another backward from WARM. Each only goes about d/2 deep, so the work is about 2 x b^(d/2) instead of b^d.",
+      "why": {
+        "A": "Correct: known goal, reversible unit-cost moves, and only O(b^(d/2)) nodes.",
+        "B": "IDS is optimal here but still generates O(b^d) nodes, far more than b^(d/2).",
+        "C": "DFS may return a long, winding ladder; it is not optimal.",
+        "D": "UCS is optimal but with equal costs it does the same O(b^d) work as plain BFS."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A puzzle's state space has loops and infinite paths, but it is known that every solvable start needs at most 12 moves. Memory is tiny, any solution is acceptable, and work should not be repeated. Which search fits best?",
+      "options": {
+        "A": "Breadth first search with a FIFO queue",
+        "B": "Depth limited search with l = 12",
+        "C": "Plain DFS with no depth limit",
+        "D": "Bidirectional search"
+      },
+      "answer": "B",
+      "explanation": "DLS is DFS with a cut-off depth l. Choosing l = 12 (at least d) guarantees a solution will be found, the limit stops the infinite paths, and memory stays O(b x l). IDS would also work but repeats the shallow levels, which the scenario wants to avoid.",
+      "why": {
+        "A": "BFS needs O(b^d) memory, which a tiny memory cannot hold.",
+        "B": "Correct: l = 12 is at least d, so DLS is complete here with only O(bl) memory.",
+        "C": "Plain DFS can disappear down an infinite path and never return.",
+        "D": "Bidirectional search keeps a frontier of about b^(d/2) nodes and needs a known goal state."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Tree: S has children A (left) and G2 (right). A has child C, and C has child G1. Both G1 and G2 are goals. Which goal does left-first DFS return, testing each node as it is expanded?",
+      "options": {
+        "A": "G2, because it is the shallower goal",
+        "B": "G2, after first expanding S, A and C",
+        "C": "G1, after expanding S, A and C",
+        "D": "No goal, because DFS stops at leaf C"
+      },
+      "answer": "C",
+      "explanation": "DFS always goes down the leftmost branch first: S, then A, then C, then G1. G1 passes the goal test, so DFS returns it (depth 3) and never looks at G2 (depth 1). This is why DFS is not optimal: it returns the first goal it meets, not the shallowest.",
+      "why": {
+        "A": "Returning the shallower goal G2 is what BFS would do, not DFS.",
+        "B": "Once G1 passes the goal test the search stops; it never comes back for G2.",
+        "C": "Correct: the left branch S, A, C, G1 is explored first and G1 is returned.",
+        "D": "C is not a leaf; it has child G1, which DFS expands next."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python loop over a growing list print?",
+      "code": "tree = {'A': ['B', 'C'], 'B': ['D'], 'C': ['E', 'F'], 'D': [], 'E': [], 'F': []}\nqueue = ['A']\nfor node in queue:\n    queue.extend(tree[node])\nprint(' '.join(queue))",
+      "lang": "python",
+      "options": {
+        "A": "A B C",
+        "B": "A B D C E F",
+        "C": "RuntimeError: list changed size",
+        "D": "A B C D E F"
+      },
+      "answer": "D",
+      "explanation": "A Python for loop over a list walks it by index, so items appended during the loop are visited too. A adds B, C; B adds D; C adds E, F; D, E, F add nothing and the loop ends. The list is filled in breadth-first order: A B C D E F.",
+      "why": {
+        "A": "A B C would need the loop to see only the original one-item list.",
+        "B": "A B D C E F is DFS order; this list is processed front to back like a queue.",
+        "C": "That error is raised for dicts and sets changed during iteration, not for lists.",
+        "D": "Correct: the loop also visits appended items, giving the BFS order A B C D E F."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Graph: S-G costs 10, S-A costs 2 and A-G costs 3. Which path does BFS return, and which does UCS return?",
+      "options": {
+        "A": "BFS: S-G (cost 10); UCS: S-A-G (cost 5)",
+        "B": "BFS: S-A-G (cost 5); UCS: S-G (cost 10)",
+        "C": "Both return S-A-G (cost 5)",
+        "D": "Both return S-G (cost 10)"
+      },
+      "answer": "A",
+      "explanation": "BFS ignores costs and finds the path with the fewest edges: S-G has 1 edge, S-A-G has 2, so BFS returns S-G with cost 10. UCS compares path costs: S-A-G = 2 + 3 = 5 < 10, so it returns S-A-G.",
+      "why": {
+        "A": "Correct: BFS minimises edges (S-G), UCS minimises cost (2 + 3 = 5).",
+        "B": "This swaps the algorithms: BFS is the one that ignores step costs.",
+        "C": "BFS does not look at costs, so it stops at the 1-edge path S-G.",
+        "D": "UCS would expand A (g = 2) before G (g = 10) and find the cost-5 path."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python uniform cost search print?",
+      "code": "import heapq\ng = {'S': [('A', 1), ('B', 5), ('C', 15)], 'A': [('G', 10)],\n     'B': [('G', 5)], 'C': [('G', 5)], 'G': []}\nfrontier = [(0, 'S')]\ndone = set()\norder = []\nwhile frontier:\n    cost, n = heapq.heappop(frontier)\n    if n in done:\n        continue\n    done.add(n)\n    order.append(n)\n    if n == 'G':\n        break\n    for m, c in g[n]:\n        if m not in done:\n            heapq.heappush(frontier, (cost + c, m))\nprint(' '.join(order), cost)",
+      "lang": "python",
+      "options": {
+        "A": "S A G 11",
+        "B": "S A B G 10",
+        "C": "S A B C G 10",
+        "D": "S B G 10"
+      },
+      "answer": "B",
+      "explanation": "Pop S (0): push A 1, B 5, C 15. Pop A (1): push G 11. Pop B (5): push G 10. Now the frontier holds G 10, G 11, C 15, so G with cost 10 comes out and the search stops. Order S A B G, cost 10. The goal test happens when G is popped, which is what makes UCS optimal.",
+      "why": {
+        "A": "G 11 is pushed first, but G 10 is pushed before any G is popped and wins.",
+        "B": "Correct: expansions S(0), A(1), B(5), then G(10) is the cheapest entry.",
+        "C": "C (15) is never popped because G (10) is cheaper and ends the search.",
+        "D": "A (1) is cheaper than B (5), so A must be expanded before B."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Tree: K has children L, M; L has children N, O; M has child P. A search visits nodes in this order: K | K L M | K L N O M P. Which algorithm produced this trace?",
+      "options": {
+        "A": "Breadth first search",
+        "B": "Depth first search",
+        "C": "Iterative deepening DFS",
+        "D": "Uniform cost search with unit costs"
+      },
+      "answer": "C",
+      "explanation": "The trace restarts from K three times, each time going one level deeper: limit 0 visits K; limit 1 visits K L M; limit 2 visits K L N O M P depth-first. Restarting with a growing depth limit is exactly iterative deepening.",
+      "why": {
+        "A": "BFS visits each node once (K L M N O P); it never restarts from the root.",
+        "B": "Plain DFS would visit K L N O M P once, without the two earlier passes.",
+        "C": "Correct: repeated depth-limited DFS with limits 0, 1, 2 gives this restarting trace.",
+        "D": "UCS with unit costs behaves like BFS and never revisits K."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Tree: A has children B, C; B has children D, E; C has children F, G. IDDFS (left first) searches for goal E. Counting repeats, how many node visits happen in total, including the visit to E?",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "10",
+        "D": "8"
+      },
+      "answer": "D",
+      "explanation": "Limit 0: A (1 visit). Limit 1: A, B, C (3 visits). Limit 2: A, B, D, E and E is the goal, so it stops (4 visits). Total = 1 + 3 + 4 = 8.",
+      "why": {
+        "A": "5 is E's position in BFS order (A B C D E); IDS repeats the shallow levels.",
+        "B": "4 counts only the last iteration and ignores limits 0 and 1.",
+        "C": "10 is the total when the whole limit-2 pass runs (goal F); here it stops at E.",
+        "D": "Correct: 1 + 3 + 4 = 8 visits over the three iterations."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Branching factor b = 10 and the goal is at depth d = 8. Roughly how many nodes does bidirectional BFS generate, compared with one-way BFS?",
+      "options": {
+        "A": "About 20,000 instead of about 100,000,000",
+        "B": "About 10,000 instead of about 100,000,000",
+        "C": "About 50,000,000 instead of about 100,000,000",
+        "D": "About 200,000,000 instead of about 100,000,000"
+      },
+      "answer": "A",
+      "explanation": "One-way BFS reaches depth 8: about 10^8 = 100,000,000 nodes. Each half of a bidirectional search only goes d/2 = 4 deep: about 10^4 nodes each, so 2 x 10^4 = 20,000 in total. Halving the depth shrinks the work exponentially, not by half.",
+      "why": {
+        "A": "Correct: two searches of depth 4 give 2 x 10^4 = 20,000 versus 10^8.",
+        "B": "10,000 counts only one of the two searches; both must run.",
+        "C": "Halving the depth halves the EXPONENT, not the node count.",
+        "D": "Two searches do not double b^d; each search is only d/2 deep."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "BFS with b = 10 must reach a goal at depth d = 8 (goal test at generation, worst case). Every generated node stays in memory and each takes 1 KB (1,000 bytes). About how much memory is needed?",
+      "options": {
+        "A": "About 111 MB",
+        "B": "About 111 GB",
+        "C": "About 11 GB",
+        "D": "About 1.1 TB"
+      },
+      "answer": "B",
+      "explanation": "Nodes = 10 + 100 + ... + 10^8 = 111,111,110. At 1,000 bytes each that is about 1.11 x 10^11 bytes = 111 GB (1 GB = 10^9 bytes). This is why memory, not time, is usually BFS's real limit.",
+      "why": {
+        "A": "111 MB forgets the 1,000 bytes per node (it treats each node as 1 byte).",
+        "B": "Correct: 111,111,110 nodes x 1,000 bytes is about 111 GB.",
+        "C": "11 GB is one level short; it counts only up to depth 7.",
+        "D": "1.1 TB is one level too many; it counts up to depth 9."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A machine generates 1 million nodes per second. BFS with b = 10 needs to reach a goal at depth d = 10 (goal test at generation, worst case). About how long does it take?",
+      "options": {
+        "A": "About 18 minutes",
+        "B": "About 31 hours",
+        "C": "About 3 hours",
+        "D": "About 11 seconds"
+      },
+      "answer": "C",
+      "explanation": "Nodes = 10 + 100 + ... + 10^10 = 11,111,111,110, about 1.1 x 10^10. Divided by 10^6 per second gives about 11,111 seconds, and 11,111 / 3,600 is about 3.1 hours.",
+      "why": {
+        "A": "18 minutes stops at depth 9 (about 1.1 x 10^9 nodes).",
+        "B": "31 hours counts depth 11, which only happens if the goal test waits until expansion.",
+        "C": "Correct: 1.1 x 10^10 nodes / 10^6 per second is about 11,111 s, about 3 hours.",
+        "D": "11 seconds divides by 10^9 instead of 10^6 nodes per second."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Depth limited search with l = 4 runs on a tree with b = 3. The only goal is at depth 6. How many nodes does it generate (not counting the root), and what does it return?",
+      "options": {
+        "A": "120 nodes, then it reports no solution",
+        "B": "1,092 nodes, then it finds the goal",
+        "C": "81 nodes, then it returns cutoff",
+        "D": "120 nodes, then it returns cutoff"
+      },
+      "answer": "D",
+      "explanation": "DLS never goes below depth 4, so it generates every node up to the limit: 3 + 9 + 27 + 81 = 120. The goal at depth 6 is never seen. Because nodes at the limit still had children, DLS returns cutoff: 'not found within the limit', not 'no solution exists'.",
+      "why": {
+        "A": "'No solution' (failure) is wrong: the limit, not the problem, stopped the search.",
+        "B": "1,092 counts down to depth 6; DLS with l = 4 never goes that deep.",
+        "C": "81 counts only depth 4; depths 1 to 3 are generated on the way down.",
+        "D": "Correct: 3 + 9 + 27 + 81 = 120 nodes, and the limit cut the search off."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python DFS print?",
+      "code": "g = {'A': ['B', 'C'], 'B': ['D', 'A'], 'C': ['A', 'D'], 'D': ['C']}\nseen = []\ndef dfs(n):\n    seen.append(n)\n    for m in g[n]:\n        if m not in seen:\n            dfs(m)\ndfs('A')\nprint(seen)",
+      "lang": "python",
+      "options": {
+        "A": "['A', 'B', 'D', 'C']",
+        "B": "['A', 'B', 'C', 'D']",
+        "C": "['A', 'B', 'D']",
+        "D": "RecursionError, from the A-B-A cycle"
+      },
+      "answer": "A",
+      "explanation": "dfs(A) records A and calls dfs(B). B records B; its first child D is new, so dfs(D) runs. D's child C is new, so dfs(C) runs; C's children A and D are already seen. Back in B, A is seen; back in A, C is seen. Result: ['A', 'B', 'D', 'C'].",
+      "why": {
+        "A": "Correct: the recursion goes A, B, D, C depth-first and the seen list stops repeats.",
+        "B": "['A', 'B', 'C', 'D'] is BFS order; recursion goes deep into D before C.",
+        "C": "D's child C is still unseen, so dfs(C) runs and C is recorded.",
+        "D": "The 'if m not in seen' check stops the cycle, so the recursion ends."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python function is meant to do BFS. For tree = {'S': ['X', 'Y'], 'X': ['Z'], 'Y': [], 'Z': []} it returns ['S', 'Y', 'X', 'Z'] instead of ['S', 'X', 'Y', 'Z']. Which one-line change fixes it?",
+      "code": "def bfs(tree, start):\n    frontier = [start]\n    order = []\n    while frontier:\n        n = frontier.pop()\n        order.append(n)\n        frontier.extend(tree[n])\n    return order",
+      "lang": "python",
+      "options": {
+        "A": "Change frontier.extend(...) to frontier.append(...)",
+        "B": "Change frontier.pop() to frontier.pop(0)",
+        "C": "Extend with reversed(tree[n]) instead of tree[n]",
+        "D": "Add a visited set so no node is popped twice"
+      },
+      "answer": "B",
+      "explanation": "pop() takes the newest item, which makes the list a stack (DFS). pop(0) takes the oldest, which makes it a FIFO queue: S, then X, Y, then Z. Reversing the children still uses a stack and gives the left-first DFS order S X Z Y.",
+      "why": {
+        "A": "append would add the whole child list as ONE item; the order problem stays.",
+        "B": "Correct: pop(0) turns the stack into a FIFO queue, giving S X Y Z.",
+        "C": "Reversing the children gives left-first DFS (S X Z Y), still not BFS.",
+        "D": "This is a tree with no repeats; the problem is LIFO order, not duplicates."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python grid BFS print? (# is a wall; moves go up, down, left, right.)",
+      "code": "from collections import deque\ngrid = ['S.#',\n        '.##',\n        '..G']\ndist = {(0, 0): 0}\nq = deque([(0, 0)])\nexpanded = 0\nwhile q:\n    r, c = q.popleft()\n    expanded += 1\n    if grid[r][c] == 'G':\n        break\n    for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < 3 and 0 <= nc < 3 and grid[nr][nc] != '#' and (nr, nc) not in dist:\n            dist[(nr, nc)] = dist[(r, c)] + 1\n            q.append((nr, nc))\nprint(dist[(r, c)], expanded)",
+      "lang": "python",
+      "options": {
+        "A": "4 5",
+        "B": "2 6",
+        "C": "4 6",
+        "D": "6 6"
+      },
+      "answer": "C",
+      "explanation": "Open cells: (0,0) S, (0,1), (1,0), (2,0), (2,1), (2,2) G. BFS from S: distance 1 to (1,0) and (0,1); 2 to (2,0); 3 to (2,1); 4 to G. Expansion order (0,0), (1,0), (0,1), (2,0), (2,1), (2,2): six cells expanded, and G is 4 moves away.",
+      "why": {
+        "A": "(0,1) is a dead end but it is still expanded before G, so the count is 6, not 5.",
+        "B": "2 is the straight-line row/column difference; the walls force the path around.",
+        "C": "Correct: G is 4 moves away and all 6 open cells are expanded, G last.",
+        "D": "6 is the number of open cells, not the number of moves to G."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What path does this Python BFS with parent links print?",
+      "code": "from collections import deque\ng = {'S': ['A', 'B'], 'A': ['C'], 'B': ['C', 'G'], 'C': ['G'], 'G': []}\nparent = {'S': None}\nq = deque(['S'])\nwhile q:\n    n = q.popleft()\n    if n == 'G':\n        break\n    for m in g[n]:\n        if m not in parent:\n            parent[m] = n\n            q.append(m)\npath = []\nwhile n:\n    path.append(n)\n    n = parent[n]\nprint('-'.join(reversed(path)))",
+      "lang": "python",
+      "options": {
+        "A": "S-A-C-G",
+        "B": "G-B-S",
+        "C": "S-A-B-G",
+        "D": "S-B-G"
+      },
+      "answer": "D",
+      "explanation": "BFS records each node's parent when it is first generated. S gives A, B (parent S). A gives C (parent A). B: C already has a parent; G gets parent B. G is later popped, and following parents back gives G, B, S. Reversed, the path is S-B-G, the one with the fewest edges.",
+      "why": {
+        "A": "S-A-C-G is longer (3 edges); G was first reached from B, not from C.",
+        "B": "The path list is built from G backwards, but reversed() puts S first.",
+        "C": "A and B are siblings; no edge goes from A to B in this graph.",
+        "D": "Correct: G's parent is B and B's parent is S, so the path is S-B-G."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The UCS time bound is O(b^(1 + C*/e)), where C* is the optimal path cost and e is the smallest step cost. For b = 2, C* = 10 and e = 2, what does the bound evaluate to?",
+      "options": {
+        "A": "2^6 = 64",
+        "B": "2^5 = 32",
+        "C": "2^11 = 2,048",
+        "D": "2^20 = 1,048,576"
+      },
+      "answer": "A",
+      "explanation": "C*/e = 10 / 2 = 5, so the exponent is 1 + 5 = 6 and the bound is 2^6 = 64. C*/e is the most steps an optimal path can have when each step costs at least e; the extra 1 is because UCS tests the goal only when it is expanded.",
+      "why": {
+        "A": "Correct: 1 + 10/2 = 6, and 2^6 = 64.",
+        "B": "2^5 drops the '1 +' in the exponent.",
+        "C": "2^11 uses 1 + C* and forgets to divide by e.",
+        "D": "2^20 multiplies C* by e instead of dividing."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "On a road map, a 2-road route from start to goal is 90 km and a 4-road route is 50 km. IDDFS treats every road as one step. Which route does it return?",
+      "options": {
+        "A": "The 4-road, 50 km route, the cheapest",
+        "B": "The 2-road, 90 km route, the shallowest",
+        "C": "Both routes, since IDS returns all solutions",
+        "D": "No route, since IDS needs equal road lengths"
+      },
+      "answer": "B",
+      "explanation": "IDS runs depth limits 0, 1, 2, ... and stops at the first limit that contains a goal. The 2-road route appears at limit 2, before limit 4 is ever tried. IDS is optimal only when every step costs the same; it ignores the kilometres.",
+      "why": {
+        "A": "Finding the 50 km route needs cost-based search such as UCS.",
+        "B": "Correct: limit 2 finds the 2-road route first, whatever its length.",
+        "C": "IDS stops at the first goal found; it does not collect every solution.",
+        "D": "IDS still finds a solution with unequal costs; it just may not be optimal."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Root S has two children: the left child starts an infinite chain of states with no goal, and the right child G is a goal at depth 1. Tree search, children taken left first. What happens?",
+      "options": {
+        "A": "Both DFS and BFS find G at depth 1",
+        "B": "DFS finds G first, since G is near the top",
+        "C": "DFS never returns; BFS finds G at depth 1",
+        "D": "BFS also runs forever down the infinite chain"
+      },
+      "answer": "C",
+      "explanation": "DFS goes into the leftmost child and keeps going deeper down the endless chain, so it never comes back to G. BFS expands S, then the first chain node, then G, because it finishes depth 1 before going deeper. This is why DFS is incomplete on infinite trees and BFS is complete when b is finite.",
+      "why": {
+        "A": "DFS never returns from the left branch, so it cannot reach G.",
+        "B": "DFS chooses by depth-first ORDER, not by how close a goal is to the root.",
+        "C": "Correct: DFS is trapped in the infinite branch; BFS reaches G on level 1.",
+        "D": "BFS only takes one node from the chain per level, so it reaches G quickly."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Graph: A has children B, C; B has child A; C is the goal. Both BFS and left-first DFS run as tree search with NO explored set, starting at A. What happens?",
+      "options": {
+        "A": "Both loop forever, trapped in the A-B cycle",
+        "B": "Both find C; only time is wasted",
+        "C": "DFS finds C; BFS loops forever",
+        "D": "BFS finds C; DFS loops A, B, A, B forever"
+      },
+      "answer": "D",
+      "explanation": "BFS: expand A (adds B, C), expand B (adds A again), then C comes off the queue and is the goal. Repeats waste time but cannot stop BFS, because it works level by level. DFS: A, then B (left), then A again, then B again ... C is never reached.",
+      "why": {
+        "A": "BFS takes C from the queue right after B, so it does not loop.",
+        "B": "DFS keeps choosing B before C and re-enters the cycle every time.",
+        "C": "This reverses the two: DFS is the one that gets trapped by the cycle.",
+        "D": "Correct: BFS reaches C on level 1; DFS keeps diving through the A-B cycle."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A UCS frontier stores (g, state) tuples in a Python heap. What does this code print?",
+      "code": "import heapq\nh = []\nfor item in [(3, 'D'), (1, 'C'), (3, 'B'), (1, 'A')]:\n    heapq.heappush(h, item)\nprint([heapq.heappop(h)[1] for _ in range(4)])",
+      "lang": "python",
+      "options": {
+        "A": "['A', 'C', 'B', 'D']",
+        "B": "['C', 'A', 'D', 'B']",
+        "C": "['D', 'C', 'B', 'A']",
+        "D": "['A', 'B', 'C', 'D']"
+      },
+      "answer": "A",
+      "explanation": "heapq always pops the smallest tuple. Tuples compare by the first item (g), and only when g ties by the second item (the state name). g = 1: (1, 'A') < (1, 'C'). g = 3: (3, 'B') < (3, 'D'). So the pops are A, C, B, D.",
+      "why": {
+        "A": "Correct: lowest g first, and ties are broken by the state name: A, C, B, D.",
+        "B": "A heap is not stable; equal g values are ordered by the next tuple item, not by arrival.",
+        "C": "Insertion order is ignored; the heap always gives the smallest tuple.",
+        "D": "Sorting by name alone ignores g; C (g = 1) must come before B (g = 3)."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python iterative deepening code print?",
+      "code": "tree = {'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F'], 'D': [], 'E': ['H'], 'F': [], 'H': []}\ncount = 0\ndef dls(n, goal, limit):\n    global count\n    count += 1\n    if n == goal:\n        return True\n    if limit == 0:\n        return False\n    return any(dls(m, goal, limit - 1) for m in tree[n])\nfor limit in range(10):\n    if dls('A', 'H', limit):\n        break\nprint(limit, count)",
+      "lang": "python",
+      "options": {
+        "A": "3 5",
+        "B": "3 15",
+        "C": "4 15",
+        "D": "3 17"
+      },
+      "answer": "B",
+      "explanation": "H is at depth 3. Limit 0 visits A (1). Limit 1 visits A, B, C (3). Limit 2 visits A, B, D, E, C, F (6). Limit 3 visits A, B, D, E, H and any() stops as soon as one call returns True, so C and F are skipped (5). Found at limit 3 after 1 + 3 + 6 + 5 = 15 calls.",
+      "why": {
+        "A": "5 counts only the last pass; count is never reset between limits.",
+        "B": "Correct: H is found at limit 3 after 1 + 3 + 6 + 5 = 15 calls.",
+        "C": "The loop breaks at limit 3, the depth of H, so limit is not 4.",
+        "D": "17 assumes any() also visits C and F; it stops at the first True."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "UCS is often described as \"the same idea as Dijkstra's algorithm\". As usually presented, what is the main practical difference?",
+      "options": {
+        "A": "UCS uses a FIFO queue while Dijkstra uses a priority queue ordered by distance",
+        "B": "UCS works with negative edge costs, while Dijkstra gives wrong answers on them",
+        "C": "UCS stops at the goal and builds nodes lazily; Dijkstra labels every node",
+        "D": "UCS expands the deepest node first, while Dijkstra expands the cheapest"
+      },
+      "answer": "C",
+      "explanation": "Both expand the cheapest unexpanded node from a priority queue ordered by path cost. Dijkstra is usually run on an explicit graph to get the shortest distance to every node. UCS works on a possibly huge or implicit state space: it creates nodes only when reached and stops as soon as the goal is taken off the frontier.",
+      "why": {
+        "A": "UCS also uses a priority queue on g(n); a FIFO queue would make it BFS.",
+        "B": "Neither handles negative costs safely; both assume expanded costs are final.",
+        "C": "Correct: same ordering rule, but UCS is goal-directed and builds the graph lazily.",
+        "D": "UCS expands the cheapest node, not the deepest; deepest-first is DFS."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "In the vacuum world there are two rooms. The robot is in one of them, and each room is either clean or dirty. How many different states does the state space have?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "16",
+        "D": "8"
+      },
+      "answer": "D",
+      "explanation": "A state must say where the robot is (2 choices), whether room A is dirty (2 choices) and whether room B is dirty (2 choices). Multiply the independent choices: 2 x 2 x 2 = 8 states.",
+      "why": {
+        "A": "4 counts only the dirt patterns and forgets the robot's position.",
+        "B": "6 adds the choices (2 + 2 + 2) instead of multiplying them.",
+        "C": "16 is 2^4, as if there were four yes/no facts; there are only three.",
+        "D": "Correct: 2 robot positions x 2 x 2 dirt patterns = 8."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "IDDFS runs with b = 10 and the goal at depth d = 5 (worst case). Depth-1 nodes are generated d times, depth-2 nodes d - 1 times, and so on. How many nodes are generated in total, not counting the root?",
+      "options": {
+        "A": "123,450",
+        "B": "111,110",
+        "C": "555,550",
+        "D": "100,000"
+      },
+      "answer": "A",
+      "explanation": "Total = 5(10) + 4(100) + 3(1,000) + 2(10,000) + 1(100,000) = 50 + 400 + 3,000 + 20,000 + 100,000 = 123,450. BFS would generate 111,110, so the repeats cost only about 11% extra, because most nodes sit on the bottom level.",
+      "why": {
+        "A": "Correct: 50 + 400 + 3,000 + 20,000 + 100,000 = 123,450.",
+        "B": "111,110 is BFS's count; it forgets that shallow levels are regenerated.",
+        "C": "555,550 regenerates EVERY level d times; deeper levels are repeated fewer times.",
+        "D": "100,000 counts only the bottom level, 10^5."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "For a goal at depth d = 10, compare IDDFS with BFS (both counting generated nodes without the root). Roughly how many times more nodes does IDDFS generate when b = 2, and when b = 10?",
+      "options": {
+        "A": "About 1.1 times for b = 2, about 2 times for b = 10",
+        "B": "About 2 times for b = 2, about 1.1 times for b = 10",
+        "C": "About 10 times for both b = 2 and b = 10",
+        "D": "Exactly the same count for both values of b"
+      },
+      "answer": "B",
+      "explanation": "For b = 2: BFS = 2 + 4 + ... + 1,024 = 2,046, IDS = 10(2) + 9(4) + ... + 1(1,024) = 4,072, ratio about 1.99. For b = 10 the ratio is about 1.11. The repeat cost is about b / (b - 1), so it hurts most when b is small, because the bottom level is a smaller share of the tree.",
+      "why": {
+        "A": "This reverses the trend: a larger b makes the bottom level dominate, so repeats matter LESS.",
+        "B": "Correct: 4,072 / 2,046 is about 2 for b = 2, and the ratio is about 1.11 for b = 10.",
+        "C": "Multiplying by d = 10 assumes every level is repeated d times; most nodes are generated once.",
+        "D": "IDS always regenerates the shallow levels, so it can never match BFS exactly."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python search applies the goal test when a node is generated instead of when it is popped. What does it print?",
+      "code": "import heapq\ng = {'S': [('G', 10), ('A', 1)], 'A': [('G', 1)], 'G': []}\nfrontier = [(0, 'S')]\nwhile frontier:\n    cost, n = heapq.heappop(frontier)\n    for m, c in g[n]:\n        if m == 'G':\n            print('found', cost + c)\n            frontier = []\n            break\n        heapq.heappush(frontier, (cost + c, m))",
+      "lang": "python",
+      "options": {
+        "A": "found 2",
+        "B": "found 11",
+        "C": "found 10",
+        "D": "found 1"
+      },
+      "answer": "C",
+      "explanation": "S is popped and its first child is G with cost 0 + 10 = 10. The test fires immediately, prints 'found 10' and ends the search, so the cheaper path S-A-G (1 + 1 = 2) is never seen. Correct UCS tests the goal when a node is popped: it would pop A (1) before G (10) and return cost 2.",
+      "why": {
+        "A": "2 is the true optimum, which needs the goal test at pop time.",
+        "B": "11 adds both step costs into G; the code adds only the edge S-G to cost 0.",
+        "C": "Correct: G is tested the moment it is generated from S, at cost 10.",
+        "D": "1 is the cost of S-A; A is not a goal and is never even pushed."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "BFS with b = 10 searches for a goal that is the last node at depth d = 5. How does applying the goal test at expansion, instead of at generation, change the number of generated nodes?",
+      "options": {
+        "A": "About the same: only the goal node itself is extra",
+        "B": "About 2 times as many: about 222,000 instead of 111,110",
+        "C": "About 100 times as many: about 11 million instead of 111,110",
+        "D": "About 10 times as many: about 1.1 million instead of 111,110"
+      },
+      "answer": "D",
+      "explanation": "Test at generation: 10 + 100 + ... + 10^5 = 111,110. Test at expansion: every depth-5 node before the goal (99,999 of them) is expanded first and adds 10 children, so 999,990 extra nodes, total 1,111,100. That is a whole extra level, about 10 times more.",
+      "why": {
+        "A": "Each depth-5 node expanded before the goal adds 10 children, not just one extra node.",
+        "B": "One extra level multiplies by about b = 10, not by 2.",
+        "C": "Only ONE extra level (depth 6) is generated, not two.",
+        "D": "Correct: 111,110 + 999,990 = 1,111,100, about 10 times as many."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A route graph includes a 'cashback road' whose step cost is -5. Why can uniform cost search return a non-optimal route on this graph?",
+      "options": {
+        "A": "A popped node's cost is taken as final, yet a later -5 step can lower it",
+        "B": "Python's heapq priority queue cannot store negative numbers as priorities",
+        "C": "A negative step turns UCS into depth-first search",
+        "D": "Negative steps only slow UCS down; the route it returns is still optimal"
+      },
+      "answer": "A",
+      "explanation": "UCS is optimal because path costs never go down as a path grows: when a node is popped, no cheaper route to it can appear later. A -5 step breaks that. A path that looked expensive when the node was popped could later drop below the 'final' cost, and UCS would have already committed. Optimality needs every step cost of at least some e > 0.",
+      "why": {
+        "A": "Correct: popped costs are only final if costs never decrease along a path.",
+        "B": "heapq stores negative numbers without any trouble; the logic is the problem.",
+        "C": "UCS still orders the frontier by g(n); it does not switch to LIFO order.",
+        "D": "The answer can be wrong, not just slow, because a cheaper path is found too late."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A robot moves on an open grid with 4 moves (up, down, left, right). Tree-search BFS generates every move sequence. Compare the nodes it generates at depth 10 alone with the distinct cells within 10 moves of the start.",
+      "options": {
+        "A": "1,048,576 nodes at depth 10, and as many distinct cells",
+        "B": "1,048,576 nodes at depth 10, but only 221 distinct cells",
+        "C": "40 nodes at depth 10, but 221 distinct cells",
+        "D": "10,000 nodes at depth 10, but only 121 distinct cells"
+      },
+      "answer": "B",
+      "explanation": "Tree search: 4^10 = 1,048,576 sequences at depth 10. But moves undo each other, so many sequences end on the same cell. Cells with |x| + |y| <= 10 number 2(10^2) + 2(10) + 1 = 221. An explored set (graph search) stores each cell once, which is why repeated-state checking matters.",
+      "why": {
+        "A": "Many move sequences (such as up-down) return to cells already reached, so cells are far fewer.",
+        "B": "Correct: 4^10 = 1,048,576 sequences land on only 221 cells.",
+        "C": "4 x 10 = 40 multiplies b by d; the count grows as b^d.",
+        "D": "10^4 swaps base and exponent, and 121 is an 11 x 11 square, not the diamond reachable in 10 moves."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Which statement about DFS graph search (DFS with an explored set) on a finite state space is correct?",
+      "options": {
+        "A": "It is never complete, even on a finite graph",
+        "B": "It is complete and also optimal",
+        "C": "It is complete, but still not optimal",
+        "D": "It keeps O(bm) memory and is complete on any graph"
+      },
+      "answer": "C",
+      "explanation": "On a finite state space with an explored set, DFS can only expand each state once, so it eventually tries every reachable state and finds a goal if one exists: complete. It still returns the first goal down a branch, so it is not optimal. The explored set can hold every visited state, so memory is no longer just O(bm).",
+      "why": {
+        "A": "'DFS is incomplete' is about infinite spaces or tree search with loops, not finite graph search.",
+        "B": "It returns the first goal found along a branch, which may be deep and costly.",
+        "C": "Correct: no state is expanded twice in a finite space, so it is complete; it is still not optimal.",
+        "D": "The explored set grows with every visited state, and infinite spaces still defeat DFS."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Compared with IDDFS, what is the main drawback of bidirectional BFS on a problem with b = 10 and d = 12?",
+      "options": {
+        "A": "It cannot find a solution when the goal depth d is an even number",
+        "B": "It is never complete, even with BFS in both directions",
+        "C": "It always takes longer than IDDFS, because two searches run",
+        "D": "It must keep a frontier of about 10^6 nodes to detect when the searches meet"
+      },
+      "answer": "D",
+      "explanation": "Bidirectional BFS takes about 2 x 10^6 steps instead of about 10^12, a huge time saving. But to notice the meeting point, at least one frontier, about b^(d/2) = 10^6 nodes, must be stored and checked. IDDFS needs only about b x d = 120 nodes of memory.",
+      "why": {
+        "A": "Depth parity does not matter; the two searches just meet near the middle.",
+        "B": "With BFS in both directions it is complete (and optimal for equal costs).",
+        "C": "Two searches of depth d/2 do far LESS work than one search of depth d.",
+        "D": "Correct: checking the meeting point needs about b^(d/2) = 10^6 stored nodes."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A program must find a sequence of chess moves leading to ANY checkmate of the opponent. Why is bidirectional search a poor fit for this problem?",
+      "options": {
+        "A": "The goal is a test (any checkmate), not one known state to search backward from",
+        "B": "Chess has too small a branching factor for two searches to help",
+        "C": "Bidirectional search only works when step costs are unequal",
+        "D": "Bidirectional search can only be combined with depth first search"
+      },
+      "answer": "A",
+      "explanation": "The backward search must start from an explicit goal state and generate predecessors. 'Any checkmate' describes a huge set of positions given only by a goal test, so there is no single state to start from, and listing every checkmate position is not practical. Bidirectional search needs a known goal state and reversible actions.",
+      "why": {
+        "A": "Correct: there is no single explicit goal state to run the backward search from.",
+        "B": "Chess has a large branching factor (about 35), so size is not the obstacle.",
+        "C": "Bidirectional search is usually used with equal step costs (BFS both ways).",
+        "D": "It is normally done with BFS in both directions, not DFS."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python DFS without a visited set print?",
+      "code": "g = {'A': ['B'], 'B': ['A', 'G'], 'G': []}\ndef dfs(n):\n    if n == 'G':\n        return True\n    return any(dfs(m) for m in g[n])\ntry:\n    print(dfs('A'))\nexcept RecursionError:\n    print('RecursionError')",
+      "lang": "python",
+      "options": {
+        "A": "True",
+        "B": "RecursionError",
+        "C": "False",
+        "D": "A B G"
+      },
+      "answer": "B",
+      "explanation": "There is no visited set. dfs(A) calls dfs(B); B's FIRST child is A, so dfs(A) runs again, then dfs(B) again, and so on. any() never gets past the first child to try G. The recursion depth passes Python's limit (about 1,000) and RecursionError is raised and caught.",
+      "why": {
+        "A": "G is B's second child, but any() never returns from the first child A.",
+        "B": "Correct: the A-B cycle recurses until Python's recursion limit is hit.",
+        "C": "False would need the search to finish; it never finishes the A branch.",
+        "D": "The function returns booleans; it never prints node names."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python BFS marks nodes as visited when they are POPPED rather than when they are pushed. What does it print?",
+      "code": "from collections import deque\ng = {'S': ['A', 'B'], 'A': ['C'], 'B': ['C'], 'C': []}\nq = deque(['S'])\nvisited = set()\npushes = 1\nwhile q:\n    n = q.popleft()\n    if n in visited:\n        continue\n    visited.add(n)\n    for m in g[n]:\n        if m not in visited:\n            q.append(m)\n            pushes += 1\nprint(pushes, len(visited))",
+      "lang": "python",
+      "options": {
+        "A": "4 4",
+        "B": "5 5",
+        "C": "5 4",
+        "D": "4 3"
+      },
+      "answer": "C",
+      "explanation": "Push S (1). Pop S: push A, B (3). Pop A: C is not visited yet, push C (4). Pop B: C is STILL not visited (it is only queued), so C is pushed again (5). Pop C: mark it. Pop the second C: skipped. 5 pushes, 4 visited nodes. Marking at push time would avoid the duplicate.",
+      "why": {
+        "A": "4 pushes would need C to be marked when it was first queued.",
+        "B": "The second copy of C is skipped by the 'continue', so only 4 nodes are visited.",
+        "C": "Correct: C is queued twice because it is only marked when popped; 4 distinct nodes.",
+        "D": "All four nodes S, A, B, C end up in visited."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Graph: S-A 1, S-G 12, A-C 5, A-B 2, C-D 1, D-G 1, B-G 2 (children listed in this order). Using tree search with the goal test at expansion, which path does each of BFS, left-first DFS and UCS return?",
+      "options": {
+        "A": "BFS S-A-B-G (5); DFS S-G (12); UCS S-A-C-D-G (8)",
+        "B": "BFS S-G (12); DFS S-A-B-G (5); UCS S-A-B-G (5)",
+        "C": "BFS S-A-B-G (5); DFS S-A-C-D-G (8); UCS S-A-B-G (5)",
+        "D": "BFS S-G (12); DFS S-A-C-D-G (8); UCS S-A-B-G (5)"
+      },
+      "answer": "D",
+      "explanation": "BFS: G is a depth-1 child of S, so it returns S-G with cost 12. DFS goes left first: S, A, then A's first child C, then D, then G: S-A-C-D-G = 1 + 5 + 1 + 1 = 8. UCS: S-A-B-G = 1 + 2 + 2 = 5 is the cheapest, and UCS pops G only at cost 5.",
+      "why": {
+        "A": "BFS ignores costs, so it stops at the 1-edge path S-G, not the cheap path.",
+        "B": "DFS takes A's first child C before B, so it goes S-A-C-D-G.",
+        "C": "BFS never weighs costs; it returns the shallowest goal, S-G.",
+        "D": "Correct: fewest edges 12, first branch 8, cheapest 5."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A finite tree has b = 4, the shallowest goal at depth d = 10 and maximum depth m = 40. Which comparison of the time needed by DFS and BFS is correct?",
+      "options": {
+        "A": "DFS may generate up to about 4^40 nodes, far more than BFS's about 4^10",
+        "B": "DFS always generates fewer nodes than BFS because it uses less memory",
+        "C": "Both generate about 4^10 nodes, since the goal is at depth 10",
+        "D": "DFS generates only about 4 x 40 = 160 nodes in the worst case"
+      },
+      "answer": "A",
+      "explanation": "DFS time is O(b^m): if it picks wrong branches it can explore the whole tree down to depth 40, about 4^40 nodes. BFS time is O(b^d) = about 4^10, because it never goes deeper than the shallowest goal. When m is much larger than d, DFS can be hugely slower.",
+      "why": {
+        "A": "Correct: DFS time depends on m (4^40), BFS time on d (4^10).",
+        "B": "Low memory says nothing about time; DFS can wander deep wrong branches.",
+        "C": "Only BFS is bounded by d; DFS can go down to depth m first.",
+        "D": "4 x 40 is DFS's MEMORY estimate (b x m), not its time."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code using deque.appendleft() and pop() print?",
+      "code": "from collections import deque\ntree = {'A': ['B', 'C'], 'B': ['D', 'E'], 'C': ['F'], 'D': [], 'E': [], 'F': []}\nd = deque(['A'])\nout = []\nwhile d:\n    n = d.pop()\n    out.append(n)\n    for c in tree[n]:\n        d.appendleft(c)\nprint(' '.join(out))",
+      "lang": "python",
+      "options": {
+        "A": "A C F B E D",
+        "B": "A B C D E F",
+        "C": "A B D E C F",
+        "D": "F E D C B A"
+      },
+      "answer": "B",
+      "explanation": "appendleft() adds at the LEFT end and pop() removes from the RIGHT end, so the first item in is the first out: a FIFO queue. After A: deque [C, B] with B at the right, so B comes out next, then C, then D, E, F. The result is BFS order A B C D E F.",
+      "why": {
+        "A": "This assumes pop() makes a stack, but the children were added at the opposite end.",
+        "B": "Correct: adding at one end and removing from the other is FIFO, giving BFS.",
+        "C": "A B D E C F is DFS order; this deque is used as a queue.",
+        "D": "Nothing reverses the output; A is popped first."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A puzzle has b = 3 and its solution can be up to d = 20 moves deep. Each node takes 100 bytes and the machine has 16 GB of RAM. Should you use BFS or IDDFS?",
+      "options": {
+        "A": "BFS: 3^20 nodes at 100 bytes fit easily into 16 GB",
+        "B": "DFS: it is the optimal choice when memory is short",
+        "C": "IDDFS: BFS needs about 500 GB, IDDFS only about 60 nodes",
+        "D": "BFS: IDDFS would keep about 20 x 3^20 nodes in its memory"
+      },
+      "answer": "C",
+      "explanation": "BFS keeps all generated nodes: 3 + 9 + ... + 3^20 = about 5.2 billion; x 100 bytes is about 523 GB, far over 16 GB. IDDFS keeps only the current path and siblings, about b x d = 3 x 20 = 60 nodes, and is still complete and optimal for equal step costs.",
+      "why": {
+        "A": "3^20 alone is about 3.5 billion nodes, about 350 GB; it does not fit in 16 GB.",
+        "B": "DFS uses little memory but is NOT optimal and can go down wrong deep paths.",
+        "C": "Correct: about 5.2 x 10^9 nodes x 100 B is about 523 GB; IDDFS needs about b x d = 60.",
+        "D": "IDDFS repeats work in TIME, but its memory stays about b x d."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A graph has step costs of 1, 3 and 7 only. Which change makes plain BFS return the cheapest path?",
+      "options": {
+        "A": "Run BFS but break ties in alphabetical order",
+        "B": "Apply BFS's goal test when nodes are generated",
+        "C": "Use a stack instead of a FIFO queue for the BFS frontier",
+        "D": "Split each cost-k edge into k unit edges, then run BFS"
+      },
+      "answer": "D",
+      "explanation": "BFS returns the path with the fewest edges. If an edge of cost 7 becomes a chain of 7 edges of cost 1 (with new in-between states), the number of edges on any path equals its cost. Then 'fewest edges' and 'cheapest' are the same thing, so BFS becomes optimal. In practice UCS does this more efficiently.",
+      "why": {
+        "A": "Tie-breaking by name does not make BFS look at costs at all.",
+        "B": "Early goal testing only saves time; it still finds the fewest-edge path.",
+        "C": "A stack turns BFS into DFS, which is not optimal either.",
+        "D": "Correct: once every edge costs 1, fewest edges means lowest cost."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The state space is a single chain (b = 1): S0 - S1 - ... - S9, and the goal is S9 at depth 9. How many node visits do IDDFS and BFS make, counting the goal visit?",
+      "options": {
+        "A": "55 for IDDFS versus 10 for BFS",
+        "B": "10 for IDDFS versus 10 for BFS",
+        "C": "19 for IDDFS versus 10 for BFS",
+        "D": "100 for IDDFS versus 10 for BFS"
+      },
+      "answer": "A",
+      "explanation": "BFS visits S0 to S9 once: 10 visits. IDDFS with limit L visits L + 1 nodes, for L = 0 to 9: 1 + 2 + ... + 10 = 55. With b = 1 there is no wide bottom level to hide the repeats, so IDS costs O(d^2) instead of O(d). This is its worst case.",
+      "why": {
+        "A": "Correct: 1 + 2 + ... + 10 = 55 versus 10.",
+        "B": "IDS restarts from S0 every time, so it cannot match BFS's single pass.",
+        "C": "19 adds 9 and 10; the repeats add up as 1 + 2 + ... + 10.",
+        "D": "100 is 10 x 10, as if every pass visited all 10 nodes."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python depth limited search print?",
+      "code": "tree = {'A': ['B', 'C'], 'B': ['D'], 'C': [], 'D': ['E'], 'E': []}\ndef dls(n, goal, limit):\n    if n == goal:\n        return 'found'\n    if limit == 0:\n        return 'cutoff' if tree[n] else 'failure'\n    cut = False\n    for m in tree[n]:\n        r = dls(m, goal, limit - 1)\n        if r == 'found':\n            return r\n        if r == 'cutoff':\n            cut = True\n    return 'cutoff' if cut else 'failure'\nprint(dls('A', 'E', 2), dls('A', 'Z', 5))",
+      "lang": "python",
+      "options": {
+        "A": "failure failure",
+        "B": "cutoff failure",
+        "C": "cutoff cutoff",
+        "D": "found failure"
+      },
+      "answer": "B",
+      "explanation": "E is at depth 3 (A-B-D-E). With limit 2 the search stops at D, which still has a child, so it returns cutoff. Z does not exist and the whole tree is only 3 deep, so limit 5 explores everything without hitting the limit and returns failure: no solution at all.",
+      "why": {
+        "A": "The first call stopped because of the limit, so it must report cutoff, not failure.",
+        "B": "Correct: E lies below the limit (cutoff); Z is nowhere in the tree (failure).",
+        "C": "Limit 5 is deeper than the tree, so nothing is cut off in the second call.",
+        "D": "E is at depth 3, one level below the limit 2, so it is never reached."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "DFS runs on a full binary tree (b = 2) of depth m = 10. In the worst case the goal is the very last leaf DFS reaches. How many nodes does DFS generate, not counting the root?",
+      "options": {
+        "A": "1,024",
+        "B": "2,047",
+        "C": "2,046",
+        "D": "20"
+      },
+      "answer": "C",
+      "explanation": "In the worst case DFS explores the whole tree before reaching the goal. Nodes per level: 2, 4, 8, ..., 1,024. Sum = 2^11 - 2 = 2,046. This is the O(b^m) time bound in action, even though memory stays around b x m = 20.",
+      "why": {
+        "A": "1,024 counts only the leaves at depth 10.",
+        "B": "2,047 includes the root, which the question excludes.",
+        "C": "Correct: 2 + 4 + ... + 1,024 = 2,046.",
+        "D": "20 is the memory estimate b x m, not the time."
+      },
+      "topic": "Uninformed search"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "BFS graph search runs on a road map with 500 cities and 1,200 two-way roads. Why is its running time about a few thousand steps rather than b^d?",
+      "options": {
+        "A": "BFS ignores the explored set and still does about 3^20 steps",
+        "B": "Each city is compared with every other city: 500^2 steps",
+        "C": "Every ordering of the 1,200 roads must be tried once",
+        "D": "The explored set expands each city once, so time is O(|V| + |E|)"
+      },
+      "answer": "D",
+      "explanation": "With an explored set, each of the 500 cities is expanded at most once and each road is looked at from both ends: about 500 + 2 x 1,200 = 2,900 steps, O(|V| + |E|). The b^d bound counts paths in a tree and can be far larger than the number of real states in a finite graph.",
+      "why": {
+        "A": "Graph search uses the explored set; b^d describes tree search, which can repeat cities.",
+        "B": "BFS never compares every pair of cities; it only follows roads out of each city.",
+        "C": "Search follows roads from the frontier; it never tries orderings of all roads.",
+        "D": "Correct: about 500 + 2 x 1,200 = 2,900 steps, because no city is expanded twice."
+      },
+      "topic": "Uninformed search"
+    }
+  ]
+}

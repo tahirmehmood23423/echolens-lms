@@ -1,0 +1,1464 @@
+{
+  "course": "IS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A website asks for a password and then for the answer to 'What was the name of your first school?'. Is this multi-factor authentication?",
+      "options": {
+        "A": "No, both are things you know, so it is one factor used twice",
+        "B": "Yes, because two separate secrets must be typed before access",
+        "C": "Yes, because the security question counts as something you have",
+        "D": "No, because security questions count as somewhere you are"
+      },
+      "answer": "A",
+      "explanation": "MFA needs factors from two or more DIFFERENT categories. A password and a security answer are both knowledge (something you know). If an attacker phishes or guesses one, the same method usually gets the other, so the two steps are not independent. This is sometimes called two-step, but not two-factor.",
+      "why": {
+        "A": "Correct: both answers are knowledge factors, so only one category is used.",
+        "B": "Counting secrets is the mistake; MFA counts categories, not the number of prompts.",
+        "C": "Something you have is a physical item such as a token or phone, not a memorised answer.",
+        "D": "Somewhere you are means location data such as GPS or IP, not a remembered fact."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A banking app learns how fast and with what rhythm each user types their PIN, and flags logins that type very differently. Which factor category is the typing rhythm?",
+      "options": {
+        "A": "Something you know (knowledge)",
+        "B": "Something you do (behaviour)",
+        "C": "Something you have (possession)",
+        "D": "Somewhere you are (location)"
+      },
+      "answer": "B",
+      "explanation": "Typing rhythm (keystroke dynamics) and gait are behavioural factors: they measure HOW you act, not WHAT you remember. The PIN itself is knowledge, but the timing pattern of the key presses is a separate behavioural signal that an attacker who only stole the PIN cannot easily copy.",
+      "why": {
+        "A": "The PIN digits are knowledge, but the question asks about the rhythm, not the digits.",
+        "B": "Correct: keystroke timing is a behavioural pattern, like gait.",
+        "C": "Possession needs a physical object such as a token or smart card.",
+        "D": "Location uses GPS or IP address, and rhythm says nothing about where you are."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A payroll portal accepts logins only when the request comes from the office's IP address range. Which authentication factor category does this check use?",
+      "options": {
+        "A": "Something you have",
+        "B": "Something you are",
+        "C": "Somewhere you are",
+        "D": "Something you do"
+      },
+      "answer": "C",
+      "explanation": "Checking the source IP address (or GPS position) is a location factor: somewhere you are. It is usually combined with another factor, because IP addresses can be shared through VPNs or spoofed in some settings, so location alone is weak.",
+      "why": {
+        "A": "Having an office computer is not checked; only the network address is.",
+        "B": "Something you are means a body trait such as a fingerprint or face.",
+        "C": "Correct: the source IP range is a location check.",
+        "D": "Something you do means behaviour such as typing rhythm or gait."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An HOTP hardware token shows a new 6-digit code each time its button is pressed. What value, besides the shared secret, changes to produce each new code?",
+      "options": {
+        "A": "The current time, divided into 30-second steps",
+        "B": "A fresh random number sent by the server for each login",
+        "C": "The user's password hashed together with the date",
+        "D": "A counter that goes up by one on every button press"
+      },
+      "answer": "D",
+      "explanation": "HOTP (RFC 4226) computes HMAC(secret, counter) and truncates it to a short code. The counter increases on each press, and the server keeps its own copy of the counter. TOTP (RFC 6238) is the time-based variant, where the moving value is the current 30-second time step instead of a counter.",
+      "why": {
+        "A": "The 30-second time step is what TOTP uses, not HOTP.",
+        "B": "A server-sent random value describes challenge-response, not HOTP.",
+        "C": "HOTP never uses the password or date; only the secret and counter go into the HMAC.",
+        "D": "Correct: HOTP is counter-based; each press moves the counter on by one."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "TOTP uses a 30-second time step. What does this Python code print?",
+      "code": "t = 1700000000      # Unix time in seconds\nprint(t // 30)",
+      "lang": "python",
+      "options": {
+        "A": "56666666",
+        "B": "56666667",
+        "C": "56666666.67",
+        "D": "1700000000"
+      },
+      "answer": "A",
+      "explanation": "TOTP turns the clock into a counter T = floor(Unix time / 30). 1700000000 / 30 = 56666666.67, and // is floor division, so the fraction is dropped and T = 56666666. Both the phone app and the server compute the same T, so they produce the same code until the next 30-second boundary.",
+      "why": {
+        "A": "Correct: floor division drops the .67, giving time step 56666666.",
+        "B": "Rounding up would need ceil; // always floors for positive numbers.",
+        "C": "56666666.67 is what / gives; // is integer (floor) division.",
+        "D": "The code divides t by 30 before printing, so the raw time is not shown."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Ayesha types her username, then her password. The system then checks whether she may delete a shared file, and finally writes the action to a log. Checking whether she may delete the file is which step?",
+      "options": {
+        "A": "Identification",
+        "B": "Authorization",
+        "C": "Authentication",
+        "D": "Accountability"
+      },
+      "answer": "B",
+      "explanation": "The order is Identification (claim who you are: the username), Authentication (prove it: the password), Authorization (decide what you may do: may she delete this file?), Accountability (record what you did: the log). Permission checks always come after identity is proven.",
+      "why": {
+        "A": "Identification is just the claim of identity, the typed username.",
+        "B": "Correct: deciding what an authenticated user may do is authorization.",
+        "C": "Authentication proves the identity with the password; it does not grant rights.",
+        "D": "Accountability is the logging afterwards, so actions can be traced."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In Kerberos, what does a user receive from the Authentication Server (AS) right after the first successful login?",
+      "options": {
+        "A": "A service ticket for the file server",
+        "B": "An X.509 certificate signed by a CA",
+        "C": "A ticket-granting ticket (TGT)",
+        "D": "A one-time password for each service"
+      },
+      "answer": "C",
+      "explanation": "The AS part of the KDC checks the user and returns a TGT, encrypted so that only the Ticket Granting Server can read it. Later, the client shows the TGT to the TGS to get service tickets for individual servers, without typing the password again. That is how Kerberos gives single sign-on.",
+      "why": {
+        "A": "Service tickets come from the TGS in a second step, using the TGT.",
+        "B": "Kerberos is built on symmetric keys and tickets, not CA-signed certificates.",
+        "C": "Correct: the AS issues the TGT, which is later used to ask the TGS for service tickets.",
+        "D": "Kerberos uses tickets and session keys, not a one-time password per service."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A firewall between workstations and the domain controllers must allow Kerberos logins. Which port is needed?",
+      "options": {
+        "A": "389",
+        "B": "1812",
+        "C": "49",
+        "D": "88"
+      },
+      "answer": "D",
+      "explanation": "Kerberos uses port 88 (TCP and UDP). The others belong to related AAA and directory services: 389 is LDAP, 1812 is RADIUS authentication, and 49 is TACACS+. A domain login also uses LDAP, but the ticket exchange itself is on port 88.",
+      "why": {
+        "A": "389 is LDAP, the directory lookup service, not the ticket exchange.",
+        "B": "1812 is RADIUS authentication, used for network access AAA.",
+        "C": "49 is TACACS+, Cisco's device-administration AAA protocol.",
+        "D": "Correct: Kerberos ticket requests go to the KDC on port 88."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A shopping site adds a 'Sign in with Google' button. The site needs to know WHO the user is, with a signed token giving their identity. Which standard is designed for this?",
+      "options": {
+        "A": "OpenID Connect",
+        "B": "Plain OAuth 2.0",
+        "C": "RADIUS",
+        "D": "CHAP"
+      },
+      "answer": "A",
+      "explanation": "OAuth 2.0 is for authorization: it gives an app an access token to call an API on the user's behalf. It does not by itself define who logged in. OpenID Connect (OIDC) adds an authentication layer on top of OAuth 2.0, including a signed ID token that states the user's identity.",
+      "why": {
+        "A": "Correct: OIDC adds a signed ID token on top of OAuth 2.0 to prove identity.",
+        "B": "Plain OAuth 2.0 grants delegated access to APIs; it does not define a login identity token.",
+        "C": "RADIUS is centralised AAA for network access such as Wi-Fi and VPN.",
+        "D": "CHAP is a PPP challenge-response protocol for dial-up style links."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "An old router authenticates PPP links with PAP. What is the main security problem with PAP?",
+      "options": {
+        "A": "It needs a ticket from a KDC for every link",
+        "B": "The password crosses the link in plaintext",
+        "C": "It only works with fingerprint readers",
+        "D": "It changes the shared secret on every login"
+      },
+      "answer": "B",
+      "explanation": "PAP sends the username and password as plain text, so anyone who can capture the link traffic reads the password. CHAP fixes this with challenge-response: the server sends a random challenge and the client returns a hash of the challenge and the secret, so the secret itself never travels.",
+      "why": {
+        "A": "KDCs and tickets belong to Kerberos, not to PAP.",
+        "B": "Correct: PAP sends the password unprotected, so sniffing reveals it.",
+        "C": "PAP is password-based and has nothing to do with biometrics.",
+        "D": "PAP keeps the same password; nothing about it changes per login."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Under Bell-LaPadula, a clerk cleared for Confidential tries to open a Secret report. What happens and which rule decides it?",
+      "options": {
+        "A": "Allowed, because reading never changes the report itself",
+        "B": "Denied by the *-property (no write down)",
+        "C": "Denied by the simple security property (no read up)",
+        "D": "Allowed, because the report owner can grant access"
+      },
+      "answer": "C",
+      "explanation": "Bell-LaPadula protects confidentiality. The simple security property says a subject may not read an object with a higher label (no read up). Confidential is lower than Secret, so the read is denied. The *-property is about writing, and owner discretion does not exist in this mandatory model.",
+      "why": {
+        "A": "Bell-LaPadula is about who may SEE data, so a read up is exactly what it blocks.",
+        "B": "The *-property governs writing; this is a read request.",
+        "C": "Correct: Secret is above Confidential, so reading it is a forbidden read up.",
+        "D": "Owner-granted access is DAC; Bell-LaPadula is a mandatory, label-based model."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A hospital wants to stop unverified data from a public lab feed from corrupting trusted patient records. Which formal model has exactly this goal?",
+      "options": {
+        "A": "Bell-LaPadula",
+        "B": "Chinese Wall",
+        "C": "Discretionary access control",
+        "D": "Biba"
+      },
+      "answer": "D",
+      "explanation": "Biba is an integrity model: no read down (trusted processes do not read low-integrity data) and no write up (low-integrity subjects cannot write into high-integrity objects). Stopping an untrusted feed from writing into trusted records is a 'no write up' rule. Bell-LaPadula protects secrecy, not correctness.",
+      "why": {
+        "A": "Bell-LaPadula protects confidentiality, so it would even allow writing up.",
+        "B": "Chinese Wall handles conflicts of interest between competing clients.",
+        "C": "DAC lets owners decide; it gives no integrity levels to enforce this rule.",
+        "D": "Correct: Biba protects integrity by blocking low-integrity data from flowing upward."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Python's stat.filemode() shows Unix permissions in ls style. What does this code print?",
+      "code": "import stat\nprint(stat.filemode(0o100640))   # regular file, mode 640",
+      "lang": "python",
+      "options": {
+        "A": "-rw-r-----",
+        "B": "-rw-r--r--",
+        "C": "-rwxr-----",
+        "D": "-r--rw----"
+      },
+      "answer": "A",
+      "explanation": "Read each octal digit as r=4, w=2, x=1. Owner 6 = 4+2 = rw-. Group 4 = r--. Others 0 = ---. The leading - means a regular file (the 0o100000 part). So the output is -rw-r-----: the owner can read and write, the group can only read, and others have no access.",
+      "why": {
+        "A": "Correct: 6 = rw-, 4 = r--, 0 = ---.",
+        "B": "-rw-r--r-- is 644; the last digit here is 0, so others get nothing.",
+        "C": "Owner 6 is 4+2 (read and write); execute would need 7.",
+        "D": "The digits are owner, group, others in that order, so the owner gets the 6."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A system stores, with each user, a list such as 'payroll.xlsx: read; report.doc: read, write'. What is this list called?",
+      "options": {
+        "A": "An access control list",
+        "B": "A capability list",
+        "C": "A security label",
+        "D": "A role hierarchy"
+      },
+      "answer": "B",
+      "explanation": "A capability list is attached to a SUBJECT and lists the objects it may use and how. An ACL is the opposite: it is attached to an OBJECT and lists which subjects may use it. In an access matrix, a capability list is one row and an ACL is one column.",
+      "why": {
+        "A": "An ACL is stored with the file and names users, not stored with the user.",
+        "B": "Correct: a per-user list of objects and rights is a capability list.",
+        "C": "A security label is a classification such as Secret, used in MAC.",
+        "D": "A role hierarchy orders roles in RBAC; it is not a per-user list of files."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A university has 30,000 users and 2 million files. Why do real systems store ACLs or capability lists instead of the full access control matrix?",
+      "options": {
+        "A": "The matrix cannot express read and write rights as separate entries",
+        "B": "A matrix can only be used under mandatory access control",
+        "C": "Most cells would be empty, so the full matrix wastes huge space",
+        "D": "ACLs give stronger encryption than an access matrix"
+      },
+      "answer": "C",
+      "explanation": "The matrix has one cell per subject-object pair: 30,000 x 2,000,000 = 60 billion cells, and almost all of them are empty because each user touches only a few files. Storing just the non-empty cells by column (ACLs) or by row (capability lists) holds the same information in far less space.",
+      "why": {
+        "A": "Each cell can hold any set of rights, so read and write are easy to express.",
+        "B": "The matrix is a general model used to describe DAC, MAC and others.",
+        "C": "Correct: the matrix is huge and sparse; ACLs and capabilities store only the filled cells.",
+        "D": "Neither ACLs nor the matrix are encryption; they only describe permissions."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A logged-in customer changes the URL from /orders?id=1001 to /orders?id=1002 and sees another customer's order. What kind of attack is this?",
+      "options": {
+        "A": "Vertical privilege escalation (gaining admin)",
+        "B": "A replay attack",
+        "C": "A pass-the-hash attack",
+        "D": "Horizontal privilege escalation"
+      },
+      "answer": "D",
+      "explanation": "The attacker stays at the same privilege level (an ordinary customer) but reaches a PEER's data, so it is horizontal privilege escalation. Vertical escalation would mean gaining higher rights, such as admin functions. The fix is a server-side check that the order belongs to the logged-in user.",
+      "why": {
+        "A": "Vertical means gaining higher rights such as admin; here the rights stay the same.",
+        "B": "Replay means resending a captured message, which is not what happens here.",
+        "C": "Pass-the-hash reuses a stolen password hash to log in; no hash is involved.",
+        "D": "Correct: same level, someone else's account, so it is horizontal."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An attacker records the exact login message a client sends and sends it again later to log in. Which design stops this attack?",
+      "options": {
+        "A": "Challenge-response with a fresh random nonce per login",
+        "B": "Requiring a longer and more complex password for each user",
+        "C": "Storing the password hash with a stronger algorithm",
+        "D": "Locking the account after five failed login attempts"
+      },
+      "answer": "A",
+      "explanation": "This is a replay attack. If the server sends a new random nonce (challenge) for every login and the client must answer with a value computed from that nonce, an old recorded answer no longer matches. Password length, hash strength and lockouts do not help, because the replayed message is a valid one.",
+      "why": {
+        "A": "Correct: a fresh nonce makes yesterday's recorded answer useless today.",
+        "B": "The attacker never needs the password; the recorded message works whatever it is.",
+        "C": "Server-side hashing protects stored passwords, not a message replayed on the wire.",
+        "D": "The replayed login succeeds first time, so there are no failed attempts to count."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Why is discretionary access control (DAC) described as vulnerable to Trojan horses?",
+      "options": {
+        "A": "DAC stores every password in plaintext inside its ACLs",
+        "B": "A program run by the owner gets the owner's rights and can share their files",
+        "C": "DAC uses labels that force users to read files above their own clearance",
+        "D": "DAC only works when a central server issues roles to users"
+      },
+      "answer": "B",
+      "explanation": "In DAC the owner can grant access to anything they own, and any program they run acts with their identity. A Trojan the user runs can therefore copy their files or change the ACLs to give the attacker access, and the system sees this as the owner's own choice. MAC stops this because labels are set by policy, not by the user.",
+      "why": {
+        "A": "ACLs list subjects and rights; they do not hold passwords.",
+        "B": "Correct: the Trojan inherits the owner's discretion and can legally pass data on.",
+        "C": "Labels and clearances belong to MAC, not DAC.",
+        "D": "Central roles describe RBAC; DAC lets each owner decide."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A company wants every Wi-Fi and VPN login to be checked against one central server that also records accounting data. Which protocol is built for this?",
+      "options": {
+        "A": "SAML",
+        "B": "LDAP",
+        "C": "RADIUS",
+        "D": "OpenID Connect"
+      },
+      "answer": "C",
+      "explanation": "RADIUS (and TACACS+) provide centralised AAA: Authentication, Authorization and Accounting for network access. Access points and VPN gateways forward login requests to the RADIUS server. LDAP is a directory that RADIUS may look users up in, while SAML and OIDC are web federation standards.",
+      "why": {
+        "A": "SAML federates identity for web applications using XML assertions.",
+        "B": "LDAP is a directory service; it stores users but is not an AAA protocol.",
+        "C": "Correct: RADIUS gives centralised AAA for Wi-Fi, VPN and dial-in access.",
+        "D": "OIDC is a web login layer on OAuth 2.0, not network-access AAA."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A company rule says the clerk who adds a new supplier must not be the person who approves payments to that supplier. Which principle is this?",
+      "options": {
+        "A": "Least privilege",
+        "B": "Job rotation",
+        "C": "Need-to-know",
+        "D": "Separation of duties"
+      },
+      "answer": "D",
+      "explanation": "Separation of duties splits a sensitive task so that no single person can complete it alone. A fake supplier would now need two people to collude. Least privilege limits how much access one person has, job rotation moves people between jobs over time, and need-to-know limits information access.",
+      "why": {
+        "A": "Least privilege limits one person's rights but does not split a task between two.",
+        "B": "Job rotation moves people between roles over time; it does not split one task.",
+        "C": "Need-to-know limits what information a person may see, not who approves.",
+        "D": "Correct: one task is split between two people to prevent solo fraud."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In a fingerprint test, 1,000 impostor attempts led to 20 wrong acceptances, and 2,000 genuine attempts led to 60 wrong rejections. What are FAR and FRR?",
+      "options": {
+        "A": "FAR 2%, FRR 3%",
+        "B": "FAR 3%, FRR 2%",
+        "C": "FAR 2%, FRR 6%",
+        "D": "FAR 4%, FRR 3%"
+      },
+      "answer": "A",
+      "explanation": "FAR = false acceptances / impostor attempts = 20 / 1000 = 0.02 = 2%. FRR = false rejections / genuine attempts = 60 / 2000 = 0.03 = 3%. Each rate is divided by its own group of attempts, not by the total.",
+      "why": {
+        "A": "Correct: 20/1000 = 2% and 60/2000 = 3%.",
+        "B": "This swaps the two rates; FAR is about impostors accepted.",
+        "C": "6% divides 60 by 1000; FRR must be divided by the 2,000 genuine attempts.",
+        "D": "4% divides 20 by 500; FAR uses all 1,000 impostor attempts."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Two face-recognition products are compared. Product A has an equal error rate of 1.5%; Product B has an EER of 4%. What can you conclude?",
+      "options": {
+        "A": "B is more secure, since a higher EER means stricter checks",
+        "B": "A is more accurate overall, since a lower EER is better",
+        "C": "Neither can be compared, since EER depends on the user's password",
+        "D": "A accepts more impostors, since its error rate is lower"
+      },
+      "answer": "B",
+      "explanation": "The EER (or CER) is the error rate at the threshold where FAR equals FRR. It is a single number for comparing biometric systems: the lower it is, the fewer errors of both kinds the system makes. 1.5% is lower than 4%, so A is the more accurate product.",
+      "why": {
+        "A": "A higher EER means more errors, not stricter checking.",
+        "B": "Correct: lower EER means fewer combined errors, so A is better.",
+        "C": "Biometric error rates have nothing to do with passwords.",
+        "D": "Lower EER means fewer false acceptances at the balance point, not more."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An iris scanner guards a vault holding nuclear material. How should its matching threshold be tuned?",
+      "options": {
+        "A": "Lenient, for a very low FRR, so staff are never locked out",
+        "B": "Exactly at the EER, because that point is always the safest",
+        "C": "Strict, for a very low FAR, accepting more false rejections",
+        "D": "As loose as possible, then rely on cameras to catch impostors"
+      },
+      "answer": "C",
+      "explanation": "A false acceptance (an impostor gets in) is a security failure; a false rejection is an inconvenience. For a high-security site the cost of an impostor is far greater, so the threshold is made strict to push FAR down, even though FRR rises and staff sometimes need a second scan.",
+      "why": {
+        "A": "A low FRR favours convenience and raises FAR, the wrong trade-off here.",
+        "B": "The EER is for comparing systems; deployments choose the point that fits their risk.",
+        "C": "Correct: in high security, a low FAR matters more than convenience.",
+        "D": "A loose threshold raises FAR, letting impostors in before anyone reacts."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A voice system was tested at three thresholds: 0.6 gives FAR 5%, FRR 1%; 0.7 gives FAR 2%, FRR 2%; 0.8 gives FAR 0.5%, FRR 6%. What is the crossover error rate?",
+      "options": {
+        "A": "1%, at threshold 0.6",
+        "B": "0.5%, at threshold 0.8",
+        "C": "3.25%, the mean of all six rates",
+        "D": "2%, at threshold 0.7"
+      },
+      "answer": "D",
+      "explanation": "The crossover (equal) error rate is where FAR = FRR. At 0.7 both are 2%, so the CER is 2%. At 0.6 FAR is higher than FRR; at 0.8 FRR is higher than FAR. Taking the lowest single number from the table ignores the other rate at that threshold.",
+      "why": {
+        "A": "1% is only the FRR at 0.6, where FAR is 5%, so the rates are not equal.",
+        "B": "0.5% is only the FAR at 0.8, where FRR is 6%.",
+        "C": "The CER is read at the crossing point, not averaged over the table.",
+        "D": "Correct: FAR and FRR are both 2% at threshold 0.7."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A script needs the permissions rwxr-x--x (owner all, group read and execute, others execute only). Which chmod number gives this?",
+      "options": {
+        "A": "751",
+        "B": "754",
+        "C": "715",
+        "D": "761"
+      },
+      "answer": "A",
+      "explanation": "Add r=4, w=2, x=1 for each group of three. Owner rwx = 4+2+1 = 7. Group r-x = 4+1 = 5. Others --x = 1. So the mode is 751.",
+      "why": {
+        "A": "Correct: 7 (rwx), 5 (r-x), 1 (--x).",
+        "B": "754 gives others r-- (4), but they need only execute (1).",
+        "C": "715 swaps the group and others digits.",
+        "D": "6 would be rw- for the group; the group needs read and execute, which is 5."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "def octal(p):\n    v = {'r': 4, 'w': 2, 'x': 1, '-': 0}\n    return ''.join(str(sum(v[c] for c in p[i:i+3])) for i in (0, 3, 6))\n\nprint(octal(\"rw-r--r--\"))",
+      "lang": "python",
+      "options": {
+        "A": "622",
+        "B": "644",
+        "C": "466",
+        "D": "755"
+      },
+      "answer": "B",
+      "explanation": "The function cuts the string into three blocks of 3 and adds the values. 'rw-' = 4+2+0 = 6, 'r--' = 4, 'r--' = 4. Joining the digits gives 644, the usual mode for a file the owner edits and everyone may read.",
+      "why": {
+        "A": "622 counts each r as 2; read is worth 4 and write is worth 2.",
+        "B": "Correct: rw- = 6, r-- = 4, r-- = 4.",
+        "C": "466 reverses the order; the owner block comes first.",
+        "D": "755 includes execute bits, but there is no x in the string."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Under Bell-LaPadula, an analyst cleared for Top Secret wants to copy a paragraph from a Top Secret file into an Unclassified newsletter. Is this allowed?",
+      "options": {
+        "A": "Yes, a Top Secret subject may write anywhere",
+        "B": "No, the simple security property forbids reading down",
+        "C": "No, the *-property forbids writing down",
+        "D": "Yes, because writing never affects confidentiality"
+      },
+      "answer": "C",
+      "explanation": "The *-property (star property) forbids a subject from writing to an object with a LOWER label (no write down). Otherwise a high-level subject, or a Trojan running as them, could leak Top Secret data into an Unclassified file. Reading down is allowed in Bell-LaPadula; it is writing down that is blocked.",
+      "why": {
+        "A": "A high clearance allows reading down, but writing down could leak secrets.",
+        "B": "Reading down is allowed in Bell-LaPadula; only read up is blocked.",
+        "C": "Correct: Unclassified is lower than Top Secret, so this is a forbidden write down.",
+        "D": "Writing down is the main way secrets leak, which is why it is forbidden."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Under the Biba model, a high-integrity billing process wants to read prices from an unverified, low-integrity web form. What does Biba say?",
+      "options": {
+        "A": "Allowed: reading down is always safe for integrity",
+        "B": "Denied: no read up, because the form has a higher label",
+        "C": "Allowed: Biba only restricts writes, never reads",
+        "D": "Denied: no read down, so untrusted data cannot taint it"
+      },
+      "answer": "D",
+      "explanation": "Biba is the integrity mirror of Bell-LaPadula. No read down stops a trusted subject from consuming untrusted data that could corrupt its results, and no write up stops low-integrity subjects from changing trusted data. Reading the low-integrity form is a read down, so it is denied.",
+      "why": {
+        "A": "'Read down is safe' is the Bell-LaPadula rule for secrecy, not Biba's integrity rule.",
+        "B": "The form is LOWER integrity, so this is a read down, not a read up.",
+        "C": "Biba has a read rule (no read down) as well as a write rule (no write up).",
+        "D": "Correct: in Biba a high-integrity subject must not read low-integrity data."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python function checks Bell-LaPadula rules. What does the code print?",
+      "code": "L = {\"U\": 0, \"C\": 1, \"S\": 2, \"TS\": 3}\ndef blp(subj, obj, op):\n    if op == \"read\":  return L[subj] >= L[obj]\n    if op == \"write\": return L[subj] <= L[obj]\n\nprint(blp(\"S\", \"TS\", \"read\"), blp(\"S\", \"TS\", \"write\"), blp(\"S\", \"C\", \"write\"))",
+      "lang": "python",
+      "options": {
+        "A": "False True False",
+        "B": "True False True",
+        "C": "False False True",
+        "D": "True True False"
+      },
+      "answer": "A",
+      "explanation": "Read needs subject >= object (no read up). Write needs subject <= object (no write down). Secret reading Top Secret: 2 >= 3 is False. Secret writing Top Secret: 2 <= 3 is True (write up is allowed). Secret writing Confidential: 2 <= 1 is False (write down is blocked).",
+      "why": {
+        "A": "Correct: no read up gives False, write up gives True, write down gives False.",
+        "B": "This is the Biba pattern (no read down, no write up), the opposite of the code.",
+        "C": "The second call is a write up, which Bell-LaPadula allows (2 <= 3 is True).",
+        "D": "The first call is a read up: 2 >= 3 is False, so it cannot print True."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python function checks Biba integrity rules. What does the code print?",
+      "code": "I = {\"L\": 0, \"M\": 1, \"H\": 2}\ndef biba(s, o, op):\n    if op == \"read\":  return I[s] <= I[o]\n    if op == \"write\": return I[s] >= I[o]\n\nprint(biba(\"M\", \"L\", \"read\"), biba(\"M\", \"L\", \"write\"), biba(\"M\", \"H\", \"read\"))",
+      "lang": "python",
+      "options": {
+        "A": "True False False",
+        "B": "False True True",
+        "C": "True True False",
+        "D": "False False True"
+      },
+      "answer": "B",
+      "explanation": "Biba: read needs subject <= object (no read down) and write needs subject >= object (no write up). M reading L: 1 <= 0 is False. M writing L: 1 >= 0 is True. M reading H: 1 <= 2 is True (reading more trusted data is fine).",
+      "why": {
+        "A": "This is the Bell-LaPadula pattern, which the code does not follow.",
+        "B": "Correct: read down False, write down True, read up True.",
+        "C": "M reading L is a read down, so 1 <= 0 gives False, not True.",
+        "D": "M writing L is allowed: 1 >= 0 is True."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A consultant has opened Bank A's files. Under the Chinese Wall (Brewer-Nash) model, what may she open next?",
+      "options": {
+        "A": "Bank B's files, because she has not opened them yet",
+        "B": "Nothing else, because her first access locks her account",
+        "C": "An oil company's files, but not rival Bank B's files",
+        "D": "Any file, because she already holds a valid clearance"
+      },
+      "answer": "C",
+      "explanation": "Chinese Wall groups companies into conflict-of-interest classes. Once a person accesses one company in a class (Bank A), the other companies in that class (Bank B) become off limits. Companies in other classes (an oil company) stay open. Access rights change based on what the person has already accessed.",
+      "why": {
+        "A": "Bank B is a competitor of Bank A, in the same class, so it is now blocked.",
+        "B": "The wall blocks only competitors, not every other dataset.",
+        "C": "Correct: banks are one conflict class; oil is a different class, so it stays open.",
+        "D": "Chinese Wall uses access history, not fixed clearance levels."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A bank wants account balances to change ONLY through approved programs that check each transaction, with different staff entering and approving transfers. Which formal model fits best?",
+      "options": {
+        "A": "Bell-LaPadula",
+        "B": "Chinese Wall",
+        "C": "Discretionary access control",
+        "D": "Clark-Wilson"
+      },
+      "answer": "D",
+      "explanation": "Clark-Wilson is a commercial integrity model. Data (constrained data items) may be changed only by well-formed transactions (approved programs), and it enforces separation of duties. Bell-LaPadula is about secrecy, Chinese Wall about conflicts of interest, and DAC leaves decisions to owners.",
+      "why": {
+        "A": "Bell-LaPadula controls who may read secrets, not how balances are changed.",
+        "B": "Chinese Wall prevents conflicts of interest between competing clients.",
+        "C": "DAC lets each owner decide, with no rule about approved programs.",
+        "D": "Correct: well-formed transactions plus separation of duties is Clark-Wilson."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A hospital rule: 'Doctors may open a patient's record only while on shift, only from the hospital network, and only for patients in their own ward.' Which model expresses this most directly?",
+      "options": {
+        "A": "Attribute-based access control (ABAC)",
+        "B": "Role-based access control (RBAC)",
+        "C": "Discretionary access control (DAC)",
+        "D": "Bell-LaPadula mandatory control"
+      },
+      "answer": "A",
+      "explanation": "The decision combines user attributes (doctor, ward), resource attributes (patient's ward) and environment attributes (time on shift, network location). Policies over attributes are ABAC. Plain RBAC would only say 'doctors may read records', with no way to add time, location or ward matching without many extra roles.",
+      "why": {
+        "A": "Correct: user, resource and environment attributes together are ABAC.",
+        "B": "RBAC checks the role only; it cannot express shift times or network location on its own.",
+        "C": "In DAC the record owner decides; there is no central attribute policy.",
+        "D": "Bell-LaPadula uses fixed secrecy labels, not shifts, wards or networks."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A school's system blocks ALL logins between 11 pm and 6 am, whoever the user is. Which access control type is this?",
+      "options": {
+        "A": "Discretionary access control",
+        "B": "Rule-based access control",
+        "C": "Role-based access control",
+        "D": "Mandatory access control with labels"
+      },
+      "answer": "B",
+      "explanation": "A single predefined rule applied to everyone, such as a time-of-day restriction or a firewall rule, is rule-based access control. It does not depend on who owns the resource (DAC), on the user's job (RBAC) or on security labels (MAC).",
+      "why": {
+        "A": "DAC depends on the resource owner's choices, not a global time rule.",
+        "B": "Correct: one predefined rule applied to all users is rule-based control.",
+        "C": "RBAC grants by job role; this rule ignores roles entirely.",
+        "D": "MAC compares clearances with classifications, which is not happening here."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A firm has 200 staff in 4 job types; each job type needs the same 25 permissions. How many assignments are needed with direct user-permission grants, and how many with RBAC (role-permission plus user-role links)?",
+      "options": {
+        "A": "5,000 direct versus 100 with RBAC",
+        "B": "800 direct versus 300 with RBAC",
+        "C": "5,000 direct versus 300 with RBAC",
+        "D": "5,000 direct versus 1,250 with RBAC"
+      },
+      "answer": "C",
+      "explanation": "Direct: every user gets 25 permissions, so 200 x 25 = 5,000 grants. RBAC: each of the 4 roles gets 25 permissions (4 x 25 = 100), and each of the 200 users is linked to one role (200). Total 100 + 200 = 300. This is why RBAC scales well in organisations.",
+      "why": {
+        "A": "100 counts only the role-permission links and forgets the 200 user-role links.",
+        "B": "800 multiplies staff by job types; each user needs 25 grants, not 4.",
+        "C": "Correct: 200 x 25 = 5,000 versus 4 x 25 + 200 = 300.",
+        "D": "1,250 is 5,000 / 4; RBAC removes repeats, not just a quarter of them."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Access matrix: Ali has read and write on F1 and read on F2; Sara has read and write on F2; Omar has read on F1 only. Which entry is the ACL stored with file F2?",
+      "options": {
+        "A": "F2: read, write",
+        "B": "Ali: read, write; Omar: read",
+        "C": "Ali: read; Sara: read, write; Omar: read",
+        "D": "Ali: read; Sara: read, write"
+      },
+      "answer": "D",
+      "explanation": "An ACL is one COLUMN of the matrix: the list kept with one object naming every subject with rights on it. Reading down the F2 column gives Ali: read and Sara: read, write. Omar has no rights on F2, so he is not listed. 'F2: read, write' is part of Sara's capability list (a row).",
+      "why": {
+        "A": "This is an entry from Sara's capability list, which is a row, not the F2 column.",
+        "B": "This is the ACL of F1, not F2.",
+        "C": "Omar has no access to F2, so he must not appear in its ACL.",
+        "D": "Correct: the F2 column lists Ali (read) and Sara (read, write)."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A Kerberos client holds its TGT but cannot change the user name or expiry time written inside it. Why not?",
+      "options": {
+        "A": "The TGT is encrypted with a key that only the KDC knows",
+        "B": "The TGT is digitally signed with the user's own private key",
+        "C": "The client deletes the TGT straight after receiving it",
+        "D": "The TGT is a plain hash that cannot be read at all"
+      },
+      "answer": "A",
+      "explanation": "The TGT is encrypted with the TGS's secret key (the krbtgt account key), which only the KDC holds. The client cannot decrypt or forge it; it can only present it. The client gets its own copy of the session key in a separate part of the AS reply, encrypted with a key derived from the user's password.",
+      "why": {
+        "A": "Correct: only the KDC holds the key that encrypts the TGT, so the client cannot edit it.",
+        "B": "Kerberos uses symmetric keys; users do not sign tickets with private keys.",
+        "C": "The client keeps the TGT (cached) to request service tickets later.",
+        "D": "A hash could not carry readable fields; the TGS must decrypt the TGT to use it."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Bilal's laptop clock is 15 minutes slow. His password is correct, but Kerberos login to the domain fails. What is the most likely reason?",
+      "options": {
+        "A": "Kerberos tickets are encrypted with the current date as key",
+        "B": "Kerberos rejects timestamps outside the allowed clock skew",
+        "C": "The KDC blocks laptops whose MAC address changed recently",
+        "D": "Port 88 is only open during office hours on the firewall"
+      },
+      "answer": "B",
+      "explanation": "Kerberos authenticators carry timestamps so that an old, captured message cannot be replayed. The KDC and servers accept only a small clock difference (commonly 5 minutes). A 15-minute skew makes his timestamps look stale or replayed, so the request is rejected. Syncing clocks with NTP fixes it.",
+      "why": {
+        "A": "Keys come from passwords and the KDC, not from the date.",
+        "B": "Correct: timestamps beyond the allowed skew are treated as possible replays.",
+        "C": "Kerberos does not check MAC addresses; it checks tickets and timestamps.",
+        "D": "Nothing in the scenario points to a time-based firewall rule; the clock skew is the clue."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An organisation runs a single Kerberos KDC. Which risk should the security team raise first?",
+      "options": {
+        "A": "Every user password crosses the network in plaintext form",
+        "B": "Users must retype their password for each service",
+        "C": "If the KDC fails, no one can obtain new tickets to log in",
+        "D": "Kerberos tickets never expire once they are issued"
+      },
+      "answer": "C",
+      "explanation": "The KDC is a single point of failure (and a prime target): if it is down, no new TGTs or service tickets can be issued, so logins stop. If it is compromised, the attacker holds every key. Real deployments run several domain controllers. Kerberos does not send passwords in plaintext, gives SSO, and tickets do expire.",
+      "why": {
+        "A": "Kerberos never sends the password; the AS reply is encrypted with a key derived from it.",
+        "B": "Kerberos provides single sign-on, so users do not retype passwords per service.",
+        "C": "Correct: a single KDC is a single point of failure for every login.",
+        "D": "Tickets carry lifetimes (often around 10 hours) and do expire."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An attacker on a Windows network dumps an admin's NTLM password hash from memory and uses it to log in to other servers without ever cracking it. Why does a long, strong password not stop this?",
+      "options": {
+        "A": "Strong passwords produce shorter hashes that are easier to reuse",
+        "B": "NTLM sends the plaintext password with every single request",
+        "C": "The attack guesses the password using a large dictionary file",
+        "D": "The hash itself is accepted as proof, so it is never cracked"
+      },
+      "answer": "D",
+      "explanation": "This is pass-the-hash. With NTLM, the server checks a response computed from the hash, so whoever holds the hash can authenticate. Password strength only slows cracking, and here no cracking happens. Defences include limiting admin logins on ordinary machines, credential protection features, and moving to Kerberos and MFA.",
+      "why": {
+        "A": "Hash length is fixed by the algorithm, not by how strong the password is.",
+        "B": "NTLM uses a challenge-response based on the hash, not the plaintext password.",
+        "C": "Guessing with a word list is a dictionary attack, which this attack does not need.",
+        "D": "Correct: in pass-the-hash the stolen hash works directly, so strength is irrelevant."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "An HOTP token's button was pressed 15 times while it sat in a bag. The server accepts codes up to 10 counter values ahead of its own. What happens at the next login, and why?",
+      "options": {
+        "A": "Rejected: the token's counter is 16 ahead, past the 10-value window",
+        "B": "Accepted: HOTP codes stay valid until the 30-second step ends",
+        "C": "Accepted: the server simply tries every future counter value",
+        "D": "Rejected: HOTP codes expire because the token clock has drifted"
+      },
+      "answer": "A",
+      "explanation": "The token's counter moved on 15 times, so the next code uses counter c + 16 while the server expects c + 1 to c + 10. The code falls outside the look-ahead window and is rejected. The user must resynchronise, usually by entering two consecutive codes. HOTP has no clock, so time and 30-second steps do not apply.",
+      "why": {
+        "A": "Correct: the token is 16 steps ahead, beyond the 10-step window.",
+        "B": "30-second steps belong to TOTP; HOTP depends on the counter, not time.",
+        "C": "An unlimited window would let an attacker's guesses match far more easily.",
+        "D": "HOTP tokens have no clock; drift is a TOTP problem."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Two TOTP logins happen 12 seconds apart. What does this Python code print?",
+      "code": "step = 30\nt1, t2 = 1_000_000_019, 1_000_000_031\nprint(t1 // step, t2 // step, t1 // step == t2 // step)",
+      "lang": "python",
+      "options": {
+        "A": "33333333 33333333 True",
+        "B": "33333333 33333334 False",
+        "C": "33333334 33333334 True",
+        "D": "33333333 33333334 True"
+      },
+      "answer": "B",
+      "explanation": "t1 // 30: 33333333 x 30 = 999,999,990, remainder 29, so the step is 33333333. t2 // 30: 33333334 x 30 = 1,000,000,020, remainder 11, so the step is 33333334. A 30-second boundary falls between the two times, so the steps differ and the comparison is False. This is why servers also accept the previous step.",
+      "why": {
+        "A": "Being only 12 seconds apart does not guarantee the same 30-second window.",
+        "B": "Correct: a step boundary at 1,000,000,020 lies between the two times.",
+        "C": "t1 is 29 seconds into its window, so it is still in step 33333333.",
+        "D": "The two step numbers differ, so == must give False."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This Python function computes HOTP codes (RFC 4226). Which single change turns it into TOTP (RFC 6238) with 30-second steps?",
+      "code": "import hmac, hashlib, struct\ndef otp(key, counter, digits=6):\n    mac = hmac.new(key, struct.pack(\">Q\", counter), hashlib.sha1).digest()\n    off = mac[-1] & 0x0F\n    code = struct.unpack(\">I\", mac[off:off+4])[0] & 0x7FFFFFFF\n    return str(code % 10**digits).zfill(digits)",
+      "lang": "python",
+      "options": {
+        "A": "Replace hashlib.sha1 with a random number generator",
+        "B": "Pass int(time.time()) as the key instead of the secret",
+        "C": "Pass int(time.time()) // 30 as the counter",
+        "D": "Increase digits from 6 to 30 to cover 30 seconds"
+      },
+      "answer": "C",
+      "explanation": "TOTP is HOTP with the counter replaced by the time step T = floor(Unix time / 30). The secret key, the HMAC and the dynamic truncation stay the same. Both sides compute the same T from their clocks, so their codes match. I checked: with key b'12345678901234567890', counter 1 gives 287082, the RFC test value, and time 59 s gives T = 1.",
+      "why": {
+        "A": "A random generator would make codes the server could not reproduce.",
+        "B": "The secret must stay the key; the time goes in as the moving counter.",
+        "C": "Correct: TOTP feeds the 30-second time step in as the HOTP counter.",
+        "D": "digits sets the code length, not the time step."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Attackers run a real-time phishing proxy: the victim types the password and the current code on a fake site, and the proxy replays both to the real site within seconds. Which login method still defeats this?",
+      "options": {
+        "A": "TOTP from an authenticator app, because each code lasts 30 seconds",
+        "B": "SMS one-time codes, because the code goes to the victim's phone",
+        "C": "Longer passwords, because the proxy cannot crack them quickly",
+        "D": "FIDO2/WebAuthn, because the key signs for the real site's origin"
+      },
+      "answer": "D",
+      "explanation": "TOTP and SMS codes are just numbers the victim types, so a proxy can pass them on before they expire. With FIDO2/WebAuthn the browser includes the site's origin in what the security key signs, and the key's credential is tied to the real domain. On the fake domain the key will not produce a valid login for the real site.",
+      "why": {
+        "A": "30 seconds is plenty of time for an automated proxy to relay the code.",
+        "B": "The victim still reads the SMS code and types it into the fake site.",
+        "C": "The proxy captures the password as typed; it never needs to crack it.",
+        "D": "Correct: origin-bound signatures do not work through a look-alike domain."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which login combination is true multi-factor authentication?",
+      "options": {
+        "A": "A smart card plus a PIN typed on the reader",
+        "B": "A fingerprint scan plus a face scan together",
+        "C": "A smart card plus a hardware OTP token",
+        "D": "A password plus a memorised security PIN"
+      },
+      "answer": "A",
+      "explanation": "MFA needs different categories. A smart card is something you have and the PIN is something you know: two categories. Fingerprint plus face are both inherence, card plus token are both possession, and password plus PIN are both knowledge. Each of those uses one category twice.",
+      "why": {
+        "A": "Correct: possession (card) plus knowledge (PIN) are two categories.",
+        "B": "Fingerprint and face are both something you are, so one category.",
+        "C": "Card and token are both something you have, so one category.",
+        "D": "Password and PIN are both something you know, so one category."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A factory's fingerprint gate has FRR 0.5% and FAR 0.1%. Each day it handles 10,000 genuine scans and about 200 impostor attempts. About how many genuine workers are wrongly rejected per day?",
+      "options": {
+        "A": "10",
+        "B": "50",
+        "C": "0.2",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "False rejections apply to genuine scans: 10,000 x 0.5% = 10,000 x 0.005 = 50 per day. FAR applies only to impostor attempts: 200 x 0.1% = 0.2 impostors accepted per day. Mixing the rates or the groups gives the wrong numbers.",
+      "why": {
+        "A": "10 is 10,000 x 0.1%, applying FAR to genuine users.",
+        "B": "Correct: 10,000 x 0.005 = 50 genuine rejections a day.",
+        "C": "0.2 is the expected number of impostors accepted (200 x 0.1%).",
+        "D": "5 is 10,000 x 0.05%, which moves the decimal point one place too far."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A company wants its face-recognition system to make FEWER false acceptances AND fewer false rejections at the same time. What can achieve this?",
+      "options": {
+        "A": "Raising the matching threshold to make it stricter",
+        "B": "Lowering the matching threshold to make it lenient",
+        "C": "A better sensor or algorithm with a lower EER",
+        "D": "Setting the threshold to exactly the current EER"
+      },
+      "answer": "C",
+      "explanation": "Moving the threshold only trades one error for the other: stricter lowers FAR but raises FRR, lenient does the reverse, and the EER point is just one place on the same trade-off curve. To reduce both, the whole curve must improve, which needs a better system, shown by a lower EER.",
+      "why": {
+        "A": "A stricter threshold lowers FAR but raises FRR.",
+        "B": "A lenient threshold lowers FRR but raises FAR.",
+        "C": "Correct: only a better system shifts the whole curve down, cutting both errors.",
+        "D": "The EER point is still on the same curve, so both errors cannot fall."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A mobile app logs users in by accepting any valid OAuth 2.0 access token issued for a photo API and treating its owner as the logged-in user. What is the design flaw?",
+      "options": {
+        "A": "OAuth 2.0 access tokens are always sent in plaintext over plain HTTP",
+        "B": "OAuth 2.0 requires Kerberos tickets before any token is issued",
+        "C": "Access tokens can only be issued to hardware security keys",
+        "D": "Access tokens grant API access; identity needs an OIDC ID token"
+      },
+      "answer": "D",
+      "explanation": "An OAuth access token says 'the bearer may call this API', not 'this user logged in to your app'. A token obtained by a different app for the same API could be replayed to log in as that user. OpenID Connect adds an ID token whose audience is your app and whose signature you verify, which is the proper proof of authentication.",
+      "why": {
+        "A": "OAuth 2.0 requires TLS; plaintext transport is not the core flaw here.",
+        "B": "OAuth 2.0 has no dependency on Kerberos.",
+        "C": "Access tokens are issued to client apps, not to hardware keys.",
+        "D": "Correct: OAuth is authorization; authentication should use an OIDC ID token for this app."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A company wants staff to log in once at the corporate identity provider and then open a cloud HR system, which receives signed XML assertions about the user. Which standard is this?",
+      "options": {
+        "A": "SAML",
+        "B": "TACACS+",
+        "C": "CHAP",
+        "D": "Kerberos"
+      },
+      "answer": "A",
+      "explanation": "SAML (Security Assertion Markup Language) is an XML-based federated identity standard. The identity provider signs an XML assertion about the user and the service provider (the cloud HR app) trusts it, giving web SSO across organisations. Kerberos also gives SSO, but inside a domain using tickets, not XML.",
+      "why": {
+        "A": "Correct: signed XML assertions between an IdP and a web app is SAML.",
+        "B": "TACACS+ is AAA for administering network devices.",
+        "C": "CHAP is PPP challenge-response for links, not web SSO.",
+        "D": "Kerberos uses binary tickets inside one realm, not XML assertions to cloud apps."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Put these Kerberos steps in order: (P) client sends the service ticket to the file server; (Q) client gets a TGT from the AS; (R) client sends its TGT to the TGS and gets a service ticket.",
+      "options": {
+        "A": "R, Q, P",
+        "B": "Q, R, P",
+        "C": "Q, P, R",
+        "D": "P, Q, R"
+      },
+      "answer": "B",
+      "explanation": "First the AS authenticates the user and issues a TGT (Q). Next the client presents the TGT to the TGS to get a service ticket for the file server (R). Finally the client presents that service ticket to the file server (P). The TGT is reused for later services, so the password is used only once.",
+      "why": {
+        "A": "The TGS needs a TGT before it can issue anything, so Q must come before R.",
+        "B": "Correct: TGT first, then service ticket, then contact the service.",
+        "C": "The file server needs a service ticket, which only comes from step R.",
+        "D": "The client has no ticket at all until the AS issues the TGT."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "During a Kerberos login the user's password never crosses the network. How does the client still prove it knows the password?",
+      "options": {
+        "A": "It sends a salted hash of the password for the AS to compare",
+        "B": "It signs the request with a private key stored on the KDC",
+        "C": "It decrypts the AS reply using a key derived from the password",
+        "D": "It sends the password encrypted with the file server's public key"
+      },
+      "answer": "C",
+      "explanation": "The AS encrypts part of its reply (holding the session key) with a key derived from the user's password, which the KDC already stores. Only someone who knows the password can derive that key, decrypt the reply and use the session key in later requests. So knowledge of the password is proven without sending it.",
+      "why": {
+        "A": "Sending a hash would let an attacker replay the hash; Kerberos avoids this.",
+        "B": "Kerberos is symmetric-key; users do not hold or use private keys here.",
+        "C": "Correct: only the true user can derive the key and decrypt the AS reply.",
+        "D": "Kerberos does not use public keys of servers to send the password."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An internal audit fears that one long-serving payments clerk could be hiding fraud that only appears when someone else does the job. Which control best brings such fraud to light?",
+      "options": {
+        "A": "Least privilege on the payment system",
+        "B": "Need-to-know on customer records",
+        "C": "Stronger passwords for the clerk",
+        "D": "Job rotation with mandatory leave"
+      },
+      "answer": "D",
+      "explanation": "Job rotation (and mandatory vacations) put a different person in the role for a while. A hidden scheme that needs constant attention, such as moving money between accounts, tends to break and be noticed when someone else takes over. Least privilege and need-to-know limit access, but the clerk legitimately needs this access for the job.",
+      "why": {
+        "A": "Least privilege limits rights, but the clerk genuinely needs these rights.",
+        "B": "Need-to-know limits viewing data, which does not reveal ongoing fraud.",
+        "C": "Password strength protects against outsiders, not a dishonest insider.",
+        "D": "Correct: someone else doing the job exposes schemes that need constant hiding."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A web app hides the 'Delete user' button from normal users, but the server runs /admin/deleteUser for any logged-in account that calls it. What is the flaw and the fix?",
+      "options": {
+        "A": "Vertical escalation risk; check the admin role on the server",
+        "B": "Horizontal escalation risk; hide the button better with JavaScript",
+        "C": "Replay risk; add a nonce to the delete button in the page",
+        "D": "Session fixation risk; shorten the session cookie lifetime"
+      },
+      "answer": "A",
+      "explanation": "A normal user can call an admin function directly, gaining higher rights: vertical privilege escalation. Hiding the button only changes the user interface. Authorization must be enforced on the server for every request, by checking that the caller's role allows deleting users.",
+      "why": {
+        "A": "Correct: the server must check the role, because UI hiding is not access control.",
+        "B": "Gaining admin power is vertical, and hiding buttons is what already failed.",
+        "C": "Replaying is not needed; any user can call the endpoint fresh.",
+        "D": "The session handling is not the issue; the missing role check is."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A backup script run by root every night has permissions 777. What is the main risk?",
+      "options": {
+        "A": "Root can no longer execute the script after midnight",
+        "B": "Any user can edit it and have their code run as root",
+        "C": "Only the owner can read it, so backups fail silently",
+        "D": "The file is encrypted and cannot be opened for edits"
+      },
+      "answer": "B",
+      "explanation": "777 is rwxrwxrwx: every user can read, write and execute the file. Because root runs it, anyone who adds a line to it gets that line executed with root rights, a privilege escalation path. Least privilege means something like 700 (rwx------) or 750 for such a file.",
+      "why": {
+        "A": "777 gives everyone execute rights, root included; nothing is time-based.",
+        "B": "Correct: world-writable plus run by root lets any user gain root.",
+        "C": "777 gives read to everyone, not only the owner.",
+        "D": "Unix permission bits do not encrypt files."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code models RBAC for a bank. What does it print?",
+      "code": "roles = {\"ali\": [\"teller\"], \"sara\": [\"teller\", \"auditor\"]}\nperms = {\"teller\": {\"deposit\", \"withdraw\"}, \"auditor\": {\"read_logs\"}}\ndef can(u, p):\n    return any(p in perms[r] for r in roles.get(u, []))\n\nprint(can(\"ali\", \"read_logs\"), can(\"sara\", \"read_logs\"), can(\"omar\", \"deposit\"))",
+      "lang": "python",
+      "options": {
+        "A": "False True True",
+        "B": "True True False",
+        "C": "False True False",
+        "D": "False False False"
+      },
+      "answer": "C",
+      "explanation": "A user has a permission if ANY of their roles has it. Ali has only teller, which lacks read_logs: False. Sara has teller and auditor; auditor has read_logs: True. Omar has no entry, so roles.get gives [] and any([]) is False: default deny.",
+      "why": {
+        "A": "Omar has no roles, so any() over an empty list is False.",
+        "B": "Teller does not include read_logs, so Ali gets False.",
+        "C": "Correct: Ali False, Sara True through auditor, Omar False by default deny.",
+        "D": "Sara's auditor role grants read_logs, so the middle value is True."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code checks an ACL using the first matching entry. What does it print?",
+      "code": "acl = [(\"bob\", \"read\", \"allow\"), (\"staff\", \"write\", \"allow\"), (\"bob\", \"write\", \"deny\")]\ngroups = {\"bob\": [\"staff\"]}\ndef check(user, op):\n    names = [user] + groups.get(user, [])\n    for who, o, eff in acl:\n        if who in names and o == op:\n            return eff == \"allow\"\n    return False\n\nprint(check(\"bob\", \"write\"), check(\"bob\", \"delete\"))",
+      "lang": "python",
+      "options": {
+        "A": "False False",
+        "B": "True True",
+        "C": "False True",
+        "D": "True False"
+      },
+      "answer": "D",
+      "explanation": "Bob's names are ['bob', 'staff']. For write, the loop meets ('staff', 'write', 'allow') first, so it returns True and never reaches the deny entry. For delete, no entry matches, so the final return False (default deny) runs. The lesson: with first-match ACLs, put deny entries before broader allows.",
+      "why": {
+        "A": "The deny for bob is never reached because the staff allow matches earlier.",
+        "B": "No entry mentions delete, so the default return False applies.",
+        "C": "The first value is True because of the earlier staff allow entry.",
+        "D": "Correct: the staff allow matches before the bob deny; delete falls to default deny."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Chinese Wall classes: Banks {A, B}, Oil {X, Y}, Telecom {T}. An analyst has read files of Bank A and Oil company X. Which companies can she still access?",
+      "options": {
+        "A": "A, X and T",
+        "B": "A and X only",
+        "C": "T only",
+        "D": "A, B, X, Y and T"
+      },
+      "answer": "A",
+      "explanation": "In each conflict class she may access at most one company. In Banks she chose A, so B is blocked; in Oil she chose X, so Y is blocked. She can keep using A and X, and Telecom is untouched, so T is still open. The answer is A, X and T.",
+      "why": {
+        "A": "Correct: her chosen A and X stay open, and the untouched Telecom class adds T.",
+        "B": "Telecom is a separate class she has not touched, so T is still allowed.",
+        "C": "Her own chosen companies A and X are never blocked to her.",
+        "D": "B and Y compete with companies she already accessed, so they are blocked."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An attacker sniffs one complete CHAP login on a PPP link. Why can he not reuse what he captured to log in the next day?",
+      "options": {
+        "A": "CHAP encrypts the whole link with a brand-new AES key every day",
+        "B": "The next login gets a new challenge, so the old response fails",
+        "C": "CHAP sends the password in plaintext but changes it daily",
+        "D": "CHAP needs a fingerprint scan as well as the shared secret"
+      },
+      "answer": "B",
+      "explanation": "In CHAP the server sends a random challenge, and the client returns a hash of the challenge combined with the shared secret. The secret never travels. Each login uses a new challenge, so the captured response is only valid for that one challenge, which defeats replay.",
+      "why": {
+        "A": "CHAP authenticates; it does not encrypt the link traffic.",
+        "B": "Correct: a fresh challenge makes each response single-use.",
+        "C": "Plaintext passwords describe PAP, and CHAP does not change the secret daily.",
+        "D": "CHAP uses only a shared secret; there is no biometric part."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "On an SELinux system, a file's owner runs chmod 777 on it, yet the web server process still cannot read it. Why?",
+      "options": {
+        "A": "chmod 777 removes read rights from processes owned by others",
+        "B": "SELinux turns chmod into a no-op for every file on the disk",
+        "C": "The MAC policy is checked as well, and it denies the access",
+        "D": "The web server needs the owner's password to open any file"
+      },
+      "answer": "C",
+      "explanation": "SELinux adds mandatory access control on top of normal Unix DAC. An access must pass BOTH checks: the rwx bits (which now allow it) and the SELinux policy based on labels (which still denies the web server's domain reading that file type). The owner controls DAC but cannot override the system-wide MAC policy.",
+      "why": {
+        "A": "777 gives read, write and execute to everyone; it removes nothing.",
+        "B": "chmod still changes the DAC bits; MAC is an extra check, not a replacement.",
+        "C": "Correct: DAC allows it, but the label-based MAC policy still says no.",
+        "D": "Processes do not use passwords to open files; access is decided by permissions and policy."
+      },
+      "topic": "Authentication and access control"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Five administrators share one account called 'admin' to manage servers. Which part of Identification, Authentication, Authorization and Accountability is weakened most?",
+      "options": {
+        "A": "Authorization: the shared account loses its admin rights",
+        "B": "Identification: the server cannot read the username",
+        "C": "Authentication: the shared password stops working",
+        "D": "Accountability: actions cannot be traced to one person"
+      },
+      "answer": "D",
+      "explanation": "The logs show that 'admin' did something, but not which of the five people did it. Without individual identities there is no accountability, so mistakes and misuse cannot be traced and nobody can be held responsible. Each admin should have a personal account with privileges, often using sudo, so every action is logged by name.",
+      "why": {
+        "A": "The account keeps its full rights; sharing does not remove them.",
+        "B": "The username 'admin' is still read; it just does not identify a single person.",
+        "C": "The shared password still works; the problem is traceability, not login.",
+        "D": "Correct: a shared account hides which person performed each action."
+      },
+      "topic": "Authentication and access control"
+    }
+  ]
+}

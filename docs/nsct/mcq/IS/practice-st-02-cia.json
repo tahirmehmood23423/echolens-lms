@@ -1,0 +1,1462 @@
+{
+  "course": "IS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s02-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A student runs a packet sniffer on hostel Wi-Fi and reads other students' unencrypted chat messages. Nothing is changed or blocked. Which CIA property is violated?",
+      "options": {
+        "A": "Confidentiality",
+        "B": "Integrity",
+        "C": "Availability",
+        "D": "Non-repudiation"
+      },
+      "answer": "A",
+      "explanation": "Use the one-question test: what did the attacker do to the data? The student only read the messages; nothing was changed (so integrity is intact) and nobody was blocked (so availability is intact). Reading data you are not authorised to see is a confidentiality violation. This is also a passive attack.",
+      "why": {
+        "A": "Correct: the messages were read by someone not authorised to see them.",
+        "B": "Integrity is hit only when data is changed; the sniffer changed nothing.",
+        "C": "Availability is hit when users are blocked; the chat kept working normally.",
+        "D": "Non-repudiation is about a sender denying a message, not about eavesdropping."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An attacker intercepts an online transfer request and changes the amount from Rs 1,000 to Rs 10,000 before it reaches the bank. Which CIA property is mainly violated?",
+      "options": {
+        "A": "Confidentiality",
+        "B": "Integrity",
+        "C": "Availability",
+        "D": "Accountability"
+      },
+      "answer": "B",
+      "explanation": "The main harm is that the message was altered: the bank receives a wrong amount. Unauthorised modification is an integrity violation. The attacker did see the message, but the question asks for the main property, and the damage comes from the change, not from reading it.",
+      "why": {
+        "A": "Reading the request is a side effect; the damage comes from altering the amount.",
+        "B": "Correct: the transfer amount was changed without authorisation.",
+        "C": "The transfer still reached the bank, so the service was not blocked.",
+        "D": "Accountability is about tracing actions to users, not about altered data."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "In the AAA security framework, what is the correct order of the three steps?",
+      "options": {
+        "A": "Authorization, then authentication, then accounting",
+        "B": "Accounting, then authentication, then authorization",
+        "C": "Authentication, then authorization, then accounting",
+        "D": "Authentication, then accounting, then authorization"
+      },
+      "answer": "C",
+      "explanation": "The system must first know who you are (authentication), then decide what you may do (authorization), and finally record what you did (accounting or auditing). You cannot decide permissions for someone whose identity is unknown, and you log the actions that were allowed or refused.",
+      "why": {
+        "A": "Rights cannot be decided before the system knows who the user is.",
+        "B": "Accounting records actions, so it comes last, after access is decided.",
+        "C": "Correct: identify the user, decide their rights, then record their actions.",
+        "D": "Logging comes after the access decision, not between login and permissions."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which statement best describes Kerckhoffs's principle (open design)?",
+      "options": {
+        "A": "A cipher is secure only as long as its algorithm stays hidden from attackers",
+        "B": "Keys should be published openly while the algorithm is kept confidential",
+        "C": "A cipher should chain several secret algorithms together in a fixed order",
+        "D": "A cipher should stay secure even if everything except the key is public"
+      },
+      "answer": "D",
+      "explanation": "Kerckhoffs's principle says to assume the attacker knows the algorithm. All the secrecy should sit in the key, which is small and easy to change. If a secret algorithm leaks, the whole system must be replaced; if a key leaks, you simply make a new key.",
+      "why": {
+        "A": "This is security by obscurity, the opposite of what the principle says.",
+        "B": "This reverses the roles: the key is the secret, the algorithm may be public.",
+        "C": "Stacking secret algorithms still relies on hiding the design, not on the key.",
+        "D": "Correct: only the key needs to be secret; the design may be public."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A document system checks the user's permission on every single request to a file, not only the first time the file is opened. Which design principle is this?",
+      "options": {
+        "A": "Complete mediation",
+        "B": "Least privilege",
+        "C": "Economy of mechanism",
+        "D": "Fail-safe defaults"
+      },
+      "answer": "A",
+      "explanation": "Complete mediation means every access to every object is checked every time. Permissions can change; if the system checked only once and remembered the answer, a user whose access was removed could keep using the file.",
+      "why": {
+        "A": "Correct: checking every access every time is complete mediation.",
+        "B": "Least privilege is about how many rights are given, not how often they are checked.",
+        "C": "Economy of mechanism means keeping the design simple and small.",
+        "D": "Fail-safe defaults decides what happens with no rule (deny), not how often to check."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A company installs a camera that records everyone who enters its server room, and the footage is reviewed after any incident. What is the camera's main control function?",
+      "options": {
+        "A": "Preventive",
+        "B": "Detective",
+        "C": "Corrective",
+        "D": "Compensating"
+      },
+      "answer": "B",
+      "explanation": "A recording camera does not physically stop anyone from entering; it records what happened so incidents can be discovered and investigated. That is a detective control. A visible camera may also deter some people, but its main function is detection.",
+      "why": {
+        "A": "A camera cannot stop entry; a lock or guard would be preventive.",
+        "B": "Correct: recording and reviewing footage discovers incidents.",
+        "C": "Corrective controls repair damage after an incident, such as restoring backups.",
+        "D": "A compensating control replaces a primary control that cannot be used."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which pair correctly classifies the two attacks as passive or active?",
+      "options": {
+        "A": "Replay is passive; traffic analysis is active",
+        "B": "Masquerade is passive; eavesdropping is active",
+        "C": "Traffic analysis is passive; replay is active",
+        "D": "Eavesdropping is passive; traffic analysis is active"
+      },
+      "answer": "C",
+      "explanation": "A passive attack only observes: eavesdropping and traffic analysis both listen without changing anything. An active attack injects or changes something: replay sends a captured message again, masquerade pretends to be someone else, and modification and DoS also act on the system.",
+      "why": {
+        "A": "Replay sends traffic into the system, so it is active, not passive.",
+        "B": "Masquerade involves pretending to be someone, so it is active; eavesdropping is passive.",
+        "C": "Correct: traffic analysis only watches; replay injects an old message.",
+        "D": "Traffic analysis only observes patterns, so it is passive, just like eavesdropping."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An insider adds fake orders that never existed into an online shop's order queue so that goods are shipped to an accomplice. In the four classic attack categories, this is:",
+      "options": {
+        "A": "Interception",
+        "B": "Interruption",
+        "C": "Modification",
+        "D": "Fabrication"
+      },
+      "answer": "D",
+      "explanation": "The four classic categories are interception (reading), interruption (blocking), modification (changing existing data) and fabrication (creating fake data). Here no real order was read or changed; brand new fake records were inserted, so it is fabrication, which attacks authenticity.",
+      "why": {
+        "A": "Interception means gaining access to read data, not creating it.",
+        "B": "Interruption means making a service unavailable; the shop kept working.",
+        "C": "Modification changes existing records; these orders never existed before.",
+        "D": "Correct: new fake records were created and inserted."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A teacher receives a text message: 'Your bank account is blocked. Tap this link within 1 hour to verify your details.' Which social engineering attack is this?",
+      "options": {
+        "A": "Smishing",
+        "B": "Vishing",
+        "C": "Whaling",
+        "D": "Tailgating"
+      },
+      "answer": "A",
+      "explanation": "Phishing sent by SMS text message is called smishing (SMS + phishing). The urgency ('within 1 hour') is a typical pressure tactic. Vishing uses voice calls, whaling targets senior executives, and tailgating is physical entry.",
+      "why": {
+        "A": "Correct: phishing delivered by SMS is smishing.",
+        "B": "Vishing uses a voice phone call, not a text message.",
+        "C": "Whaling targets senior executives such as a CEO; this is a general message.",
+        "D": "Tailgating means following someone through a secure door."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Story: 'An office laptop has an unencrypted hard disk. A thief steals it from a parked car and reads the client files.' Which item in the story is the vulnerability?",
+      "options": {
+        "A": "The client files on the laptop",
+        "B": "The unencrypted hard disk",
+        "C": "The thief who took the laptop",
+        "D": "Stealing the laptop from the car"
+      },
+      "answer": "B",
+      "explanation": "A vulnerability is a weakness that can be exploited. The missing disk encryption is the weakness that let the thief read the files. The client files are the asset, the thief is the threat actor, and the theft itself is the attack.",
+      "why": {
+        "A": "The client files are the asset being protected, not the weakness.",
+        "B": "Correct: the lack of encryption is the weakness that was exploited.",
+        "C": "The thief is the threat actor who carries out the attack.",
+        "D": "Stealing the laptop is the attack, the actual attempt to harm the asset."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which of these is an administrative security control?",
+      "options": {
+        "A": "A firewall rule that blocks all incoming traffic on port 23",
+        "B": "A fingerprint lock fitted on the server room door",
+        "C": "A written policy requiring staff to lock their screens",
+        "D": "Full-disk encryption enabled on every staff laptop"
+      },
+      "answer": "C",
+      "explanation": "Controls are grouped by nature. Administrative controls are policies, procedures and training that direct people. Technical controls are built into systems (firewalls, encryption). Physical controls protect places and hardware (locks, guards). A written screen-lock policy is administrative.",
+      "why": {
+        "A": "A firewall rule is enforced by technology, so it is a technical control.",
+        "B": "A door lock protects a physical space, so it is a physical control.",
+        "C": "Correct: a policy that tells staff what to do is administrative.",
+        "D": "Disk encryption is enforced by software, so it is a technical control."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which security goal is about a person's control over how their own personal data is collected, used and shared?",
+      "options": {
+        "A": "Confidentiality",
+        "B": "Accountability",
+        "C": "Authenticity",
+        "D": "Privacy"
+      },
+      "answer": "D",
+      "explanation": "Privacy is about the individual's control over personal information: what is collected, why, and who it is shared with. Confidentiality is narrower: keeping data secret from unauthorised people. A company can keep data confidential yet still break privacy by collecting more than it needs.",
+      "why": {
+        "A": "Confidentiality keeps data from unauthorised readers; it does not give the person control over use.",
+        "B": "Accountability traces actions to users through logs.",
+        "C": "Authenticity means data really comes from its claimed source.",
+        "D": "Correct: privacy is the person's control over their personal data."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A website's admin page is protected only by putting it at an unusual address (/x9-admin) with no password. Which weakness does this design show?",
+      "options": {
+        "A": "Security by obscurity used as the only defence",
+        "B": "Fail-safe defaults, because unknown users are denied",
+        "C": "Open design, because the page address is published",
+        "D": "Least common mechanism, because the page is shared"
+      },
+      "answer": "A",
+      "explanation": "The page is safe only while nobody guesses or finds the address. Addresses leak through browser history, logs and scanners, so hiding is not protection. Relying on secrecy of the design alone is security by obscurity, which is weak as a sole defence.",
+      "why": {
+        "A": "Correct: the only protection is that the address is hidden.",
+        "B": "Nothing denies unknown users; anyone who finds the address gets in.",
+        "C": "Open design means the design may be public while a key stays secret; there is no key here.",
+        "D": "Least common mechanism is about reducing shared resources between users."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which of these is an example of a whaling attack?",
+      "options": {
+        "A": "A fake email blasted to every student and teacher of a university at once",
+        "B": "A fake email aimed only at a company's CFO asking for an urgent transfer",
+        "C": "A phone call from someone pretending to work at the IT help desk",
+        "D": "A USB stick labelled 'Salaries' left in the office car park"
+      },
+      "answer": "B",
+      "explanation": "Whaling is spear phishing aimed at a 'big fish': a senior executive such as a CEO or CFO. The mass email is ordinary phishing, the phone call is vishing (with a pretext), and the USB stick is baiting.",
+      "why": {
+        "A": "A mass email to everyone is ordinary phishing, not targeted at an executive.",
+        "B": "Correct: a targeted attack on a senior executive is whaling.",
+        "C": "A pretend help-desk call is vishing using a pretext.",
+        "D": "Leaving an infected USB stick to be picked up is baiting."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A service promises 99.9% availability over a 365-day year. About how much downtime does this allow per year?",
+      "options": {
+        "A": "87.6 hours",
+        "B": "52.6 minutes",
+        "C": "8.76 hours",
+        "D": "0.876 hours"
+      },
+      "answer": "C",
+      "explanation": "A year has 365 x 24 = 8,760 hours. 99.9% up means 0.1% down: 8,760 x 0.001 = 8.76 hours. 87.6 hours is the figure for 99%, and 52.6 minutes (0.876 hours) is the figure for 99.99%.",
+      "why": {
+        "A": "87.6 hours is 1% of the year, which is the downtime for 99% availability.",
+        "B": "52.6 minutes is the downtime for 99.99%, one more nine.",
+        "C": "Correct: 8,760 x 0.001 = 8.76 hours.",
+        "D": "0.876 hours uses 0.0001 instead of 0.001, which is the 99.99% case."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A sign on a fence reads 'Restricted area. Trespassers will be prosecuted.' What is the sign's main control function?",
+      "options": {
+        "A": "Detective",
+        "B": "Corrective",
+        "C": "Compensating",
+        "D": "Deterrent"
+      },
+      "answer": "D",
+      "explanation": "A deterrent control discourages attackers from trying. The sign cannot stop anyone physically (preventive), cannot record anyone (detective), and does not repair damage (corrective). It works by warning of consequences.",
+      "why": {
+        "A": "A sign records nothing, so it cannot discover an incident.",
+        "B": "Corrective controls fix things after an incident; the sign acts before.",
+        "C": "A compensating control stands in for a primary control that cannot be used.",
+        "D": "Correct: the sign works by discouraging people from trying."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which statement correctly separates a threat from a threat actor?",
+      "options": {
+        "A": "A threat is a possible danger; a threat actor is who carries it out",
+        "B": "A threat is a weakness in a system; a threat actor is the patch for it",
+        "C": "A threat is an attack in progress; a threat actor is the asset attacked",
+        "D": "A threat is the code used; a threat actor is the weakness that code uses"
+      },
+      "answer": "A",
+      "explanation": "A threat is a potential danger, such as data theft. A threat actor is the entity that carries out the threat: a hacker, an insider or a nation-state. A weakness is a vulnerability, code that uses it is an exploit, and an attempt in progress is an attack.",
+      "why": {
+        "A": "Correct: threat = possible danger; threat actor = the person or group behind it.",
+        "B": "A weakness is a vulnerability, and a patch is a control, not a threat actor.",
+        "C": "An attack in progress is an attack; the asset is what is harmed, not the actor.",
+        "D": "The code used is an exploit, and the weakness it uses is a vulnerability."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "import hashlib\na = hashlib.sha256(b\"Pay Rs 1000 to Ali\").hexdigest()\nb = hashlib.sha256(b\"Pay Rs 9000 to Ali\").hexdigest()\nprint(a == b, len(a) == len(b))",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False True",
+        "C": "False False",
+        "D": "True False"
+      },
+      "answer": "B",
+      "explanation": "Changing one character (1000 to 9000) gives a completely different SHA-256 hash, so a == b is False; that is how a hash detects a change (integrity). But SHA-256 always produces 256 bits, shown as 64 hex characters, whatever the input, so the lengths are equal and the second value is True.",
+      "why": {
+        "A": "Hashes of different messages do not match; that is what makes change detectable.",
+        "B": "Correct: different messages give different hashes of the same fixed length.",
+        "C": "A hash has a fixed output size, so both strings have 64 characters.",
+        "D": "This reverses both results: the hashes differ and the lengths match."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which property does a digital signature provide that a MAC built with a key shared by sender and receiver cannot?",
+      "options": {
+        "A": "Integrity",
+        "B": "Confidentiality",
+        "C": "Non-repudiation",
+        "D": "Availability"
+      },
+      "answer": "C",
+      "explanation": "Both a MAC and a signature detect changes (integrity). But a MAC uses a shared key, so the receiver could have made the same MAC and the sender can deny sending it. A signature uses the sender's private key, which only the sender holds, so the sender cannot deny it.",
+      "why": {
+        "A": "A MAC also detects changes, so integrity is not the difference.",
+        "B": "Neither a MAC nor a signature hides the message; encryption does that.",
+        "C": "Correct: only the private-key holder could sign, so the sender cannot deny it.",
+        "D": "Neither tool keeps a service running; availability needs redundancy."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which of these is a physical security control?",
+      "options": {
+        "A": "An intrusion detection system on the campus LAN",
+        "B": "Annual security awareness training for all staff",
+        "C": "Role-based access control inside the HR application",
+        "D": "A turnstile that admits one badge holder at a time"
+      },
+      "answer": "D",
+      "explanation": "Physical controls protect buildings, rooms and hardware: locks, guards, fences, turnstiles. An IDS and role-based access control are technical (built into systems). Training is administrative (it directs people).",
+      "why": {
+        "A": "An IDS is software or hardware that inspects traffic, so it is technical.",
+        "B": "Training is a people-focused administrative control.",
+        "C": "Role-based access in an application is enforced by software, so it is technical.",
+        "D": "Correct: a turnstile physically controls who enters."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A university web server process runs as root (administrator). An attacker exploits a bug in it and gains full control of the machine. Which change would have most limited the damage?",
+      "options": {
+        "A": "Run the web server under a low-privilege service account",
+        "B": "Hide the server's software version in its HTTP response headers",
+        "C": "Add a second identical web server behind a load balancer",
+        "D": "Ask all staff to change their passwords every 30 days"
+      },
+      "answer": "A",
+      "explanation": "When a program is hijacked, the attacker gets that program's rights. Running as root gave full control. Under least privilege the server would run as a limited account, so the same bug would give the attacker only that account's small set of rights.",
+      "why": {
+        "A": "Correct: least privilege limits what a hijacked process can do.",
+        "B": "Hiding the version is obscurity; the bug can still be exploited with root rights.",
+        "C": "A second server improves availability; the compromised one still runs as root.",
+        "D": "Password changes do not affect a bug in the web server process."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python access check is meant to follow fail-safe defaults. What does it print?",
+      "code": "perms = {\"ali\": {\"read\"}, \"sara\": {\"read\", \"write\"}}\n\ndef allowed(user, action):\n    return action in perms.get(user, set())\n\nprint(allowed(\"ali\", \"write\"), allowed(\"zain\", \"read\"))",
+      "lang": "python",
+      "options": {
+        "A": "False True",
+        "B": "False False",
+        "C": "True False",
+        "D": "KeyError is raised for zain"
+      },
+      "answer": "B",
+      "explanation": "allowed('ali', 'write'): ali's set is {'read'}, and 'write' is not in it, so False. allowed('zain', 'read'): zain is not in perms, so get returns the empty set and 'read' in set() is False. An unknown user is denied by default, which is exactly fail-safe defaults.",
+      "why": {
+        "A": "Unknown users get an empty set, so zain is denied, not allowed.",
+        "B": "Correct: ali lacks write, and unknown zain gets an empty set, so both are denied.",
+        "C": "ali's set holds only 'read', so the write request is refused.",
+        "D": "get() with a default never raises KeyError; it returns the empty set."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print, and what does it show about the design?",
+      "code": "perms = {\"ali\": {\"read\"}}\n\ndef allowed(user, action):\n    try:\n        return action in perms[user]\n    except KeyError:\n        return True\n\nprint(allowed(\"ali\", \"delete\"), allowed(\"guest\", \"delete\"))",
+      "lang": "python",
+      "options": {
+        "A": "False False; both requests are denied because the default is deny",
+        "B": "True True; both calls end up in the except branch and are allowed",
+        "C": "False True; unknown users fail open, breaking fail-safe defaults",
+        "D": "KeyError; the program stops for guest before it prints anything"
+      },
+      "answer": "C",
+      "explanation": "For ali, perms['ali'] is {'read'} and 'delete' is not in it, so False. For guest, perms['guest'] raises KeyError, the except branch catches it and returns True. So a user the system has never heard of may delete. An error or missing rule should lead to deny, so this fails open and breaks fail-safe defaults.",
+      "why": {
+        "A": "The except branch returns True, so the unknown user is allowed, not denied.",
+        "B": "ali exists in perms, so no exception happens and the normal check returns False.",
+        "C": "Correct: ali is refused, but the unknown guest is allowed by the except branch.",
+        "D": "The KeyError is caught by except, so the program does not stop."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Risks are scored 1-5 for likelihood (L) and impact (I): malware L5 I2, insider fraud L3 I4, fire L1 I5, laptop theft L4 I2. Using risk = likelihood x impact, which risk should be treated first?",
+      "options": {
+        "A": "Malware",
+        "B": "Fire",
+        "C": "Laptop theft",
+        "D": "Insider fraud"
+      },
+      "answer": "D",
+      "explanation": "Multiply each pair: malware 5 x 2 = 10, insider fraud 3 x 4 = 12, fire 1 x 5 = 5, laptop theft 4 x 2 = 8. Insider fraud has the highest score (12), so it is treated first, even though it has neither the highest likelihood nor the highest impact.",
+      "why": {
+        "A": "Malware has the highest likelihood, but 5 x 2 = 10 is less than 12.",
+        "B": "Fire has the highest impact, but 1 x 5 = 5 is the lowest score.",
+        "C": "Laptop theft scores 4 x 2 = 8, below insider fraud's 12.",
+        "D": "Correct: 3 x 4 = 12 is the highest score."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Two web servers, each available 98% of the time, sit behind a load balancer so that either one can serve users. Assuming independent failures and a load balancer that never fails, what is the service's availability?",
+      "options": {
+        "A": "99.96%",
+        "B": "96.04%",
+        "C": "98.00%",
+        "D": "99.99%"
+      },
+      "answer": "A",
+      "explanation": "In parallel, the service is down only if both servers are down at once. Each is down 2% of the time: 0.02 x 0.02 = 0.0004. Availability = 1 - 0.0004 = 0.9996 = 99.96%. Multiplying 0.98 x 0.98 = 96.04% is the series formula, which applies only when both parts must work.",
+      "why": {
+        "A": "Correct: 1 - (0.02 x 0.02) = 0.9996.",
+        "B": "0.98 x 0.98 is the series formula, used when both servers must be up.",
+        "C": "A spare server raises availability; it does not stay at one server's 98%.",
+        "D": "99.99% is the result for two 99% servers, not two 98% servers."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An online exam system works only if the web server, the database and the authentication server are all up. Each is available 99% of the time, independently. What is the system's availability (to two decimal places)?",
+      "options": {
+        "A": "99.00%",
+        "B": "97.03%",
+        "C": "97.00%",
+        "D": "99.9999%"
+      },
+      "answer": "B",
+      "explanation": "All three are needed, so they are in series: multiply the availabilities. 0.99 x 0.99 = 0.9801, then 0.9801 x 0.99 = 0.970299, which is 97.03%. Subtracting 1% three times (97.00%) is close but not exact, because the down periods can overlap.",
+      "why": {
+        "A": "Taking only the weakest part ignores that any one of three failures stops the system.",
+        "B": "Correct: 0.99 x 0.99 x 0.99 = 0.970299.",
+        "C": "Subtracting 1% per part ignores overlap; the exact product is 97.03%.",
+        "D": "99.9999% is the parallel result, where any one server is enough."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An attacker records a valid, digitally signed message 'Transfer Rs 5,000 to Bilal' and sends the same message to the bank again the next day. The bank pays twice. Which control would best stop this?",
+      "options": {
+        "A": "Use a longer private key so that the digital signature is harder to break",
+        "B": "Encrypt the whole message so that the attacker cannot read the amount",
+        "C": "Add a unique nonce or timestamp that the bank checks and never accepts twice",
+        "D": "Hash the message with SHA-256 and attach the hash before sending it"
+      },
+      "answer": "C",
+      "explanation": "This is a replay attack. The message was not changed, so its signature is still valid; a longer key or a hash would still verify. Encryption hides the content, but the attacker can resend the ciphertext without reading it. Making each message unique (nonce, timestamp or sequence number) and rejecting repeats stops replay.",
+      "why": {
+        "A": "The signature was never broken; the old valid message was simply sent again.",
+        "B": "The attacker can resend encrypted bytes without reading them.",
+        "C": "Correct: a unique value lets the bank spot and reject a repeated message.",
+        "D": "The replayed message is unchanged, so its hash still matches."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A company encrypts its files with AES before storing them in the cloud, with no hash or MAC. An insider at the cloud provider flips some bytes of one encrypted file. What does encryption alone guarantee here?",
+      "options": {
+        "A": "The change is always detected automatically when the file is decrypted later",
+        "B": "The insider can read the file but is unable to change any of its bytes",
+        "C": "The file stays available to the company because its contents are encrypted",
+        "D": "The insider cannot read the file, but the change may go undetected"
+      },
+      "answer": "D",
+      "explanation": "Encryption protects confidentiality: without the key the insider cannot read the content. It does not by itself prove the data is unchanged; flipped bytes simply decrypt to wrong data, and plain encryption gives no warning. Integrity needs a hash, MAC or digital signature (or an authenticated encryption mode).",
+      "why": {
+        "A": "Plain encryption gives no tamper check; corrupted bytes just decrypt to garbage.",
+        "B": "Without the key the insider cannot read it, but can still alter the stored bytes.",
+        "C": "Encryption does nothing for availability; the insider could also delete the file.",
+        "D": "Correct: encryption hides content but does not by itself detect tampering."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code uses a simple checksum to protect payment messages. What does it print, and why?",
+      "code": "def checksum(s):\n    return sum(s.encode()) % 256\n\nprint(checksum(\"PAY 100 TO ALI\") == checksum(\"PAY 001 TO ALI\"))",
+      "lang": "python",
+      "options": {
+        "A": "True: a byte sum cannot notice the digits being reordered",
+        "B": "False: any change in the text always changes the checksum",
+        "C": "True: the two strings are identical once they are encoded",
+        "D": "False: the checksum notices that the digits were swapped"
+      },
+      "answer": "A",
+      "explanation": "The checksum adds the byte values of all characters. '100' and '001' contain the same characters in a different order, so the sums are equal and the result is True. A simple checksum catches some accidental errors, but a deliberate tamperer can easily find a change with the same checksum. Integrity against attackers needs a cryptographic hash, MAC or signature.",
+      "why": {
+        "A": "Correct: the same bytes in a different order give the same sum.",
+        "B": "Addition ignores order, so some changes leave the sum unchanged.",
+        "C": "The strings differ ('100' vs '001'); only their byte sums are equal.",
+        "D": "A sum cannot see order, so the swap is not detected."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "An attacker changes msg to evil. Without the key, the attacker sends evil with fake_hash and the original mac. What does this Python code print?",
+      "code": "import hashlib, hmac\nkey = b\"shared-key\"\nmsg = b\"amount=100\"\nmac = hmac.new(key, msg, hashlib.sha256).hexdigest()\nevil = b\"amount=900\"\nfake_hash = hashlib.sha256(evil).hexdigest()\nplain_ok = hashlib.sha256(evil).hexdigest() == fake_hash\nmac_ok = hmac.new(key, evil, hashlib.sha256).hexdigest() == mac\nprint(plain_ok, mac_ok)",
+      "lang": "python",
+      "options": {
+        "A": "False False",
+        "B": "True False",
+        "C": "True True",
+        "D": "False True"
+      },
+      "answer": "B",
+      "explanation": "A plain hash has no secret, so the attacker computes the hash of the new message and the receiver's check passes: plain_ok is True. The HMAC depends on the key; the attacker cannot recompute it, and the old mac does not match the changed message, so mac_ok is False. A plain hash detects accidents, not forgery.",
+      "why": {
+        "A": "The attacker recomputed the plain hash for evil, so that check passes.",
+        "B": "Correct: the forged hash matches, but the keyed MAC exposes the change.",
+        "C": "The MAC for evil differs from the MAC of the original message.",
+        "D": "This reverses the results: the keyless hash is the one that is fooled."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "After a ransomware attack, the IT team restores all servers from last night's offline backup. How is this control classified by function and by nature?",
+      "options": {
+        "A": "Preventive and technical",
+        "B": "Detective and administrative",
+        "C": "Corrective and technical",
+        "D": "Compensating and physical"
+      },
+      "answer": "C",
+      "explanation": "Restoring from backup repairs the damage after the incident, so its function is corrective. The restore is done by systems and software, so its nature is technical. A backup policy document would be administrative, but the act of restoring data is technical.",
+      "why": {
+        "A": "Restoring happens after the attack; a preventive control would have stopped it.",
+        "B": "Restoring discovers nothing, and it is not a policy or procedure document.",
+        "C": "Correct: it fixes damage after the incident and is carried out by systems.",
+        "D": "Backups are the normal recovery control, not a substitute for one that failed."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A factory machine runs old software that the vendor no longer patches. The company moves it to an isolated network segment with strict firewall rules and extra monitoring. What kind of control is this?",
+      "options": {
+        "A": "Deterrent control",
+        "B": "Detective control",
+        "C": "Corrective control",
+        "D": "Compensating control"
+      },
+      "answer": "D",
+      "explanation": "The primary control, patching, is not possible. Isolation and monitoring reduce the same risk by another route. A control used in place of a primary control that is not feasible is a compensating control.",
+      "why": {
+        "A": "Deterrent controls discourage attackers, such as warning signs.",
+        "B": "Monitoring is part of it, but the main idea is a substitute for patching.",
+        "C": "Corrective controls repair after an incident; nothing has happened yet.",
+        "D": "Correct: it replaces patching, which cannot be done."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A hospital nurse has read-only rights in the records system, and the system lets the nurse open only the records of patients in the nurse's own ward. Which principle does the ward restriction mainly apply?",
+      "options": {
+        "A": "Need to know",
+        "B": "Separation of duties",
+        "C": "Least common mechanism",
+        "D": "Complete mediation"
+      },
+      "answer": "A",
+      "explanation": "Read-only rights limit actions (least privilege). The ward rule limits which information the nurse may see: only records needed for the current job. Limiting access to the information a job requires is need to know.",
+      "why": {
+        "A": "Correct: the rule limits which records are seen to those the job needs.",
+        "B": "Separation of duties splits one critical task between several people.",
+        "C": "Least common mechanism reduces resources shared between users.",
+        "D": "Complete mediation is about checking every access, not which records are allowed."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A caller claims to be from the university IT help desk, says the student's email will be deleted today, and asks for the password to 'migrate' the account. How is this attack best described?",
+      "options": {
+        "A": "Smishing that uses a fake web link",
+        "B": "Vishing that uses a made-up pretext",
+        "C": "Baiting that uses a free offer",
+        "D": "Tailgating into a secure area"
+      },
+      "answer": "B",
+      "explanation": "The attack is carried out by voice over the phone (vishing). The caller invents a believable role and story ('IT help desk, account migration'), which is pretexting, and adds urgency ('deleted today').",
+      "why": {
+        "A": "Smishing is by SMS text message; this was a voice call.",
+        "B": "Correct: a phone call using an invented help-desk story is vishing with a pretext.",
+        "C": "Baiting lures with something attractive, like a free download or a USB stick.",
+        "D": "Tailgating is following someone through a door; nothing physical happened."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A company's only security control is a perimeter firewall. Which addition best follows the principle of defense in depth?",
+      "options": {
+        "A": "Replace the firewall with a faster firewall of exactly the same type",
+        "B": "Remove the internal network address range from all documentation",
+        "C": "Add MFA, endpoint protection and disk encryption behind the firewall",
+        "D": "Buy a second firewall from the same vendor and copy exactly the same rules"
+      },
+      "answer": "C",
+      "explanation": "Defense in depth uses several different, independent layers so that one failure is not a breach. MFA, endpoint protection and encryption protect identities, devices and data if the firewall is bypassed. A faster or copied firewall is still the same single layer with the same weaknesses, and hiding addresses is obscurity.",
+      "why": {
+        "A": "A faster firewall of the same type is still just one layer.",
+        "B": "Hiding address ranges is obscurity, not an extra protective layer.",
+        "C": "Correct: different layers each stop attacks that get past the others.",
+        "D": "Same vendor and same rules means the same flaw defeats both copies."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Attackers first copy a company's customer database to their own server, then encrypt all company files and demand payment to unlock them. Which CIA properties are directly violated?",
+      "options": {
+        "A": "Integrity and non-repudiation",
+        "B": "Availability only",
+        "C": "Confidentiality only",
+        "D": "Confidentiality and availability"
+      },
+      "answer": "D",
+      "explanation": "Step 1: copying the database means outsiders read it, a confidentiality violation. Step 2: encrypting the files means staff cannot use them, an availability violation. One attack can hit two properties; here both are described directly.",
+      "why": {
+        "A": "Nothing says records were altered, and non-repudiation is not involved.",
+        "B": "This ignores the first step, where the data was stolen and read.",
+        "C": "This ignores that staff can no longer open the encrypted files.",
+        "D": "Correct: the data was read by outsiders and then made unusable."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "An admin revokes ali's access between the two calls. What does this Python code print?",
+      "code": "acl = {\"report\": {\"ali\", \"sara\"}}\ncache = {}\n\ndef can_read(user, doc):\n    if (user, doc) not in cache:\n        cache[(user, doc)] = user in acl[doc]\n    return cache[(user, doc)]\n\nfirst = can_read(\"ali\", \"report\")\nacl[\"report\"].discard(\"ali\")\nsecond = can_read(\"ali\", \"report\")\nprint(first, second)",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "True False",
+        "C": "False False",
+        "D": "False True"
+      },
+      "answer": "A",
+      "explanation": "First call: ('ali', 'report') is not cached, so the code checks acl, finds ali, stores True and returns True. Then ali is removed from the ACL. Second call: the pair is already in the cache, so the stored True is returned without checking the ACL again. Revoked access still works, which breaks complete mediation.",
+      "why": {
+        "A": "Correct: the cached True is returned even after ali was removed.",
+        "B": "The second call never rechecks the ACL; it returns the cached result.",
+        "C": "ali was in the ACL at the first call, so the first result is True.",
+        "D": "The first call must be True, because ali was listed then."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A new policy forces staff to change passwords every week to a 16-character random string with no reuse. Soon many passwords are written on sticky notes on monitors. Which principle did the policy ignore?",
+      "options": {
+        "A": "Economy of mechanism",
+        "B": "Psychological acceptability",
+        "C": "Fail-safe defaults",
+        "D": "Least common mechanism"
+      },
+      "answer": "B",
+      "explanation": "Security that is too hard to use makes people work around it, and the workaround (sticky notes) weakens security. Psychological acceptability says controls should be usable so people follow them. A better design is longer passphrases, fewer forced changes and MFA.",
+      "why": {
+        "A": "Economy of mechanism is about simple system designs, not user burden.",
+        "B": "Correct: the policy was too painful to follow, so users bypassed it.",
+        "C": "Fail-safe defaults decides access when no rule exists; it is unrelated here.",
+        "D": "Least common mechanism is about shared resources between users."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A risk has likelihood 4 and impact 5 (each scored 1-5, risk = likelihood x impact). Staff training lowers the likelihood to 2; the impact is unchanged. By how much did the risk score fall?",
+      "options": {
+        "A": "22% (from 9 to 7)",
+        "B": "40% (from 20 to 12)",
+        "C": "50% (from 20 to 10)",
+        "D": "100% (from 20 to 0)"
+      },
+      "answer": "C",
+      "explanation": "Old score: 4 x 5 = 20. New score: 2 x 5 = 10. The fall is (20 - 10) / 20 = 50%. Halving one factor halves the product. Adding the scores (4 + 5 = 9 to 2 + 5 = 7) uses the wrong formula, and a control rarely removes risk completely; what remains is residual risk.",
+      "why": {
+        "A": "Adding likelihood and impact is the wrong formula; risk multiplies them.",
+        "B": "2 x 5 is 10, not 12, so the drop is 50%, not 40%.",
+        "C": "Correct: 20 drops to 10, which is half.",
+        "D": "Impact is still 5 and likelihood is 2, so residual risk of 10 remains."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Someone deliberately cuts the fibre cable that links a branch office to head office. In the classic attack categories, which category is this and which goal does it hit?",
+      "options": {
+        "A": "Interception; confidentiality",
+        "B": "Modification; integrity",
+        "C": "Fabrication; authenticity",
+        "D": "Interruption; availability"
+      },
+      "answer": "D",
+      "explanation": "Cutting the cable makes the network unusable. Making an asset unavailable or destroying it is interruption, which attacks availability. No data was read (interception), changed (modification) or invented (fabrication).",
+      "why": {
+        "A": "Interception means reading data; cutting a cable reads nothing.",
+        "B": "Modification changes data; here nothing gets through to be changed.",
+        "C": "Fabrication inserts fake data; no messages were created.",
+        "D": "Correct: the link is destroyed, so the service is unavailable."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A bank wants customers to be unable to deny later that they authorised a transfer. Which design meets this requirement?",
+      "options": {
+        "A": "Each transfer is signed with a private key held only on the customer's device",
+        "B": "The bank and customer share one secret key and attach an HMAC to each transfer",
+        "C": "Each transfer is sent over TLS and stored in a fully encrypted database",
+        "D": "Each transfer is hashed with SHA-256 and the hash is stored in the audit log"
+      },
+      "answer": "A",
+      "explanation": "Non-repudiation needs evidence that only the customer could have produced. A signature made with a private key only the customer holds gives that. An HMAC uses a shared key, so the bank could have made it too. TLS and encryption protect confidentiality, and a plain hash can be recomputed by anyone.",
+      "why": {
+        "A": "Correct: only the customer holds the private key, so only they could sign.",
+        "B": "With a shared key the bank could forge the HMAC, so the customer can deny it.",
+        "C": "Encryption hides the transfer but proves nothing about who authorised it.",
+        "D": "Anyone can compute a SHA-256 hash, so it proves nothing about the author."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "All traffic between two offices is encrypted with strong AES. An adversary records only the timing and size of the messages and notices traffic spikes just before each major announcement. Which statement is correct?",
+      "options": {
+        "A": "It is a replay attack, an active attack that timestamps on messages would stop",
+        "B": "It is traffic analysis, a passive attack that encryption does not fully stop",
+        "C": "It is not an attack, because the content of every message stays encrypted",
+        "D": "It is a modification attack, because the adversary changes the message timing"
+      },
+      "answer": "B",
+      "explanation": "The adversary only observes patterns (who, when, how much), never changing anything, so it is a passive attack called traffic analysis. Encryption hides content but not message size, timing or volume, so useful information still leaks. Defences include padding and sending dummy traffic.",
+      "why": {
+        "A": "Nothing is resent; the adversary only watches, so it is not replay.",
+        "B": "Correct: watching patterns is traffic analysis, and encryption hides only content.",
+        "C": "Patterns alone leaked useful information, so confidentiality was still harmed.",
+        "D": "The adversary only records the timing; nothing is altered."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A software house protects client data with its own secret, home-made cipher. A consultant is asked how to follow the open design principle. Which advice is best?",
+      "options": {
+        "A": "Keep the home-made cipher but add a second secret home-made layer on top",
+        "B": "Keep the cipher secret and make all developers sign non-disclosure agreements",
+        "C": "Switch to a well-studied public algorithm such as AES and protect the keys",
+        "D": "Publish the keys but keep the cipher algorithm itself as a trade secret"
+      },
+      "answer": "C",
+      "explanation": "Open design (Kerckhoffs) says security must not depend on keeping the algorithm secret, only the key. A public, well-studied algorithm has been tested by experts, and if a key leaks it can simply be replaced. More secret layers or NDAs still rely on hiding the design, and publishing keys removes the only real secret.",
+      "why": {
+        "A": "Two secret layers still depend on obscurity of the design.",
+        "B": "NDAs only try to keep the design hidden, which is obscurity.",
+        "C": "Correct: use a public, tested design and keep all secrecy in the keys.",
+        "D": "This reverses the principle: the key is the one thing that must stay secret."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "On a Unix system a process opens a file for writing. The admin then removes the user's write permission, but the process keeps writing through the handle it already holds. Which principle does this behaviour weaken?",
+      "options": {
+        "A": "Fail-safe defaults",
+        "B": "Least common mechanism",
+        "C": "Open design",
+        "D": "Complete mediation"
+      },
+      "answer": "D",
+      "explanation": "Permission was checked only when the file was opened. Later writes use the open handle without a new check, so a revoked right keeps working. Complete mediation requires every access to be checked every time; this is the classic example of where systems trade it away for speed.",
+      "why": {
+        "A": "Fail-safe defaults is about denying when no rule exists; a rule existed here.",
+        "B": "Least common mechanism is about shared resources between users.",
+        "C": "Open design is about not relying on a secret algorithm.",
+        "D": "Correct: later writes are not rechecked, so revoked rights still work."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A company splits payments so that one clerk creates a payment and a different officer approves it. Which risk does separation of duties NOT address on its own?",
+      "options": {
+        "A": "The clerk and the officer colluding to approve a fake payment",
+        "B": "One clerk creating and then approving a fake payment alone",
+        "C": "A creator approving their own payment through a simple mistake",
+        "D": "A single insider pushing through a payment with nobody's help"
+      },
+      "answer": "A",
+      "explanation": "Separation of duties stops one person from completing a critical task alone, whether by fraud or by mistake. It does not stop two people who agree to cheat together (collusion). Extra controls such as job rotation, audits and log review address that remaining risk.",
+      "why": {
+        "A": "Correct: if both people cooperate, the split no longer protects anything.",
+        "B": "This is exactly what the split prevents: one person cannot do both steps.",
+        "C": "A second person must approve, so a creator cannot approve their own payment.",
+        "D": "A single insider cannot finish the task without the other role."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Several web apps on one shared host all store session files in the same /tmp folder. One app is compromised, and the attacker reads other apps' session tokens from that folder. Which principle did the hosting design ignore?",
+      "options": {
+        "A": "Economy of mechanism",
+        "B": "Least common mechanism",
+        "C": "Complete mediation",
+        "D": "Separation of duties"
+      },
+      "answer": "B",
+      "explanation": "A resource shared by many users or programs becomes a path for information to leak between them. Least common mechanism says to minimise such shared resources: give each app its own private session store so one compromise does not expose the others.",
+      "why": {
+        "A": "Economy of mechanism means keeping a design simple, not avoiding sharing.",
+        "B": "Correct: the shared folder let one app reach another app's secrets.",
+        "C": "Complete mediation is about rechecking each access; the issue is the shared store.",
+        "D": "Separation of duties splits a task between people, not storage between apps."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A checkout system needs a web tier and a database tier. The web tier has two servers in parallel, each 99% available; the database is one server that is 99.9% available. With independent failures, what is the overall availability?",
+      "options": {
+        "A": "About 98.90%",
+        "B": "Exactly 99.90%",
+        "C": "About 99.89%",
+        "D": "About 99.99%"
+      },
+      "answer": "C",
+      "explanation": "Web tier (parallel): 1 - 0.01 x 0.01 = 0.9999. The web tier and database are both needed, so they are in series: 0.9999 x 0.999 = 0.9989, about 99.89%. Using one web server gives 0.99 x 0.999 = 98.90%, and 99.99% is the web tier alone.",
+      "why": {
+        "A": "This treats the web tier as one 99% server and ignores the second server.",
+        "B": "The web tier is not perfect, so the total is slightly below the database's 99.9%.",
+        "C": "Correct: 0.9999 x 0.999 = 0.9989.",
+        "D": "99.99% is the web tier alone; the database must also be up."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A hosting SLA promises 99.95% availability per 30-day month. What is the maximum downtime allowed in one month?",
+      "options": {
+        "A": "216 minutes",
+        "B": "2.16 minutes",
+        "C": "4.38 hours",
+        "D": "21.6 minutes"
+      },
+      "answer": "D",
+      "explanation": "A 30-day month has 30 x 24 x 60 = 43,200 minutes. Allowed downtime is 0.05% = 0.0005: 43,200 x 0.0005 = 21.6 minutes. 4.38 hours is the yearly allowance for 99.95% (8,760 x 0.0005).",
+      "why": {
+        "A": "216 minutes uses 0.5% (0.005), which is ten times too much downtime.",
+        "B": "2.16 minutes uses 0.005% (0.00005), ten times too little.",
+        "C": "4.38 hours is the allowance for a whole year, not one month.",
+        "D": "Correct: 43,200 x 0.0005 = 21.6 minutes."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python risk-ranking code print?",
+      "code": "risks = {\"phishing\": (5, 2), \"ransomware\": (3, 5),\n         \"insider\": (2, 4), \"power_cut\": (4, 1)}\nranked = sorted(risks, key=lambda r: risks[r][0] * risks[r][1], reverse=True)\nprint(ranked[0], ranked[-1])",
+      "lang": "python",
+      "options": {
+        "A": "ransomware power_cut",
+        "B": "power_cut ransomware",
+        "C": "phishing power_cut",
+        "D": "ransomware insider"
+      },
+      "answer": "A",
+      "explanation": "Scores are likelihood x impact: phishing 5 x 2 = 10, ransomware 3 x 5 = 15, insider 2 x 4 = 8, power_cut 4 x 1 = 4. reverse=True sorts from highest to lowest: ransomware, phishing, insider, power_cut. ranked[0] is the top risk (ransomware) and ranked[-1] is the last one (power_cut).",
+      "why": {
+        "A": "Correct: 15 is the highest score and 4 the lowest.",
+        "B": "reverse=True sorts descending, so the highest score comes first.",
+        "C": "Phishing has the highest likelihood, but its score of 10 is below 15.",
+        "D": "Index -1 is the last item, power_cut (4), not insider (8)."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python rule is meant to enforce separation of duties on payments. What does it print, and what does it reveal?",
+      "code": "def approve(p):\n    if p[\"amount\"] > 100000 and p[\"created_by\"] == p[\"approved_by\"]:\n        return \"REJECT\"\n    return \"OK\"\n\nprint(approve({\"amount\": 50000, \"created_by\": \"ali\", \"approved_by\": \"ali\"}),\n      approve({\"amount\": 200000, \"created_by\": \"ali\", \"approved_by\": \"sara\"}))",
+      "lang": "python",
+      "options": {
+        "A": "OK REJECT; large payments always need a second reviewer",
+        "B": "OK OK; payments up to 100,000 can still be self-approved",
+        "C": "REJECT OK; a creator can never approve their own payment",
+        "D": "REJECT REJECT; the rule blocks every payment it receives"
+      },
+      "answer": "B",
+      "explanation": "First call: 50,000 > 100,000 is False, so the and is False and it returns OK, even though ali created and approved it. Second call: amount is large but creator and approver differ, so OK. Both print OK. The rule enforces separation of duties only above 100,000, so many small self-approved payments could slip through.",
+      "why": {
+        "A": "The large payment has different creator and approver, so it is allowed.",
+        "B": "Correct: the small payment passes the check even though ali approved it alone.",
+        "C": "The 50,000 payment fails the amount test, so the self-approval is not rejected.",
+        "D": "Both calls fail at least one part of the and, so neither is rejected."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A zero-day vulnerability in the company's VPN appliance is being exploited in the wild, and the vendor has no patch yet. Which response is most appropriate right now?",
+      "options": {
+        "A": "Apply the vendor's official patch immediately to every VPN appliance in the company",
+        "B": "Do nothing, since a zero-day cannot be exploited before it is publicly disclosed",
+        "C": "Restrict and monitor VPN access and add other layers until a patch ships",
+        "D": "Rely on the appliance's secret firmware design to keep the attackers out"
+      },
+      "answer": "C",
+      "explanation": "A zero-day has no patch, so patching is impossible for now. The right move is to reduce exposure and add other layers: limit who can reach the VPN, require MFA, segment the network and watch closely for signs of exploitation, then patch as soon as the vendor releases a fix.",
+      "why": {
+        "A": "By definition no patch exists yet for a zero-day.",
+        "B": "The question says it is already being exploited; zero-days are used before disclosure.",
+        "C": "Correct: with no patch, reduce exposure and rely on other layers meanwhile.",
+        "D": "Secret design is obscurity, and attackers have clearly already found the flaw."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Which incident is mainly an integrity violation, even though no outsider was involved and no data left the company?",
+      "options": {
+        "A": "A disk failure takes the payroll system offline for six hours on payday",
+        "B": "An HR officer prints all salary slips and leaves them on the shared corridor printer",
+        "C": "A manager refuses to admit signing a payroll report that they actually approved",
+        "D": "A buggy script silently rounds every stored salary down to the nearest 1,000"
+      },
+      "answer": "D",
+      "explanation": "Integrity means data is accurate and unaltered. The script changed stored values without authorisation, so the data is now wrong: an integrity violation, even though it was an accident by an insider tool. Downtime is availability, exposed slips are confidentiality, and denying an approval is a non-repudiation issue.",
+      "why": {
+        "A": "The system being offline is an availability problem, not altered data.",
+        "B": "Slips left where others can read them is a confidentiality problem.",
+        "C": "Denying an action you took is a non-repudiation problem.",
+        "D": "Correct: stored data was altered and is no longer accurate."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A login service must stay up even if its main data centre loses power for a day. Which control best addresses this requirement?",
+      "options": {
+        "A": "A standby site in another city with replicated data and tested failover",
+        "B": "Stronger encryption of the entire user database using longer 256-bit AES keys",
+        "C": "SHA-256 hashing of every log entry so that any tampering is detected",
+        "D": "Mandatory MFA for every user who signs in to the login service"
+      },
+      "answer": "A",
+      "explanation": "Staying up when a site fails is an availability requirement. Redundancy at another location, with data replicated and failover tested, keeps the service running. Encryption (confidentiality), log hashing (integrity) and MFA (authentication) do not help when the whole data centre is down.",
+      "why": {
+        "A": "Correct: a second site with replicated data keeps the service available.",
+        "B": "Encryption protects confidentiality; it does nothing if the site has no power.",
+        "C": "Log hashing protects integrity of the logs, not uptime.",
+        "D": "MFA strengthens login checks but cannot help when the servers are down."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A web app checks that a user is logged in, then lets any logged-in user open /invoice?id=N for any N, including other customers' invoices. Which AAA step is missing or broken?",
+      "options": {
+        "A": "Authentication: it never checks that the user is who they claim to be",
+        "B": "Authorization: it never checks the invoice belongs to the user",
+        "C": "Accounting: it never records which invoices each user opened",
+        "D": "Availability: it lets too many users open invoices at the same time"
+      },
+      "answer": "B",
+      "explanation": "The app knows who the user is (authentication works: they logged in). It fails to decide what that user may do: it should check that invoice N belongs to the logged-in customer. That missing check is an authorization failure (often called broken access control or IDOR).",
+      "why": {
+        "A": "The login step works; identity is known, so authentication is not the gap.",
+        "B": "Correct: the user is identified, but their right to that invoice is never checked.",
+        "C": "Logging would help investigate, but the leak happens because access is not checked.",
+        "D": "Availability is not part of AAA, and the problem is wrong access, not load."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "An auditor reports that the company can detect payroll fraud after it happens but cannot stop a fraudulent payment before the money leaves. Which control best closes that gap?",
+      "options": {
+        "A": "Review the payroll audit log every Friday afternoon",
+        "B": "Install CCTV cameras above the payroll office desks",
+        "C": "Require a second approver before any payment is released",
+        "D": "Restore the payroll database from backup after fraud"
+      },
+      "answer": "C",
+      "explanation": "The gap is the lack of a preventive control. A required second approval stops a fake payment before release (and applies separation of duties). Log review and CCTV are detective (they find fraud afterwards), and restoring a backup is corrective and cannot recover money already paid.",
+      "why": {
+        "A": "Weekly log review finds fraud after the money is gone, which is detective.",
+        "B": "Cameras record what happened; they do not block a payment.",
+        "C": "Correct: a second approval stops the payment before release, which is preventive.",
+        "D": "Restoring data is corrective and does not bring paid money back."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A visitor in a courier uniform follows staff through a badge-controlled door without swiping, and later searches the office recycling bins for printed network diagrams. Which two techniques were used?",
+      "options": {
+        "A": "Baiting and smishing",
+        "B": "Whaling and vishing",
+        "C": "Spear phishing and baiting",
+        "D": "Tailgating and dumpster diving"
+      },
+      "answer": "D",
+      "explanation": "Following an authorised person through a secure door without using your own badge is tailgating. Searching rubbish or recycling for useful documents is dumpster diving. The uniform is a pretext that helps the tailgating work.",
+      "why": {
+        "A": "No infected device was left, and no SMS was sent.",
+        "B": "No senior executive was targeted, and no phone call was made.",
+        "C": "No targeted email was sent, and nothing was left as bait.",
+        "D": "Correct: entry behind staff is tailgating; searching the bins is dumpster diving."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Design A for an authentication module is 400 lines built on a standard library and has been reviewed. Design B is 12,000 lines of custom code full of special cases. Which principle most directly favours A?",
+      "options": {
+        "A": "Economy of mechanism",
+        "B": "Psychological acceptability",
+        "C": "Least common mechanism",
+        "D": "Separation of duties"
+      },
+      "answer": "A",
+      "explanation": "Economy of mechanism says keep security designs as small and simple as possible. Small code has fewer bugs and can be reviewed thoroughly; 12,000 lines with special cases hide flaws. The size and simplicity of the code is exactly what this principle is about.",
+      "why": {
+        "A": "Correct: smaller, simpler designs are easier to verify and have fewer bugs.",
+        "B": "Psychological acceptability is about usability for people, not code size.",
+        "C": "Least common mechanism is about shared resources between users.",
+        "D": "Separation of duties splits a critical task between different people."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A download page lists a file and its SHA-256 hash. An attacker who controls the web server replaces both the file and the listed hash. What does a user's matching hash check prove now?",
+      "options": {
+        "A": "That the file is genuine, because a SHA-256 value can never be forged by anyone",
+        "B": "Nothing about authenticity, because the attacker supplied the matching hash",
+        "C": "That the file is encrypted and therefore safe to open on any computer",
+        "D": "That the file came from the original vendor's private signing key"
+      },
+      "answer": "B",
+      "explanation": "A hash only shows the file matches the hash you compared it with. If the attacker controls where the hash comes from, they compute a new hash for their file and the check passes. Proving the source needs a digital signature verified with the vendor's public key, or a hash obtained from a separate trusted channel.",
+      "why": {
+        "A": "Anyone can compute a SHA-256 hash of any file; the attacker simply did so.",
+        "B": "Correct: the attacker made both, so a match proves nothing about the source.",
+        "C": "A hash is not encryption and says nothing about whether the file is safe.",
+        "D": "A plain hash uses no key at all, so it cannot prove a signer."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A firewall's rule engine crashes during a software update. Which behaviour follows the fail-safe defaults principle?",
+      "options": {
+        "A": "Allow all traffic so that users are not disrupted",
+        "B": "Allow traffic that matched any rule in the last hour",
+        "C": "Block all traffic until the rule set is loaded again",
+        "D": "Pass all traffic but write every packet to the log"
+      },
+      "answer": "C",
+      "explanation": "Fail-safe defaults means that when the system cannot decide, the answer is deny. Without its rules the firewall cannot decide, so it should block everything until the rules are back. This hurts availability for a while, but failing open would let attacks through unchecked.",
+      "why": {
+        "A": "Allowing everything is failing open, the opposite of fail-safe.",
+        "B": "Old matches are not the current policy; the safe choice is to deny all.",
+        "C": "Correct: with no rules loaded, the safe default is to deny.",
+        "D": "Logging detects problems later but still lets every packet through."
+      },
+      "topic": "Security principles and the CIA triad"
+    },
+    {
+      "id": "s02-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Which control is both detective (by function) and administrative (by nature)?",
+      "options": {
+        "A": "An intrusion detection system raising network alerts",
+        "B": "A security guard checking ID cards at the main gate",
+        "C": "An acceptable-use policy that all staff must sign",
+        "D": "A manager's weekly manual review of access logs"
+      },
+      "answer": "D",
+      "explanation": "A weekly review by a manager is a procedure carried out by people (administrative) whose purpose is to find misuse (detective). An IDS is detective but technical. A guard is preventive and physical. A signed policy is administrative but deterrent or preventive, not detective.",
+      "why": {
+        "A": "An IDS detects, but it is a technical control, not administrative.",
+        "B": "A guard stops entry (preventive) and is a physical control.",
+        "C": "A policy is administrative, but it deters rather than detects.",
+        "D": "Correct: a human review procedure that finds incidents is detective and administrative."
+      },
+      "topic": "Security principles and the CIA triad"
+    }
+  ]
+}

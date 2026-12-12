@@ -1,0 +1,1462 @@
+{
+  "course": "IS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print? (MD5 and SHA-1 digests are printed as hex strings.)",
+      "code": "import hashlib\na = hashlib.md5(b\"abc\").hexdigest()\nb = hashlib.sha1(b\"abc\").hexdigest()\nprint(len(a) * 4, len(b) * 4)",
+      "lang": "python",
+      "options": {
+        "A": "128 160",
+        "B": "32 40",
+        "C": "16 20",
+        "D": "160 256"
+      },
+      "answer": "A",
+      "explanation": "hexdigest() writes each 4 bits as one hex character. MD5 gives a 128-bit digest, which is 32 hex characters; SHA-1 gives 160 bits, which is 40 hex characters. Multiplying the lengths by 4 turns characters back into bits: 32 x 4 = 128 and 40 x 4 = 160.",
+      "why": {
+        "A": "Correct: 32 x 4 = 128 bits for MD5 and 40 x 4 = 160 bits for SHA-1.",
+        "B": "32 and 40 are the hex lengths; the code multiplies them by 4 before printing.",
+        "C": "16 and 20 are the digest sizes in bytes, not what len(...) * 4 gives.",
+        "D": "160 and 256 are the sizes of SHA-1 and SHA-256, shifted one place along."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which property of a cryptographic hash means it is infeasible to find ANY two different messages that give the same digest?",
+      "options": {
+        "A": "Pre-image resistance",
+        "B": "Collision resistance",
+        "C": "The avalanche effect",
+        "D": "Determinism of the output"
+      },
+      "answer": "B",
+      "explanation": "Collision resistance is about finding any pair of messages with equal digests, where the attacker is free to choose both. Pre-image resistance is about reversing one given digest, and second pre-image resistance is about matching one given message. The birthday attack targets collision resistance, needing about 2^(n/2) tries.",
+      "why": {
+        "A": "Pre-image resistance is about reversing a given digest, not finding a pair.",
+        "B": "Correct: collision resistance covers any pair the attacker is free to choose.",
+        "C": "The avalanche effect says small input changes flip many output bits.",
+        "D": "Determinism only says equal inputs give equal digests; it gives no security."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A legacy system still signs documents with MD5 hashes. Why do security teams call MD5 'broken' rather than just old?",
+      "options": {
+        "A": "Its 128-bit output can be decrypted back into the original document",
+        "B": "It has no fixed output length, so its signatures have unpredictable sizes",
+        "C": "Practical collisions can be produced cheaply on ordinary computers",
+        "D": "It needs a secret key, and that key has been published online"
+      },
+      "answer": "C",
+      "explanation": "MD5 collisions can be generated in seconds, and attackers have used them to forge a rogue CA certificate. Once collisions are cheap, a signature on one document can be reused for a different document with the same hash. MD5 still has a fixed 128-bit output, uses no key, and cannot be 'decrypted'.",
+      "why": {
+        "A": "A hash is one-way; there is nothing to decrypt, broken or not.",
+        "B": "MD5 always outputs exactly 128 bits, whatever the input size.",
+        "C": "Correct: cheap collisions let one signature cover two different documents.",
+        "D": "MD5 is an unkeyed hash; there is no secret key to leak."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Two files differ in only one bit. What should you expect when you compare their SHA-256 digests?",
+      "options": {
+        "A": "Only one bit of the digest differs",
+        "B": "The digests are identical because the change is tiny",
+        "C": "The second digest is exactly one more than the first",
+        "D": "About half of the 256 output bits differ"
+      },
+      "answer": "D",
+      "explanation": "This is the avalanche effect: a one-bit change in the input flips roughly half of the output bits, so the two digests look completely unrelated. If small input changes caused small digest changes, an attacker could learn about the input from the digest or steer it towards a target value.",
+      "why": {
+        "A": "A one-bit output change would leak which bit changed; good hashes avoid this.",
+        "B": "Equal digests here would be a collision, which a secure hash must prevent.",
+        "C": "Digests are not counters; there is no arithmetic link between inputs and outputs.",
+        "D": "Correct: the avalanche effect flips about half the bits, around 128 of 256."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Ali sends 'pay 100' with its SHA-256 hash over an open network. An attacker changes it to 'pay 900'. Why does the hash fail to protect the message?",
+      "options": {
+        "A": "The attacker can recompute the hash, since no key is needed",
+        "B": "SHA-256 cannot detect a change of a single character",
+        "C": "The hash is encrypted with Ali's key, which the attacker guessed",
+        "D": "The receiver must decrypt the hash first and cannot do so"
+      },
+      "answer": "A",
+      "explanation": "A plain hash has no key, so anyone can compute it. The attacker replaces both the message and the hash, and the receiver's check passes. A plain hash only catches accidental changes; against an attacker you need a MAC (shared key) or a signature (private key).",
+      "why": {
+        "A": "Correct: with no key involved, the attacker sends a new matching hash.",
+        "B": "SHA-256 detects any change; the problem is that the hash itself is replaced.",
+        "C": "No key was used at all; that is exactly why the hash is unprotected.",
+        "D": "Hashes are never decrypted; the receiver recomputes and compares them."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a PKI, which component checks an applicant's identity documents on behalf of the CA before a certificate is issued?",
+      "options": {
+        "A": "The certificate repository and directory",
+        "B": "The Registration Authority (RA)",
+        "C": "The OCSP responder",
+        "D": "The root CA trust store"
+      },
+      "answer": "B",
+      "explanation": "The Registration Authority verifies who the applicant is and then tells the CA to issue. The CA signs the certificate, the repository publishes certificates and revocation lists, and the OCSP responder answers status queries after issuance.",
+      "why": {
+        "A": "The repository stores and publishes certificates; it checks no one.",
+        "B": "Correct: the RA verifies identity for the CA before issuance.",
+        "C": "The OCSP responder reports revocation status after a certificate exists.",
+        "D": "The trust store is the list of roots a client trusts, not a checker."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A web server's administrator sends a Certificate Signing Request (CSR) to a CA. What does the CSR contain?",
+      "options": {
+        "A": "The server's private key so the CA can create a matching public key",
+        "B": "The CA's signature over the domain name and the server's IP address",
+        "C": "Its public key and domain name, signed with its private key",
+        "D": "An encrypted copy of the server's session keys for the CA to hold"
+      },
+      "answer": "C",
+      "explanation": "The owner generates the key pair locally and puts the public key and the requested name into the CSR. Signing the CSR with the private key proves the requester holds that key. The private key never leaves the server, and the CA's signature is only added later, on the issued certificate.",
+      "why": {
+        "A": "A private key must never be sent to anyone, a CA included.",
+        "B": "The CA's signature goes on the issued certificate, not on the request.",
+        "C": "Correct: public key + name, self-signed to prove possession of the private key.",
+        "D": "Session keys are created per TLS connection and never go to a CA."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which X.509 field tells a browser the last date on which the certificate may be trusted?",
+      "options": {
+        "A": "The serial number",
+        "B": "The 'not before' date of the validity period",
+        "C": "The signature algorithm field",
+        "D": "The 'not after' date of the validity period"
+      },
+      "answer": "D",
+      "explanation": "The validity period has two dates: 'not before' (start) and 'not after' (end). After the 'not after' date the certificate is expired and browsers warn. The serial number identifies the certificate, for example on a CRL.",
+      "why": {
+        "A": "The serial number identifies the certificate; it holds no date.",
+        "B": "'Not before' is the start date, not the last date of trust.",
+        "C": "This field names how the CA signed, for example sha256WithRSAEncryption.",
+        "D": "Correct: 'not after' marks the end of the validity period."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An intermediate CA certificate has the basic constraints extension set to CA:TRUE. What does this tell a browser?",
+      "options": {
+        "A": "The certificate is allowed to sign other certificates",
+        "B": "The certificate is self-signed and is a root of trust",
+        "C": "The certificate may only be used for email signing",
+        "D": "The certificate was checked by OCSP and is not revoked"
+      },
+      "answer": "A",
+      "explanation": "Basic constraints says whether a certificate belongs to a CA. Browsers accept a certificate as an issuer in a chain only if it has CA:TRUE. A normal server certificate has CA:FALSE, so even if its key were stolen it could not be used to issue trusted certificates for other sites.",
+      "why": {
+        "A": "Correct: CA:TRUE marks a certificate that may issue other certificates.",
+        "B": "Intermediates are CA:TRUE but not self-signed; a root's issuer is itself.",
+        "C": "Usage limits like email signing come from key usage, not basic constraints.",
+        "D": "Revocation status comes from CRL or OCSP, never from a field in the certificate."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A student gets a free Domain Validated (DV) certificate for her blog in a few minutes. What did the CA actually check?",
+      "options": {
+        "A": "Her national ID card and the legal registration of the blog",
+        "B": "Only that she controls the domain, e.g. via a DNS record",
+        "C": "That the blog's content is safe and contains no malware",
+        "D": "That her organisation has a physical office address"
+      },
+      "answer": "B",
+      "explanation": "DV checks only control of the domain, usually by asking for a DNS record or a file on the site. OV adds checks on the organisation, and EV adds strict legal and physical checks. No certificate type checks whether the site's content is honest or safe.",
+      "why": {
+        "A": "Checking legal registration is part of OV or EV, not DV.",
+        "B": "Correct: DV proves domain control and nothing more.",
+        "C": "CAs never vouch for site content; that is not part of any validation level.",
+        "D": "Physical address checks belong to EV validation."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A certificate is issued for *.example.com only. Which of these names does it cover?",
+      "options": {
+        "A": "example.com",
+        "B": "a.b.example.com",
+        "C": "mail.example.com",
+        "D": "mail.example.net"
+      },
+      "answer": "C",
+      "explanation": "A wildcard * stands for exactly one label. mail.example.com fits (* = mail). The bare example.com has no label for * to replace, a.b.example.com would need * to cover two labels, and example.net is a different domain.",
+      "why": {
+        "A": "The bare domain has no label in the * position; list it in the SAN separately.",
+        "B": "* matches one label only, so a.b is two labels too many.",
+        "C": "Correct: * replaces the single label 'mail'.",
+        "D": "The wildcard is tied to example.com; .net is a different domain."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A company wants its VPN server to accept connections only from company laptops, each proving its identity with a key pair. Which certificate type fits?",
+      "options": {
+        "A": "An EV server certificate on the VPN",
+        "B": "A wildcard certificate for the domain",
+        "C": "A code-signing certificate per laptop",
+        "D": "A client certificate on each laptop"
+      },
+      "answer": "D",
+      "explanation": "Client certificates identify a user or device to a server, the reverse of a normal server certificate. Each laptop proves it holds the private key for its certificate during the handshake (mutual TLS). EV and wildcard certificates identify servers, and code-signing certificates sign software.",
+      "why": {
+        "A": "An EV certificate proves the server's identity, not the laptops'.",
+        "B": "A wildcard covers many server names; it does not identify clients.",
+        "C": "Code-signing proves who published software, not who is connecting.",
+        "D": "Correct: client certificates authenticate the device to the server."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A university email system signs and encrypts mail using X.509 certificates issued by a CA. Which standard is it using?",
+      "options": {
+        "A": "S/MIME",
+        "B": "PGP with a web of trust",
+        "C": "OCSP stapling",
+        "D": "HMAC-SHA256"
+      },
+      "answer": "A",
+      "explanation": "S/MIME secures email using X.509 certificates from CAs. PGP/GPG also secures email but relies on a web of trust where users sign each other's keys. OCSP stapling is a revocation-check method, and HMAC is a MAC, not an email standard.",
+      "why": {
+        "A": "Correct: S/MIME is email security built on X.509 certificates.",
+        "B": "PGP uses a web of trust instead of CA-issued X.509 certificates.",
+        "C": "OCSP stapling delivers revocation status in TLS; it is not email security.",
+        "D": "HMAC uses a shared key and is a building block, not an email standard."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A firewall rule must allow HTTPS traffic to a web server. Which TCP port is used by default?",
+      "options": {
+        "A": "80",
+        "B": "443",
+        "C": "22",
+        "D": "8443"
+      },
+      "answer": "B",
+      "explanation": "HTTPS is HTTP over TLS and uses port 443 by default. Plain HTTP uses port 80, SSH uses port 22, and 8443 is only a common alternative port that has to be configured.",
+      "why": {
+        "A": "Port 80 is for plain, unencrypted HTTP.",
+        "B": "Correct: HTTPS listens on TCP 443 by default.",
+        "C": "Port 22 is the default for SSH, not HTTPS.",
+        "D": "8443 is a non-default alternative some servers choose."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "How many round trips does a full TLS 1.3 handshake need before the client can send encrypted application data?",
+      "options": {
+        "A": "Two round trips",
+        "B": "Three round trips",
+        "C": "One round trip",
+        "D": "Zero round trips"
+      },
+      "answer": "C",
+      "explanation": "TLS 1.3 sends the key-exchange share in the ClientHello, so after one exchange (ClientHello, then ServerHello and the rest) both sides have the keys. TLS 1.2 needed two round trips. Zero round trips (0-RTT) is possible only when resuming an earlier session, not for a full handshake.",
+      "why": {
+        "A": "Two round trips was TLS 1.2; TLS 1.3 shortened it.",
+        "B": "No TLS version needs three round trips for its handshake.",
+        "C": "Correct: TLS 1.3 completes a full handshake in 1-RTT.",
+        "D": "0-RTT applies only to resumed sessions with a pre-shared key."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which key exchange method gives perfect forward secrecy (PFS) in TLS?",
+      "options": {
+        "A": "Static RSA key transport with the server's certificate key",
+        "B": "A pre-shared key reused for every session",
+        "C": "Encrypting the session key with the CA's public key",
+        "D": "Ephemeral elliptic-curve Diffie-Hellman (ECDHE)"
+      },
+      "answer": "D",
+      "explanation": "With ECDHE each session uses fresh, random DH keys that are deleted afterwards, so a later theft of the server's long-term key cannot recover old session keys. With static RSA key transport, the session secret is encrypted under the long-term key, so stealing it unlocks all recorded sessions.",
+      "why": {
+        "A": "Old sessions can be decrypted once the long-term RSA key is stolen.",
+        "B": "One reused key protects all sessions, so its leak exposes them all.",
+        "C": "The CA takes no part in the connection and holds no session keys.",
+        "D": "Correct: fresh per-session DH keys are what give forward secrecy."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "With OCSP stapling enabled, who sends the OCSP response to the browser?",
+      "options": {
+        "A": "The web server, inside the TLS handshake",
+        "B": "The browser's own operating system update service",
+        "C": "The CA's responder, directly to each browser",
+        "D": "The Registration Authority after each visit"
+      },
+      "answer": "A",
+      "explanation": "With stapling, the web server regularly fetches a short-lived OCSP response signed by the CA and attaches ('staples') it to the handshake. The browser checks the CA's signature, so the server cannot fake it, and the browser never contacts the CA, which keeps its browsing private.",
+      "why": {
+        "A": "Correct: the server staples the CA-signed status to its handshake.",
+        "B": "OS updates deliver trust stores, not per-certificate revocation status.",
+        "C": "Direct queries from each browser are plain OCSP, which stapling replaces.",
+        "D": "The RA checks identity at issuance; it plays no part in revocation checks."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A developer lists four algorithms. Which one is a digital signature algorithm?",
+      "options": {
+        "A": "SHA3-256",
+        "B": "ECDSA",
+        "C": "HMAC-SHA256",
+        "D": "AES-GCM"
+      },
+      "answer": "B",
+      "explanation": "ECDSA (Elliptic Curve Digital Signature Algorithm) signs with a private key and verifies with a public key. SHA3-256 is a hash, HMAC-SHA256 is a MAC built on a shared secret key, and AES-GCM is a symmetric cipher that encrypts and checks integrity.",
+      "why": {
+        "A": "SHA3-256 is an unkeyed hash function, not a signature scheme.",
+        "B": "Correct: ECDSA is a public-key signature algorithm.",
+        "C": "HMAC uses a shared key, so it is a MAC, not a signature.",
+        "D": "AES-GCM is symmetric authenticated encryption, not a signature."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A lab emails signed test reports in plain text. An eavesdropper captures one. What can the eavesdropper do?",
+      "options": {
+        "A": "Neither read the report nor change it undetected",
+        "B": "Change the report and re-sign it with the lab's public key",
+        "C": "Read the report, but not change it without detection",
+        "D": "Read it only after cracking the lab's private key"
+      },
+      "answer": "C",
+      "explanation": "A signature gives integrity, authenticity and non-repudiation but not confidentiality: the report travels in plain text, so anyone can read it. Changing it breaks the signature, and re-signing would need the lab's private key; the public key can only verify. To hide the report, the lab must also encrypt it.",
+      "why": {
+        "A": "Signing does not hide anything; that needs encryption too.",
+        "B": "A public key verifies signatures; it cannot create them.",
+        "C": "Correct: signed is not secret, but changes are detected.",
+        "D": "The private key is needed to sign, not to read a plain-text message."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why do CAs keep the root CA's private key offline and issue server certificates from intermediate CAs?",
+      "options": {
+        "A": "Browsers cannot verify certificates signed directly by a root CA",
+        "B": "Intermediate CAs use stronger hash functions than root CAs",
+        "C": "The root key is too short to sign more than a few certificates",
+        "D": "A stolen intermediate key can be revoked; the root stays trusted"
+      },
+      "answer": "D",
+      "explanation": "The root key is the trust anchor built into every browser, and replacing it is very hard. Keeping it offline and using it only to sign intermediates limits exposure. If an intermediate is compromised, only that intermediate is revoked, and the root and its other intermediates keep working.",
+      "why": {
+        "A": "Browsers can verify root-signed certificates; this is a policy choice.",
+        "B": "The hash used is chosen per certificate, not by the CA's level.",
+        "C": "Key length does not limit how many signatures a key can make.",
+        "D": "Correct: intermediates limit the damage of a key compromise."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A toy RSA signer has n = 33, public e = 7 and private d = 3. The message hash is h = 5. What is the signature s = h^d mod n?",
+      "options": {
+        "A": "26",
+        "B": "5",
+        "C": "2",
+        "D": "125"
+      },
+      "answer": "A",
+      "explanation": "Signing uses the private exponent: s = 5^3 mod 33 = 125 mod 33. 33 x 3 = 99, and 125 - 99 = 26, so s = 26. Check: 26 ≡ -7 (mod 33), and verifying gives 26^7 mod 33 = 5, which equals h.",
+      "why": {
+        "A": "Correct: 125 - 3 x 33 = 26.",
+        "B": "5 is the hash itself; signing must transform it with d.",
+        "C": "2 is 5 x 7 mod 33; signing raises h to the power d, it does not multiply by e.",
+        "D": "125 is 5^3 before the mod 33 step was applied."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using the toy public key n = 33, e = 7, a receiver gets a message whose hash is 4, with signature s = 8. What is the result of verification?",
+      "options": {
+        "A": "Valid: 8^7 mod 33 = 4, which matches the hash",
+        "B": "Invalid: 8^7 mod 33 = 2, which differs from 4",
+        "C": "Valid: s = 8 is twice the hash value 4",
+        "D": "Invalid: 8^7 mod 33 = 8, so nothing changed"
+      },
+      "answer": "B",
+      "explanation": "Verification computes s^e mod n and compares it with the hash. 8^2 = 64 ≡ 31 ≡ -2, so 8^4 ≡ 4, 8^6 ≡ 4 x (-2) = -8, and 8^7 ≡ -64 ≡ -64 + 66 = 2. Since 2 ≠ 4, the signature is invalid (8 is the valid signature for hash 2, not for hash 4).",
+      "why": {
+        "A": "The arithmetic gives 2, not 4; 8 signs hash 2, not hash 4.",
+        "B": "Correct: s^e mod n = 2, which does not match the hash 4.",
+        "C": "Signatures are not simple multiples of the hash; only s^e mod n counts.",
+        "D": "Raising to the power 7 changes the value; 8^7 mod 33 is 2."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "About how many hash computations does a birthday attack need to find a collision in SHA-1 (160-bit output)?",
+      "options": {
+        "A": "About 2^160",
+        "B": "About 2^40",
+        "C": "About 2^80",
+        "D": "About 2^128"
+      },
+      "answer": "C",
+      "explanation": "A birthday attack needs about 2^(n/2) tries for an n-bit hash. For SHA-1, n = 160, so 160 / 2 = 80, giving about 2^80. (Real attacks on SHA-1 are even cheaper because of its weaknesses, which is why it is deprecated.)",
+      "why": {
+        "A": "2^160 is the brute-force cost of a pre-image, not a collision.",
+        "B": "2^40 halves the exponent twice; the rule halves it once.",
+        "C": "Correct: 2^(160/2) = 2^80.",
+        "D": "2^128 is the collision cost for a 256-bit hash like SHA-256."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A design needs 128-bit security against collision attacks. What is the minimum hash output size that meets this?",
+      "options": {
+        "A": "128 bits",
+        "B": "160 bits",
+        "C": "512 bits",
+        "D": "256 bits"
+      },
+      "answer": "D",
+      "explanation": "Collisions cost about 2^(n/2). For 2^(n/2) ≥ 2^128 we need n/2 ≥ 128, so n ≥ 256. A 128-bit hash gives only 2^64 collision security and a 160-bit hash gives 2^80. 512 bits works but is more than the minimum.",
+      "why": {
+        "A": "A 128-bit hash gives only 2^64 collision resistance.",
+        "B": "160 bits gives 2^80, short of the 2^128 target.",
+        "C": "512 bits is secure but larger than the minimum asked for.",
+        "D": "Correct: n/2 = 128 needs n = 256."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "20 branch offices must each authenticate messages to every other office. With pairwise shared HMAC keys, how many secret keys are needed?",
+      "options": {
+        "A": "190",
+        "B": "20",
+        "C": "400",
+        "D": "380"
+      },
+      "answer": "A",
+      "explanation": "Each pair of offices needs its own shared key: n(n - 1)/2 = 20 x 19 / 2 = 380 / 2 = 190. With digital signatures, each office would need only one key pair, so 20 key pairs would do.",
+      "why": {
+        "A": "Correct: 20 x 19 / 2 = 190 pairs.",
+        "B": "20 is the number of key pairs needed with signatures, not shared keys.",
+        "C": "400 is 20 x 20, which counts each office with itself and every pair twice.",
+        "D": "380 is 20 x 19, which counts each pair twice."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Ayesha wants to send Bilal a contract that only Bilal can read and that proves it came from her. Which two keys does Ayesha use?",
+      "options": {
+        "A": "Her own public key and Bilal's private key",
+        "B": "Her own private key and Bilal's public key",
+        "C": "Bilal's public key for both signing and encrypting",
+        "D": "Her own private key for both signing and encrypting"
+      },
+      "answer": "B",
+      "explanation": "To sign, Ayesha uses what only she has: her private key. To encrypt so that only Bilal can read, she uses Bilal's public key, so only Bilal's private key can decrypt. She never has Bilal's private key.",
+      "why": {
+        "A": "She cannot have Bilal's private key, and her public key cannot sign.",
+        "B": "Correct: sign with her private key, encrypt with Bilal's public key.",
+        "C": "Bilal's public key is known to everyone, so it cannot prove Ayesha sent it.",
+        "D": "Anything encrypted with her private key can be read with her public key, so it is not secret."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Bilal receives a contract from Ayesha that is both signed and encrypted. Which keys does Bilal use to read it and check the signature?",
+      "options": {
+        "A": "Ayesha's private key to decrypt, then his public key to verify",
+        "B": "His public key to decrypt, then Ayesha's private key to verify",
+        "C": "His private key to decrypt, then Ayesha's public key to verify",
+        "D": "Ayesha's public key to decrypt, then his private key to verify"
+      },
+      "answer": "C",
+      "explanation": "The contract was encrypted with Bilal's public key, so only Bilal's private key decrypts it. The signature was made with Ayesha's private key, so it is checked with Ayesha's public key, usually taken from her certificate.",
+      "why": {
+        "A": "Bilal never has Ayesha's private key, and his public key cannot verify her signature.",
+        "B": "Public keys do not decrypt messages encrypted to them; private keys never verify.",
+        "C": "Correct: his private key decrypts, her public key verifies.",
+        "D": "Ayesha's public key does not decrypt data encrypted with Bilal's public key."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A certificate's SAN lists shop.pk and www.shop.pk. A user opens https://pay.shop.pk and the server presents this certificate. What happens?",
+      "options": {
+        "A": "The connection succeeds because shop.pk covers all its subdomains",
+        "B": "The browser warns that the certificate has expired",
+        "C": "The connection succeeds after the CA confirms the name by OCSP",
+        "D": "The browser warns because pay.shop.pk is not in the SAN"
+      },
+      "answer": "D",
+      "explanation": "The browser compares the name in the address bar with the names in the certificate's SAN. Only shop.pk and www.shop.pk are listed, and neither is a wildcard, so pay.shop.pk does not match and the browser shows a name-mismatch warning. Listing a domain does not cover its subdomains.",
+      "why": {
+        "A": "An exact name covers only itself; subdomains need a wildcard or their own SAN entry.",
+        "B": "Nothing in the scenario says the dates have passed; the problem is the name.",
+        "C": "OCSP reports revocation status; it never approves a hostname.",
+        "D": "Correct: pay.shop.pk is not listed, so the name check fails."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A new server's certificate works in some browsers but others show 'unknown issuer'. The certificate is valid and issued by an intermediate CA under a trusted root. What is the most likely fix?",
+      "options": {
+        "A": "Configure the server to send the intermediate certificate too",
+        "B": "Replace the certificate with a self-signed one",
+        "C": "Ask the root CA to sign the server certificate again directly",
+        "D": "Turn off OCSP stapling on the server"
+      },
+      "answer": "A",
+      "explanation": "A browser builds the chain from the server certificate to a root it trusts. Roots are in the trust store, but intermediates usually are not, so the server must send them. Some browsers have the intermediate cached and succeed; others cannot build the chain and report an unknown issuer.",
+      "why": {
+        "A": "Correct: sending the intermediate lets every browser build the chain.",
+        "B": "A self-signed certificate has no trusted issuer and would warn everywhere.",
+        "C": "Re-issuing is unnecessary; the existing chain is fine once it is sent.",
+        "D": "Stapling affects revocation checks, not whether the chain can be built."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A server's private key was leaked yesterday. Its certificate is still valid for six more months. What should the administrator do?",
+      "options": {
+        "A": "Renew the certificate early, keeping the same key pair",
+        "B": "Have the CA revoke it, then get a new certificate with a new key pair",
+        "C": "Do nothing, since the certificate has not expired yet",
+        "D": "Change the server's domain name and keep using the same certificate"
+      },
+      "answer": "B",
+      "explanation": "Whoever holds the leaked key can impersonate the server until browsers stop trusting the certificate. Revocation puts its serial number on the CRL and OCSP, so browsers reject it early. The replacement must use a new key pair; renewing with the old key leaves the thief able to impersonate the server.",
+      "why": {
+        "A": "Keeping the same key lets the thief impersonate the server with the new certificate too.",
+        "B": "Correct: revoke at once and re-key; the old key must never be trusted again.",
+        "C": "Waiting six months gives the thief six months of impersonation.",
+        "D": "A certificate is tied to its names; a new domain would not match it."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "import hashlib\nd = hashlib.sha256(b\"NSCT\").hexdigest()\nprint(len(d), len(bytes.fromhex(d)))",
+      "lang": "python",
+      "options": {
+        "A": "32 64",
+        "B": "256 32",
+        "C": "64 32",
+        "D": "64 256"
+      },
+      "answer": "C",
+      "explanation": "SHA-256 outputs 256 bits. As hex, each character holds 4 bits, so 256 / 4 = 64 characters. bytes.fromhex turns pairs of hex characters into bytes, giving 64 / 2 = 32 bytes.",
+      "why": {
+        "A": "The two numbers are swapped; the hex string is the longer form.",
+        "B": "256 is the size in bits, but len() of the hex string counts characters.",
+        "C": "Correct: 64 hex characters and 32 bytes.",
+        "D": "Converting from hex halves the length; it does not give 256."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import hmac, hashlib\nkey = b\"k3y\"\nt1 = hmac.new(key, b\"pay 100\", hashlib.sha256).hexdigest()\nt2 = hmac.new(key, b\"pay 100\", hashlib.sha256).hexdigest()\nt3 = hmac.new(b\"other\", b\"pay 100\", hashlib.sha256).hexdigest()\nprint(t1 == t2, t1 == t3)",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False False",
+        "C": "False True",
+        "D": "True False"
+      },
+      "answer": "D",
+      "explanation": "HMAC is deterministic: the same key and message always give the same tag, so t1 == t2 is True. t3 uses a different key, so its tag is completely different and t1 == t3 is False. This is why only someone with the right key can produce a tag that matches.",
+      "why": {
+        "A": "The tag depends on the key, so changing the key changes the tag.",
+        "B": "HMAC has no random part; identical inputs give identical tags.",
+        "C": "This has both comparisons backwards.",
+        "D": "Correct: same key gives the same tag; a different key gives a different tag."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code models an attacker in the middle of a message protected only by a plain hash. What does the receiver's check print?",
+      "code": "import hashlib\nmsg = b\"pay 100\"\ntag = hashlib.sha256(msg).hexdigest()\n# attacker in the middle\nmsg = b\"pay 900\"\ntag = hashlib.sha256(msg).hexdigest()\n# receiver\nprint(hashlib.sha256(msg).hexdigest() == tag)",
+      "lang": "python",
+      "options": {
+        "A": "True",
+        "B": "False",
+        "C": "An exception, because the tag was replaced",
+        "D": "The hex digest of b\"pay 900\""
+      },
+      "answer": "A",
+      "explanation": "The attacker changes the message and simply recomputes the hash, since a plain hash needs no key. The receiver hashes the forged message and gets exactly the forged tag, so the check prints True and the tampering goes unnoticed. With HMAC the attacker could not produce the matching tag.",
+      "why": {
+        "A": "Correct: the recomputed hash matches, so the forgery passes.",
+        "B": "False would need the tag to come from the original message, but it was replaced.",
+        "C": "Reassigning variables is ordinary Python; nothing raises an error.",
+        "D": "print shows the result of ==, which is a Boolean, not the digest."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Two internal microservices owned by the same team exchange thousands of messages per second and only need to detect tampering. Which choice fits best?",
+      "options": {
+        "A": "RSA-4096 signatures on every message",
+        "B": "HMAC-SHA256 with a shared secret key",
+        "C": "A plain SHA-256 hash attached to each message",
+        "D": "An EV certificate for each microservice"
+      },
+      "answer": "B",
+      "explanation": "Both services are trusted parts of one system, so non-repudiation between them is not needed. HMAC gives integrity and authenticity and is far faster than public-key signatures. A plain hash can be recomputed by an attacker, and a certificate type alone does not protect messages.",
+      "why": {
+        "A": "Signatures add non-repudiation that is not needed, at a high CPU cost.",
+        "B": "Correct: fast, keyed integrity is enough when both sides are trusted.",
+        "C": "An attacker can recompute a plain hash, so it gives no protection.",
+        "D": "EV is about identity checks for public websites, not message integrity."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A vendor ships updates to millions of customers. Why should updates carry a digital signature rather than an HMAC tag?",
+      "options": {
+        "A": "HMAC tags cannot detect changes in large binary files",
+        "B": "Signatures also encrypt the update so it cannot be reverse-engineered",
+        "C": "Verifying an HMAC needs the key, so every customer could forge updates",
+        "D": "HMAC only works when sender and receiver use the same operating system"
+      },
+      "answer": "C",
+      "explanation": "To check an HMAC, each customer would need the shared key, and anyone with that key can also create valid tags, so one curious customer could sign malware. With a signature, customers hold only the public key, which verifies but cannot sign; the private key stays with the vendor.",
+      "why": {
+        "A": "HMAC detects any change in data of any size.",
+        "B": "Signatures do not encrypt; the update stays readable.",
+        "C": "Correct: an HMAC key lets you create tags as well as check them.",
+        "D": "HMAC is platform-independent; the OS is irrelevant."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A browser maker wants revocation checks that are fresh and that do not let the CA see which sites each user visits. Which method fits best?",
+      "options": {
+        "A": "Plain OCSP queries from the browser",
+        "B": "A CRL downloaded once a week",
+        "C": "Checking only the 'not after' date",
+        "D": "OCSP stapling"
+      },
+      "answer": "D",
+      "explanation": "Plain OCSP is fresh but tells the CA which certificate, and so which site, the user is checking. A weekly CRL is private but can be days out of date. With stapling, the server fetches a short-lived CA-signed status and sends it in the handshake, so it is fresh and private.",
+      "why": {
+        "A": "Each query reveals to the CA which site the user is visiting.",
+        "B": "A weekly list can miss a revocation for up to seven days.",
+        "C": "Expiry dates say nothing about early revocation.",
+        "D": "Correct: stapling is both fresh and private."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A certificate covers only *.uni.edu.pk. How many of these names does it cover: www.uni.edu.pk, uni.edu.pk, lms.cs.uni.edu.pk, portal.uni.edu.pk?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "The * replaces exactly one label. www.uni.edu.pk and portal.uni.edu.pk fit (one label each). uni.edu.pk has no label for * to replace, and lms.cs.uni.edu.pk has two labels (lms.cs) in that position. So 2 names are covered.",
+      "why": {
+        "A": "Correct: only www and portal fit the single-label wildcard.",
+        "B": "This counts the bare domain uni.edu.pk, which the wildcard does not cover.",
+        "C": "This counts the two-label name lms.cs, but * matches one label only.",
+        "D": "Both www and portal match; there are two, not one."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A chain is Root CA → Intermediate CA → www.bank.pk. Whose public key does the browser use to verify the signature on the www.bank.pk certificate?",
+      "options": {
+        "A": "The Root CA's public key",
+        "B": "The Intermediate CA's public key",
+        "C": "The www.bank.pk certificate's own public key",
+        "D": "The browser's own public key"
+      },
+      "answer": "B",
+      "explanation": "Each certificate is signed by the CA directly above it, so it is verified with that CA's public key. www.bank.pk was signed by the intermediate, so the intermediate's public key checks it. The root's key then checks the intermediate's certificate.",
+      "why": {
+        "A": "The root signed the intermediate, not the server certificate.",
+        "B": "Correct: the issuer one level up signed it.",
+        "C": "Using its own key would make it self-signed, which this certificate is not.",
+        "D": "Browsers have no key of their own in this check; they use issuer keys."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A spy records a year of TLS traffic to a bank that used ECDHE. Later the spy steals the bank's certificate private key. What can the spy now do with the recordings?",
+      "options": {
+        "A": "Decrypt every recorded session using the stolen key",
+        "B": "Decrypt only the sessions from the last 24 hours",
+        "C": "Nothing useful: each session's ephemeral keys are gone",
+        "D": "Read the sessions after getting the CA to revoke the key"
+      },
+      "answer": "C",
+      "explanation": "With ECDHE, the certificate key only signed the handshake; the session secret came from fresh DH keys that were discarded. The stolen key does not reveal those secrets, so past sessions stay safe. This is perfect forward secrecy. The spy could, however, impersonate the bank in future until the certificate is revoked.",
+      "why": {
+        "A": "That would be true for static RSA key transport, not ECDHE.",
+        "B": "There is no 24-hour window; no recorded session can be recovered.",
+        "C": "Correct: forward secrecy protects sessions recorded before the theft.",
+        "D": "Revocation stops future trust; it gives no one access to old traffic."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "An attacker prepares two contracts with the same MD5 hash, gets the victim to sign the harmless one, then attaches the signature to the harmful one. Which property's failure makes this work?",
+      "options": {
+        "A": "Pre-image resistance of the hash",
+        "B": "Secrecy of the victim's private key",
+        "C": "Confidentiality of the signed contract",
+        "D": "Collision resistance of the hash"
+      },
+      "answer": "D",
+      "explanation": "The signature covers only the hash. If two documents share a hash, a signature on one is valid on the other. The attacker chose both documents, so this is a collision attack, which MD5 cannot resist. The private key was never stolen, and confidentiality plays no part.",
+      "why": {
+        "A": "Pre-image attacks reverse a given hash; here both inputs were chosen freely.",
+        "B": "The victim signed honestly; the private key was never exposed.",
+        "C": "Signatures never gave confidentiality, and it is not what was attacked.",
+        "D": "Correct: the attacker found two chosen documents with one hash."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A developer builds a MAC as tag = SHA-256(key || message). Why is HMAC recommended instead?",
+      "options": {
+        "A": "Attackers can append data and compute a valid tag without the key",
+        "B": "SHA-256 cannot accept a secret key as part of its input",
+        "C": "The tag would reveal the key to anyone who reads it",
+        "D": "HMAC also encrypts the message, while this simple design does not"
+      },
+      "answer": "A",
+      "explanation": "SHA-256 processes data in blocks, and its output is the internal state after the last block. Knowing tag = SHA-256(key || m), an attacker can continue hashing from that state to get a valid tag for m || padding || extra, without knowing the key. This is the length-extension attack. HMAC's two nested hashes with ipad and opad block it.",
+      "why": {
+        "A": "Correct: H(key || m) is open to length extension.",
+        "B": "A hash accepts any bytes, including a key; the problem is the construction.",
+        "C": "The tag does not reveal the key; pre-image resistance protects it.",
+        "D": "HMAC gives integrity and authenticity, never confidentiality."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A CA still signs certificates using SHA-1. What is the most serious risk this creates?",
+      "options": {
+        "A": "Browsers would be unable to read the certificate's subject name",
+        "B": "A rogue certificate could be crafted to match a legitimate request's hash",
+        "C": "The certificate's public key could be worked out from the CA's signature",
+        "D": "Every certificate would expire after only 160 days"
+      },
+      "answer": "B",
+      "explanation": "The CA signs the hash of the certificate. If an attacker can make a collision, they submit an innocent request whose hash equals that of a rogue certificate (for example one with CA:TRUE), so the CA's signature is valid on the rogue one too. This happened with MD5 in 2008, which is why SHA-1 was deprecated for certificates.",
+      "why": {
+        "A": "The hash function does not affect how fields are read.",
+        "B": "Correct: a collision transfers the CA's signature to a forged certificate.",
+        "C": "The public key is stored openly in the certificate; nothing is computed.",
+        "D": "Validity dates are set by the CA, unrelated to SHA-1's 160-bit size."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A toy RSA signer has n = 55 (p = 5, q = 11), public e = 3 and private d = 27. What is the signature on hash h = 9, and does it verify?",
+      "options": {
+        "A": "s = 14, and 14^3 mod 55 = 9 so it verifies",
+        "B": "s = 9, because 9^27 mod 55 leaves 9 unchanged",
+        "C": "s = 4, and 4^3 mod 55 = 9 so it verifies",
+        "D": "s = 4, but 4^3 mod 55 = 64 so it fails"
+      },
+      "answer": "C",
+      "explanation": "s = 9^27 mod 55. 9^2 = 81 ≡ 26; 9^3 ≡ 26 x 9 = 234 ≡ 14; 9^9 = 14^3 = 2744 ≡ 49; 9^27 = 49^3, and 49 ≡ -6, so (-6)^3 = -216 ≡ -216 + 220 = 4. So s = 4. Verify: 4^3 = 64, and 64 - 55 = 9, which matches h.",
+      "why": {
+        "A": "14 is 9^3 mod 55, a step on the way, not the full power d = 27.",
+        "B": "9^27 mod 55 is 4, not 9; the value changes.",
+        "C": "Correct: s = 4 and 4^3 = 64 ≡ 9 (mod 55).",
+        "D": "64 mod 55 is 9, so the check passes; the mod step was forgotten."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A toy signer chooses p = 5, q = 11 and public e = 3. Which private exponent d must the signer use?",
+      "options": {
+        "A": "3",
+        "B": "13",
+        "C": "37",
+        "D": "27"
+      },
+      "answer": "D",
+      "explanation": "φ(n) = (5 - 1)(11 - 1) = 4 x 10 = 40. d must satisfy d x e ≡ 1 (mod 40). 3 x 27 = 81 = 2 x 40 + 1, so d = 27. Check the others: 3 x 13 = 39 ≡ 39, 3 x 37 = 111 ≡ 31, and 3 x 3 = 9.",
+      "why": {
+        "A": "d = e would make the private key equal to the public key; 3 x 3 = 9, not 1.",
+        "B": "3 x 13 = 39 ≡ -1 (mod 40), off by two from 1.",
+        "C": "37 inverts 3 modulo 55 (111 = 2 x 55 + 1); d must be taken modulo φ(n) = 40, not n.",
+        "D": "Correct: 3 x 27 = 81 ≡ 1 (mod 40)."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code uses a toy RSA key that signs numbers directly, with no hashing. The attacker knows valid signatures on 2 and 5. What does it print?",
+      "code": "n, e = 33, 7\ns2, s5 = 8, 26          # valid signatures on 2 and 5\nforged = (s2 * s5) % n\nprint(forged, pow(forged, e, n))",
+      "lang": "python",
+      "options": {
+        "A": "10 10",
+        "B": "34 1",
+        "C": "10 7",
+        "D": "208 10"
+      },
+      "answer": "A",
+      "explanation": "8 x 26 = 208, and 208 mod 33 = 208 - 198 = 10, so forged = 10. Verifying: 10^7 mod 33 = 10, which is the message 2 x 5 = 10. The attacker produced a valid signature on 10 without the private key, because textbook RSA is multiplicative: s(a) x s(b) = s(a x b) mod n. Hashing before signing blocks this.",
+      "why": {
+        "A": "Correct: 208 mod 33 = 10, and 10^7 mod 33 = 10 verifies as message 10.",
+        "B": "34 is 8 + 26; the code multiplies the signatures, it does not add them.",
+        "C": "10^7 mod 33 is 10, not 7; the exponent is not the output.",
+        "D": "208 is the product before % n; the code reduces it to 10."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? Each pair is (hash, signature) checked with the toy public key.",
+      "code": "n, e = 33, 7\npairs = [(4, 31), (5, 26), (2, 8), (4, 8)]\nprint([pow(s, e, n) == h for h, s in pairs])",
+      "lang": "python",
+      "options": {
+        "A": "[True, True, True, True]",
+        "B": "[True, True, True, False]",
+        "C": "[False, False, False, True]",
+        "D": "[True, False, True, False]"
+      },
+      "answer": "B",
+      "explanation": "Verification computes s^7 mod 33. 31^7 ≡ (-2)^7 = -128 ≡ 4, matching hash 4. 26^7 mod 33 = 5, matching 5. 8^7 mod 33 = 2, matching 2. The last pair reuses signature 8 with hash 4, but 8 verifies to 2, so it is False: a signature is valid only for the hash it was made from.",
+      "why": {
+        "A": "The last pair reuses signature 8, which verifies to 2, not 4.",
+        "B": "Correct: the first three match; signature 8 does not belong to hash 4.",
+        "C": "This reverses every result; the first three pairs are genuine.",
+        "D": "26^7 mod 33 = 5, so the second pair is valid."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Five administrators share one private signing key for approving server changes. A harmful change is approved with a valid signature. What can the investigation prove?",
+      "options": {
+        "A": "Exactly which administrator signed, from the signature value",
+        "B": "Nothing at all, because shared keys make the signature invalid",
+        "C": "Only that one of the five key holders signed it",
+        "D": "Which administrator signed, by checking their public keys one by one"
+      },
+      "answer": "C",
+      "explanation": "Non-repudiation depends on only one person controlling the private key. With five holders, the signature proves that someone with the key signed, but any of them could have done it, so each can deny it. The fix is a separate key pair, and certificate, per administrator.",
+      "why": {
+        "A": "Signatures from one key look the same whoever presses the button.",
+        "B": "The signature is still mathematically valid; only attribution is lost.",
+        "C": "Correct: sharing the key destroys non-repudiation between the holders.",
+        "D": "There is only one key pair, so there is only one public key to check."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Code was signed in March 2025 with a certificate that expired in December 2025, and a trusted timestamp was added at signing. A user installs it in 2027. How should the signature be treated?",
+      "options": {
+        "A": "Invalid, because any expired certificate makes all its signatures worthless",
+        "B": "Valid, because code-signing certificates never expire",
+        "C": "Invalid, unless the publisher re-signs the code with the same certificate",
+        "D": "Valid: the timestamp proves it was signed while the certificate was valid"
+      },
+      "answer": "D",
+      "explanation": "The timestamp authority signed a statement that the code's hash existed in March 2025, inside the certificate's validity period. So the signature can be trusted after expiry, provided the certificate was not revoked for a compromise before that time. Without the timestamp, verifiers could not rule out signing after expiry.",
+      "why": {
+        "A": "Expiry stops new signing; a timestamp keeps older signatures checkable.",
+        "B": "Code-signing certificates do expire; that is why timestamps exist.",
+        "C": "An expired certificate cannot be used to sign again.",
+        "D": "Correct: the timestamp anchors signing inside the validity period."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A phishing site at paypa1-secure.com shows a padlock with a valid DV certificate. What does the padlock actually guarantee to the user?",
+      "options": {
+        "A": "The connection is encrypted to the server holding that domain's key",
+        "B": "The site is the real PayPal, as checked by a certificate authority",
+        "C": "The site has been scanned and contains no malicious content",
+        "D": "The organisation behind the site has been legally verified"
+      },
+      "answer": "A",
+      "explanation": "A DV certificate only proves that the requester controlled paypa1-secure.com. The padlock means the traffic is encrypted and goes to whoever holds that domain's private key, which here is the attacker. It says nothing about honesty, content or legal identity.",
+      "why": {
+        "A": "Correct: encryption to that domain, nothing more.",
+        "B": "The domain is paypa1, not paypal; the CA checked only that look-alike domain.",
+        "C": "CAs do not scan content; a valid certificate says nothing about malware.",
+        "D": "Legal checks are part of OV and EV, not DV."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An intermediate CA's private key is stolen. Which certificates should browsers stop trusting?",
+      "options": {
+        "A": "Every certificate under the same root CA",
+        "B": "All certificates issued under that intermediate",
+        "C": "Only the intermediate's own certificate, not those it issued",
+        "D": "Only certificates issued after the date of the theft"
+      },
+      "answer": "B",
+      "explanation": "With the intermediate's key, an attacker can sign new certificates that chain to the trusted root, and cannot be told apart from real ones issued under it. So the intermediate is revoked and everything issued under it must be re-issued from another intermediate. The root and other intermediates are unaffected.",
+      "why": {
+        "A": "Other intermediates under the root have their own keys and stay safe.",
+        "B": "Correct: everything chaining through the stolen key is suspect.",
+        "C": "The issued certificates depend on the intermediate's trust; revoking it breaks them all.",
+        "D": "Forgeries can carry any date, so the issue date cannot be trusted."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "An attacker obtains a root CA's private key. Why is this far worse than a stolen server key?",
+      "options": {
+        "A": "The attacker can decrypt all past TLS sessions protected by ECDHE",
+        "B": "The attacker can read every private key the CA has issued",
+        "C": "The attacker can issue certificates for any domain that browsers trust",
+        "D": "The attacker can make all existing certificates under it expire at once"
+      },
+      "answer": "C",
+      "explanation": "Browsers trust anything that chains to the root, so with its key the attacker can sign a trusted certificate for any domain and impersonate any site. Removing a root needs trust-store updates on every device. The CA never holds subscribers' private keys, and ECDHE sessions stay protected.",
+      "why": {
+        "A": "Forward secrecy does not depend on any CA key.",
+        "B": "CAs never receive subscribers' private keys, only their public keys.",
+        "C": "Correct: the root can vouch for any name, so every domain is exposed.",
+        "D": "Expiry is fixed inside each signed certificate; the root key cannot change it."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A browser uses OCSP 'soft-fail': if the OCSP responder cannot be reached, it accepts the certificate. How can an attacker with a stolen, revoked certificate exploit this?",
+      "options": {
+        "A": "Forge an OCSP 'good' response by signing it with the stolen server key",
+        "B": "Change the serial number in the certificate to one that is not revoked",
+        "C": "Set the system clock back so the browser skips the OCSP check",
+        "D": "Block traffic to the OCSP responder so the revoked one is accepted"
+      },
+      "answer": "D",
+      "explanation": "An attacker in the middle of the connection can also drop traffic to the OCSP responder. With soft-fail the browser then accepts the revoked certificate. OCSP stapling with the 'must-staple' extension prevents this, because the browser then rejects the certificate if no valid stapled response is present.",
+      "why": {
+        "A": "OCSP answers must be signed by the CA or its responder, not by the server key.",
+        "B": "Editing the serial breaks the CA's signature over the certificate.",
+        "C": "Clock changes affect validity dates, not whether OCSP is asked.",
+        "D": "Correct: soft-fail turns 'no answer' into 'trusted'."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A CA publishes its CRL every day at 09:00. A certificate is revoked at 10:00 on Monday. A client that relies only on the CRL fetched at 09:00 Monday may still accept it for up to how long after revocation?",
+      "options": {
+        "A": "23 hours",
+        "B": "1 hour",
+        "C": "24 hours",
+        "D": "0 hours"
+      },
+      "answer": "A",
+      "explanation": "The revocation at 10:00 Monday first appears in the CRL published at 09:00 Tuesday. From 10:00 Monday to 09:00 Tuesday is 24 - 1 = 23 hours, during which the client's copy still shows the certificate as good. This delay is the main weakness of CRLs compared with OCSP.",
+      "why": {
+        "A": "Correct: 10:00 Monday to 09:00 Tuesday is 23 hours.",
+        "B": "1 hour is the gap between the last CRL and the revocation, the wrong direction.",
+        "C": "24 hours is the CRL interval, but revocation happened an hour after publication.",
+        "D": "A CRL is not updated instantly; only a new publication shows the change."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "In a TLS 1.3 handshake, which step stops a man-in-the-middle who forwards the real server's certificate but substitutes his own ECDHE share?",
+      "options": {
+        "A": "The client checks that the certificate's 'not after' date has not passed",
+        "B": "The server signs the handshake transcript with its certificate key",
+        "C": "The CA encrypts the ECDHE shares before they are sent",
+        "D": "The session keys are derived using AES-GCM"
+      },
+      "answer": "B",
+      "explanation": "In CertificateVerify the server signs a hash of the whole handshake, including the DH shares. The attacker can copy the real certificate but cannot make this signature for a transcript with his own share without the server's private key, so the client detects the change. Dates, the CA and AES play no part in this check.",
+      "why": {
+        "A": "The forwarded certificate is genuine and in date; the date check passes.",
+        "B": "Correct: signing the transcript ties the DH shares to the certificate key.",
+        "C": "The CA is not part of the connection and encrypts nothing.",
+        "D": "AES-GCM protects data after the keys exist; it does not authenticate the exchange."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python function checks a message's HMAC tag. Which change fixes its security weakness?",
+      "code": "import hmac, hashlib\ndef verify(key, msg, tag):\n    expected = hmac.new(key, msg, hashlib.sha256).hexdigest()\n    return tag == expected",
+      "lang": "python",
+      "options": {
+        "A": "Replace hashlib.sha256 with hashlib.md5 for speed",
+        "B": "Compare only the first 8 characters of each tag",
+        "C": "Use hmac.compare_digest(tag, expected) instead of ==",
+        "D": "Return expected so the caller can compare it"
+      },
+      "answer": "C",
+      "explanation": "A normal == on strings can stop at the first different character, so the time it takes leaks how many leading characters of a guessed tag are right. An attacker can then guess a valid tag one character at a time. hmac.compare_digest takes the same time whatever the input, which removes this timing side channel.",
+      "why": {
+        "A": "MD5 is weaker and does nothing about the timing leak.",
+        "B": "Shorter tags make forgery easier and still leak timing.",
+        "C": "Correct: a constant-time comparison stops the timing leak.",
+        "D": "Returning the expected tag hands a valid tag to whoever calls the function."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import hmac, hashlib\nkey = b\"shared\"\ndef tag(m):\n    return hmac.new(key, m, hashlib.sha256).digest()\nt = tag(b\"grade=B\")\nprint(hmac.compare_digest(t, tag(b\"grade=B\")), hmac.compare_digest(t, tag(b\"grade=A\")), len(t))",
+      "lang": "python",
+      "options": {
+        "A": "True False 64",
+        "B": "True True 32",
+        "C": "False False 32",
+        "D": "True False 32"
+      },
+      "answer": "D",
+      "explanation": "The tag for b\"grade=B\" matches a fresh tag for the same message, so the first result is True. Changing the message to grade=A gives a different tag, so the second is False. digest() returns raw bytes, and SHA-256 gives 32 bytes (64 would be the hexdigest length).",
+      "why": {
+        "A": "64 is the length of hexdigest(); digest() returns 32 raw bytes.",
+        "B": "A changed message gives a different tag, so the second check is False.",
+        "C": "HMAC is deterministic, so the same message under the same key matches.",
+        "D": "Correct: same message matches, changed message does not, and the tag is 32 bytes."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 1 GB file and a 1 KB file are each signed with the same RSA-3072 key using SHA-256. How large is each signature?",
+      "options": {
+        "A": "384 bytes each",
+        "B": "32 bytes each",
+        "C": "3072 bytes each",
+        "D": "384 bytes and 1 KB respectively"
+      },
+      "answer": "A",
+      "explanation": "An RSA signature is a number modulo n, so it is as long as the key: 3072 bits / 8 = 384 bytes. Only the hash of the file is signed, so file size does not matter. 32 bytes is the SHA-256 hash size, and 3072 is the key size in bits, not bytes.",
+      "why": {
+        "A": "Correct: 3072 / 8 = 384 bytes, independent of file size.",
+        "B": "32 bytes is the SHA-256 digest, not the RSA signature.",
+        "C": "3072 is the key length in bits; dividing by 8 gives bytes.",
+        "D": "The signature covers the hash, so its size does not grow with the file."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A system shortens HMAC tags to 64 bits. About how many random messages must an attacker try before two tags are expected to collide?",
+      "options": {
+        "A": "About 2^64, roughly 1.8 x 10^19",
+        "B": "About 2^32, roughly 4.3 billion",
+        "C": "About 2^16, roughly 65 thousand",
+        "D": "About 2^128, roughly 3.4 x 10^38"
+      },
+      "answer": "B",
+      "explanation": "By the birthday bound a collision among n-bit values is expected after about 2^(n/2) tries. For n = 64 that is 2^32 = 4,294,967,296, about 4.3 billion, which is easy for modern hardware. That is why truncating tags too far is risky.",
+      "why": {
+        "A": "2^64 is the cost of matching one given tag, not of finding any two equal tags.",
+        "B": "Correct: 2^(64/2) = 2^32 ≈ 4.3 billion.",
+        "C": "2^16 would apply to a 32-bit tag, not a 64-bit one.",
+        "D": "2^128 is the collision cost for a 256-bit output."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "TLS 1.3 removed static RSA key exchange, where the client encrypts the pre-master secret with the server's certificate key. What was the main security reason?",
+      "options": {
+        "A": "RSA public keys cannot be placed inside X.509 certificates at all",
+        "B": "RSA cannot be used for signatures in TLS 1.3",
+        "C": "It gives no forward secrecy if the server key is later stolen",
+        "D": "It makes the handshake take a single round trip"
+      },
+      "answer": "C",
+      "explanation": "With static RSA key transport, anyone who records traffic and later obtains the server's private key can decrypt every recorded pre-master secret and so every session. TLS 1.3 requires ephemeral (EC)DHE, so the certificate key only signs. RSA certificates and RSA-PSS signatures are still allowed in TLS 1.3.",
+      "why": {
+        "A": "RSA keys are common in X.509 certificates, including for TLS 1.3.",
+        "B": "TLS 1.3 still uses RSA for signatures (RSA-PSS); it only dropped RSA key transport.",
+        "C": "Correct: one stolen key would unlock all recorded sessions.",
+        "D": "A shorter handshake is a benefit of TLS 1.3, not a reason to remove a method."
+      },
+      "topic": "Digital signatures and certificates"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A small group of journalists wants to verify each other's email keys without depending on any company or CA. Which approach fits best?",
+      "options": {
+        "A": "S/MIME with certificates bought from a commercial CA",
+        "B": "A shared HMAC key distributed to every member",
+        "C": "EV certificates for each journalist's email address",
+        "D": "PGP/GPG, where members sign each other's keys"
+      },
+      "answer": "D",
+      "explanation": "PGP/GPG uses a web of trust: users meet or check fingerprints and sign each other's keys, so no central CA is needed. S/MIME and EV both rely on CAs. A shared HMAC key would let every member forge messages as any other, so it gives no individual authenticity.",
+      "why": {
+        "A": "S/MIME depends on CA-issued certificates, which the group wants to avoid.",
+        "B": "With one shared key any member could forge another's messages.",
+        "C": "EV is a CA validation level for organisations, not a decentralised model.",
+        "D": "Correct: the web of trust needs no central authority."
+      },
+      "topic": "Digital signatures and certificates"
+    }
+  ]
+}

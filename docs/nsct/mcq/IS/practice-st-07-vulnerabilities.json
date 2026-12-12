@@ -1,0 +1,1476 @@
+{
+  "course": "IS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C code compares the bytes strcpy(buf, name) would write with the size of buf. What does it print?",
+      "code": "char buf[8];\nconst char *name = \"Ayesha12\";\nprintf(\"%zu %zu\", strlen(name) + 1, sizeof buf);",
+      "lang": "c",
+      "options": {
+        "A": "9 8",
+        "B": "8 8",
+        "C": "8 9",
+        "D": "9 9"
+      },
+      "answer": "A",
+      "explanation": "strlen counts the visible characters only: \"Ayesha12\" has 8, so strcpy would write 8 + 1 = 9 bytes including the terminating '\\0'. sizeof buf is 8. Since 9 > 8, copying this name with strcpy would overflow buf by one byte, a classic off-by-one.",
+      "why": {
+        "A": "Correct: 8 letters plus '\\0' is 9 bytes, and the buffer is 8 bytes.",
+        "B": "This forgets the '\\0' that strcpy also writes after the 8 letters.",
+        "C": "This swaps the two values: the string needs 9 bytes, the array has 8.",
+        "D": "sizeof buf is fixed at 8 by the declaration; it does not grow with the name."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A student says gets() becomes safe if the buffer is made huge, for example char line[10000]. Why is the student wrong?",
+      "options": {
+        "A": "gets encrypts the input, so a bigger buffer makes the encryption weaker",
+        "B": "gets takes no size, so any input longer than the buffer still overflows it",
+        "C": "gets is only unsafe for small buffers; large arrays are bounds-checked by C",
+        "D": "gets is unsafe because it is slow, and a larger buffer makes it even slower"
+      },
+      "answer": "B",
+      "explanation": "gets(line) is given only the start address of the buffer, never its size, so it keeps writing until it sees a newline. An attacker simply sends 10,001 or more characters. No buffer size can be big enough, which is why gets was removed in C11; fgets(line, sizeof line, stdin) is the safe replacement.",
+      "why": {
+        "A": "gets does not encrypt anything; it copies raw input into memory.",
+        "B": "Correct: with no size parameter, the attacker just sends more data than the buffer.",
+        "C": "C never bounds-checks arrays, whatever their size.",
+        "D": "Speed is not the problem; the missing length limit is."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print? (Java is a memory-safe language.)",
+      "code": "int[] a = new int[3];\ntry {\n    a[3] = 7;\n    System.out.println(\"written\");\n} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.println(\"blocked\");\n}",
+      "lang": "java",
+      "options": {
+        "A": "written",
+        "B": "Compilation error",
+        "C": "blocked",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "The array has indexes 0, 1 and 2, so a[3] is one past the end. Java checks every array index at run time and throws ArrayIndexOutOfBoundsException before anything is written. The catch block prints blocked. In C the same write would silently corrupt the memory after the array.",
+      "why": {
+        "A": "This is what C might appear to do; Java refuses the out-of-range write.",
+        "B": "The index is a constant, but Java checks bounds at run time, not compile time.",
+        "C": "Correct: the run-time bounds check throws before memory is touched.",
+        "D": "Nothing prints the stored value; and the store never happens."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print? It encodes a user comment before placing it in an HTML page.",
+      "code": "import html\nprint(html.escape(\"<b>Hi</b>\"))",
+      "lang": "python",
+      "options": {
+        "A": "<b>Hi</b>",
+        "B": "Hi",
+        "C": "&lt;b&gt;Hi&lt;&#47;b&gt;",
+        "D": "&lt;b&gt;Hi&lt;/b&gt;"
+      },
+      "answer": "D",
+      "explanation": "html.escape replaces < with &lt; and > with &gt; (and & and quotes too). So <b>Hi</b> becomes &lt;b&gt;Hi&lt;/b&gt;. The browser then shows the literal text <b>Hi</b> instead of reading a tag, which is exactly how output encoding stops XSS.",
+      "why": {
+        "A": "This is the raw input; html.escape changes the special characters.",
+        "B": "Escaping does not delete tags; it turns them into visible text.",
+        "C": "html.escape leaves the slash / alone; only < > & and quotes change.",
+        "D": "Correct: both < and both > are replaced by their HTML entities."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An attacker overflows a stack buffer, places shellcode in it and sets the return address to the exact start of that buffer. Which defence still makes the jump fail?",
+      "options": {
+        "A": "DEP / NX marking the stack as non-executable",
+        "B": "ASLR, because the address has been randomised",
+        "C": "An HttpOnly flag on the session cookie",
+        "D": "A Content Security Policy sent by the server"
+      },
+      "answer": "A",
+      "explanation": "The attacker already knows the right address, so address randomisation is not what saves the program in this scenario. With DEP/NX the stack pages are marked as data only, so the CPU refuses to execute instructions there and the jump causes a fault. HttpOnly and CSP are browser defences for web pages, not for native memory.",
+      "why": {
+        "A": "Correct: NX stops the CPU running code from the data-only stack.",
+        "B": "ASLR hides addresses, but the stem says the attacker has the correct one.",
+        "C": "HttpOnly protects browser cookies from JavaScript, not stack memory.",
+        "D": "CSP controls which scripts a browser runs; it has no effect on native code."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Table users holds 3 rows: (ali, abc123), (sara, s3cret), (omar, pass99). A login form concatenated input into this query. What count does it return?",
+      "code": "SELECT COUNT(*) FROM users\nWHERE name = 'ali' AND pw = '' OR '1'='1';",
+      "lang": "sql",
+      "options": {
+        "A": "0",
+        "B": "3",
+        "C": "1",
+        "D": "An SQL syntax error"
+      },
+      "answer": "B",
+      "explanation": "AND binds tighter than OR, so the condition is (name = 'ali' AND pw = '') OR ('1' = '1'). The first part is false for every row, but '1' = '1' is true for every row, so all 3 rows match. This is why concatenated queries are dangerous; a parameterised query would have treated the input as a plain password and matched 0 rows.",
+      "why": {
+        "A": "0 is what a parameterised query would give; here the OR changes the logic.",
+        "B": "Correct: '1'='1' is true for all rows, so the OR makes every row match.",
+        "C": "1 assumes only ali matches, but the OR condition is not tied to the name.",
+        "D": "The quotes balance, so the query is valid SQL and runs."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A search page prints 'Results for: X' where X is copied unencoded from the ?q= URL parameter. Nothing is stored. A victim clicks a crafted link. What is this?",
+      "options": {
+        "A": "Stored XSS",
+        "B": "Cross-site request forgery",
+        "C": "Reflected XSS",
+        "D": "SQL injection"
+      },
+      "answer": "C",
+      "explanation": "The script travels in the request (the q parameter) and is echoed straight back in that one response, so it is reflected XSS. Stored XSS would need the script saved on the server and served to every visitor. CSRF forges a request but does not inject a script into the page.",
+      "why": {
+        "A": "Stored XSS needs the script saved on the server; the stem says nothing is stored.",
+        "B": "CSRF sends a forged request; it does not put script into the page.",
+        "C": "Correct: the input is echoed back once from the request, not saved.",
+        "D": "No database query is involved; the flaw is unencoded HTML output."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which C statement prints a user-supplied string s with no format string vulnerability?",
+      "options": {
+        "A": "printf(s);",
+        "B": "printf(s, \"%s\");",
+        "C": "printf(\"%n\", s);",
+        "D": "printf(\"%s\", s);"
+      },
+      "answer": "D",
+      "explanation": "The format argument must always be a constant written by the programmer. printf(\"%s\", s) treats s purely as data, so any %x or %n inside it is printed as text. printf(s) and printf(s, ...) let the user's text control the format, which can leak or write memory.",
+      "why": {
+        "A": "s becomes the format, so %x or %n inside it would be interpreted.",
+        "B": "s is still in the format position; the extra argument does not help.",
+        "C": "%n writes a count to memory through the argument; it does not print s.",
+        "D": "Correct: the format is fixed, so s can only be printed, never interpreted."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A security bulletin lists 'CVE-2021-44228, base score 10.0'. What do these two parts tell you?",
+      "options": {
+        "A": "A unique ID for the vulnerability, and its CVSS severity score",
+        "B": "The year the product shipped, and how many systems are affected",
+        "C": "The vendor's patch number, and the number of days to apply it",
+        "D": "The NVD database row, and the percentage of exploits that worked"
+      },
+      "answer": "A",
+      "explanation": "CVE gives each publicly known vulnerability a unique identifier (here Log4Shell, disclosed in 2021). The 10.0 is the CVSS base score, the severity on a 0 to 10 scale; 10.0 is the top of the Critical band. NVD is the NIST database that publishes CVEs with their CVSS scores.",
+      "why": {
+        "A": "Correct: CVE names the flaw and CVSS rates how severe it is.",
+        "B": "The year in a CVE ID is when the ID was assigned, and 10.0 is not a count.",
+        "C": "A CVE is not a vendor patch number, and CVSS is not a deadline.",
+        "D": "NVD lists CVEs, but the score is severity, not an exploit success rate."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Using the CVSS v3 severity bands, which rating does a vulnerability with a base score of 6.9 get?",
+      "options": {
+        "A": "High",
+        "B": "Medium",
+        "C": "Low",
+        "D": "Critical"
+      },
+      "answer": "B",
+      "explanation": "CVSS v3 bands are: None 0.0, Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10.0. 6.9 is the top of the Medium band; 7.0 would be the first High score.",
+      "why": {
+        "A": "High starts at 7.0, so 6.9 is just below it.",
+        "B": "Correct: 6.9 falls in the Medium band, 4.0 to 6.9.",
+        "C": "Low stops at 3.9; 6.9 is well above that.",
+        "D": "Critical is 9.0 to 10.0 only."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Attackers are exploiting a flaw in a popular router that the vendor did not know about until today. No patch exists. What kind of vulnerability is this?",
+      "options": {
+        "A": "An N-day vulnerability",
+        "B": "A logic bomb planted in firmware",
+        "C": "A zero-day vulnerability",
+        "D": "A covert channel"
+      },
+      "answer": "C",
+      "explanation": "A zero-day is a flaw the vendor has had zero days to fix: it is unknown to them or unpatched when attacks begin. An N-day is publicly known and usually already has a patch that some systems have not applied. A logic bomb is malicious code with a trigger, and a covert channel is a hidden way to pass data.",
+      "why": {
+        "A": "N-day flaws are already known and usually patched; this one has no patch.",
+        "B": "A logic bomb is planted code waiting for a trigger, not an unknown bug.",
+        "C": "Correct: unknown to the vendor and unpatched means zero-day.",
+        "D": "A covert channel leaks data through timing or similar; it is not this."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A developer adds code that deletes the payroll files if their own employee ID ever disappears from the HR database. What is this code called?",
+      "options": {
+        "A": "A backdoor",
+        "B": "A covert channel",
+        "C": "A race condition",
+        "D": "A logic bomb"
+      },
+      "answer": "D",
+      "explanation": "A logic bomb is code that sits quietly until a condition becomes true (a date, or here the developer's ID being removed) and then does harm. A backdoor gives hidden access, a covert channel leaks information through an unintended path, and a race condition is a timing bug, not a planted trigger.",
+      "why": {
+        "A": "A backdoor gives secret entry; this code destroys data on a trigger.",
+        "B": "A covert channel passes information secretly; nothing is being passed here.",
+        "C": "A race condition is an accidental timing bug, not deliberate trigger code.",
+        "D": "Correct: harmful action that waits for a trigger condition is a logic bomb."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A code review finds this in a login function: if (pw == \"support2020\") grant_admin(); before the normal password check. What is it?",
+      "options": {
+        "A": "A backdoor that skips normal authentication",
+        "B": "A logic bomb that waits for a calendar date to pass",
+        "C": "A format string flaw in the password field",
+        "D": "A TOCTOU race between check and grant"
+      },
+      "answer": "A",
+      "explanation": "A hard-coded master password that gives admin rights to anyone who knows it is a backdoor (also called a trapdoor): a hidden way in that bypasses the normal login. It is also a hard-coded secret, which secure coding rules forbid. Nothing here waits for a trigger, prints a format, or depends on timing.",
+      "why": {
+        "A": "Correct: a secret password that skips the real check is a backdoor.",
+        "B": "There is no trigger condition or date; it grants access whenever used.",
+        "C": "No printf format is involved; the issue is a hidden fixed password.",
+        "D": "The check and the grant use the same value instantly; there is no timing gap."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A tool reads the source code of a C project without running it and flags every strcpy call and every SQL string built with +. Which testing method is this?",
+      "options": {
+        "A": "DAST (dynamic application security testing)",
+        "B": "SAST (static application security testing)",
+        "C": "Fuzzing with malformed random inputs",
+        "D": "Penetration testing by authorised people"
+      },
+      "answer": "B",
+      "explanation": "Static testing examines code without executing it, so it can spot risky patterns such as unsafe functions and concatenated SQL even before the application runs. DAST attacks a running application from outside, fuzzing feeds a running program bad inputs, and a pen test is people trying to exploit a live system.",
+      "why": {
+        "A": "DAST needs a running application and does not read source code.",
+        "B": "Correct: reading code without running it is static analysis.",
+        "C": "Fuzzing runs the program with bad inputs; this tool never runs it.",
+        "D": "Pen testers exploit a live system; this is an automated code scan."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A team feeds millions of randomly corrupted PNG files to an image parser and records every crash and hang. What is this technique?",
+      "options": {
+        "A": "Static code analysis",
+        "B": "Threat modelling",
+        "C": "Fuzzing",
+        "D": "Vulnerability scanning"
+      },
+      "answer": "C",
+      "explanation": "Fuzzing runs a program on huge numbers of malformed or random inputs and watches for crashes, hangs and memory errors, which often point to buffer overflows. Static analysis reads code without running it, threat modelling is a design activity, and a vulnerability scanner checks for known issues such as old versions.",
+      "why": {
+        "A": "Static analysis never runs the program; here the parser is run constantly.",
+        "B": "Threat modelling happens at design time on paper, not with test files.",
+        "C": "Correct: random malformed inputs plus crash monitoring is fuzzing.",
+        "D": "Scanners look for known CVEs and settings, not crashes from random files."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "In the OWASP Top 10 (2021 edition), which risk category is ranked number 1?",
+      "options": {
+        "A": "Injection",
+        "B": "Cryptographic Failures",
+        "C": "Security Misconfiguration",
+        "D": "Broken Access Control"
+      },
+      "answer": "D",
+      "explanation": "OWASP 2021 moved Broken Access Control to the top because it was found in the largest share of tested applications. Cryptographic Failures is A02, Injection (which now includes XSS) is A03, and Security Misconfiguration is A05.",
+      "why": {
+        "A": "Injection was first in 2017 but is A03 in 2021.",
+        "B": "Cryptographic Failures is A02, just below.",
+        "C": "Security Misconfiguration is A05 in the 2021 list.",
+        "D": "Correct: Broken Access Control is A01 in the 2021 list."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A privileged program calls access(path) to check the user may read a file, then calls open(path). In between, the file is swapped for a link to a protected file. What flaw is this?",
+      "options": {
+        "A": "A TOCTOU race condition",
+        "B": "A double free",
+        "C": "A path traversal through ../",
+        "D": "An integer underflow"
+      },
+      "answer": "A",
+      "explanation": "The program checks a condition at one time (access) and uses the result later (open). The file changes in that gap, so the check no longer describes what is opened. This is time-of-check to time-of-use. The fix is to open once and check permissions on the opened handle, or drop privileges before opening.",
+      "why": {
+        "A": "Correct: the state changes between the check and the use.",
+        "B": "A double free is freeing memory twice; no memory is freed here.",
+        "C": "No ../ is used; the file is replaced in the timing gap.",
+        "D": "No arithmetic wraps around; the bug is about timing."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A form has an Age field. Which server-side validation follows the allow-list (whitelist) approach?",
+      "options": {
+        "A": "Reject the value if it contains a quote mark or a semicolon",
+        "B": "Accept only 1 to 3 digits whose value is between 0 and 120",
+        "C": "Reject the value if it contains the word SELECT or <script>",
+        "D": "Accept anything, then strip out any characters known to be bad"
+      },
+      "answer": "B",
+      "explanation": "An allow-list describes exactly what a good value looks like and rejects everything else. For an age that is a short number in a sensible range. The other options are deny-lists: they try to name bad inputs, and attackers can always use characters or encodings that were not on the list.",
+      "why": {
+        "A": "This blocks a few bad characters; anything not listed still gets through.",
+        "B": "Correct: it defines the only valid shape and range, rejecting all else.",
+        "C": "Keyword blocking is a deny-list, easily dodged with case or encoding tricks.",
+        "D": "Stripping known bad characters is still a deny-list approach."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code uses ctypes to store a sum in an 8-bit unsigned integer, like uint8_t in C. What does it print?",
+      "code": "import ctypes\nprint(ctypes.c_uint8(250 + 10).value)",
+      "lang": "python",
+      "options": {
+        "A": "260",
+        "B": "255",
+        "C": "4",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "An 8-bit unsigned value holds 0 to 255. The true sum 260 does not fit, so it wraps around modulo 256: 260 - 256 = 4. A length or size that wraps like this is how integer overflow leads to buffers that are far too small.",
+      "why": {
+        "A": "260 needs 9 bits; an 8-bit type cannot store it.",
+        "B": "Unsigned arithmetic wraps around; it does not stop at the maximum.",
+        "C": "Correct: 260 mod 256 is 4.",
+        "D": "Wrapping gives 260 - 256 = 4, not a reset to 0."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "After free(p) in C, which next line best guards against a later use-after-free or double free through p?",
+      "options": {
+        "A": "free(p);",
+        "B": "*p = 0;",
+        "C": "p = p + 1;",
+        "D": "p = NULL;"
+      },
+      "answer": "D",
+      "explanation": "After free, p still holds the old address (a dangling pointer). Setting p = NULL means a later free(p) does nothing, because free(NULL) is allowed, and a later *p fails loudly instead of silently using memory that now belongs to something else.",
+      "why": {
+        "A": "Calling free again on the same address is the double free itself.",
+        "B": "Writing through p after free is the use-after-free itself.",
+        "C": "Moving the pointer leaves it dangling, just one byte further along.",
+        "D": "Correct: a NULL pointer cannot silently reach the freed block."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print? snprintf limits how much it writes into buf.",
+      "code": "char buf[6];\nsnprintf(buf, sizeof buf, \"%s\", \"Islamabad\");\nprintf(\"%s %zu\", buf, strlen(buf));",
+      "lang": "c",
+      "options": {
+        "A": "Islam 5",
+        "B": "Islamabad 9",
+        "C": "Islama 6",
+        "D": "Islam 6"
+      },
+      "answer": "A",
+      "explanation": "sizeof buf is 6, so snprintf writes at most 5 characters plus the '\\0'. It writes \"Islam\" and stops, dropping the rest instead of overflowing. strlen counts the visible characters, 5. Truncation is the price of safety here.",
+      "why": {
+        "A": "Correct: 6 bytes leave room for 5 letters and the '\\0'.",
+        "B": "snprintf never writes past the given size, so the full name cannot fit.",
+        "C": "6 letters would leave no byte for the '\\0' terminator.",
+        "D": "strlen does not count the '\\0', so the length is 5, not 6."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print? It uses strncpy and then terminates the string by hand.",
+      "code": "char d[4];\nstrncpy(d, \"Lahore\", sizeof d - 1);\nd[sizeof d - 1] = '\\0';\nprintf(\"%s\", d);",
+      "lang": "c",
+      "options": {
+        "A": "Laho",
+        "B": "Lah",
+        "C": "Lahore",
+        "D": "Lahor"
+      },
+      "answer": "B",
+      "explanation": "sizeof d - 1 = 3, so strncpy copies only 'L', 'a', 'h'. Because the source is longer, strncpy does not add a '\\0' itself, which is why the next line puts one in d[3]. The result is the 3-letter string Lah, safely inside the 4-byte array.",
+      "why": {
+        "A": "4 letters would need 5 bytes; only 3 are copied.",
+        "B": "Correct: 3 characters are copied and d[3] holds the '\\0'.",
+        "C": "The whole name would overflow d; strncpy stops at 3 characters.",
+        "D": "5 letters would be far past the 4-byte array."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Assume a 32-bit unsigned int. This C code computes the bytes needed for count records of 4 bytes each. What does it print?",
+      "code": "unsigned int count = 1073741826u;\nunsigned int size = count * 4u;\nprintf(\"%u\", size);",
+      "lang": "c",
+      "options": {
+        "A": "4294967304",
+        "B": "0",
+        "C": "8",
+        "D": "4294967295"
+      },
+      "answer": "C",
+      "explanation": "The true product is 1,073,741,826 x 4 = 4,294,967,304. The largest 32-bit unsigned value is 4,294,967,295, so the result wraps modulo 2^32: 4,294,967,304 - 4,294,967,296 = 8. A program that then calls malloc(size) gets 8 bytes for over a billion records, leading to a heap overflow.",
+      "why": {
+        "A": "This is the true product, which needs more than 32 bits.",
+        "B": "Wrapping only gives 0 for an exact multiple of 2^32; this is 8 past it.",
+        "C": "Correct: 4,294,967,304 mod 2^32 is 8.",
+        "D": "Unsigned overflow wraps around; it does not stick at the maximum value."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Before computing size = count * 4 (both size_t), which C check correctly rejects counts that would overflow?",
+      "options": {
+        "A": "if (count * 4 > SIZE_MAX) reject();",
+        "B": "if (count * 4 < 0) reject();",
+        "C": "if (count > SIZE_MAX) reject();",
+        "D": "if (count > SIZE_MAX / 4) reject();"
+      },
+      "answer": "D",
+      "explanation": "The check must happen before the multiplication can wrap. count > SIZE_MAX / 4 is exactly the condition under which count * 4 would exceed SIZE_MAX, and dividing cannot overflow. Testing count * 4 afterwards is too late: the wrapped value always fits, so the test is always false.",
+      "why": {
+        "A": "count * 4 has already wrapped, so it can never be above SIZE_MAX.",
+        "B": "size_t is unsigned, so the wrapped product is never below 0.",
+        "C": "No size_t can exceed SIZE_MAX; this test never fires.",
+        "D": "Correct: dividing first tests the limit without any overflow."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It passes an injection-style password to a parameterised sqlite3 query.",
+      "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users(name TEXT, pw TEXT)\")\ndb.execute(\"INSERT INTO users VALUES ('ali', 'abc123')\")\npw = \"' OR '1'='1\"\nrows = db.execute(\"SELECT * FROM users WHERE name = ? AND pw = ?\", (\"ali\", pw)).fetchall()\nprint(len(rows))",
+      "lang": "python",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "sqlite3.OperationalError: syntax error",
+        "D": "-1"
+      },
+      "answer": "A",
+      "explanation": "With ? placeholders the query structure is fixed before the values arrive. The whole string ' OR '1'='1 is compared as one password value, and ali's password is abc123, so no row matches and fetchall() returns an empty list. len([]) is 0. The quotes in the input cannot change the SQL.",
+      "why": {
+        "A": "Correct: the input is only data, a wrong password, so 0 rows match.",
+        "B": "One row would match only if the OR became part of the SQL logic.",
+        "C": "Quotes inside a bound parameter are just characters; no syntax error occurs.",
+        "D": "len of a list is never negative; an empty list gives 0."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Wallet 7 holds a balance of 1000. Two withdrawals of 800 each run as this atomic conditional UPDATE, one after the other. What balance does the SELECT return?",
+      "code": "UPDATE wallet SET balance = balance - 800 WHERE id = 7 AND balance >= 800;\nUPDATE wallet SET balance = balance - 800 WHERE id = 7 AND balance >= 800;\nSELECT balance FROM wallet WHERE id = 7;",
+      "lang": "sql",
+      "options": {
+        "A": "-600",
+        "B": "200",
+        "C": "1000",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "The check (balance >= 800) and the change are one statement, so they cannot be split by another request. The first UPDATE sees 1000, passes, and leaves 200. The second sees 200, fails the condition and updates 0 rows. The balance stays 200. A separate check-then-update would have allowed -600.",
+      "why": {
+        "A": "-600 happens only when both checks run before either update (a TOCTOU race).",
+        "B": "Correct: the second update's condition fails, so only one 800 is taken.",
+        "C": "The first update succeeds because 1000 >= 800.",
+        "D": "Nothing sets the balance to 0; the second update is simply skipped."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A product page shows only 'Item found' or 'No such item'. No data or error text ever appears, yet a tester learns the database version by asking true/false questions through the id parameter. What is this?",
+      "options": {
+        "A": "In-band union-based SQL injection",
+        "B": "Error-based SQL injection",
+        "C": "Blind boolean-based SQL injection",
+        "D": "Stored cross-site scripting"
+      },
+      "answer": "C",
+      "explanation": "When the page reveals nothing except a difference between true and false answers, the injection is blind; using that page difference is boolean-based. Union-based injection shows the attacker's rows on the page, and error-based relies on database error text, neither of which appears here. The fix is still parameterised queries.",
+      "why": {
+        "A": "Union-based needs the extra rows to appear on the page.",
+        "B": "Error-based needs database error messages, which the stem rules out.",
+        "C": "Correct: only a true/false difference is visible, so it is blind boolean.",
+        "D": "XSS injects script into pages; this attacks the database query."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A forum has a stored XSS flaw, but the session cookie carries the HttpOnly flag. What can the injected script still do?",
+      "options": {
+        "A": "Read the session cookie through document.cookie and send it to the attacker",
+        "B": "Nothing, because HttpOnly blocks every script on the page",
+        "C": "Only run on the attacker's own browser, not on other visitors",
+        "D": "Change the page and send requests as the victim from their browser"
+      },
+      "answer": "D",
+      "explanation": "HttpOnly only hides the cookie from JavaScript, so document.cookie cannot reveal it. The injected script still runs inside the real site for every visitor, so it can alter the page, show a fake login box, or make requests that the browser sends with the cookie attached. HttpOnly limits damage; output encoding fixes the flaw.",
+      "why": {
+        "A": "Reading the cookie via document.cookie is exactly what HttpOnly prevents.",
+        "B": "HttpOnly is a cookie flag; it does not stop scripts from running.",
+        "C": "Stored XSS is served to every visitor of the page.",
+        "D": "Correct: the script still runs in the site; only cookie reading is blocked."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A page sends the header Content-Security-Policy: script-src 'self' (no 'unsafe-inline'). An attacker manages to inject an inline <script> block. What happens?",
+      "options": {
+        "A": "The browser refuses to run the inline script",
+        "B": "The server removes the script before saving it",
+        "C": "The script runs but cannot read HttpOnly cookies",
+        "D": "CSP turns the < and > into &lt; and &gt;"
+      },
+      "answer": "A",
+      "explanation": "CSP is enforced by the browser. script-src 'self' allows only script files from the site's own origin, and without 'unsafe-inline' every inline script block is blocked. That is why CSP is a strong second layer behind output encoding. It does not change or filter what the server stores.",
+      "why": {
+        "A": "Correct: inline scripts are not allowed by this policy, so none runs.",
+        "B": "CSP is a response header the browser obeys; it does not filter server input.",
+        "C": "That describes HttpOnly; with this CSP the script does not run at all.",
+        "D": "Encoding characters is output escaping, a different defence."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A page's JavaScript runs msg.innerHTML = location.hash.slice(1); and the server never sees the # part of the URL. Which flaw and fix fit?",
+      "options": {
+        "A": "Reflected XSS; encode the value in the server's HTML response",
+        "B": "DOM-based XSS; write with textContent instead of innerHTML",
+        "C": "Stored XSS; clean the database rows that hold the comment",
+        "D": "CSRF; add a hidden anti-CSRF token to the page's forms"
+      },
+      "answer": "B",
+      "explanation": "The script comes from the URL fragment and is written into the page by the page's own JavaScript, never passing through the server. That is DOM-based XSS. Server-side encoding cannot help because the server never receives the fragment. Using textContent makes the browser treat the value as text, not HTML.",
+      "why": {
+        "A": "The server never receives the fragment, so server-side encoding misses it.",
+        "B": "Correct: client code writes untrusted text as HTML; textContent keeps it text.",
+        "C": "Nothing is stored in a database; the value lives in the URL.",
+        "D": "CSRF tokens stop forged requests, not script written into the page."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A bank adds an anti-CSRF token to its transfer form. Which design actually stops CSRF?",
+      "options": {
+        "A": "A token equal to the user's account number, checked on every request",
+        "B": "A random token stored only in a cookie and never compared with the form field",
+        "C": "A random token tied to the session, checked on every state-changing POST",
+        "D": "A random token that is checked only on GET requests to the page"
+      },
+      "answer": "C",
+      "explanation": "The token works because the attacker's site cannot read the bank's pages (same-origin policy) and so cannot guess a random per-session value. It must be compared on every request that changes state. An account number is guessable, a cookie alone is sent automatically by the browser, and checking only GET misses the POST that moves money.",
+      "why": {
+        "A": "An account number can be learned or guessed, so it proves nothing.",
+        "B": "The browser sends cookies automatically, so a cookie-only token adds nothing.",
+        "C": "Correct: unpredictable, bound to the session and checked where it matters.",
+        "D": "The transfer itself is a POST; checking only GET leaves it unprotected."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Sara's bank session cookie has SameSite=Strict. A page on evil.example auto-submits a hidden form to bank.example/transfer. What does her browser do?",
+      "options": {
+        "A": "It blocks evil.example from loading any page at all",
+        "B": "It sends the cookie but asks Sara to confirm first",
+        "C": "It sends the cookie, since the target is the bank site",
+        "D": "It sends the request without the bank session cookie"
+      },
+      "answer": "D",
+      "explanation": "SameSite=Strict tells the browser to attach the cookie only to requests that start from the same site. The forged form starts on evil.example, a different site, so the browser leaves the cookie off. The bank sees an unauthenticated request and refuses the transfer. This breaks the step CSRF depends on.",
+      "why": {
+        "A": "SameSite controls cookies only; it does not block other sites from loading.",
+        "B": "Browsers do not prompt the user about SameSite; they just omit the cookie.",
+        "C": "Sending cookies to the target site is the default behaviour that Strict changes.",
+        "D": "Correct: cross-site requests go without a Strict cookie."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It shows where a user-supplied file name really points after the path is normalised.",
+      "code": "import posixpath\nbase = \"/srv/app/uploads\"\nprint(posixpath.normpath(posixpath.join(base, \"../../etc/hosts\")))",
+      "lang": "python",
+      "options": {
+        "A": "/srv/etc/hosts",
+        "B": "/etc/hosts",
+        "C": "/srv/app/uploads/etc/hosts",
+        "D": "/srv/app/etc/hosts"
+      },
+      "answer": "A",
+      "explanation": "The joined path is /srv/app/uploads/../../etc/hosts. The first .. removes uploads, giving /srv/app; the second removes app, giving /srv. Adding etc/hosts gives /srv/etc/hosts, which is outside the uploads folder. A safe server would detect this after normalising and refuse the request.",
+      "why": {
+        "A": "Correct: two .. steps climb from uploads to /srv, then etc/hosts is added.",
+        "B": "Reaching /etc/hosts would need three .. steps from uploads, not two.",
+        "C": "normpath resolves the .. parts; it does not ignore them.",
+        "D": "That counts only one .. step; there are two."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A download handler takes a file name from the URL. Which check reliably keeps requests inside /data/files?",
+      "options": {
+        "A": "Reject the name whenever the raw URL text contains the three characters ../ anywhere",
+        "B": "Resolve the full real path first, then confirm it starts inside /data/files",
+        "C": "Remove every ../ once from the name, then join it to /data/files",
+        "D": "Allow the request only when the name ends with .pdf or .txt"
+      },
+      "answer": "B",
+      "explanation": "Attackers can hide ../ with URL encoding (%2e%2e%2f), use absolute paths, or nest sequences so that one round of removal leaves a new ../ behind. Canonicalising first and checking the final real path against the base folder catches all of these. An extension check says nothing about which folder the file is in.",
+      "why": {
+        "A": "Encoded forms like %2e%2e%2f pass a raw text check unnoticed.",
+        "B": "Correct: checking the final resolved path defeats encodings and tricks.",
+        "C": "....// becomes ../ after one removal, so the attack survives.",
+        "D": "A file outside the folder can still end in .txt."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It tries to clean a file name by deleting ../ once.",
+      "code": "name = \"....//etc/passwd\"\nprint(name.replace(\"../\", \"\"))",
+      "lang": "python",
+      "options": {
+        "A": "etc/passwd",
+        "B": "....//etc/passwd",
+        "C": "../etc/passwd",
+        "D": "//etc/passwd"
+      },
+      "answer": "C",
+      "explanation": "replace scans left to right without overlap. In ....// the only match of ../ is the third, fourth and fifth characters (. . /), so removing it leaves the first two dots and the final slash: ../ followed by etc/passwd. The filter has built a new traversal sequence, which is why deny-list stripping fails and canonicalising is used instead.",
+      "why": {
+        "A": "That assumes the cleaning removed all dots; the leftover dots form a new ../.",
+        "B": "There is one ../ inside ....// so replace does change the string.",
+        "C": "Correct: deleting the middle ../ leaves ../ behind.",
+        "D": "The two leading dots are not part of the match and remain."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Ahmed, a normal user, edits /account?uid=212 to uid=213 and can change Bilal's email. Bilal is also a normal user. What kind of privilege escalation is this?",
+      "options": {
+        "A": "Vertical privilege escalation via IDOR",
+        "B": "A zero-day exploit",
+        "C": "Session fixation",
+        "D": "Horizontal privilege escalation"
+      },
+      "answer": "D",
+      "explanation": "Ahmed gains the rights of another account at the same level, so the escalation is horizontal. Vertical escalation would mean a normal user gaining admin rights. The bug is an IDOR, part of OWASP A01 Broken Access Control, fixed by checking on the server that the logged-in user owns account 213.",
+      "why": {
+        "A": "IDOR is the method used, but vertical means gaining admin-level rights; Bilal is not an admin.",
+        "B": "Zero-day refers to an unpatched unknown flaw, not the kind of escalation.",
+        "C": "Session fixation forces a known session ID; no session is stolen here.",
+        "D": "Correct: moving sideways to another normal user's data is horizontal."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A Python admin tool pings a host name typed by the user. Which version avoids command injection?",
+      "options": {
+        "A": "subprocess.run([\"ping\", \"-c\", \"1\", host]) after host passes an allow-list",
+        "B": "os.system(\"ping -c 1 \" + host) after removing every space from host",
+        "C": "subprocess.run(\"ping -c 1 \" + host, shell=True) inside a try block",
+        "D": "os.system(\"ping -c 1 '\" + host + \"'\") with host wrapped in quotes"
+      },
+      "answer": "A",
+      "explanation": "Passing the arguments as a list with no shell means host is a single argument to ping; characters like ; or | have no special meaning. The allow-list (for example only letters, digits, dots and hyphens) adds a second layer. Every other option still hands one string to a shell, where quoting or removing spaces can be bypassed.",
+      "why": {
+        "A": "Correct: no shell parses the input, and the allow-list narrows it further.",
+        "B": "Shells accept separators like ; without spaces, so this still injects.",
+        "C": "shell=True parses the string; a try block does not stop injection.",
+        "D": "A quote inside host can close the quoting and add a new command."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An attacker sends a victim a login link that already carries a session ID the attacker chose. After the victim logs in, the attacker reuses that ID. Which fix stops this?",
+      "options": {
+        "A": "Encode all session IDs as HTML before showing them",
+        "B": "Issue a fresh session ID at the moment of login",
+        "C": "Add a CSRF token to the login form's hidden fields",
+        "D": "Make the session ID longer than 32 characters"
+      },
+      "answer": "B",
+      "explanation": "This is session fixation: the attacker knows the session ID in advance. If the server creates a new ID when authentication succeeds, the ID the attacker planted is never linked to the logged-in user. A longer ID does not help, because the attacker chose it rather than guessed it.",
+      "why": {
+        "A": "HTML encoding stops XSS, not a session ID chosen by the attacker.",
+        "B": "Correct: a new ID after login makes the planted one worthless.",
+        "C": "A CSRF token does not change which session ID the server trusts.",
+        "D": "Length stops guessing, but here the attacker chose the ID."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A malicious page loads a bank's 'Confirm transfer' page in an invisible frame and tricks users into clicking it. Which response header defends the bank's page?",
+      "options": {
+        "A": "Set-Cookie: session=...; HttpOnly",
+        "B": "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+        "C": "Content-Security-Policy: frame-ancestors 'self'",
+        "D": "Content-Security-Policy: script-src 'self'"
+      },
+      "answer": "C",
+      "explanation": "This is clickjacking. frame-ancestors 'self' (or the older X-Frame-Options: DENY/SAMEORIGIN) tells the browser not to show the page inside frames on other sites, so it cannot be hidden under a decoy. HttpOnly protects cookies, HSTS forces HTTPS, and script-src controls scripts, none of which stops framing.",
+      "why": {
+        "A": "HttpOnly hides the cookie from scripts; framing still works.",
+        "B": "HSTS forces HTTPS connections; it does not stop framing.",
+        "C": "Correct: it forbids other sites from framing the page.",
+        "D": "script-src limits scripts on the page, not who may frame it."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A function compiled with stack canaries has a 16-byte buffer. A 40-byte input overwrites everything up to and including the return address. What happens when the function tries to return?",
+      "options": {
+        "A": "The CPU jumps to the new return address because canaries only protect the heap",
+        "B": "The extra 24 bytes are silently dropped because canaries truncate the input",
+        "C": "ASLR moves the return address so the overwritten copy is ignored on return",
+        "D": "The canary check fails and the program aborts before using the return address"
+      },
+      "answer": "D",
+      "explanation": "The canary sits between the buffer and the return address, so a contiguous overflow that reaches the return address must overwrite it. Before returning, the function compares the canary with the saved random value, finds a mismatch, and aborts with a 'stack smashing detected' error. The attack becomes a crash instead of code execution.",
+      "why": {
+        "A": "Canaries protect the stack, which is exactly where this buffer lives.",
+        "B": "A canary detects corruption after the fact; it never truncates input.",
+        "C": "ASLR randomises where things load; it does not restore an overwritten address.",
+        "D": "Correct: the damaged canary is detected first, so the bad address is never used."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A server has DEP/NX enabled but no ASLR. An attacker overflows a buffer and redirects the return address to the system() function already in libc. Which added defence most directly makes this harder?",
+      "options": {
+        "A": "ASLR, so the address of system() changes on every run",
+        "B": "A second NX bit on the stack, so it is doubly non-executable",
+        "C": "HttpOnly cookies, so the session cannot be read by scripts",
+        "D": "A WAF rule that blocks requests containing the word system"
+      },
+      "answer": "A",
+      "explanation": "Return-to-libc reuses code that is already executable, so NX does not stop it; nothing new is run from the stack. The attack needs the exact address of system(). ASLR randomises where libc is loaded, so a hard-coded address misses. Stack canaries would also help by detecting the overflow, but they are not offered here.",
+      "why": {
+        "A": "Correct: code reuse needs known addresses, and ASLR hides them.",
+        "B": "NX is already on; libc code is meant to be executable, so more NX changes nothing.",
+        "C": "HttpOnly is a browser cookie flag with no effect on native memory attacks.",
+        "D": "The payload is addresses in memory, not the text 'system' in a request."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A C service has ASLR enabled, a stack overflow bug, and also a separate format string bug that echoes user input with printf(input). Why does the format string bug make the overflow far more dangerous?",
+      "options": {
+        "A": "The format string bug switches off DEP, so the stack becomes executable",
+        "B": "Specifiers such as %p can leak real addresses, undoing ASLR's randomness",
+        "C": "printf removes the stack canary while it prints the user's input",
+        "D": "The format string bug lets the attacker change the CVSS score"
+      },
+      "answer": "B",
+      "explanation": "ASLR only works while addresses stay secret. printf(input) lets the attacker print values from the stack, which often include code and library addresses. Once one address is known, the rest of the layout can be calculated, so the overflow can target exact addresses again. This is why both bugs must be fixed: printf(\"%s\", input) and bounds checking.",
+      "why": {
+        "A": "DEP is set by the OS for memory pages; printing does not switch it off.",
+        "B": "Correct: a leaked address lets the attacker work out the randomised layout.",
+        "C": "printf reads the stack but does not remove the canary check.",
+        "D": "CVSS is a rating published about a flaw; an attacker cannot change it."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print? The message comes from a user and contains a format specifier.",
+      "code": "const char *msg = \"100%d done\";\nprintf(\"%s\", msg);",
+      "lang": "c",
+      "options": {
+        "A": "100 done",
+        "B": "100%",
+        "C": "100%d done",
+        "D": "100 followed by a stack value, then done"
+      },
+      "answer": "C",
+      "explanation": "The format string is the constant \"%s\", so msg is only data. printf copies its characters exactly, including the %d, and never tries to read an extra argument. This is the safe pattern. Only printf(msg) would treat %d as a specifier and print some unrelated stack value.",
+      "why": {
+        "A": "printf does not drop specifiers that sit inside a %s argument.",
+        "B": "printf does not stop at a % inside data; it prints the whole string.",
+        "C": "Correct: with a fixed %s format, msg is printed character for character.",
+        "D": "That would happen only with printf(msg), the unsafe form."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Assume a 16-bit unsigned short and a 32-bit int. This C code sizes a 300 x 300 image buffer at 1 byte per pixel. What does it print?",
+      "code": "unsigned short w = 300, h = 300;\nunsigned short size = w * h;\nprintf(\"%u\", size);",
+      "lang": "c",
+      "options": {
+        "A": "90000",
+        "B": "65535",
+        "C": "0",
+        "D": "24464"
+      },
+      "answer": "D",
+      "explanation": "w * h is computed as int (both are promoted), giving 90,000. Storing it in a 16-bit unsigned short keeps it modulo 65,536: 90,000 - 65,536 = 24,464. A buffer of 24,464 bytes for 90,000 pixels is far too small, which is how integer overflow turns into a buffer overflow. Use a wider type and check the limits first.",
+      "why": {
+        "A": "90,000 is the true product, but it cannot fit in 16 bits.",
+        "B": "Conversion to unsigned wraps modulo 65,536; it does not clamp at the maximum.",
+        "C": "The value wraps to 24,464; it is not reset to zero.",
+        "D": "Correct: 90,000 mod 65,536 is 24,464."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "On a 64-bit Linux system, a length field from a packet is stored in an int. What does this C code print, showing why the check if (len > 64) reject(); is not enough?",
+      "code": "int len = -1;\nsize_t n = (size_t)len;\nprintf(\"%d %zu\", len > 64, n);",
+      "lang": "c",
+      "options": {
+        "A": "0 18446744073709551615",
+        "B": "1 18446744073709551615",
+        "C": "0 1",
+        "D": "0 4294967295"
+      },
+      "answer": "A",
+      "explanation": "-1 > 64 is false, so the comparison prints 0 and the length check lets the value through. When -1 is converted to the 64-bit unsigned size_t (as memcpy's size argument would be), it wraps to 2^64 - 1 = 18,446,744,073,709,551,615. A copy of that size overflows any buffer. The fix is to reject negative lengths too, or use an unsigned type and check the upper bound.",
+      "why": {
+        "A": "Correct: the signed check passes, and -1 becomes 2^64 - 1 as size_t.",
+        "B": "-1 is not greater than 64, so the comparison is 0 (false).",
+        "C": "Conversion to unsigned wraps around; it does not take the absolute value.",
+        "D": "size_t is 64 bits on this system, so -1 becomes 2^64 - 1, not 2^32 - 1."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A balance is Rs 1,000. Three Rs 400 withdrawals all pass the check 'balance >= 400' before any update runs; each then subtracts 400 from the latest balance. What is the final balance?",
+      "options": {
+        "A": "Rs 200",
+        "B": "Rs -200",
+        "C": "Rs 600",
+        "D": "Rs 1,000"
+      },
+      "answer": "B",
+      "explanation": "All three checks saw 1,000, so all three pass. The updates then run one after another: 1,000 - 400 = 600, 600 - 400 = 200, 200 - 400 = -200. Rs 1,200 left an account that held Rs 1,000. With an atomic conditional update, the third withdrawal would have been refused and the balance would stay at Rs 200.",
+      "why": {
+        "A": "Rs 200 is the safe result when the third withdrawal is refused.",
+        "B": "Correct: 1,000 - 3 x 400 = -200, because no check saw an updated balance.",
+        "C": "Rs 600 counts only one withdrawal; all three updates run.",
+        "D": "The checks pass, so the updates do change the balance."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A withdrawal handler reads the balance, checks it, then writes the new balance in a separate step. Which change removes the race instead of just making it rarer?",
+      "options": {
+        "A": "Read the balance a second time just before writing the new value",
+        "B": "Add a short sleep between the check and the write so requests spread out",
+        "C": "Do the check and update as one atomic step, such as a conditional UPDATE",
+        "D": "Validate the amount in the browser before the request is sent"
+      },
+      "answer": "C",
+      "explanation": "A race exists whenever another request can act between the check and the use. Only an atomic operation (a single conditional statement, a transaction with a row lock, or a mutex around both steps) closes that gap. A second read or a sleep still leaves a gap, and client-side checks can be skipped by sending requests directly.",
+      "why": {
+        "A": "A second read is just another check with the same gap after it.",
+        "B": "A sleep changes the timing but leaves the window open, often wider.",
+        "C": "Correct: an atomic check-and-update leaves no gap to exploit.",
+        "D": "Browser checks are bypassable and do nothing about concurrent requests."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "All queries use parameters except a sort feature: ?sort=price is pasted into ORDER BY, because a column name cannot be a bound parameter. What is the best fix?",
+      "options": {
+        "A": "Escape quote marks in the sort value before pasting it into the SQL",
+        "B": "Wrap the sort value in single quotes so it is read as plain text",
+        "C": "Hide database error messages so injection attempts reveal nothing",
+        "D": "Map the sort value through a fixed allow-list of known column names"
+      },
+      "answer": "D",
+      "explanation": "Identifiers such as column names cannot be passed as ? parameters, so the safe pattern is to let the user pick from known options: map 'price' to price, 'name' to name, and reject anything else. The query text then contains only programmer-written names. Escaping quotes does not help because no quotes are needed in ORDER BY, and hiding errors leaves blind injection possible.",
+      "why": {
+        "A": "ORDER BY injection needs no quotes, so escaping them does not stop it.",
+        "B": "A quoted string in ORDER BY sorts by a constant and breaks the feature.",
+        "C": "Hiding errors makes injection harder to see, not impossible.",
+        "D": "Correct: only programmer-written column names can ever reach the SQL."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A public product catalogue page only lists items. Following least privilege, which rights should its database account have?",
+      "options": {
+        "A": "SELECT on the products table only",
+        "B": "SELECT, INSERT, UPDATE and DELETE on all tables",
+        "C": "Full owner rights so the app never hits permission errors",
+        "D": "SELECT on products plus DROP in case tables need rebuilding"
+      },
+      "answer": "A",
+      "explanation": "Least privilege means granting only what the task needs. A page that reads products needs SELECT on products and nothing more. If an SQL injection is ever found in this page, the attacker cannot change data, read other tables such as users, or drop anything. The other options give an injection far more power.",
+      "why": {
+        "A": "Correct: read-only access to the one table the page uses.",
+        "B": "Write rights on every table let an injection change or delete any data.",
+        "C": "Owner rights let an injection do anything, including dropping tables.",
+        "D": "DROP is never needed to list products and makes an injection destructive."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A manager wants to buy a web application firewall instead of fixing 40 queries built by string concatenation. Which assessment is most accurate?",
+      "options": {
+        "A": "A WAF fully replaces code fixes, since it removes injection from the code",
+        "B": "A WAF is a useful extra layer, but parameterising the queries is the real fix",
+        "C": "A WAF is useless and should never be used alongside secure code",
+        "D": "A WAF only protects against buffer overflows, so it will not help here"
+      },
+      "answer": "B",
+      "explanation": "A WAF filters requests that match known attack patterns. It can buy time, but attackers regularly find payloads it does not recognise, and it does nothing about the flaw in the code. Parameterised queries remove the injection itself. Using both is defence in depth: fix the code, and keep the WAF as a layer.",
+      "why": {
+        "A": "The concatenated queries stay vulnerable; filters can be bypassed.",
+        "B": "Correct: the WAF reduces risk; parameters remove the root cause.",
+        "C": "WAFs are a valid layer in defence in depth, not useless.",
+        "D": "WAFs inspect web requests and target attacks such as SQLi and XSS."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A database query fails in production. Which response to the user follows secure error handling?",
+      "options": {
+        "A": "The full SQL error, so the user can report the exact table and column names",
+        "B": "A stack trace with file paths, so developers can debug from screenshots",
+        "C": "'Something went wrong (ref 4821)', with full details written to the server log",
+        "D": "The failed SQL query text, with the user's input highlighted in red"
+      },
+      "answer": "C",
+      "explanation": "Details such as SQL errors, table names, file paths and stack traces help attackers, especially for error-based SQL injection. The user gets a generic message with a reference number, and the full details go to a protected log where developers can find them using that reference.",
+      "why": {
+        "A": "SQL errors reveal schema details and power error-based injection.",
+        "B": "Stack traces leak paths and versions; that is OWASP A05 misconfiguration.",
+        "C": "Correct: generic to the user, detailed in the log, linked by a reference.",
+        "D": "Showing the query tells attackers exactly how their input was used."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A login page says 'Wrong password for ali' for real users and 'No such user' for others. Which weakness does this create, and what is the fix?",
+      "options": {
+        "A": "SQL injection; switch the login query to parameterised statements",
+        "B": "Reflected XSS; encode the username before it is shown in the page",
+        "C": "CSRF; add an anti-CSRF token to the login form's hidden fields",
+        "D": "Username enumeration; show one message such as 'Invalid username or password'"
+      },
+      "answer": "D",
+      "explanation": "Different messages let an attacker test names and learn which accounts exist, then focus password guessing on real ones. The fix is one identical message (and similar response time) for both cases. The messages themselves do not inject SQL, run script or forge requests.",
+      "why": {
+        "A": "Nothing suggests the query is concatenated; the leak is in the messages.",
+        "B": "The issue is what the message reveals, not unencoded output.",
+        "C": "CSRF tokens stop forged requests; they do not hide which users exist.",
+        "D": "Correct: different replies reveal valid usernames; one message hides them."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An app's auto-update feature downloads plugin code over the internet and installs it without checking any signature. Which OWASP 2021 category fits best?",
+      "options": {
+        "A": "A08 Software and Data Integrity Failures",
+        "B": "A06 Vulnerable and Outdated Components",
+        "C": "A02 Cryptographic Failures",
+        "D": "A03 Injection"
+      },
+      "answer": "A",
+      "explanation": "A08 covers code and data whose integrity is not verified, such as updates installed without signature checks, untrusted CI/CD pipelines and insecure deserialization. A06 is about using components with known vulnerabilities. Signing the update and verifying the signature before installing it is the fix.",
+      "why": {
+        "A": "Correct: installing unverified code is an integrity failure (A08).",
+        "B": "A06 is running components with known flaws, not trusting unsigned updates.",
+        "C": "A02 is weak or missing encryption, such as plain HTTP or MD5 passwords.",
+        "D": "No untrusted data is being interpreted as a query or command."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A production server shows full stack traces on error pages and still accepts the vendor's default admin password. Which OWASP 2021 category does this fall under?",
+      "options": {
+        "A": "A04 Insecure Design",
+        "B": "A05 Security Misconfiguration",
+        "C": "A09 Security Logging and Monitoring Failures",
+        "D": "A10 Server-Side Request Forgery"
+      },
+      "answer": "B",
+      "explanation": "Debug output left on in production and unchanged default credentials are settings problems, not design or code flaws, so they belong to A05 Security Misconfiguration. Hardening steps fix them: turn off detailed errors, change or disable default accounts, and remove unused features.",
+      "why": {
+        "A": "Insecure Design means the design itself is flawed, not a setting left on.",
+        "B": "Correct: debug pages and default passwords are configuration mistakes.",
+        "C": "A09 is about missing logs and alerts, not what errors show to users.",
+        "D": "SSRF is the server fetching attacker-chosen URLs; none is fetched here."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A 'fetch image from URL' feature lets users make the server request http://169.254.169.254/ and read internal cloud metadata. Which fix addresses the root cause?",
+      "options": {
+        "A": "Encode the returned metadata as HTML before showing it to the user",
+        "B": "Require a CSRF token on the form that submits the image URL",
+        "C": "Allow-list permitted destinations and block internal and link-local ranges",
+        "D": "Make the server download images over HTTPS instead of HTTP"
+      },
+      "answer": "C",
+      "explanation": "This is SSRF (OWASP A10): the server makes requests to addresses chosen by the user, reaching systems the user could never reach directly. The fix controls where the server may connect: allow-list hosts or schemes, resolve the name and block private, loopback and link-local (169.254.0.0/16) addresses. Encoding, CSRF tokens and HTTPS do not limit the destination.",
+      "why": {
+        "A": "Encoding the output still lets the server fetch and expose internal data.",
+        "B": "The attacker submits the form themselves, so a CSRF token does not stop them.",
+        "C": "Correct: restricting destinations stops the server reaching internal systems.",
+        "D": "HTTPS protects the connection, not the choice of target."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A Python web app stores user preferences in a cookie and restores them with pickle.loads(cookie_bytes). What is the safest redesign?",
+      "options": {
+        "A": "Keep pickle but base64-encode the cookie so users cannot read its contents",
+        "B": "Keep pickle but reject any cookie longer than 4 KB before calling loads",
+        "C": "Keep pickle but run loads inside a try block that catches every exception",
+        "D": "Store the data as JSON, sign it with an HMAC, and validate fields after loading"
+      },
+      "answer": "D",
+      "explanation": "Unpickling untrusted bytes can build objects whose loading runs code, so it is insecure deserialization (OWASP A08). JSON holds only plain data, the HMAC proves the server created it, and field validation catches odd values. Base64 is not protection, a short payload can still be malicious, and catching exceptions happens after the harm is done.",
+      "why": {
+        "A": "Base64 is an encoding anyone can reverse; it hides and protects nothing.",
+        "B": "A malicious pickle can be tiny, so a size limit does not stop it.",
+        "C": "Code can run during loads itself, before any exception is raised.",
+        "D": "Correct: plain data format, integrity check, then validation."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An XML upload is parsed with external entities enabled, and an uploaded file defines an entity that points at file:///etc/passwd. Which flaw is this, and what is the fix?",
+      "options": {
+        "A": "XXE; disable DTDs and external entity loading in the parser",
+        "B": "XSS; HTML-encode the XML file before the parser reads it",
+        "C": "SQL injection; parameterise the query that stores the XML text",
+        "D": "CSRF; require an anti-CSRF token on the upload form"
+      },
+      "answer": "A",
+      "explanation": "XML External Entity (XXE) attacks make the parser itself fetch local files or URLs named in an entity definition. The fix is in the parser configuration: turn off DTD processing and external entities (many modern libraries do this by default). The other defences target different flaws.",
+      "why": {
+        "A": "Correct: the parser resolves external entities; turning that off stops XXE.",
+        "B": "Encoding would break the XML, and the flaw is in parsing, not page output.",
+        "C": "The file is read by the XML parser, not through an SQL query.",
+        "D": "The uploader is the attacker, so a CSRF token changes nothing."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Finding A: CVSS 7.5 on an internet-facing server, exploit public and seen in attacks. Finding B: CVSS 9.1 on an isolated lab machine with no network, no known exploit. Which should be patched first, and why?",
+      "options": {
+        "A": "B, because a higher CVSS base score always means it must be patched first",
+        "B": "A, because exposure and active exploitation make its real risk higher",
+        "C": "B, because lab machines hold the most valuable production data",
+        "D": "Neither, because CVSS below 9.0 never needs patching"
+      },
+      "answer": "B",
+      "explanation": "The CVSS base score measures severity in general, not the risk in your environment. Risk combines likelihood and impact: A is reachable from the internet and already being exploited, so attack is likely now; B cannot be reached and has no exploit. Patch A first, then B. High findings (7.0 to 8.9) still need patching.",
+      "why": {
+        "A": "The base score ignores exposure; B is unreachable and unexploited.",
+        "B": "Correct: real risk depends on exposure and exploitation, not the score alone.",
+        "C": "An isolated lab machine is not where production data normally lives.",
+        "D": "7.5 is High severity, which certainly needs patching."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A client already has an automated scan report listing missing patches. They now want to know whether a real attacker could chain the weaknesses to reach customer data. What should they commission?",
+      "options": {
+        "A": "Another automated vulnerability scan with a newer database",
+        "B": "A static analysis (SAST) run over the source code",
+        "C": "An authorised penetration test with an agreed scope",
+        "D": "A CVSS calculation for each finding in the report"
+      },
+      "answer": "C",
+      "explanation": "A vulnerability scan lists known issues; it does not try to exploit or combine them. A penetration test uses skilled people, with written permission and scope, to exploit and chain weaknesses the way an attacker would, showing the real impact. SAST reads code, and CVSS only rates individual findings.",
+      "why": {
+        "A": "A newer scan still only lists known issues; it does not chain them.",
+        "B": "SAST finds coding flaws in source, not exploitable attack paths in production.",
+        "C": "Correct: only a pen test tries to exploit and chain weaknesses for real impact.",
+        "D": "CVSS rates each flaw separately; it says nothing about chaining them."
+      },
+      "topic": "Software vulnerabilities"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "In a secure SDLC, which pairing of phase and security activity is correct?",
+      "options": {
+        "A": "Requirements phase: fuzzing the finished binary for crashes",
+        "B": "Maintenance phase: writing the first security requirements",
+        "C": "Implementation phase: DAST against the live production system",
+        "D": "Design phase: threat modelling to find what could go wrong"
+      },
+      "answer": "D",
+      "explanation": "Threat modelling (for example with STRIDE) belongs in design, where flaws are cheapest to fix. Fuzzing and DAST need running software, so they belong in testing, and security requirements are written at the start, in the requirements phase. Maintenance covers patching, monitoring and dependency updates.",
+      "why": {
+        "A": "Nothing exists to fuzz during requirements; fuzzing is a testing activity.",
+        "B": "Security requirements come first, not after release.",
+        "C": "DAST needs a running app and belongs in testing, not coding.",
+        "D": "Correct: threat modelling is the main security activity of design."
+      },
+      "topic": "Software vulnerabilities"
+    }
+  ]
+}

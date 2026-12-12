@@ -1,0 +1,1464 @@
+{
+  "course": "IS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Public-key cryptography is built on trapdoor one-way functions. Which description fits such a function?",
+      "options": {
+        "A": "Easy to compute forwards; reversing it is infeasible unless you know a secret value",
+        "B": "Easy to compute in both directions for anyone who holds the public key",
+        "C": "Impossible to compute forwards at all unless you already hold the private key",
+        "D": "A function that gives back the original input when it is applied a second time"
+      },
+      "answer": "A",
+      "explanation": "A one-way function is easy one way and practically impossible to undo, like multiplying two large primes versus factoring the product. The trapdoor is a secret shortcut (the private key) that makes reversing easy for its owner only. Anyone can go forwards with the public key; only the key owner can go backwards.",
+      "why": {
+        "A": "Correct: forwards is easy for everyone; backwards needs the trapdoor (private key).",
+        "B": "If anyone with the public key could reverse it, the private key would be pointless.",
+        "C": "Going forwards (encrypting, verifying) must be easy for everyone with the public key.",
+        "D": "That describes a self-inverse operation such as XOR with the same key, not a trapdoor."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Bob hands out many open padlocks to anyone who asks and keeps the only key that opens them. In public-key terms, what are the padlocks and the key?",
+      "options": {
+        "A": "The padlocks are Bob's private key; the key is Bob's public key",
+        "B": "The padlocks are Bob's public key; the key is Bob's private key",
+        "C": "The padlocks are a shared session key that both sides must keep",
+        "D": "The padlocks are the senders' public keys; the key is a certificate"
+      },
+      "answer": "B",
+      "explanation": "Anyone can snap Bob's padlock shut, just as anyone can encrypt with Bob's public key. Only Bob can open it, just as only Bob's private key can decrypt. Once shut, not even the sender can reopen it.",
+      "why": {
+        "A": "A private key is never handed out; giving it away would let anyone decrypt.",
+        "B": "Correct: the widely shared lock is the public key; the single secret opener is the private key.",
+        "C": "A session key is a symmetric secret; the padlocks here are given to strangers openly.",
+        "D": "The locks belong to Bob, and a certificate binds a name to a key rather than opening anything."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A university portal has 50 users who all need to exchange secret messages with each other. How many keys are needed in total if every user has one public/private key pair?",
+      "options": {
+        "A": "1225",
+        "B": "50",
+        "C": "100",
+        "D": "2450"
+      },
+      "answer": "C",
+      "explanation": "With public-key cryptography each user needs exactly one pair, which is 2 keys, no matter how many partners they talk to. So the total is 2n = 2 x 50 = 100. Pairwise symmetric keys would need n(n-1)/2 = 50 x 49 / 2 = 1225.",
+      "why": {
+        "A": "1225 is n(n-1)/2, the count for pairwise symmetric keys.",
+        "B": "50 counts one key per user; each user needs both a public and a private key.",
+        "C": "Correct: 50 users x 2 keys each = 100.",
+        "D": "2450 is 50 x 49 without halving, and it is still a symmetric-key count."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An office of 100 staff uses a separate shared symmetric key for every pair of people. One new employee joins. How many new keys must be created for the newcomer?",
+      "options": {
+        "A": "2",
+        "B": "99",
+        "C": "5050",
+        "D": "100"
+      },
+      "answer": "D",
+      "explanation": "The newcomer must be able to talk privately with each of the 100 existing staff, and with pairwise symmetric keys every partner needs its own key: 100 new keys. The total goes from 100 x 99 / 2 = 4950 to 101 x 100 / 2 = 5050, a rise of 100. With public keys the newcomer would make just one pair (2 keys).",
+      "why": {
+        "A": "2 is the public-key answer: one new pair for the newcomer.",
+        "B": "99 forgets one person; there are 100 existing staff to pair with.",
+        "C": "5050 is the new total for 101 people, not the number of new keys.",
+        "D": "Correct: one new shared key with each of the 100 existing staff."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A designer needs an algorithm that is defined only for producing digital signatures and is never used to encrypt data. Which algorithm from the standard list fits?",
+      "options": {
+        "A": "DSA",
+        "B": "Diffie-Hellman",
+        "C": "ElGamal",
+        "D": "RSA"
+      },
+      "answer": "A",
+      "explanation": "DSA (Digital Signature Algorithm) is based on the discrete logarithm problem and is used for signatures only. Diffie-Hellman is for key exchange only, while ElGamal and RSA can do both encryption and signatures.",
+      "why": {
+        "A": "Correct: DSA is a signature-only algorithm.",
+        "B": "Diffie-Hellman only agrees on a shared key; it does not sign.",
+        "C": "ElGamal supports both encryption and signatures, so it is not signature-only.",
+        "D": "RSA is used for encryption, signatures and key exchange."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which group lists only algorithms whose security rests on a discrete logarithm problem (ordinary or elliptic-curve)?",
+      "options": {
+        "A": "RSA, DSA, ElGamal and ECC",
+        "B": "Diffie-Hellman, ElGamal, DSA and ECC",
+        "C": "RSA, Diffie-Hellman and ElGamal",
+        "D": "AES, Diffie-Hellman, DSA and ECC"
+      },
+      "answer": "B",
+      "explanation": "Diffie-Hellman, ElGamal and DSA rest on the discrete logarithm problem modulo a prime, and ECC rests on the elliptic-curve version of it. RSA is the odd one out: it rests on the difficulty of factoring n = p x q. AES is symmetric and is not based on either problem.",
+      "why": {
+        "A": "RSA belongs to the factoring family, not the discrete logarithm family.",
+        "B": "Correct: all four rely on a discrete logarithm problem.",
+        "C": "RSA is based on factoring, so this group is mixed.",
+        "D": "AES is a symmetric block cipher, not a discrete-log public-key algorithm."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "RSA key generation uses the primes p = 5 and q = 11. What is phi(n)?",
+      "options": {
+        "A": "54",
+        "B": "55",
+        "C": "40",
+        "D": "14"
+      },
+      "answer": "C",
+      "explanation": "phi(n) = (p - 1)(q - 1) = (5 - 1)(11 - 1) = 4 x 10 = 40. The modulus itself is n = 5 x 11 = 55. phi(n) counts the numbers below n that share no factor with it, and it is what d is computed against.",
+      "why": {
+        "A": "54 is n - 1, which is phi(n) only when n itself is prime.",
+        "B": "55 is n = p x q, the modulus, not phi(n).",
+        "C": "Correct: (5 - 1) x (11 - 1) = 4 x 10 = 40.",
+        "D": "14 adds (p - 1) + (q - 1) instead of multiplying them."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "In RSA, which values make up the private key?",
+      "options": {
+        "A": "(e, n)",
+        "B": "(d, e)",
+        "C": "(d, phi(n))",
+        "D": "(d, n)"
+      },
+      "answer": "D",
+      "explanation": "The public key is (e, n) and the private key is (d, n). Decryption is M = C^d mod n, so the owner needs both the secret exponent d and the modulus n. phi(n), p and q must also stay secret, but the key used in the formula is (d, n).",
+      "why": {
+        "A": "(e, n) is the public key that everyone may know.",
+        "B": "e is public and the formula still needs the modulus n.",
+        "C": "phi(n) is used once to find d; decryption works mod n, not mod phi(n).",
+        "D": "Correct: decryption uses C^d mod n, so the private key is (d, n)."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A university registrar digitally signs each graduate's transcript. Which key does an employer use to check that a transcript really came from the registrar?",
+      "options": {
+        "A": "The registrar's public key",
+        "B": "The registrar's private key",
+        "C": "The employer's private key",
+        "D": "The employer's public key"
+      },
+      "answer": "A",
+      "explanation": "A signature is made with the signer's private key, so it is checked with the signer's public key. The registrar signs with its private key; any employer can verify with the registrar's public key. The employer's own keys play no part in checking someone else's signature.",
+      "why": {
+        "A": "Correct: signatures are verified with the signer's public key.",
+        "B": "The registrar's private key is secret; it creates signatures but is never given to employers.",
+        "C": "The employer's private key would decrypt messages sent to the employer, not verify the registrar.",
+        "D": "The employer's public key is for others to encrypt to the employer; it says nothing about the registrar."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Hina wants to send a loan form to her bank so that only the bank can read it. Using public-key encryption, which key should she encrypt it with?",
+      "options": {
+        "A": "Hina's private key",
+        "B": "The bank's public key",
+        "C": "The bank's private key",
+        "D": "Hina's public key"
+      },
+      "answer": "B",
+      "explanation": "For confidentiality you encrypt with the receiver's public key, because only the receiver holds the matching private key. The bank then decrypts with its private key. Hina never has the bank's private key, and her own keys would not keep the form secret from others.",
+      "why": {
+        "A": "Anything locked with Hina's private key can be opened by anyone with her public key.",
+        "B": "Correct: only the bank's private key can undo encryption with the bank's public key.",
+        "C": "Hina cannot use the bank's private key; only the bank holds it.",
+        "D": "Encrypting with Hina's public key means only Hina could decrypt it, not the bank."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Two bank branches share one AES key. A disputed payment order arrives encrypted with that key, and each branch says the other one sent it. Why can't a judge decide who made the order from the key alone?",
+      "options": {
+        "A": "AES is too weak to show who encrypted the order once the order is decrypted",
+        "B": "The order would have to be encrypted twice with AES to show who the sender was",
+        "C": "Both branches hold the same key, so either one could have produced the order",
+        "D": "Symmetric keys expire quickly, so the key that was used cannot be traced any more"
+      },
+      "answer": "C",
+      "explanation": "Non-repudiation needs something only one party could have done. With a shared symmetric key, both branches can create the same ciphertext, so the key cannot point to one of them. A digital signature with one branch's private key would give non-repudiation, because only that branch holds the private key.",
+      "why": {
+        "A": "AES strength protects secrecy; it was never meant to identify which key holder acted.",
+        "B": "Encrypting twice with the same shared key still leaves both branches able to do it.",
+        "C": "Correct: a shared key cannot tell its two holders apart, so there is no non-repudiation.",
+        "D": "Key lifetime is not the issue; even a fresh shared key is held by both branches."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Using the usual equivalence table, a 256-bit ECC key gives about the same security as which symmetric key length?",
+      "options": {
+        "A": "256 bits",
+        "B": "64 bits",
+        "C": "512 bits",
+        "D": "128 bits"
+      },
+      "answer": "D",
+      "explanation": "The table pairs 128-bit symmetric security with 3072-bit RSA/DH and 256-bit ECC. A rule of thumb: an ECC key needs about twice as many bits as the symmetric key it matches, so 256 / 2 = 128.",
+      "why": {
+        "A": "Equal bit counts do not mean equal strength; AES-256 matches ECC-512.",
+        "B": "64 bits halves the key twice; ECC-256 is far stronger than 64-bit symmetric.",
+        "C": "512 doubles instead of halving; the symmetric key is the shorter one.",
+        "D": "Correct: ECC-256 is about as strong as a 128-bit symmetric key."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In the standard equivalence table, a 15360-bit RSA key matches which ECC key size?",
+      "options": {
+        "A": "512 bits",
+        "B": "256 bits",
+        "C": "1024 bits",
+        "D": "160 bits"
+      },
+      "answer": "A",
+      "explanation": "15360-bit RSA sits on the 256-bit symmetric row, and the ECC entry on that row is 512 bits. 256-bit ECC belongs to the 3072-bit RSA row and 160-bit ECC to the 1024-bit RSA row.",
+      "why": {
+        "A": "Correct: RSA-15360, AES-256 and ECC-512 share a row.",
+        "B": "256-bit ECC matches RSA-3072 (128-bit security), not RSA-15360.",
+        "C": "1024 is an RSA size from the weakest row; ECC never needs keys that long here.",
+        "D": "160-bit ECC matches only RSA-1024, about 80-bit security."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A large quantum computer runs Grover's algorithm against AES-128. Roughly how much security does AES-128 keep?",
+      "options": {
+        "A": "About 128 bits, unchanged",
+        "B": "About 64 bits of security",
+        "C": "About 32 bits of security",
+        "D": "Almost none, as RSA under Shor"
+      },
+      "answer": "B",
+      "explanation": "Grover's algorithm searches a key space of 2^k in about 2^(k/2) steps, so it roughly halves the effective key length: 128 / 2 = 64 bits. That is too weak for the long term, which is why AES-256 (about 128 bits after Grover) is advised. Shor's algorithm, not Grover's, is what breaks RSA, DH and ECC outright.",
+      "why": {
+        "A": "Grover does speed up key search; the strength does not stay at 128 bits.",
+        "B": "Correct: Grover halves the effective strength, 128 to about 64 bits.",
+        "C": "32 bits would mean quartering the key; Grover only takes a square root.",
+        "D": "Symmetric ciphers are only weakened by Grover; total breaks come from Shor on public-key schemes."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which of these is a lattice-based post-quantum scheme being standardised by NIST to replace quantum-vulnerable key exchange?",
+      "options": {
+        "A": "Ed25519",
+        "B": "ECDH",
+        "C": "CRYSTALS-Kyber",
+        "D": "ElGamal"
+      },
+      "answer": "C",
+      "explanation": "CRYSTALS-Kyber is a lattice-based key-encapsulation scheme chosen by NIST for post-quantum standardisation. Ed25519 and ECDH are elliptic-curve schemes and ElGamal is discrete-log based; Shor's algorithm would break all three.",
+      "why": {
+        "A": "Ed25519 is an elliptic-curve signature scheme, so Shor breaks it.",
+        "B": "ECDH rests on the elliptic-curve discrete log, which Shor solves.",
+        "C": "Correct: Kyber is the lattice-based post-quantum choice.",
+        "D": "ElGamal rests on the discrete log problem, which Shor solves."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "PGP encrypts an email for one recipient using hybrid encryption. Which part is encrypted with the recipient's public key?",
+      "options": {
+        "A": "The whole message body",
+        "B": "The sender's private key",
+        "C": "The hash of the message",
+        "D": "The random session key"
+      },
+      "answer": "D",
+      "explanation": "In hybrid encryption the message body is encrypted with a fast symmetric cipher under a random session key. Only that short session key is encrypted with the recipient's public key. The recipient decrypts the session key with their private key, then decrypts the body.",
+      "why": {
+        "A": "The body is encrypted with the symmetric session key because public-key crypto is slow.",
+        "B": "A private key is never sent to anyone, encrypted or not.",
+        "C": "The hash is signed with the sender's private key for authenticity, not encrypted for the recipient.",
+        "D": "Correct: only the short session key goes through the slow public-key step."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An RSA key has phi(n) = 40. Which of these can be chosen as the public exponent e?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "e must satisfy gcd(e, phi(n)) = 1, otherwise no inverse d exists. 40 = 2^3 x 5. gcd(3, 40) = 1, so 3 is valid. gcd(4, 40) = 4, gcd(5, 40) = 5 and gcd(10, 40) = 10, so the others are rejected.",
+      "why": {
+        "A": "Correct: 3 shares no factor with 40.",
+        "B": "4 shares the factor 2 (in fact 4) with 40, so no d exists.",
+        "C": "5 divides 40, so gcd(5, 40) = 5 and no d exists.",
+        "D": "10 shares the factors 2 and 5 with 40, so it is rejected."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Diffie-Hellman uses public values p = 13 and g = 2. Alice picks the secret a = 5. Which value A does she send to Bob?",
+      "options": {
+        "A": "10",
+        "B": "6",
+        "C": "32",
+        "D": "12"
+      },
+      "answer": "B",
+      "explanation": "A = g^a mod p = 2^5 mod 13 = 32 mod 13. 13 x 2 = 26 and 32 - 26 = 6, so A = 6. The secret a = 5 itself is never sent.",
+      "why": {
+        "A": "10 is g x a = 2 x 5; the formula is a power, not a product.",
+        "B": "Correct: 2^5 = 32 and 32 mod 13 = 6.",
+        "C": "32 is 2^5 before the mod 13 step.",
+        "D": "12 is a^g mod p = 5^2 mod 13; the base and exponent are swapped."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Why are 1024-bit RSA keys no longer accepted for new systems?",
+      "options": {
+        "A": "They give about 1024-bit security, far more than is needed",
+        "B": "They give about 128-bit security, but they run far too slowly",
+        "C": "They give only about 80-bit security, which is now too weak",
+        "D": "They give about 256-bit security but cannot be used in TLS"
+      },
+      "answer": "C",
+      "explanation": "The equivalence table puts 1024-bit RSA level with only 80-bit symmetric security (and 160-bit ECC). That is within reach of well-funded attackers, so the minimum for new RSA keys is 2048 bits, with 3072 bits giving about 128-bit security.",
+      "why": {
+        "A": "RSA key length is not the security level; RSA-1024 is about 80-bit strength.",
+        "B": "128-bit security needs about RSA-3072, not RSA-1024.",
+        "C": "Correct: RSA-1024 is roughly 80-bit strength, below today's minimum.",
+        "D": "256-bit security needs about RSA-15360; RSA-1024 is nowhere near it."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "p, q = 7, 11\nn = p * q\nphi = (p - 1) * (q - 1)\nprint(n, phi)",
+      "lang": "python",
+      "options": {
+        "A": "77 76",
+        "B": "18 60",
+        "C": "77 70",
+        "D": "77 60"
+      },
+      "answer": "D",
+      "explanation": "n = 7 x 11 = 77. phi = (7 - 1) x (11 - 1) = 6 x 10 = 60. print separates the two values with a space, giving 77 60.",
+      "why": {
+        "A": "76 is n - 1, which is phi only for a prime n.",
+        "B": "18 is p + q; the code multiplies p and q.",
+        "C": "70 is 7 x 10, subtracting 1 from q only.",
+        "D": "Correct: n = 77 and phi = 6 x 10 = 60."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "RSA uses p = 5, q = 11 and e = 3. What is the private exponent d?",
+      "options": {
+        "A": "27",
+        "B": "37",
+        "C": "13",
+        "D": "40"
+      },
+      "answer": "A",
+      "explanation": "phi(n) = 4 x 10 = 40. d must satisfy 3d = 1 (mod 40). List 1 + 40k: 41 (not divisible by 3), 81 = 3 x 27. So d = 27. Check: 3 x 27 = 81 = 2 x 40 + 1.",
+      "why": {
+        "A": "Correct: 3 x 27 = 81, which is 1 more than 2 x 40.",
+        "B": "37 is the inverse of 3 mod n = 55 (3 x 37 = 111 = 2 x 55 + 1); d is computed mod phi(n).",
+        "C": "3 x 13 = 39, which is 1 less than 40, not 1 more.",
+        "D": "40 is phi(n) itself; 3 x 40 leaves remainder 0, not 1."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An RSA public key is (e, n) = (7, 143). What is the ciphertext of the message M = 3?",
+      "options": {
+        "A": "21",
+        "B": "42",
+        "C": "2187",
+        "D": "27"
+      },
+      "answer": "B",
+      "explanation": "C = M^e mod n = 3^7 mod 143. 3^7 = 2187. 143 x 15 = 2145, and 2187 - 2145 = 42. So C = 42.",
+      "why": {
+        "A": "21 multiplies 3 x 7; RSA raises M to the power e.",
+        "B": "Correct: 3^7 = 2187 and 2187 mod 143 = 42.",
+        "C": "2187 is 3^7 before reducing mod n; the ciphertext must be less than n.",
+        "D": "27 is 2187 mod 120 (phi of 143); encryption works mod n, not mod phi(n)."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An RSA private key is (d, n) = (5, 35). Bob receives the ciphertext C = 33. What is the plaintext?",
+      "options": {
+        "A": "33",
+        "B": "9",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "M = C^d mod n = 33^5 mod 35. Since 33 = -2 (mod 35), 33^5 = (-2)^5 = -32 = 3 (mod 35). Check by encrypting: here e = 5 too (5 x 5 = 25 = 1 mod 24), and 3^5 = 243 = 6 x 35 + 33, so C = 33. The plaintext is 3.",
+      "why": {
+        "A": "Decryption changes the value; 33 is the ciphertext, not the message.",
+        "B": "9 is 33^5 reduced mod 24 (phi of 35); decryption works mod n.",
+        "C": "Correct: 33^5 mod 35 = 3, and 3^5 mod 35 gives back 33.",
+        "D": "5 is the exponent d; the result is a power of C, not d itself."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3.8+ code print? (pow(e, -1, m) returns the inverse of e modulo m.)",
+      "code": "p, q, e = 5, 17, 3\nphi = (p - 1) * (q - 1)\nd = pow(e, -1, phi)\nprint(phi, d, e * d % phi)",
+      "lang": "python",
+      "options": {
+        "A": "64 43 0",
+        "B": "85 57 1",
+        "C": "64 21 1",
+        "D": "64 43 1"
+      },
+      "answer": "D",
+      "explanation": "phi = 4 x 16 = 64. The inverse of 3 mod 64: 3 x 43 = 129 = 2 x 64 + 1, so d = 43. The last value checks the defining rule: e x d mod phi = 129 mod 64 = 1.",
+      "why": {
+        "A": "An inverse leaves remainder 1, not 0, by definition.",
+        "B": "85 is n and 57 is the inverse mod 85; the code uses phi = 64.",
+        "C": "3 x 21 = 63, which is 1 short of 64; 21 is not an inverse.",
+        "D": "Correct: phi = 64, d = 43 and 3 x 43 mod 64 = 1."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Diffie-Hellman uses p = 17 and g = 3. Alice's secret is a = 2 and Bob's is b = 7, so Bob sends B = 11. What shared key K do they both compute?",
+      "options": {
+        "A": "2",
+        "B": "9",
+        "C": "4",
+        "D": "14"
+      },
+      "answer": "A",
+      "explanation": "Alice computes K = B^a mod p = 11^2 mod 17 = 121 mod 17 = 121 - 119 = 2. Bob gets the same: A = 3^2 mod 17 = 9 and A^b = 9^7 mod 17 = 2. Both equal g^(ab) = 3^14 mod 17 = 2.",
+      "why": {
+        "A": "Correct: 11^2 = 121 and 121 mod 17 = 2.",
+        "B": "9 is Alice's public value A = 3^2 mod 17, not the shared key.",
+        "C": "4 is 2^2, squaring Alice's secret instead of Bob's public value.",
+        "D": "14 is the exponent a x b; the key is g raised to that power mod p."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Eve watched a Diffie-Hellman exchange with tiny parameters and runs this Python code. What does it print?",
+      "code": "p, g, A = 23, 5, 10\nfor x in range(1, p):\n    if pow(g, x, p) == A:\n        print(x)\n        break",
+      "lang": "python",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "10",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "The loop tries every exponent x until 5^x mod 23 equals Alice's public value 10. 5^1 = 5, 5^2 = 25 mod 23 = 2, 5^3 = 10. So it prints 3, which is Alice's secret a. This brute-force discrete log works only because p is tiny; for a 2048-bit p it is hopeless.",
+      "why": {
+        "A": "5^2 mod 23 = 2, which does not equal A = 10.",
+        "B": "Correct: 5^3 = 125 and 125 mod 23 = 10.",
+        "C": "10 is the value being searched for, not the exponent that produces it.",
+        "D": "5 is the base g (5^1), and 5 does not equal A."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An attacker replaces Bob's public key in an unprotected company directory with her own. Alice then looks it up and sends Bob an encrypted report. What can the attacker do?",
+      "options": {
+        "A": "Nothing, because she still does not hold Bob's real private key",
+        "B": "Only stop the report from arriving, since she cannot decrypt it",
+        "C": "Decrypt the report, re-encrypt it with Bob's real key and pass it on",
+        "D": "Read it only after factoring Bob's real modulus n into p and q"
+      },
+      "answer": "C",
+      "explanation": "Alice encrypted with the attacker's public key, so the attacker can decrypt with her own private key. She can then re-encrypt with Bob's real public key and forward it, and neither side notices. This is a man-in-the-middle attack; certificates signed by a trusted CA prevent it by binding Bob's name to his real key.",
+      "why": {
+        "A": "She does not need Bob's private key; Alice used the attacker's public key.",
+        "B": "She holds the matching private key, so she can do much more than block delivery.",
+        "C": "Correct: the report was locked with the attacker's key, so she reads it and forwards it unseen.",
+        "D": "No factoring is needed because the report was never encrypted to Bob's real key."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An attacker recorded months of TLS traffic to a server. Some sessions used RSA key transport, others used ECDHE with fresh values each session. Later the server's long-term private key is stolen. Which recorded sessions can now be decrypted?",
+      "options": {
+        "A": "Only the ECDHE sessions",
+        "B": "Both kinds of session, equally",
+        "C": "Neither kind of session",
+        "D": "Only the RSA key-transport sessions"
+      },
+      "answer": "D",
+      "explanation": "With RSA key transport, each session key was encrypted with the server's RSA public key, so the stolen private key decrypts every recorded session key. With ephemeral ECDHE, the session secrets came from fresh values that were thrown away; the long-term key only signed them. That property is forward secrecy.",
+      "why": {
+        "A": "This is reversed: ECDHE is the one that gives forward secrecy.",
+        "B": "ECDHE session keys never depended on the long-term key, so they stay safe.",
+        "C": "RSA key transport has no forward secrecy, so those sessions are exposed.",
+        "D": "Correct: the stolen key unwraps every RSA-transported session key, but not ephemeral ECDHE secrets."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A firm of 40 staff moves from pairwise symmetric keys to one public/private key pair per person. How many fewer keys does it have to manage?",
+      "options": {
+        "A": "700",
+        "B": "1480",
+        "C": "740",
+        "D": "80"
+      },
+      "answer": "A",
+      "explanation": "Before: n(n - 1)/2 = 40 x 39 / 2 = 780 shared keys. After: 2n = 80 keys. Difference: 780 - 80 = 700 fewer keys.",
+      "why": {
+        "A": "Correct: 780 - 80 = 700.",
+        "B": "1480 uses 40 x 39 = 1560 without halving, then subtracts 80.",
+        "C": "740 subtracts 40 (one key per person) instead of 80 (two keys per person).",
+        "D": "80 is the new total, not the number of keys saved."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Sara must send one 500 MB file to 8 colleagues using hybrid encryption with a single random session key. What work is done?",
+      "options": {
+        "A": "Eight AES passes over the file, then one RSA encryption of the key",
+        "B": "One AES pass over the file, then 8 RSA encryptions of the session key",
+        "C": "Eight RSA passes over the whole file, one for each of the colleagues",
+        "D": "One RSA pass over the file, then 8 AES encryptions of the session key"
+      },
+      "answer": "B",
+      "explanation": "The file is encrypted once with the fast symmetric cipher under one session key. That short key is then encrypted 8 times, once with each colleague's public key. Each colleague unwraps the key with their private key and decrypts the same file copy.",
+      "why": {
+        "A": "One session key means the file needs only one AES pass; it is the key wrapping that repeats.",
+        "B": "Correct: bulk data once with AES; the small key once per recipient with their public key.",
+        "C": "Public-key crypto is far too slow and limited to inputs smaller than n for a 500 MB file.",
+        "D": "This swaps the roles: AES does the bulk data and RSA wraps the short key."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An attacker sees the RSA public key (e, n) = (5, 65) and factors n. What private exponent d does the attacker recover?",
+      "options": {
+        "A": "13",
+        "B": "48",
+        "C": "29",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "65 = 5 x 13, so phi(n) = 4 x 12 = 48. d = 5^-1 mod 48. Try 1 + 48k: 49, 97, 145 = 5 x 29. So d = 29 (5 x 29 = 145 = 3 x 48 + 1). Factoring n is all it took to get the private key.",
+      "why": {
+        "A": "13 is a prime factor of n, a step on the way, not the private exponent.",
+        "B": "48 is phi(n); d is the inverse of e modulo phi(n), not phi itself.",
+        "C": "Correct: phi = 48 and 5 x 29 = 145 = 3 x 48 + 1.",
+        "D": "5 is e; d equals e only for special keys such as n = 35, not here."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student writes this Python code to test a small RSA key. What does it print, and what does it show?",
+      "code": "n, e, m = 55, 3, 7\nd = pow(e, -1, n)\nc = pow(m, e, n)\nprint(d, pow(c, d, n))",
+      "lang": "python",
+      "options": {
+        "A": "27 7",
+        "B": "37 7",
+        "C": "27 18",
+        "D": "37 18"
+      },
+      "answer": "D",
+      "explanation": "The bug is d = pow(e, -1, n): the inverse is taken mod n = 55 instead of mod phi(n) = 40. 3 x 37 = 111 = 2 x 55 + 1, so d = 37. c = 7^3 mod 55 = 13, and 13^37 mod 55 = 18, not 7, so decryption fails. The correct d is 27 (inverse mod 40), which would return 7.",
+      "why": {
+        "A": "27 would be d only if the code used phi = 40, but it uses n.",
+        "B": "With the wrong d = 37 the message 7 does not come back.",
+        "C": "The code computes d mod n, which gives 37, not 27.",
+        "D": "Correct: d = 37 (inverse mod 55), and decrypting with it gives 18 instead of 7."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code uses a valid textbook RSA key (n = 55, e = 3, d = 27). What does it print?",
+      "code": "n, e, d = 55, 3, 27\nm = 60\nc = pow(m, e, n)\nprint(pow(c, d, n))",
+      "lang": "python",
+      "options": {
+        "A": "5",
+        "B": "60",
+        "C": "55",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "RSA works modulo n, so it can only return messages in the range 0 to n - 1. 60 mod 55 = 5, so encrypting 60 behaves exactly like encrypting 5, and decryption gives 5. This is why M must be smaller than n.",
+      "why": {
+        "A": "Correct: RSA works mod 55, so 60 comes back as 60 mod 55 = 5.",
+        "B": "60 cannot come back because every result is reduced below n = 55.",
+        "C": "55 is n; results are always in 0..54.",
+        "D": "0 would mean m was a multiple of 55, but 60 mod 55 is 5."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "An attacker intercepts a textbook-RSA ciphertext c and runs this Python code with Bob's public key (n = 55, e = 3). Bob's private exponent is d = 27. What would Bob get if he decrypts c2?",
+      "code": "n, e, d = 55, 3, 27\nc = pow(4, e, n)\nc2 = c * pow(2, e, n) % n\nprint(pow(c2, d, n))",
+      "lang": "python",
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "17",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Textbook RSA is malleable: c x 2^e = 4^e x 2^e = (4 x 2)^e (mod n), so c2 is a valid encryption of 4 x 2 = 8. Here c = 64 mod 55 = 9, 2^3 = 8, and c2 = 72 mod 55 = 17; decrypting 17 gives 8. The attacker changed the message without knowing it. Random padding (OAEP) blocks this.",
+      "why": {
+        "A": "6 would be 4 + 2, but RSA multiplies messages, it does not add them.",
+        "B": "Correct: multiplying by 2^e doubles the hidden message, so 4 becomes 8.",
+        "C": "17 is c2 itself, the ciphertext before decryption.",
+        "D": "c2 is no longer the encryption of 4; the attacker's change took effect."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A voting app encrypts each vote, the word YES or NO, with textbook RSA (no padding) under the election office's public key. How can an eavesdropper learn the votes?",
+      "options": {
+        "A": "Factor the 2048-bit modulus, since short messages make factoring much easier",
+        "B": "Decrypt each ciphertext with the public key, because RSA is fully symmetric",
+        "C": "Encrypt YES and NO with the public key and compare them with each ciphertext",
+        "D": "Nothing can be learned, since RSA ciphertexts look random for every message"
+      },
+      "answer": "C",
+      "explanation": "Textbook RSA is deterministic: the same message and key always give the same ciphertext. With only two possible messages, the eavesdropper encrypts both with the public key and matches. Random padding such as OAEP makes each encryption different and stops this.",
+      "why": {
+        "A": "The message length does not change how hard it is to factor n.",
+        "B": "The public key cannot decrypt; only the private exponent d undoes C = M^e mod n.",
+        "C": "Correct: deterministic encryption of a tiny message set can be matched by trial.",
+        "D": "Without padding the ciphertexts repeat, so they are not random-looking per vote."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which change makes RSA encryption give a different ciphertext each time the same message is encrypted under the same public key?",
+      "options": {
+        "A": "Choosing a larger public exponent such as 65537 instead of 3",
+        "B": "Increasing the modulus size from 2048 bits up to 4096 bits",
+        "C": "Encrypting the message twice in a row with the same public key",
+        "D": "Adding random OAEP padding to the message before encrypting"
+      },
+      "answer": "D",
+      "explanation": "RSA itself is a fixed formula, C = M^e mod n, so a fixed M gives a fixed C. OAEP mixes fresh random bytes into the message before encryption, so each ciphertext differs, and the receiver strips the padding after decrypting. Changing e, the key size or encrypting twice is still deterministic.",
+      "why": {
+        "A": "Any fixed e still maps the same M to the same C.",
+        "B": "A bigger n raises the factoring effort but the formula stays deterministic.",
+        "C": "Two deterministic steps in a row are still deterministic.",
+        "D": "Correct: random padding changes the input every time, so the ciphertext changes."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Why is e = 65537 the usual RSA public exponent?",
+      "options": {
+        "A": "It is prime and has only two 1-bits, so encryption is quick",
+        "B": "It forces the private exponent d to be small, so signing is quick",
+        "C": "Its large value makes factoring the modulus n much more difficult",
+        "D": "It is the only value for which an inverse d can always be found"
+      },
+      "answer": "A",
+      "explanation": "65537 = 2^16 + 1, which in binary is 1 followed by fifteen 0s and a 1. Square-and-multiply then needs 16 squarings and only one extra multiplication, so encryption and verification are fast. Being prime, it is almost always coprime to phi(n). A small d would actually be insecure.",
+      "why": {
+        "A": "Correct: few 1-bits mean few multiplications, and a prime e is almost always coprime to phi(n).",
+        "B": "d is not forced small, and a small d would open the key to known attacks.",
+        "C": "The choice of e has no effect on how hard it is to factor n.",
+        "D": "Any e with gcd(e, phi(n)) = 1 has an inverse; 65537 is just convenient."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Alice signs a contract with her private key and then encrypts it with Bob's public key. In what order does Bob use keys when it arrives?",
+      "options": {
+        "A": "Alice's public key to verify, then his private key to decrypt",
+        "B": "His private key to decrypt, then Alice's public key to verify",
+        "C": "His public key to decrypt, then Alice's private key to verify",
+        "D": "Alice's private key to decrypt, then his public key to verify"
+      },
+      "answer": "B",
+      "explanation": "Bob undoes the last step first. The outer layer is encryption with Bob's public key, so he removes it with his private key. Inside is Alice's signature, made with her private key, which he checks with her public key.",
+      "why": {
+        "A": "The signature is still hidden under encryption until Bob decrypts it.",
+        "B": "Correct: peel the outer encryption with his private key, then verify with Alice's public key.",
+        "C": "A public key cannot undo encryption made with that same public key, and Bob never has Alice's private key.",
+        "D": "Bob never holds Alice's private key, and his public key cannot verify her signature."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Zain's laptop, holding the only copy of his private key, is destroyed in a fire. Nobody stole it and there is no backup. What is the effect?",
+      "options": {
+        "A": "He can rebuild the private key from the public key that is still published",
+        "B": "Anyone can now read his files, because the private key was in the laptop",
+        "C": "Files encrypted to his public key can no longer be decrypted by anyone",
+        "D": "Only new signatures fail; files encrypted to him still open as before"
+      },
+      "answer": "C",
+      "explanation": "Only the private key can decrypt what was encrypted with the matching public key, and it cannot be derived from the public key. With the only copy gone, those files are lost to everyone. Zain must make a new key pair, publish the new public key and revoke the old one.",
+      "why": {
+        "A": "Deriving the private key from the public key is exactly what the trapdoor prevents.",
+        "B": "The key was destroyed, not stolen, so no attacker gained it.",
+        "C": "Correct: without the private key the encrypted files cannot be opened, even by Zain.",
+        "D": "Decryption needs the private key too, so his encrypted files are lost as well."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A smart-meter maker needs about 128-bit security with the smallest keys and least computation on a tiny chip. Which choice fits best?",
+      "options": {
+        "A": "RSA with 3072-bit keys for both jobs it needs",
+        "B": "RSA with 1024-bit keys to save chip memory",
+        "C": "ECC with 160-bit keys to save chip memory",
+        "D": "ECC with 256-bit keys, using ECDH and ECDSA"
+      },
+      "answer": "D",
+      "explanation": "128-bit security needs RSA-3072 or ECC-256. ECC reaches it with keys twelve times shorter and much less computation, which suits a constrained chip. RSA-1024 and ECC-160 are both only about 80-bit strength.",
+      "why": {
+        "A": "RSA-3072 is strong enough but its keys and operations are far heavier for a tiny chip.",
+        "B": "RSA-1024 is only about 80-bit security, below the target.",
+        "C": "ECC-160 matches only 80-bit security, below the target.",
+        "D": "Correct: ECC-256 gives 128-bit security with short keys and light computation."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "RSA key generation uses p = 11, q = 13 and e = 7. What is the private exponent d?",
+      "options": {
+        "A": "103",
+        "B": "41",
+        "C": "7",
+        "D": "17"
+      },
+      "answer": "A",
+      "explanation": "n = 143 and phi(n) = 10 x 12 = 120. d must satisfy 7d = 1 (mod 120). Try 1 + 120k: 121, 241, 361, 481, 601, 721 = 7 x 103. So d = 103. Check: 7 x 103 = 721 = 6 x 120 + 1.",
+      "why": {
+        "A": "Correct: 7 x 103 = 721 = 6 x 120 + 1.",
+        "B": "41 is the inverse of 7 mod n = 143 (7 x 41 = 287 = 2 x 143 + 1); d is taken mod phi(n).",
+        "C": "d = e only works when e x e = 1 mod phi(n); 49 mod 120 is 49.",
+        "D": "17 is roughly 120 / 7 rounded; d is an inverse, not a quotient (7 x 17 = 119)."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Diffie-Hellman uses p = 23, g = 5, Alice's secret a = 6 and Bob's secret b = 15. Mallory intercepts both messages, picks her own secret m = 7 and sends 5^7 mod 23 = 17 to each side. What keys result?",
+      "options": {
+        "A": "Alice and Bob still share 2, so Mallory learns nothing",
+        "B": "Alice shares 12 with Mallory; Bob shares 15 with Mallory",
+        "C": "Alice and Bob both end up using 17, Mallory's value",
+        "D": "Alice shares 15 with Mallory; Bob shares 12 with Mallory"
+      },
+      "answer": "B",
+      "explanation": "Alice computes 17^6 mod 23 = 12, and Mallory gets the same from Alice's A = 8: 8^7 mod 23 = 12. Bob computes 17^15 mod 23 = 15, and Mallory gets it from B = 19: 19^7 mod 23 = 15. The honest key 2 is never formed, and Mallory holds both 12 and 15, so she can read and relay everything.",
+      "why": {
+        "A": "2 is the key without an attacker; Alice and Bob never receive each other's real values here.",
+        "B": "Correct: 17^6 mod 23 = 12 for Alice and 17^15 mod 23 = 15 for Bob, both known to Mallory.",
+        "C": "17 is the public value Mallory sent, not anyone's computed key.",
+        "D": "This swaps the two keys: Alice raises 17 to a = 6, which gives 12."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Archived data must keep at least 128-bit security even against a future quantum attacker running Grover's algorithm. Which symmetric cipher should it use?",
+      "options": {
+        "A": "AES-192",
+        "B": "AES-128",
+        "C": "AES-256",
+        "D": "AES-128 under RSA-3072"
+      },
+      "answer": "C",
+      "explanation": "Grover roughly halves effective symmetric strength. AES-256 drops to about 128 bits, which meets the target. AES-192 drops to about 96 and AES-128 to about 64. Wrapping the key with RSA-3072 adds a weakness, since Shor's algorithm breaks RSA.",
+      "why": {
+        "A": "192 / 2 = 96 bits, below the 128-bit target.",
+        "B": "128 / 2 = 64 bits, well below the target.",
+        "C": "Correct: 256 / 2 = 128 bits after Grover.",
+        "D": "Shor breaks RSA, and AES-128 itself still falls to about 64 bits."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A manager proposes moving from 3072-bit to 15360-bit RSA to stay safe once large quantum computers exist. What is the best assessment?",
+      "options": {
+        "A": "It works well: Grover's algorithm only halves strength, so 15360 bits keeps RSA safe for decades",
+        "B": "It works well: quantum computers cannot handle numbers longer than about 4096 bits at all",
+        "C": "It is needed only for signatures, because RSA encryption is not affected by quantum computers",
+        "D": "It barely helps: Shor's algorithm factors in polynomial time, so bigger keys do not save RSA"
+      },
+      "answer": "D",
+      "explanation": "Shor's algorithm factors n (and solves discrete logs) in time that grows only polynomially with key size, so a large quantum computer breaks RSA at any practical length; a 5x larger key only costs it a modest amount more work. The real fix is post-quantum cryptography such as lattice-based CRYSTALS-Kyber.",
+      "why": {
+        "A": "Grover is the attack on symmetric ciphers; RSA falls to Shor, which is far stronger.",
+        "B": "There is no fixed size limit like this; machine size grows with the key, polynomially.",
+        "C": "Shor attacks the factoring problem itself, so RSA encryption and signatures both fall.",
+        "D": "Correct: Shor's polynomial running time means key growth gives little protection."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A hospital sends records that must stay secret for 25 years over TLS using ECDHE key exchange and AES-256. What is the biggest long-term risk?",
+      "options": {
+        "A": "Recorded handshakes could later be broken by Shor, exposing the session keys",
+        "B": "AES-256 will fall to Grover's algorithm and expose the records within a few years",
+        "C": "ECDHE gives no forward secrecy, so a stolen server key exposes old sessions today",
+        "D": "ECDHE keys are too long for the hospital network and will make sessions time out"
+      },
+      "answer": "A",
+      "explanation": "This is 'harvest now, decrypt later'. An attacker can record traffic today. ECDHE rests on the elliptic-curve discrete log, which Shor's algorithm solves, so a future quantum computer could recover the session keys and then read the AES data. AES-256 itself keeps about 128 bits even after Grover. Post-quantum key exchange addresses this.",
+      "why": {
+        "A": "Correct: the elliptic-curve key exchange is the part a future quantum computer could break.",
+        "B": "AES-256 keeps about 128-bit strength under Grover, which is still strong.",
+        "C": "Ephemeral ECDHE is exactly what provides forward secrecy against classical key theft.",
+        "D": "ECC keys are short (256 bits here); key length is not a network problem."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A student building an RSA key with p = 5 and q = 11 wrongly sets phi(n) = n - 1 = 54 and picks e = 3. What goes wrong?",
+      "options": {
+        "A": "The d found from 54 is 37, which then decrypts wrongly",
+        "B": "gcd(3, 54) = 3, so no d with 3d = 1 (mod 54) exists",
+        "C": "Nothing goes wrong, as 54 and 40 give the same d",
+        "D": "e = 3 becomes too large compared with phi(n) = 54"
+      },
+      "answer": "B",
+      "explanation": "phi(n) = n - 1 holds only for a prime n; for n = 55 the true value is 4 x 10 = 40. With 54, e = 3 shares the factor 3 (54 = 2 x 27), so 3d mod 54 can only be 0, 3, 6, ... and never 1. No d exists, and key generation fails.",
+      "why": {
+        "A": "37 is the inverse of 3 mod 55, not mod 54; mod 54 there is no inverse at all.",
+        "B": "Correct: 3 divides 54, so 3 has no inverse mod 54.",
+        "C": "The modulus for d matters; mod 40 gives 27, mod 54 gives none.",
+        "D": "The size of e is not the issue; e only has to be coprime to phi(n)."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "After generating an RSA key pair, why must the primes p and q be kept secret or securely destroyed?",
+      "options": {
+        "A": "They are needed by every sender in order to encrypt messages to the owner",
+        "B": "Knowing them lets an attacker compute the public exponent e, which is secret",
+        "C": "From p and q anyone can compute phi(n) and then the private exponent d",
+        "D": "They reveal the session keys used in past TLS connections with forward secrecy"
+      },
+      "answer": "C",
+      "explanation": "phi(n) = (p - 1)(q - 1), and d is the inverse of e mod phi(n). Since e is public, anyone who learns p and q can compute d in seconds. That is why RSA's security reduces to the hardness of factoring n.",
+      "why": {
+        "A": "Senders need only (e, n); p and q are never part of the public key.",
+        "B": "e is public by design, so learning it is no attack.",
+        "C": "Correct: p and q give phi(n), and phi(n) with the public e gives d.",
+        "D": "Ephemeral DH session keys do not depend on the RSA primes at all."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "from math import gcd\np, q = 13, 17\nphi = (p - 1) * (q - 1)\nprint([e for e in (3, 5, 7, 9, 11) if gcd(e, phi) == 1])",
+      "lang": "python",
+      "options": {
+        "A": "[3, 5, 7, 11]",
+        "B": "[3, 5, 7, 9, 11]",
+        "C": "[5, 7, 9, 11]",
+        "D": "[5, 7, 11]"
+      },
+      "answer": "D",
+      "explanation": "phi = 12 x 16 = 192 = 2^6 x 3. Any candidate that is a multiple of 3 shares a factor with 192 and is dropped, so 3 and 9 go. 5, 7 and 11 share no factor with 192, so the list is [5, 7, 11]. These are the valid public exponents among the candidates.",
+      "why": {
+        "A": "3 divides 192, so gcd(3, 192) = 3, not 1.",
+        "B": "The filter removes values that share a factor with 192; 3 and 9 do.",
+        "C": "gcd(9, 192) = 3, so 9 is removed as well.",
+        "D": "Correct: 192 contains the factor 3, so 3 and 9 are removed."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Alice's RSA public key is (e, n) = (3, 55). Bob receives the message m = 9 with Alice's textbook-RSA signature s = 4. How does Bob check it, and what is the result?",
+      "options": {
+        "A": "He computes 4^3 mod 55 = 9, which matches m, so it is valid",
+        "B": "He computes 9^3 mod 55 = 14, which differs from s, so it fails",
+        "C": "He needs Alice's private exponent, so only Alice can check it",
+        "D": "He computes 4 x 3 mod 55 = 12, which differs from m, so it fails"
+      },
+      "answer": "A",
+      "explanation": "A textbook RSA signature is s = m^d mod n, made with the private key. Anyone verifies by raising s to the public exponent: s^e mod n = 4^3 mod 55 = 64 mod 55 = 9, which equals m. So the signature is valid.",
+      "why": {
+        "A": "Correct: s^e mod n gives back m when the signature is genuine.",
+        "B": "Encrypting m with e and comparing with s is the wrong test; the check is s^e = m.",
+        "C": "Verification uses only the public key; that is the point of public-key signatures.",
+        "D": "RSA uses exponentiation, not multiplication, so 4 x 3 is the wrong operation."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A partner network uses a separate symmetric key for every pair of companies and currently manages 1225 keys. How many keys would it need with one public/private key pair per company?",
+      "options": {
+        "A": "50",
+        "B": "100",
+        "C": "70",
+        "D": "2450"
+      },
+      "answer": "B",
+      "explanation": "Solve n(n - 1)/2 = 1225: n(n - 1) = 2450 = 50 x 49, so n = 50 companies. With public keys each company needs 2 keys: 2 x 50 = 100.",
+      "why": {
+        "A": "50 is the number of companies, not the number of keys.",
+        "B": "Correct: 1225 = 50 x 49 / 2, so n = 50 and 2n = 100.",
+        "C": "70 comes from 2 x sqrt(1225) = 2 x 35, which skips solving n(n - 1)/2.",
+        "D": "2450 is n(n - 1), the unhalved symmetric count."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which change actually stops a man-in-the-middle attack on a Diffie-Hellman key exchange?",
+      "options": {
+        "A": "Both sides switch to a much larger prime p, such as 4096 bits long",
+        "B": "The base g is kept secret between the two parties instead of public",
+        "C": "Each side signs its DH value with a key bound to a trusted certificate",
+        "D": "Each side sends its DH value twice so that the two copies can be compared"
+      },
+      "answer": "C",
+      "explanation": "The attack works because nothing proves who sent A and B; the attacker simply runs two exchanges. Signing the values with certificate-backed keys (as TLS does with ECDHE) lets each side confirm the other's identity. A bigger p only stops passive discrete-log attacks, not an active middleman.",
+      "why": {
+        "A": "A larger p resists computing discrete logs, but the middleman never needs to compute one.",
+        "B": "Hiding g does not authenticate anyone; the attacker can still relay or replace values.",
+        "C": "Correct: authentication of A and B is what defeats the middleman.",
+        "D": "The attacker can send her value twice as easily as the real sender can."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "p, g = 17, 3\na, b = 2, 7\nA, B = pow(g, a, p), pow(g, b, p)\nprint(A, B, pow(A, b, p) == pow(B, a, p))",
+      "lang": "python",
+      "options": {
+        "A": "9 11 False",
+        "B": "6 21 True",
+        "C": "9 2187 True",
+        "D": "9 11 True"
+      },
+      "answer": "D",
+      "explanation": "A = 3^2 mod 17 = 9. B = 3^7 mod 17 = 2187 mod 17 = 11 (17 x 128 = 2176). Both sides then compute the same key: 9^7 mod 17 = 2 and 11^2 mod 17 = 2, so the comparison is True. That equality is why Diffie-Hellman works.",
+      "why": {
+        "A": "A^b and B^a both equal g^(ab) mod p, so the comparison is always True.",
+        "B": "6 and 21 are g x a and g x b; DH uses powers, not products.",
+        "C": "2187 is 3^7 before the mod 17 step that pow applies.",
+        "D": "Correct: A = 9, B = 11, and both sides get the same key 2."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A messaging app needs key agreement with forward secrecy and also digital signatures for identity. Which pairing of algorithms fits best?",
+      "options": {
+        "A": "ECDHE for key agreement and ECDSA for signatures",
+        "B": "DSA for key agreement and Diffie-Hellman for signatures",
+        "C": "RSA key transport for agreement and AES for signatures",
+        "D": "Static DH for agreement and RSA encryption for identity"
+      },
+      "answer": "A",
+      "explanation": "Ephemeral elliptic-curve Diffie-Hellman (ECDHE) agrees fresh keys per session, giving forward secrecy. ECDSA (or Ed25519) is a signature algorithm for proving identity. The other pairings swap roles, use symmetric crypto for signatures, or lack forward secrecy.",
+      "why": {
+        "A": "Correct: ephemeral ECDH for keys plus an elliptic-curve signature scheme.",
+        "B": "This swaps the roles: DSA only signs and DH only agrees on keys.",
+        "C": "RSA key transport lacks forward secrecy, and AES cannot make signatures.",
+        "D": "Static DH reuses the same secret, so it gives no forward secrecy."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A company uses hybrid encryption (RSA-wrapped session keys and AES data) for its email. One employee's RSA private key is stolen. What data is exposed?",
+      "options": {
+        "A": "Every message in the company, as all of them use AES for the message data",
+        "B": "Any message whose session key was wrapped with that employee's public key",
+        "C": "Only messages sent after the theft; messages sent earlier remain protected",
+        "D": "Nothing, because the AES session keys never pass through the RSA key pair"
+      },
+      "answer": "B",
+      "explanation": "Each message's AES key is encrypted with each recipient's public key. With that employee's private key, the thief can unwrap the session key of every message addressed to that employee, past or future, and then decrypt the data. Messages to other people use other key pairs and stay safe.",
+      "why": {
+        "A": "Other recipients' session keys were wrapped with their own public keys.",
+        "B": "Correct: the stolen key unwraps the session keys of messages sent to that employee.",
+        "C": "Recorded older messages can be opened too; RSA key wrapping gives no forward secrecy.",
+        "D": "Session keys do pass through RSA: they are encrypted with the recipient's public key."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Two servers in the same data centre already share a key installed by the admin, and they copy terabytes of backups every night. Which encryption choice is best for the backup data?",
+      "options": {
+        "A": "RSA-3072 on all the data, since public-key crypto is the more secure kind",
+        "B": "Diffie-Hellman on all the data, since it lets the two servers agree keys",
+        "C": "AES with the shared key, since the key is in place and speed matters most",
+        "D": "ECDSA on all the data, since short elliptic-curve keys make it very fast"
+      },
+      "answer": "C",
+      "explanation": "Asymmetric crypto mainly solves key distribution. Here the key is already shared, so its main benefit is gone, and its slowness would hurt with terabytes of data. A fast symmetric cipher such as AES is the right tool for the bulk data.",
+      "why": {
+        "A": "RSA is far slower and limited to inputs smaller than n; it is not more secure for bulk data.",
+        "B": "DH only agrees on a key; it cannot encrypt the backup data itself.",
+        "C": "Correct: with the key already distributed, the fast symmetric cipher wins.",
+        "D": "ECDSA makes signatures; it does not encrypt data."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A court must be able to prove that one particular director approved a funds transfer. Which mechanism gives this proof?",
+      "options": {
+        "A": "A MAC computed with a key that the director shares with the finance team",
+        "B": "Encrypting the approval with the director's own public key before sending",
+        "C": "Sending the approval over a TLS connection from the director's own laptop",
+        "D": "A signature with the director's private key, checked with the public key"
+      },
+      "answer": "D",
+      "explanation": "Only the director holds the private key, so a valid signature can only have come from the director: that is non-repudiation. A MAC key is shared, so the finance team could have made the same MAC. Encrypting with a public key gives secrecy, not proof of origin, and TLS protects the channel, not a lasting record of who approved.",
+      "why": {
+        "A": "A shared MAC key can be used by anyone who holds it, so it proves nothing about which person.",
+        "B": "Anyone can encrypt with the director's public key; that proves nothing about who wrote it.",
+        "C": "TLS secures the connection in transit but leaves no signed record tied to the director.",
+        "D": "Correct: a private-key signature is something only the director could produce."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An RSA key has n = 187 (p = 17, q = 11), e = 7 and d = 23. Bob receives the ciphertext C = 11. What plaintext does decryption give?",
+      "options": {
+        "A": "88",
+        "B": "11",
+        "C": "121",
+        "D": "23"
+      },
+      "answer": "A",
+      "explanation": "M = 11^23 mod 187, by repeated squaring: 11^2 = 121; 11^4 = 121^2 = 14641 mod 187 = 55; 11^8 = 55^2 = 3025 mod 187 = 33; 11^16 = 33^2 = 1089 mod 187 = 154. 23 = 16 + 4 + 2 + 1, so M = 154 x 55 x 121 x 11 mod 187 = 88. Check: 88^7 mod 187 = 11.",
+      "why": {
+        "A": "Correct: 11^23 mod 187 = 88, and 88^7 mod 187 gives back 11.",
+        "B": "11 is the ciphertext; decryption must change it.",
+        "C": "121 is only 11^2, one step of the squaring chain.",
+        "D": "23 is the exponent d, not the result of using it."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Textbook RSA with n = 3233 is used to encrypt the number M = 5000 directly. What value does the receiver get after correct decryption?",
+      "options": {
+        "A": "5000",
+        "B": "1767",
+        "C": "3233",
+        "D": "8233"
+      },
+      "answer": "B",
+      "explanation": "RSA works modulo n, so it can only return a value from 0 to n - 1. Encrypting 5000 is the same as encrypting 5000 mod 3233 = 5000 - 3233 = 1767, so decryption returns 1767. Messages must be smaller than n, which is one reason real systems encrypt a short session key.",
+      "why": {
+        "A": "5000 is larger than n, so it cannot survive arithmetic mod 3233.",
+        "B": "Correct: 5000 mod 3233 = 1767 is what comes back.",
+        "C": "3233 is n itself; results are always below n.",
+        "D": "8233 adds n instead of reducing modulo n."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Going from 80-bit to 256-bit symmetric-equivalent security in the standard table, by roughly what factor does the key size grow for RSA and for ECC?",
+      "options": {
+        "A": "RSA about 3.2 times larger; ECC about 15 times larger",
+        "B": "Both grow about 3.2 times, in step with symmetric keys",
+        "C": "RSA about 15 times larger; ECC about 3.2 times larger",
+        "D": "Both grow about 15 times, since they protect equally"
+      },
+      "answer": "C",
+      "explanation": "RSA goes from 1024 to 15360 bits: 15360 / 1024 = 15. ECC goes from 160 to 512 bits: 512 / 160 = 3.2, close to the symmetric growth 256 / 80 = 3.2. RSA keys grow much faster than security, which is why ECC is preferred at high security levels.",
+      "why": {
+        "A": "This swaps the two; RSA is the one that grows fastest.",
+        "B": "Only ECC tracks the symmetric growth; RSA grows far faster.",
+        "C": "Correct: 15360 / 1024 = 15 and 512 / 160 = 3.2.",
+        "D": "ECC grows only from 160 to 512 bits, about 3.2 times."
+      },
+      "topic": "Asymmetric cryptography"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A developer tries to decrypt by applying the public exponent a second time. What does this Python code print? (The real private exponent is d = 27.)",
+      "code": "n, e = 55, 3\nc = pow(7, e, n)\nprint(c, pow(c, e, n))",
+      "lang": "python",
+      "options": {
+        "A": "13 7",
+        "B": "343 7",
+        "C": "13 13",
+        "D": "13 52"
+      },
+      "answer": "D",
+      "explanation": "c = 7^3 mod 55 = 343 mod 55 = 13. Raising again to e gives 13^3 mod 55 = 2197 mod 55 = 52 (55 x 39 = 2145). Applying e twice multiplies the exponent by 9, not by something equal to 1 mod phi(n) = 40, so it does not undo encryption. Only d = 27 recovers 7.",
+      "why": {
+        "A": "Only d undoes encryption; e x e = 9 is not 1 mod 40.",
+        "B": "pow(7, 3, 55) reduces mod 55, so c is 13, not 343.",
+        "C": "Raising 13 to the power 3 changes it; it does not stay 13.",
+        "D": "Correct: 13^3 = 2197 and 2197 mod 55 = 52."
+      },
+      "topic": "Asymmetric cryptography"
+    }
+  ]
+}

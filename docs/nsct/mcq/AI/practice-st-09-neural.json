@@ -1,0 +1,1478 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A perceptron uses the step rule (output 1 if z >= 0, else 0). Inputs x = (1, 1, 0), weights w = (0.3, -0.5, 0.8) and bias b = 0.1. What are z and the output?",
+      "options": {
+        "A": "z = -0.1, output 0",
+        "B": "z = 0.7, output 1",
+        "C": "z = -0.2, output 0",
+        "D": "z = 0.9, output 1"
+      },
+      "answer": "A",
+      "explanation": "Multiply each input by its weight: 0.3 x 1 = 0.3, -0.5 x 1 = -0.5, 0.8 x 0 = 0. The sum is -0.2. Add the bias: z = -0.2 + 0.1 = -0.1. Since -0.1 < 0, the step function outputs 0.",
+      "why": {
+        "A": "Correct: 0.3 - 0.5 + 0 + 0.1 = -0.1, which is below 0, so the output is 0.",
+        "B": "This adds the third weight 0.8 even though x3 = 0, so its product should be 0.",
+        "C": "-0.2 is the weighted sum before the bias 0.1 is added.",
+        "D": "This treats -0.5 as +0.5; a negative weight must pull the sum down."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "relu = lambda z: max(0, z)\nprint([relu(z) for z in [-2, 0, 3.5]])",
+      "lang": "python",
+      "options": {
+        "A": "[-2, 0, 3.5]",
+        "B": "[0, 0, 3.5]",
+        "C": "[2, 0, 3.5]",
+        "D": "[0, 1, 3.5]"
+      },
+      "answer": "B",
+      "explanation": "ReLU is max(0, z). For -2, max(0, -2) = 0. For 0, max(0, 0) = 0. For 3.5, max(0, 3.5) = 3.5. So negatives become 0 and positives pass through unchanged.",
+      "why": {
+        "A": "ReLU does not leave negative values alone; max(0, -2) is 0.",
+        "B": "Correct: -2 becomes 0, 0 stays 0, and 3.5 passes through.",
+        "C": "ReLU is not the absolute value; it clips negatives to 0 instead of flipping them.",
+        "D": "This mixes ReLU with the step rule; ReLU(0) = max(0, 0) = 0, not 1."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which activation function can give a negative output?",
+      "options": {
+        "A": "Sigmoid",
+        "B": "ReLU",
+        "C": "Tanh",
+        "D": "Softmax"
+      },
+      "answer": "C",
+      "explanation": "Tanh maps any z into the range (-1, 1), so negative z gives a negative output (tanh(-1) is about -0.76). Sigmoid and softmax give values in (0, 1), and ReLU gives values in [0, infinity), so none of them can be negative.",
+      "why": {
+        "A": "Sigmoid's range is (0, 1); even a very negative z gives a small positive value.",
+        "B": "ReLU outputs max(0, z), so its smallest value is 0.",
+        "C": "Correct: tanh has range (-1, 1) and is zero centred.",
+        "D": "Softmax outputs are probabilities in (0, 1) that sum to 1."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A model must sort handwritten digits into one of 10 classes and give a probability for each class. Which output-layer activation fits best?",
+      "options": {
+        "A": "A single sigmoid output",
+        "B": "ReLU on each of the 10 outputs",
+        "C": "The step function on each output",
+        "D": "Softmax over the 10 outputs"
+      },
+      "answer": "D",
+      "explanation": "Exactly one class is right, so the 10 outputs should be probabilities that sum to 1. Softmax does exactly that: e^(zi) divided by the sum of all e^(zj). ReLU outputs are not bounded by 1, a step output is only 0 or 1, and one sigmoid gives just one probability.",
+      "why": {
+        "A": "One sigmoid gives a single yes/no probability, not ten class probabilities.",
+        "B": "ReLU outputs can be any value from 0 upwards and need not sum to 1.",
+        "C": "The step function gives only 0 or 1, so it cannot express a probability.",
+        "D": "Correct: softmax turns the 10 scores into probabilities that sum to 1."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A spam filter has ONE output neuron that should give the probability that an email is spam. Which activation should that neuron use?",
+      "options": {
+        "A": "Sigmoid",
+        "B": "Softmax on that single output",
+        "C": "ReLU",
+        "D": "Tanh"
+      },
+      "answer": "A",
+      "explanation": "A single probability must lie between 0 and 1, and sigmoid 1 / (1 + e^(-z)) does exactly that. Softmax over one value always gives e^z / e^z = 1, so it is useless here. ReLU is unbounded above and tanh can be negative.",
+      "why": {
+        "A": "Correct: sigmoid squashes z into (0, 1), one probability for 'spam'.",
+        "B": "Softmax of a single value is always 1, whatever the score.",
+        "C": "ReLU can give values above 1, so it is not a probability.",
+        "D": "Tanh gives values in (-1, 1), so it can be negative."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A training set has 1,000 examples and the mini-batch size is 50. How many weight updates happen in one epoch?",
+      "options": {
+        "A": "1",
+        "B": "20",
+        "C": "1,000",
+        "D": "50"
+      },
+      "answer": "B",
+      "explanation": "One epoch is one pass through all 1,000 examples. Each update uses one mini-batch of 50, so the number of updates is 1,000 / 50 = 20.",
+      "why": {
+        "A": "One update per epoch is full-batch gradient descent, not mini-batch.",
+        "B": "Correct: 1,000 / 50 = 20 mini-batches, one update each.",
+        "C": "1,000 updates would be SGD, with one example per update.",
+        "D": "50 is the batch size, not the number of batches."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A perceptron with step activation (output 1 if z >= 0) has weights w1 = w2 = 1. Which bias makes it compute OR on binary inputs?",
+      "options": {
+        "A": "-1.5",
+        "B": "0.5",
+        "C": "-0.5",
+        "D": "-2.5"
+      },
+      "answer": "C",
+      "explanation": "With b = -0.5: (0,0) gives z = -0.5, output 0; (0,1) and (1,0) give z = 0.5, output 1; (1,1) gives z = 1.5, output 1. That is OR. The bias decides how many inputs must be on: -0.5 needs one, -1.5 needs two.",
+      "why": {
+        "A": "-1.5 needs both inputs on, which makes AND, not OR.",
+        "B": "0.5 makes (0,0) give z = 0.5, so the output is always 1.",
+        "C": "Correct: one active input already gives z = 0.5 >= 0, and (0,0) gives -0.5.",
+        "D": "-2.5 is never reached even by (1,1) (z = -0.5), so the output is always 0."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which function of two binary inputs CANNOT be computed by a single perceptron?",
+      "options": {
+        "A": "NAND",
+        "B": "OR",
+        "C": "AND",
+        "D": "XOR"
+      },
+      "answer": "D",
+      "explanation": "A single perceptron draws one straight line between its 0 outputs and its 1 outputs. AND, OR and NAND can each be split by one line. XOR wants (0,1) and (1,0) on one side but (0,0) and (1,1) on the other: opposite corners, which no single line can separate.",
+      "why": {
+        "A": "NAND works with w = (-1, -1), b = 1.5; it is linearly separable.",
+        "B": "OR works with w = (1, 1), b = -0.5.",
+        "C": "AND works with w = (1, 1), b = -1.5.",
+        "D": "Correct: XOR is not linearly separable, so it needs a hidden layer."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A weight is w = 0.8, its gradient is dL/dw = 0.5 and the learning rate is 0.1. What is w after one gradient descent step?",
+      "options": {
+        "A": "0.75",
+        "B": "0.85",
+        "C": "0.30",
+        "D": "0.40"
+      },
+      "answer": "A",
+      "explanation": "Gradient descent uses w <- w - eta x dL/dw. So w = 0.8 - 0.1 x 0.5 = 0.8 - 0.05 = 0.75. The step is small because the learning rate scales the gradient down.",
+      "why": {
+        "A": "Correct: 0.8 - 0.1 x 0.5 = 0.75.",
+        "B": "0.85 adds the step; that is gradient ascent and raises the loss.",
+        "C": "0.30 subtracts the whole gradient and forgets the learning rate.",
+        "D": "0.40 multiplies the weight by the gradient instead of subtracting a step."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A weight is w = 2.0, its gradient is dL/dw = -4 and the learning rate is 0.05. What is w after one gradient descent step?",
+      "options": {
+        "A": "1.8",
+        "B": "2.2",
+        "C": "6.0",
+        "D": "2.0"
+      },
+      "answer": "B",
+      "explanation": "w <- w - eta x dL/dw = 2.0 - 0.05 x (-4) = 2.0 + 0.2 = 2.2. A negative gradient means the loss falls as w grows, so the update increases w.",
+      "why": {
+        "A": "1.8 ignores the minus sign of the gradient; minus a negative is plus.",
+        "B": "Correct: minus a negative step, 2.0 + 0.2 = 2.2.",
+        "C": "6.0 uses the raw gradient without multiplying by the learning rate.",
+        "D": "A negative gradient still moves w; only a zero gradient leaves it unchanged."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "import math\nz = 0\nprint(1 / (1 + math.exp(-z)))",
+      "lang": "python",
+      "options": {
+        "A": "1.0",
+        "B": "0.0",
+        "C": "0.5",
+        "D": "0.25"
+      },
+      "answer": "C",
+      "explanation": "This is the sigmoid. With z = 0, e^0 = 1, so the result is 1 / (1 + 1) = 0.5. Sigmoid(0) = 0.5 is the midpoint of its range (0, 1).",
+      "why": {
+        "A": "1.0 would need e^(-z) = 0, which happens only as z grows very large.",
+        "B": "0.0 confuses sigmoid with ReLU or tanh, which give 0 at z = 0.",
+        "C": "Correct: 1 / (1 + e^0) = 1 / 2 = 0.5.",
+        "D": "0.25 is the sigmoid's slope at z = 0, not its value."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A bank has 20 numeric columns per customer (income, age, balance and so on) and wants to predict loan default. Which architecture is the natural first choice?",
+      "options": {
+        "A": "A CNN with sliding filters",
+        "B": "An LSTM with a hidden state over time",
+        "C": "A GAN with a generator and a discriminator",
+        "D": "An MLP of fully connected layers"
+      },
+      "answer": "D",
+      "explanation": "Tabular data has no image grid and no time order: each row is a fixed set of features. A feed-forward MLP, where every input connects to every hidden neuron, is the standard first choice. CNNs suit images, LSTMs suit sequences, and GANs generate new data.",
+      "why": {
+        "A": "CNN filters look for local patterns in grids such as images; columns have no such layout.",
+        "B": "An LSTM expects an ordered sequence; one customer's columns are not a time series.",
+        "C": "A GAN generates new samples; it is not a classifier for default.",
+        "D": "Correct: fully connected layers suit a fixed set of tabular features."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An office wants to remove speckle noise from scanned pages. Which architecture fits this task best?",
+      "options": {
+        "A": "An autoencoder trained from noisy to clean pages",
+        "B": "A GAN that invents brand-new pages from random noise",
+        "C": "An RNN that reads each page as a time series",
+        "D": "A single perceptron that labels each pixel 0 or 1"
+      },
+      "answer": "A",
+      "explanation": "An autoencoder squeezes its input through a small code and rebuilds it. If it is trained with noisy pages as input and clean pages as target, it learns to keep the content and drop the noise: a denoising autoencoder.",
+      "why": {
+        "A": "Correct: a denoising autoencoder maps noisy input to a clean output.",
+        "B": "A GAN creates new images; it does not clean up a given page.",
+        "C": "A page is a 2-D image, not a time series, and the RNN has no clean target here.",
+        "D": "One linear unit per pixel cannot learn which speckles are noise."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which statement describes how a GAN is trained?",
+      "options": {
+        "A": "An encoder squeezes data into a code and a decoder rebuilds it",
+        "B": "A generator makes fakes while a discriminator learns to spot them",
+        "C": "A hidden state carries information from one time step to the next",
+        "D": "Filters slide over an image and pooling shrinks the feature maps"
+      },
+      "answer": "B",
+      "explanation": "GAN stands for generative adversarial network. Two networks compete: the generator turns random noise into fake samples, and the discriminator tries to tell fakes from real data. Each improves by beating the other, like a forger and a detective.",
+      "why": {
+        "A": "Encoder, code and decoder describe an autoencoder.",
+        "B": "Correct: generator against discriminator is the adversarial game of a GAN.",
+        "C": "A hidden state passed along time steps describes an RNN or LSTM.",
+        "D": "Sliding filters and pooling describe a CNN."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "preds = [3, 5]\ntargets = [2, 7]\nmse = sum((p - t) ** 2 for p, t in zip(preds, targets)) / len(preds)\nprint(mse)",
+      "lang": "python",
+      "options": {
+        "A": "5.0",
+        "B": "1.5",
+        "C": "2.5",
+        "D": "-0.5"
+      },
+      "answer": "C",
+      "explanation": "The errors are 3 - 2 = 1 and 5 - 7 = -2. Squared: 1 and 4. Their sum is 5, and dividing by the 2 examples gives MSE = 2.5. Squaring makes every error count as positive.",
+      "why": {
+        "A": "5.0 is the sum of squared errors; the code divides by len(preds).",
+        "B": "1.5 averages the absolute errors (1 + 2) / 2; MSE squares them.",
+        "C": "Correct: (1 + 4) / 2 = 2.5.",
+        "D": "-0.5 averages the raw errors (1 - 2) / 2; squaring removes the signs."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "An optimiser updates the weights after every single training example. What is this called?",
+      "options": {
+        "A": "Batch gradient descent",
+        "B": "Mini-batch gradient descent",
+        "C": "Early stopping",
+        "D": "Stochastic gradient descent (SGD)"
+      },
+      "answer": "D",
+      "explanation": "Stochastic gradient descent uses one example per update. Batch gradient descent uses the whole dataset per update, and mini-batch uses a small group such as 32. Early stopping is about when to stop training, not how often to update.",
+      "why": {
+        "A": "Batch gradient descent waits for the whole dataset before each update.",
+        "B": "Mini-batch uses a small group of examples, such as 32, per update.",
+        "C": "Early stopping decides when to end training, not the update size.",
+        "D": "Correct: one example per update is SGD."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Why is the step function not used in networks trained with backpropagation?",
+      "options": {
+        "A": "Its slope is 0 almost everywhere, so gradients give no signal",
+        "B": "Its outputs 0 and 1 take too much memory to store per neuron",
+        "C": "It can never output 1, so the neurons in the network never fire",
+        "D": "It is slower to compute than an exponential such as the sigmoid"
+      },
+      "answer": "A",
+      "explanation": "Backpropagation needs the slope of each activation. The step function is flat (slope 0) on both sides and jumps at z = 0, where it has no slope. A zero gradient tells gradient descent nothing about which way to move a weight, so smooth functions like sigmoid or ReLU are used instead.",
+      "why": {
+        "A": "Correct: a flat function passes back a zero gradient, so weights cannot learn.",
+        "B": "Memory is not the issue; 0 and 1 are as cheap to store as any number.",
+        "C": "The step function does output 1 whenever z >= 0.",
+        "D": "A comparison is cheaper than an exponential, so speed is not the reason."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A tiny network has 1 input, 1 hidden neuron and 1 output, no biases and NO activation functions. The hidden weight is 2 and the output weight is 3. What does the network compute for input x?",
+      "options": {
+        "A": "5x",
+        "B": "6x",
+        "C": "max(0, 6x)",
+        "D": "2x + 3"
+      },
+      "answer": "B",
+      "explanation": "The hidden neuron gives h = 2x. The output gives 3 x h = 3 x 2x = 6x. Without a non-linear activation, the two layers collapse into one linear function, here just 'multiply by 6'.",
+      "why": {
+        "A": "Layer weights multiply in sequence; they do not add.",
+        "B": "Correct: 3 x (2x) = 6x, one linear map.",
+        "C": "max(0, ...) would need a ReLU, but the network has no activation.",
+        "D": "3 is a weight that multiplies the hidden value, not a bias added to it."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "When is dropout switched on?",
+      "options": {
+        "A": "Only at test time, to make predictions run faster",
+        "B": "During training and testing, with the same drop rate",
+        "C": "Only during training; all neurons are used at test time",
+        "D": "Only in the first epoch, and then it is turned off"
+      },
+      "answer": "C",
+      "explanation": "Dropout randomly turns off neurons while training so that no neuron can rely on a particular partner, which reduces overfitting. At test time every neuron is used (frameworks rescale the activations), so predictions are stable and use the whole network.",
+      "why": {
+        "A": "Dropping neurons at test time would make predictions random, not faster.",
+        "B": "Keeping dropout on at test time gives noisy, inconsistent predictions.",
+        "C": "Correct: dropout is a training-only regulariser.",
+        "D": "Dropout stays on for every training epoch, not just the first."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A neuron uses ReLU. Its inputs are (2, -1), its weights are (0.5, 1.5) and its bias is 0.2. What is its output?",
+      "options": {
+        "A": "-0.3",
+        "B": "0.3",
+        "C": "2.7",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "z = 0.5 x 2 + 1.5 x (-1) + 0.2 = 1 - 1.5 + 0.2 = -0.3. ReLU gives max(0, -0.3) = 0.",
+      "why": {
+        "A": "-0.3 is z before the activation; ReLU never outputs a negative value.",
+        "B": "0.3 flips the sign of z; ReLU clips negatives to 0 rather than taking the absolute value.",
+        "C": "2.7 treats the input -1 as +1, so 1.5 x (-1) was added instead of subtracted.",
+        "D": "Correct: z = -0.3, and ReLU turns any negative z into 0."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (The list follows the input order (0,0), (0,1), (1,0), (1,1).)",
+      "code": "def step(z):\n    return 1 if z >= 0 else 0\n\nw1, w2, b = -1, -1, 1.5\nprint([step(w1*x1 + w2*x2 + b) for x1 in (0, 1) for x2 in (0, 1)])",
+      "lang": "python",
+      "options": {
+        "A": "[1, 1, 1, 0]",
+        "B": "[0, 0, 0, 1]",
+        "C": "[0, 1, 1, 1]",
+        "D": "[0, 1, 1, 0]"
+      },
+      "answer": "A",
+      "explanation": "z = 1.5 - x1 - x2. For (0,0) z = 1.5, output 1. For (0,1) and (1,0) z = 0.5, output 1. For (1,1) z = -0.5, output 0. The perceptron computes NAND.",
+      "why": {
+        "A": "Correct: only (1,1) pushes z below 0, so this is NAND.",
+        "B": "[0, 0, 0, 1] is AND, which needs positive weights and b = -1.5.",
+        "C": "[0, 1, 1, 1] is OR; here (0,0) gives z = 1.5, so the first output is 1.",
+        "D": "[0, 1, 1, 0] is XOR, which no single perceptron can produce."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A perceptron (step rule, output 1 if z >= 0) has w = (0.2, -0.4), b = 0.1 and learning rate 0.1. It sees x = (1, 1) with target t = 1. Using w <- w + eta(t - y)x and b <- b + eta(t - y), what are the new weights and bias?",
+      "options": {
+        "A": "w = (0.1, -0.5), b = 0.0",
+        "B": "w = (0.3, -0.3), b = 0.2",
+        "C": "w = (0.2, -0.4), b = 0.1",
+        "D": "w = (1.2, 0.6), b = 1.1"
+      },
+      "answer": "B",
+      "explanation": "Forward: z = 0.2 - 0.4 + 0.1 = -0.1, so y = 0. The error is t - y = 1. Each weight with an active input grows by 0.1 x 1 x 1 = 0.1: w = (0.3, -0.3). The bias also grows by 0.1: b = 0.2.",
+      "why": {
+        "A": "This uses y - t instead of t - y, so the weights move the wrong way.",
+        "B": "Correct: y = 0 is wrong, so each weight and the bias rise by eta = 0.1.",
+        "C": "No change would be right only if y equalled t; here y = 0 but t = 1.",
+        "D": "This adds (t - y) x = 1 without multiplying by the learning rate 0.1."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A fully connected network for 28 x 28 images has layers 784 -> 64 -> 10 (every layer has biases). How many trainable parameters does it have?",
+      "options": {
+        "A": "50,816",
+        "B": "50,240",
+        "C": "50,890",
+        "D": "858"
+      },
+      "answer": "C",
+      "explanation": "Layer 1: 784 x 64 weights + 64 biases = 50,176 + 64 = 50,240. Layer 2: 64 x 10 + 10 = 650. Total = 50,240 + 650 = 50,890.",
+      "why": {
+        "A": "50,816 counts only the weights and leaves out the 74 biases.",
+        "B": "50,240 is the first layer alone; the 64 -> 10 layer adds 650 more.",
+        "C": "Correct: (784 x 64 + 64) + (64 x 10 + 10) = 50,890.",
+        "D": "858 adds up the neurons (784 + 64 + 10) instead of counting connections."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python line counts the parameters of a dense network from its layer sizes. What does it print?",
+      "code": "sizes = [3, 4, 2]\nprint(sum(a * b + b for a, b in zip(sizes, sizes[1:])))",
+      "lang": "python",
+      "options": {
+        "A": "20",
+        "B": "9",
+        "C": "24",
+        "D": "26"
+      },
+      "answer": "D",
+      "explanation": "zip pairs neighbouring sizes: (3, 4) and (4, 2). For each layer the term is a x b + b. Layer 1: 3 x 4 + 4 = 16. Layer 2: 4 x 2 + 2 = 10. Sum = 26.",
+      "why": {
+        "A": "20 counts only weights (12 + 8); the + b adds the biases.",
+        "B": "9 adds the layer sizes, which counts neurons, not parameters.",
+        "C": "24 multiplies all sizes 3 x 4 x 2, which is not how layers connect.",
+        "D": "Correct: 16 + 10 = 26 weights and biases."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "During training the loss per epoch is 2.3, 5.1, 40.7 and then nan. What is the most likely cause?",
+      "options": {
+        "A": "The learning rate is too high, so the updates overshoot and diverge",
+        "B": "The learning rate is too low, so the training is only crawling",
+        "C": "The model is overfitting, so it memorises the training examples",
+        "D": "The dataset is too small, so the loss cannot get any lower"
+      },
+      "answer": "A",
+      "explanation": "The training loss itself grows quickly and finally becomes nan (not a number). That means each step jumps past the minimum to an even worse point. This is divergence, caused by a learning rate that is too large; lowering it is the fix.",
+      "why": {
+        "A": "Correct: an exploding training loss is the sign of too large a step size.",
+        "B": "A low learning rate makes the loss fall slowly; it does not make it explode.",
+        "C": "Overfitting shows a falling training loss with rising validation loss.",
+        "D": "A small dataset is usually easy to fit, so its training loss falls, not explodes."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Over 20 epochs the training loss goes 2.302, 2.301, 2.300, 2.299 ... and the validation loss follows it closely. The model is far from good. Which change should you try first?",
+      "options": {
+        "A": "Add dropout layers to reduce the overfitting",
+        "B": "Raise the learning rate moderately, or switch to Adam",
+        "C": "Lower the learning rate further to keep it stable",
+        "D": "Remove the activation functions to train faster"
+      },
+      "answer": "B",
+      "explanation": "The loss is falling, but by only 0.001 per epoch, and validation follows training, so this is not overfitting. Tiny steady steps point to a learning rate that is too small. A moderately larger rate, or an adaptive optimiser such as Adam, speeds training up.",
+      "why": {
+        "A": "There is no gap between training and validation loss, so there is no overfitting to fix.",
+        "B": "Correct: very slow, steady progress is the sign of too small a step size.",
+        "C": "A smaller learning rate would make the already slow progress even slower.",
+        "D": "Without activations the network collapses to a linear model and learns less."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A network reaches 99% training accuracy but only 75% validation accuracy. Which change is MOST likely to make this gap even wider?",
+      "options": {
+        "A": "Adding dropout between the hidden layers",
+        "B": "Collecting more labelled training examples",
+        "C": "Doubling the hidden neurons with no regularisation",
+        "D": "Keeping the epoch with the lowest validation loss"
+      },
+      "answer": "C",
+      "explanation": "The large gap means overfitting: the network memorises the training set. Doubling its size with no regularisation gives it even more capacity to memorise, so the gap tends to grow. Dropout, more data and early stopping all reduce overfitting.",
+      "why": {
+        "A": "Dropout reduces overfitting, so it should narrow the gap.",
+        "B": "More data makes memorising harder, so it should narrow the gap.",
+        "C": "Correct: more capacity without regularisation makes memorising easier.",
+        "D": "That is early stopping, which prevents later overfitting."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A 20-layer network uses sigmoid in every hidden layer. The gradient size is 0.8 at the last layer but 0.000002 at the first layer, and the early layers barely change. Which fix fits best?",
+      "options": {
+        "A": "Add more sigmoid layers so that the signal gets amplified",
+        "B": "Train for more epochs; the early layers just need more time",
+        "C": "Change the loss to MSE so the gradients become larger",
+        "D": "Use ReLU in the hidden layers and add residual connections"
+      },
+      "answer": "D",
+      "explanation": "Backpropagation multiplies one slope per layer, and a sigmoid's slope is at most 0.25, so the gradient shrinks layer by layer: vanishing gradients. ReLU has slope 1 when active, and residual connections give the gradient a short path, so both keep early-layer gradients usable.",
+      "why": {
+        "A": "Each extra sigmoid layer multiplies in another factor of at most 0.25, making it worse.",
+        "B": "A gradient a million times smaller needs a million times more steps; it is impractical.",
+        "C": "Changing the loss does not remove the repeated small sigmoid slopes.",
+        "D": "Correct: ReLU and skip connections stop the gradient shrinking through many layers."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "During backpropagation a sigmoid neuron's output is s = 0.8. Using the sigmoid gradient s(1 - s), what is the neuron's local gradient?",
+      "options": {
+        "A": "0.16",
+        "B": "0.8",
+        "C": "0.64",
+        "D": "0.25"
+      },
+      "answer": "A",
+      "explanation": "The local gradient is s x (1 - s) = 0.8 x 0.2 = 0.16. The largest possible value is 0.25 (at s = 0.5), which is why many sigmoid layers shrink the gradient.",
+      "why": {
+        "A": "Correct: 0.8 x (1 - 0.8) = 0.8 x 0.2 = 0.16.",
+        "B": "0.8 is the output itself, not its slope.",
+        "C": "0.64 is 0.8 squared; the formula uses (1 - s), not s.",
+        "D": "0.25 is the sigmoid's largest slope, reached only at s = 0.5."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A neuron with no activation computes y = w x x, with loss L = (y - t)^2. Here x = 3, w = 0.5, t = 2 and the learning rate is 0.1. What are dL/dw and the new w?",
+      "options": {
+        "A": "dL/dw = -1, new w = 0.6",
+        "B": "dL/dw = -3, new w = 0.8",
+        "C": "dL/dw = -3, new w = 0.2",
+        "D": "dL/dw = 0.25, new w = 0.475"
+      },
+      "answer": "B",
+      "explanation": "Forward: y = 0.5 x 3 = 1.5. By the chain rule dL/dw = dL/dy x dy/dw = 2(y - t) x x = 2(-0.5)(3) = -3. Update: w = 0.5 - 0.1 x (-3) = 0.5 + 0.3 = 0.8. The new output 2.4 is closer to 2, with loss 0.16 instead of 0.25.",
+      "why": {
+        "A": "-1 is only dL/dy; the chain rule also multiplies by dy/dw = x = 3.",
+        "B": "Correct: 2(1.5 - 2)(3) = -3, then 0.5 + 0.3 = 0.8.",
+        "C": "The gradient is right but the update adds it; minus a negative gradient raises w.",
+        "D": "0.25 is the loss itself, not its derivative with respect to w."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python (NumPy) forward pass print?",
+      "code": "import numpy as np\nx = np.array([1.0, 2.0])\nW1 = np.array([[1.0, -1.0], [0.5, 0.5]])   # one row per hidden neuron\nb1 = np.array([0.0, -1.0])\nh = np.maximum(0, W1 @ x + b1)            # ReLU\nw2 = np.array([2.0, 3.0])\nprint(w2 @ h + 1.0)",
+      "lang": "python",
+      "options": {
+        "A": "0.5",
+        "B": "5.5",
+        "C": "2.5",
+        "D": "1.5"
+      },
+      "answer": "C",
+      "explanation": "W1 @ x = [1 - 2, 0.5 + 1] = [-1, 1.5]. Adding b1 gives [-1, 0.5]. ReLU gives h = [0, 0.5]. Output = 2 x 0 + 3 x 0.5 + 1 = 2.5.",
+      "why": {
+        "A": "0.5 skips the ReLU: 2 x (-1) + 3 x 0.5 + 1; ReLU turns -1 into 0.",
+        "B": "5.5 forgets b1, so h = [0, 1.5] and 3 x 1.5 + 1 = 5.5.",
+        "C": "Correct: h = [0, 0.5], so 3 x 0.5 + 1 = 2.5.",
+        "D": "1.5 forgets the output bias + 1.0."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python (NumPy) code print?",
+      "code": "import numpy as np\nz = np.array([2.0, 1.0, 0.0])\np = np.exp(z) / np.exp(z).sum()\nprint(np.round(p, 2))",
+      "lang": "python",
+      "options": {
+        "A": "[0.67 0.33 0.00]",
+        "B": "[7.39 2.72 1.00]",
+        "C": "[0.88 0.73 0.50]",
+        "D": "[0.67 0.24 0.09]"
+      },
+      "answer": "D",
+      "explanation": "This is softmax. e^2 = 7.389, e^1 = 2.718, e^0 = 1, and the sum is 11.107. Dividing: 0.665, 0.245, 0.090, which round to 0.67, 0.24 and 0.09. They sum to 1.",
+      "why": {
+        "A": "This divides z by the sum of z (2/3, 1/3, 0) and skips the exponentials.",
+        "B": "These are the exponentials before dividing by their sum.",
+        "C": "These are sigmoid values of each score, which do not sum to 1.",
+        "D": "Correct: softmax divides each e^z by 11.107."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Softmax of the scores (1, 2, 3) is about (0.09, 0.24, 0.67). What is softmax of (101, 102, 103)?",
+      "options": {
+        "A": "The same, about (0.09, 0.24, 0.67)",
+        "B": "About (0.33, 0.33, 0.33), as the scores are close for their size",
+        "C": "About (0.00, 0.00, 1.00), as big scores make it much sharper",
+        "D": "About (0.98, 0.99, 1.00), each near 1 as the inputs are large"
+      },
+      "answer": "A",
+      "explanation": "Adding the same number c to every score multiplies every e^z by the same factor e^c, which cancels between top and bottom. Only the differences between scores matter, and they are still 1 and 2, so the probabilities are unchanged.",
+      "why": {
+        "A": "Correct: a shift of 100 cancels out; only score differences matter.",
+        "B": "Softmax depends on differences, not on differences relative to size.",
+        "C": "Scaling scores sharpens softmax, but adding a constant does not.",
+        "D": "Softmax outputs always sum to 1, so they cannot all be near 1."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A dataset has 48,000 training examples. Training runs for 5 epochs with mini-batches of 64. How many weight updates happen in total?",
+      "options": {
+        "A": "750",
+        "B": "3,750",
+        "C": "5",
+        "D": "240,000"
+      },
+      "answer": "B",
+      "explanation": "Per epoch: 48,000 / 64 = 750 mini-batches, one update each. Over 5 epochs: 750 x 5 = 3,750 updates.",
+      "why": {
+        "A": "750 is one epoch only; there are 5 epochs.",
+        "B": "Correct: 750 updates per epoch times 5 epochs = 3,750.",
+        "C": "5 would be full-batch gradient descent, one update per epoch.",
+        "D": "240,000 is 48,000 x 5, which is SGD with one example per update."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import math\nprobs = [0.1, 0.7, 0.2]   # softmax output\nlabel = 1                 # index of the true class\nprint(round(-math.log(probs[label]), 3))",
+      "lang": "python",
+      "options": {
+        "A": "0.3",
+        "B": "0.155",
+        "C": "0.357",
+        "D": "1.204"
+      },
+      "answer": "C",
+      "explanation": "This is the cross-entropy loss: minus the natural log of the probability given to the true class. probs[1] = 0.7 and -ln(0.7) = 0.357. A more confident correct answer would give a smaller loss.",
+      "why": {
+        "A": "0.3 is 1 - 0.7; cross-entropy takes a logarithm, not a difference.",
+        "B": "0.155 is -log10(0.7); math.log is the natural log.",
+        "C": "Correct: -ln(0.7) = 0.357.",
+        "D": "1.204 is -ln(0.3), the log of 1 - p, not of the true-class probability."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python network has one hidden layer of two step neurons. What does it print? (Input order (0,0), (0,1), (1,0), (1,1).)",
+      "code": "step = lambda z: 1 if z >= 0 else 0\n\ndef net(x1, x2):\n    h1 = step(x1 - x2 - 0.5)\n    h2 = step(x2 - x1 - 0.5)\n    return step(h1 + h2 - 0.5)\n\nprint([net(a, b) for a in (0, 1) for b in (0, 1)])",
+      "lang": "python",
+      "options": {
+        "A": "[0, 0, 0, 1]",
+        "B": "[0, 1, 1, 1]",
+        "C": "[1, 0, 0, 1]",
+        "D": "[0, 1, 1, 0]"
+      },
+      "answer": "D",
+      "explanation": "h1 fires only for (1,0) (z = 0.5) and h2 only for (0,1). The output fires if either hidden neuron fires (h1 + h2 - 0.5 >= 0). So (0,1) and (1,0) give 1, while (0,0) and (1,1) give 0: XOR, made possible by the hidden layer.",
+      "why": {
+        "A": "[0, 0, 0, 1] is AND; for (1,1) both hidden neurons get z = -0.5 and stay off.",
+        "B": "[0, 1, 1, 1] is OR, but (1,1) leaves both hidden neurons off, so the output is 0.",
+        "C": "[1, 0, 0, 1] is XNOR, the opposite of what the output neuron computes.",
+        "D": "Correct: 'x1 and not x2' OR 'x2 and not x1' is XOR."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python (NumPy) code applies 2 x 2 max pooling with stride 2 to a 4 x 4 feature map. What does it print?",
+      "code": "import numpy as np\nf = np.array([[1, 3, 2, 0],\n              [4, 2, 1, 5],\n              [0, 1, 3, 2],\n              [2, 6, 1, 1]])\npooled = f.reshape(2, 2, 2, 2).max(axis=(1, 3))\nprint(pooled.tolist())",
+      "lang": "python",
+      "options": {
+        "A": "[[4, 5], [6, 3]]",
+        "B": "[[2.5, 2.0], [2.25, 1.75]]",
+        "C": "[[1, 0], [0, 1]]",
+        "D": "[[4, 3, 5], [4, 3, 5], [6, 6, 3]]"
+      },
+      "answer": "A",
+      "explanation": "The map splits into four 2 x 2 blocks. Top-left (1, 3, 4, 2) max 4; top-right (2, 0, 1, 5) max 5; bottom-left (0, 1, 2, 6) max 6; bottom-right (3, 2, 1, 1) max 3. The 4 x 4 map shrinks to 2 x 2.",
+      "why": {
+        "A": "Correct: the largest value of each 2 x 2 block is kept.",
+        "B": "These are block averages; that is average pooling, not max pooling.",
+        "C": "These are block minimums; max pooling keeps the largest value.",
+        "D": "A 3 x 3 result comes from stride 1; with stride 2 the blocks do not overlap."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why does a Transformer usually train much faster on GPUs than an RNN of similar size?",
+      "options": {
+        "A": "It reads one token at a time, so its hidden state is much smaller",
+        "B": "Self-attention handles all positions at once, so it runs in parallel",
+        "C": "Its attention layers have no weights, so there is nothing to train",
+        "D": "It uses pooling to shrink each sentence to a few words before reading"
+      },
+      "answer": "B",
+      "explanation": "An RNN must finish step t before step t + 1 because each step needs the previous hidden state. A Transformer's self-attention compares every token with every other token in one go, so all positions are computed in parallel, which suits GPUs.",
+      "why": {
+        "A": "Reading one token at a time is how an RNN works, and it is the slow part.",
+        "B": "Correct: no step-by-step dependency, so all tokens are processed together.",
+        "C": "Attention layers have learned weight matrices for queries, keys and values.",
+        "D": "Pooling is a CNN idea; Transformers keep every token."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A plain RNN that labels sentiment in long reviews keeps ignoring words near the start of each review. What is the standard fix?",
+      "options": {
+        "A": "Switch to a CNN with bigger max-pooling windows",
+        "B": "Use the step activation so values stay at 0 or 1",
+        "C": "Switch to an LSTM, whose gates decide what to keep",
+        "D": "Train longer so the RNN memorises the openings"
+      },
+      "answer": "C",
+      "explanation": "Gradients shrink as they flow back through many time steps, so a plain RNN learns little about early words (vanishing gradients). An LSTM (or GRU) adds gates and a cell state that can carry information across long spans.",
+      "why": {
+        "A": "Pooling throws away detail and does not give the model long-term memory.",
+        "B": "The step function has zero slope, which would stop learning altogether.",
+        "C": "Correct: LSTM gates keep long-range information and ease vanishing gradients.",
+        "D": "More epochs do not fix gradients that vanish over long sequences."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Student A says: 'Backpropagation updates the weights.' Student B says: 'Backpropagation computes the gradients; the optimiser then updates the weights.' Who is right?",
+      "options": {
+        "A": "A: backprop and the weight update are one and the same step",
+        "B": "Neither: backprop is the forward pass that computes the output",
+        "C": "Neither: backprop picks a new learning rate for every epoch",
+        "D": "B: backprop finds the gradients and the optimiser applies them"
+      },
+      "answer": "D",
+      "explanation": "Backpropagation uses the chain rule to compute dLoss/dw for every weight. A separate step, gradient descent or an optimiser such as Adam, then uses those gradients: w <- w - eta x dL/dw. They work together but are different steps.",
+      "why": {
+        "A": "The update rule is gradient descent's job; backprop only supplies the gradients.",
+        "B": "The forward pass computes the output; backprop runs backwards from the loss.",
+        "C": "The learning rate is set by the user or optimiser, not by backpropagation.",
+        "D": "Correct: chain rule for gradients first, then the optimiser's update."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A convolutional layer takes an RGB image (3 channels) and has 16 filters of size 3 x 3, each with one bias. How many trainable parameters does it have?",
+      "options": {
+        "A": "448",
+        "B": "432",
+        "C": "160",
+        "D": "144"
+      },
+      "answer": "A",
+      "explanation": "Each filter covers 3 x 3 pixels in all 3 channels: 3 x 3 x 3 = 27 weights, plus 1 bias = 28. With 16 filters: 28 x 16 = 448. The count does not depend on the image size, because each filter is shared across all positions.",
+      "why": {
+        "A": "Correct: (3 x 3 x 3 + 1) x 16 = 448.",
+        "B": "432 is 27 x 16, which leaves out the 16 biases.",
+        "C": "160 is (3 x 3 + 1) x 16, which forgets that each filter spans all 3 channels.",
+        "D": "144 is 3 x 3 x 16, which ignores both the channels and the biases."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A perceptron uses the step rule (output 1 if z >= 0). Which weights and bias make it output 1 ONLY for the input x1 = 1, x2 = 0?",
+      "options": {
+        "A": "w = (1, 1), b = -1.5",
+        "B": "w = (1, -1), b = -0.5",
+        "C": "w = (1, -1), b = 0.5",
+        "D": "w = (-1, 1), b = -0.5"
+      },
+      "answer": "B",
+      "explanation": "With w = (1, -1), b = -0.5: (0,0) gives -0.5, output 0; (0,1) gives -1.5, output 0; (1,0) gives 0.5, output 1; (1,1) gives -0.5, output 0. Only (1,0) fires, so this is 'x1 AND NOT x2'.",
+      "why": {
+        "A": "This is AND, which fires only for (1,1).",
+        "B": "Correct: only (1,0) reaches z = 0.5 >= 0.",
+        "C": "With b = +0.5, (0,0) and (1,1) also give z = 0.5 and fire.",
+        "D": "These weights fire only for (0,1), which is 'x2 AND NOT x1'."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python loop is meant to move w towards 3, the minimum of (w - 3)^2. What actually happens?",
+      "code": "w, lr = 0.0, 0.1\nfor epoch in range(50):\n    grad = 2 * (w - 3)     # derivative of (w - 3)**2\n    w = w + lr * grad\nprint(w)",
+      "lang": "python",
+      "options": {
+        "A": "w settles at 3 after about 50 updates",
+        "B": "w swings between 0 and 6 for every update",
+        "C": "w runs away from 3 towards huge negative values",
+        "D": "w stays at 0, as the first gradient is negative"
+      },
+      "answer": "C",
+      "explanation": "The update adds the gradient, which is gradient ascent. At w = 0 the gradient is -6, so w becomes -0.6; then the gradient is -7.2 and w becomes -1.32, and so on. Each step pushes w further from 3, so after 50 steps w is a very large negative number (about -27,000). The fix is w = w - lr * grad.",
+      "why": {
+        "A": "Settling at 3 needs w = w - lr * grad; this code uses a plus sign.",
+        "B": "Swinging between 0 and 6 happens with the correct sign and lr = 1.0.",
+        "C": "Correct: adding the gradient climbs the loss, so w moves ever further from 3.",
+        "D": "A negative gradient still changes w; only a zero gradient leaves it alone."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A photo-tagging model decides, for each of 5 tags, whether it is present; one photo can have several tags. The team puts softmax over the 5 outputs and keeps every tag above 0.5. What is wrong?",
+      "options": {
+        "A": "Nothing is wrong; softmax is the standard choice whenever there are 3+ outputs",
+        "B": "Softmax outputs can be negative, so a threshold of 0.5 has no clear meaning",
+        "C": "Softmax has no gradient, so the model cannot be trained by backpropagation",
+        "D": "Softmax outputs sum to 1, so at most one tag can pass 0.5; use a sigmoid per tag"
+      },
+      "answer": "D",
+      "explanation": "Softmax makes the outputs compete: they always sum to 1, so two outputs can never both be above 0.5. That suits 'exactly one class', not 'any number of tags'. Multi-label tasks use an independent sigmoid on each output, each trained as its own yes/no.",
+      "why": {
+        "A": "Softmax suits one-of-K classification, not several labels at once.",
+        "B": "Softmax outputs are always between 0 and 1, never negative.",
+        "C": "Softmax is smooth and differentiable, so it trains fine.",
+        "D": "Correct: independent tags need independent sigmoids, not competing softmax outputs."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A network has layers 2 -> 3 -> 3 -> 1 with weights and biases but NO activation functions anywhere. What can it represent?",
+      "options": {
+        "A": "Only a linear function of the form a*x1 + b*x2 + c",
+        "B": "XOR, because it has two hidden layers between input and output",
+        "C": "Any continuous function, given enough neurons in each layer",
+        "D": "Less than one layer could, because errors add up layer by layer"
+      },
+      "answer": "A",
+      "explanation": "Each layer computes Wx + b. Composing them gives W3(W2(W1x + b1) + b2) + b3 = (W3W2W1)x + (constant), which is still one linear map from 2 inputs to 1 output: a*x1 + b*x2 + c. Extra linear layers add parameters but no power, so it still cannot learn XOR.",
+      "why": {
+        "A": "Correct: stacked linear layers collapse into a single linear layer.",
+        "B": "Hidden layers help with XOR only when they have non-linear activations.",
+        "C": "The universal approximation result needs a non-linear activation.",
+        "D": "The composition is exactly a linear map, as expressive as one layer, not less."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "w, lr = 0.0, 0.25\nfor step in range(2):\n    grad = 2 * (w - 3)     # derivative of (w - 3)**2\n    w = w - lr * grad\nprint(w)",
+      "lang": "python",
+      "options": {
+        "A": "1.5",
+        "B": "2.25",
+        "C": "3.0",
+        "D": "1.3125"
+      },
+      "answer": "B",
+      "explanation": "Step 1: grad = 2(0 - 3) = -6, w = 0 - 0.25 x (-6) = 1.5. Step 2: grad = 2(1.5 - 3) = -3, w = 1.5 - 0.25 x (-3) = 2.25. Each step covers half the remaining distance to 3.",
+      "why": {
+        "A": "1.5 is the value after the first of the two steps.",
+        "B": "Correct: 0 -> 1.5 -> 2.25.",
+        "C": "3.0 reuses the first gradient -6 for both steps instead of recomputing it.",
+        "D": "1.3125 drops the factor 2 from the derivative of (w - 3)^2."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "w, lr, path = 0.0, 1.0, []\nfor step in range(4):\n    grad = 2 * (w - 3)\n    w = w - lr * grad\n    path.append(w)\nprint(path)",
+      "lang": "python",
+      "options": {
+        "A": "[1.5, 2.25, 2.625, 2.8125]",
+        "B": "[3.0, 3.0, 3.0, 3.0]",
+        "C": "[6.0, 0.0, 6.0, 0.0]",
+        "D": "[6.0, 12.0, 18.0, 24.0]"
+      },
+      "answer": "C",
+      "explanation": "With lr = 1.0, w = w - 2(w - 3) = 6 - w. From 0 it jumps to 6, then back to 0, then 6, then 0. The step is so large that w overshoots the minimum at 3 by exactly the same amount each time, so it never converges. A larger rate would diverge.",
+      "why": {
+        "A": "This is the smooth path you get with lr = 0.25, not 1.0.",
+        "B": "Jumping straight to 3 needs lr = 0.5 for this loss.",
+        "C": "Correct: w = 6 - w flips between 6 and 0 forever.",
+        "D": "w does not keep growing; the gradient at 6 is +6, which sends it back to 0."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "One ReLU hidden neuron now outputs 0 for every training example, because its bias is -50 and its weighted inputs never exceed 10. What happens to its incoming weights in later training?",
+      "options": {
+        "A": "They grow quickly, because this neuron has a very large error",
+        "B": "They are reset to small random values at the start of each epoch",
+        "C": "They change as usual, because ReLU's gradient is always equal to 1",
+        "D": "They stop changing, because ReLU's gradient is 0 for z < 0"
+      },
+      "answer": "D",
+      "explanation": "z is always below 0, so ReLU outputs 0 and its slope is 0. Backpropagation multiplies by that 0, so the gradient for every incoming weight and the bias is 0 and gradient descent never changes them. This is a 'dead ReLU'; Leaky ReLU or a smaller learning rate helps avoid it.",
+      "why": {
+        "A": "Any error reaching this neuron is multiplied by ReLU's slope 0 and vanishes.",
+        "B": "Standard training does not re-initialise weights between epochs.",
+        "C": "ReLU's slope is 1 only for z > 0; here z is always negative.",
+        "D": "Correct: zero slope means zero gradient, so the neuron never recovers."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A power company wants to forecast tomorrow's hourly electricity demand from the readings of the past 30 days. Which architecture fits best?",
+      "options": {
+        "A": "An LSTM that reads the past readings in time order",
+        "B": "A CNN classifier trained on photos of the meters",
+        "C": "A GAN that generates new, realistic meter readings",
+        "D": "An autoencoder that compresses each day into a code"
+      },
+      "answer": "A",
+      "explanation": "The readings are a time series: their order matters and recent hours affect the next ones. An LSTM carries a hidden state along the sequence and its gates keep useful patterns (daily and weekly cycles) over long spans.",
+      "why": {
+        "A": "Correct: sequences such as time series suit RNNs and LSTMs.",
+        "B": "Meter photos are images and do not hold the demand history.",
+        "C": "A GAN makes synthetic data; it does not forecast the real next day.",
+        "D": "An autoencoder compresses data; on its own it does not predict the future."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team will translate long documents. Words far apart must be linked, and training must use many GPUs in parallel. Which architecture fits best?",
+      "options": {
+        "A": "A plain RNN, as it reads the words one after another in order",
+        "B": "A Transformer, as self-attention links distant words in parallel",
+        "C": "A CNN with max pooling, as pooling keeps the most important words",
+        "D": "A single perceptron, as translation is a linearly separable task"
+      },
+      "answer": "B",
+      "explanation": "Self-attention lets every token look at every other token directly, so distant words are linked in one step, and all positions are processed in parallel. A plain RNN is sequential and forgets long-range context.",
+      "why": {
+        "A": "Reading word by word is sequential and suffers from vanishing gradients.",
+        "B": "Correct: self-attention handles long-range links and parallel training.",
+        "C": "Pooling discards detail; CNNs are mainly an image architecture.",
+        "D": "Translation is far from linearly separable; one perceptron cannot do it."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Validation loss after epochs 1 to 6 is 0.92, 0.71, 0.60, 0.57, 0.61, 0.69, while training loss keeps falling (0.95, 0.70, 0.52, 0.40, 0.31, 0.24). With early stopping (patience 2 epochs), which epoch's weights are kept?",
+      "options": {
+        "A": "Epoch 6",
+        "B": "Epoch 5",
+        "C": "Epoch 4",
+        "D": "Epoch 3"
+      },
+      "answer": "C",
+      "explanation": "The lowest validation loss is 0.57 at epoch 4. It then rises at epochs 5 and 6, two epochs with no improvement, so training stops and the best weights, from epoch 4, are restored. The falling training loss after epoch 4 is the network starting to overfit.",
+      "why": {
+        "A": "Epoch 6 has the lowest training loss, but its validation loss shows overfitting.",
+        "B": "Epoch 5 is the first rise; its weights are already worse than epoch 4's.",
+        "C": "Correct: epoch 4 has the lowest validation loss, 0.57.",
+        "D": "Epoch 3 is still improving (0.60 down to 0.57 next), so it is not the best."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python (NumPy) code print?",
+      "code": "import numpy as np\nz = np.array([2.0, 1.0, 0.1])\np = np.exp(z) / np.exp(z).sum()\nlabel = 1\nprint(int(np.argmax(p)), round(float(-np.log(p[label])), 3))",
+      "lang": "python",
+      "options": {
+        "A": "1 1.417",
+        "B": "0 0.242",
+        "C": "0 0.417",
+        "D": "0 1.417"
+      },
+      "answer": "D",
+      "explanation": "Softmax gives p of about (0.659, 0.242, 0.099). argmax picks index 0, the predicted class. The true class is index 1, with p = 0.242, so the cross-entropy loss is -ln(0.242) = 1.417. The model is wrong, and the loss is large.",
+      "why": {
+        "A": "argmax returns the index of the largest probability (0), not the label.",
+        "B": "0.242 is the probability of the true class; the loss is its negative log.",
+        "C": "0.417 is -ln(0.659), the loss for class 0, but the true label is 1.",
+        "D": "Correct: it predicts class 0, and the loss on true class 1 is 1.417."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A perceptron with the step rule (output 1 if z >= 0) has w = (2, 1) and b = -4. Which point does it classify as 1?",
+      "options": {
+        "A": "(1, 3)",
+        "B": "(1, 1)",
+        "C": "(0, 3)",
+        "D": "(1.5, 0.5)"
+      },
+      "answer": "A",
+      "explanation": "z = 2x1 + x2 - 4. For (1, 3): 2 + 3 - 4 = 1 >= 0, output 1. For (1, 1): -1. For (0, 3): -1. For (1.5, 0.5): 3 + 0.5 - 4 = -0.5. Only (1, 3) is on the positive side of the line 2x1 + x2 = 4.",
+      "why": {
+        "A": "Correct: z = 1 >= 0.",
+        "B": "z = 2 + 1 - 4 = -1, so the output is 0.",
+        "C": "z = 0 + 3 - 4 = -1; x1 has the larger weight and it is 0 here.",
+        "D": "z = 3 + 0.5 - 4 = -0.5, just below the boundary."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A team trains with batch size 1. The training loss zig-zags wildly from step to step, and each epoch takes a long time because the GPU sits mostly idle. Which change addresses BOTH problems?",
+      "options": {
+        "A": "Keep batch size 1 but add two more hidden layers",
+        "B": "Use mini-batches of about 64 examples per update",
+        "C": "Drop the learning rate and use the raw gradient",
+        "D": "Change every hidden activation from ReLU to step"
+      },
+      "answer": "B",
+      "explanation": "A mini-batch gradient averages over many examples, so updates are much less noisy. The GPU also computes the whole batch in parallel, so each epoch takes fewer, better-used steps. This is why mini-batch is the most common choice.",
+      "why": {
+        "A": "More layers add compute but leave the one-example noise unchanged.",
+        "B": "Correct: averaging smooths updates, and batching keeps the GPU busy.",
+        "C": "Using the raw gradient means a learning rate of 1, which makes steps larger and noisier.",
+        "D": "The step function has zero slope, so training would stop altogether."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which statement about the Adam optimiser is accurate?",
+      "options": {
+        "A": "It replaces backpropagation, so no gradients need to be computed",
+        "B": "It uses one fixed learning rate shared by all weights, like plain SGD",
+        "C": "It tracks running averages of each weight's gradients to adapt its step",
+        "D": "It is an output-layer activation that is used for multi-class tasks"
+      },
+      "answer": "C",
+      "explanation": "Adam keeps a running average of each parameter's gradient (momentum) and of its squared gradient, and uses them to give each parameter its own adaptive step size. It still needs the gradients from backpropagation.",
+      "why": {
+        "A": "Adam uses the gradients that backpropagation computes; it does not replace it.",
+        "B": "One fixed shared rate describes plain SGD; Adam adapts it per weight.",
+        "C": "Correct: adaptive per-parameter learning rates from gradient averages.",
+        "D": "Adam is an optimiser; softmax is the multi-class output activation."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A dense network 100 -> 64 -> 10 (with biases) is widened to 100 -> 128 -> 10. By how many parameters does it grow?",
+      "options": {
+        "A": "7,040",
+        "B": "14,218",
+        "C": "6,400",
+        "D": "7,104"
+      },
+      "answer": "D",
+      "explanation": "Old: (100 x 64 + 64) + (64 x 10 + 10) = 6,464 + 650 = 7,114. New: (100 x 128 + 128) + (128 x 10 + 10) = 12,928 + 1,290 = 14,218. Growth = 14,218 - 7,114 = 7,104. Each extra hidden neuron adds 100 incoming weights, 1 bias and 10 outgoing weights: 111 x 64 = 7,104.",
+      "why": {
+        "A": "7,040 counts the new weights (110 x 64) but forgets the 64 new biases.",
+        "B": "14,218 is the new total, not the increase.",
+        "C": "6,400 counts only the new input-to-hidden weights (100 x 64).",
+        "D": "Correct: 64 new neurons x (100 + 1 + 10) = 7,104."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A 20-layer network trains well, but a 50-layer version of it gets stuck with a HIGH training loss. Which change is most likely to help the 50-layer network?",
+      "options": {
+        "A": "Add residual connections and batch normalisation",
+        "B": "Add dropout in every layer to cut overfitting",
+        "C": "Use less training data so each epoch is faster",
+        "D": "Replace every ReLU with sigmoid for stability"
+      },
+      "answer": "A",
+      "explanation": "A high TRAINING loss is underfitting, not overfitting. In very deep networks gradients struggle to reach the early layers. Residual (skip) connections give the gradient a short path, and batch normalisation keeps activations well scaled, so deep networks can train.",
+      "why": {
+        "A": "Correct: skip connections and normalisation let very deep networks train.",
+        "B": "Dropout fights overfitting, but here the training loss itself is high.",
+        "C": "Less data does not help the network fit the data it already has.",
+        "D": "Sigmoid's small slopes make vanishing gradients worse in deep networks."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "An image classifier trained on only 800 photos scores 98% on training data but 64% on validation data. Which step is most suitable?",
+      "options": {
+        "A": "Train for many more epochs on the same 800 unchanged photos",
+        "B": "Augment the photos with random flips, small rotations and crops",
+        "C": "Make the network twice as deep without any regularisation",
+        "D": "Switch the loss from cross entropy to MSE for the classifier"
+      },
+      "answer": "B",
+      "explanation": "The gap shows overfitting to a small dataset. Data augmentation creates new, realistic variations of each photo, so the network sees more variety and has to learn general features rather than memorise 800 pictures.",
+      "why": {
+        "A": "More epochs on the same data deepen the memorisation.",
+        "B": "Correct: augmentation adds variety and reduces overfitting.",
+        "C": "More capacity without regularisation overfits even more.",
+        "D": "The loss type does not cure overfitting; cross entropy suits classification."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python (NumPy) code print?",
+      "code": "import numpy as np\nX = np.ones((3, 4))     # 3 examples, 4 features each\nW = np.ones((4, 5))     # dense layer: 4 inputs -> 5 neurons\nb = np.zeros(5)\nprint((X @ W + b).shape)",
+      "lang": "python",
+      "options": {
+        "A": "(4, 5)",
+        "B": "(5, 3)",
+        "C": "(3, 5)",
+        "D": "(3, 4)"
+      },
+      "answer": "C",
+      "explanation": "A (3 x 4) matrix times a (4 x 5) matrix gives a (3 x 5) matrix: one row per example, one column per neuron. The bias of shape (5,) is broadcast to every row, so the shape stays (3, 5).",
+      "why": {
+        "A": "(4, 5) is the shape of the weight matrix, not of the layer output.",
+        "B": "The examples stay as rows; X @ W does not transpose the result.",
+        "C": "Correct: 3 examples, each with 5 neuron outputs.",
+        "D": "(3, 4) is the input shape; the layer maps 4 features to 5 outputs."
+      },
+      "topic": "Neural networks basics"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "import math\nz = -1.2\np = 1 / (1 + math.exp(-z))\nprint(round(p, 3), 1 if p >= 0.5 else 0)",
+      "lang": "python",
+      "options": {
+        "A": "0.769 1",
+        "B": "0.231 1",
+        "C": "0.301 0",
+        "D": "0.231 0"
+      },
+      "answer": "D",
+      "explanation": "With z = -1.2, -z = 1.2 and e^1.2 = 3.320. So p = 1 / (1 + 3.320) = 0.231. Since 0.231 < 0.5, the predicted class is 0. A negative z always gives a sigmoid below 0.5.",
+      "why": {
+        "A": "0.769 is sigmoid(+1.2); the sign of z was lost.",
+        "B": "The probability is right but 0.231 < 0.5, so the class is 0, not 1.",
+        "C": "0.301 is e^(-1.2) on its own, without the 1 / (1 + ...) part.",
+        "D": "Correct: sigmoid(-1.2) = 0.231, below the 0.5 threshold."
+      },
+      "topic": "Neural networks basics"
+    }
+  ]
+}

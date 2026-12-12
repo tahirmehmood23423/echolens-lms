@@ -1,0 +1,1472 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "For one node n, the true cheapest cost to the goal is h*(n) = 10. Which value of h(n) at this node breaks admissibility?",
+      "options": {
+        "A": "12",
+        "B": "10",
+        "C": "7",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "Admissible means the heuristic never overestimates: h(n) <= h*(n). Here h*(n) = 10, so any value from 0 up to 10 is allowed. Only 12 is larger than the true cost, so only 12 overestimates and breaks admissibility.",
+      "why": {
+        "A": "Correct: 12 > 10, so this estimate claims the goal is farther than it really is.",
+        "B": "Equal to the true cost is allowed; the rule is <=, not <. h = h* is the perfect heuristic.",
+        "C": "7 underestimates, which is exactly what an admissible heuristic is allowed to do.",
+        "D": "h = 0 never overestimates; it is admissible, it just gives no guidance (A* becomes UCS)."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The A* frontier holds four nodes: P (g = 3, h = 7), Q (g = 7, h = 2), R (g = 1, h = 10), S (g = 4, h = 4). Which node does A* expand next?",
+      "options": {
+        "A": "Q (f = 9)",
+        "B": "S (f = 8)",
+        "C": "R (f = 11)",
+        "D": "P (f = 10)"
+      },
+      "answer": "B",
+      "explanation": "A* expands the node with the smallest f = g + h. P: 3 + 7 = 10. Q: 7 + 2 = 9. R: 1 + 10 = 11. S: 4 + 4 = 8. The smallest is 8, so A* expands S.",
+      "why": {
+        "A": "Q has the smallest h (2), which is greedy best-first's choice, not A*'s.",
+        "B": "Correct: f(S) = 4 + 4 = 8 is the smallest f in the frontier.",
+        "C": "R has the smallest g (1), which is uniform-cost search's choice; its f is the largest.",
+        "D": "f(P) = 10 is larger than f(S) = 8, so P waits."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The frontier holds J (g = 2, h = 6), K (g = 9, h = 1), L (g = 4, h = 3), M (g = 1, h = 8). Which node does greedy best-first search expand next?",
+      "options": {
+        "A": "L (f = 7)",
+        "B": "M (g = 1)",
+        "C": "K (h = 1)",
+        "D": "J (f = 8)"
+      },
+      "answer": "C",
+      "explanation": "Greedy best-first uses only h(n) and ignores the cost already paid. The h values are J 6, K 1, L 3, M 8, so K (h = 1) is expanded. A* would instead pick L, because f(L) = 4 + 3 = 7 is the smallest f.",
+      "why": {
+        "A": "L has the smallest f = g + h, which is A*'s rule, not greedy's.",
+        "B": "M has the smallest g, which is the uniform-cost rule.",
+        "C": "Correct: greedy picks the smallest h, and K has h = 1.",
+        "D": "J has neither the smallest h nor the smallest f (f = 8)."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "frontier = {\"A\": (5, 6), \"B\": (2, 8), \"C\": (7, 3), \"D\": (4, 5)}   # node: (g, h)\nbest = min(frontier, key=lambda n: frontier[n][0] + frontier[n][1])\nprint(best)",
+      "lang": "python",
+      "options": {
+        "A": "C",
+        "B": "B",
+        "C": "A",
+        "D": "D"
+      },
+      "answer": "D",
+      "explanation": "The key adds g and h, so min() returns the node with the smallest f, which is A*'s choice. f(A) = 5 + 6 = 11, f(B) = 2 + 8 = 10, f(C) = 7 + 3 = 10, f(D) = 4 + 5 = 9. The smallest is 9, so it prints D.",
+      "why": {
+        "A": "C has the smallest h (3); that would be the result if the key used only h.",
+        "B": "B has the smallest g (2); that would be the result if the key used only g.",
+        "C": "A has the largest f (11); min() returns the smallest, not the first key.",
+        "D": "Correct: f(D) = 9 is the smallest g + h."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A robot moves on a grid in 4 directions (up, down, left, right). What does this Python heuristic print?",
+      "code": "def manhattan(p, q):\n    return abs(p[0] - q[0]) + abs(p[1] - q[1])\n\nprint(manhattan((2, 3), (7, 1)))",
+      "lang": "python",
+      "options": {
+        "A": "7",
+        "B": "3",
+        "C": "5.39",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "Manhattan distance adds the row gap and the column gap: |2 - 7| + |3 - 1| = 5 + 2 = 7. With only 4-direction moves of cost 1, the robot needs at least 7 moves, so 7 is a safe (admissible) estimate.",
+      "why": {
+        "A": "Correct: 5 + 2 = 7.",
+        "B": "3 is 5 - 2; abs() makes both gaps positive and they are added, not subtracted.",
+        "C": "5.39 is the Euclidean distance sqrt(25 + 4); this function does not square or take a root.",
+        "D": "5 is max(5, 2), the Chebyshev distance used for 8-direction moves."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A student's A* code puts nodes into the priority queue with priority h(n) only; the g(n) part was forgotten. Which algorithm does the program now behave like?",
+      "options": {
+        "A": "Uniform-cost search",
+        "B": "Greedy best-first search",
+        "C": "Breadth-first search",
+        "D": "Iterative deepening A* (IDA*)"
+      },
+      "answer": "B",
+      "explanation": "A* orders the frontier by f = g + h. Dropping g leaves f = h, which is exactly greedy best-first search. It may still reach the goal quickly, but it loses A*'s guarantee of the cheapest path.",
+      "why": {
+        "A": "Uniform-cost orders by g alone; this bug removed g and kept h.",
+        "B": "Correct: ordering by h alone is the definition of greedy best-first search.",
+        "C": "BFS orders by depth (first in, first out) and uses no heuristic at all.",
+        "D": "IDA* is a depth-first search with an f = g + h limit; it still uses g."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A* is run with h(n) = 0 for every node on a graph where every step costs 1. Which search does it behave like?",
+      "options": {
+        "A": "Depth-first search, since no heuristic pulls it towards the goal",
+        "B": "Greedy best-first search, since every node then has the same h value",
+        "C": "Breadth-first search, since equal step costs make g the depth",
+        "D": "It fails, since A* needs h(n) > 0 at every node that is not a goal"
+      },
+      "answer": "C",
+      "explanation": "With h = 0, f = g, so A* becomes uniform-cost search. When every step costs 1, g is just the depth, so nodes come out of the queue level by level, exactly like breadth-first search. h = 0 is still admissible, so the answer stays optimal.",
+      "why": {
+        "A": "Ordering by g never dives deep first; DFS ignores cost and uses a stack.",
+        "B": "With equal h, greedy has no rule at all; A* with h = 0 still orders by g.",
+        "C": "Correct: f = g = depth here, so the expansion order is level by level.",
+        "D": "h = 0 is admissible and allowed; A* simply turns into uniform-cost search."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "0 stands for the blank in this 8-puzzle code. What does the Python code print?",
+      "code": "state = [1, 2, 3, 4, 0, 6, 7, 5, 8]\ngoal  = [1, 2, 3, 4, 5, 6, 7, 8, 0]\nh1 = sum(1 for s, g in zip(state, goal) if s != 0 and s != g)\nprint(h1)",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "4",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "h1 counts tiles that are not in their goal square, skipping the blank. Compare square by square: positions 0 to 3 and 5, 6 match. Square 4 holds the blank (skipped). Square 7 holds 5 (goal 8) and square 8 holds 8 (goal blank). So tiles 5 and 8 are misplaced: h1 = 2.",
+      "why": {
+        "A": "3 counts the blank as a misplaced tile; the s != 0 test skips it.",
+        "B": "1 misses one of the two tiles; both 5 and 8 sit in the wrong squares.",
+        "C": "4 would count every square from 4 to 7; squares 5 and 6 already match.",
+        "D": "Correct: only tiles 5 and 8 are out of place."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Edge A→B has step cost 4 and h(B) = 3. What is the largest value of h(A) that keeps this edge consistent?",
+      "options": {
+        "A": "7",
+        "B": "1",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "Consistency requires h(A) <= c(A, B) + h(B) for every edge. Here that is h(A) <= 4 + 3 = 7. So the largest allowed value is 7. Any larger h(A) would claim that A is farther from the goal than going through B makes possible.",
+      "why": {
+        "A": "Correct: h(A) <= 4 + 3 = 7.",
+        "B": "1 is 4 - 3; the step cost is added to h(B), not compared by subtraction.",
+        "C": "Consistency does not say h(A) <= h(B); h may drop by up to the step cost.",
+        "D": "4 is the step cost alone; it forgets to add h(B) = 3."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "hstar holds the true cheapest cost to the goal from each node. What does this Python check print?",
+      "code": "h     = {\"S\": 7, \"A\": 5, \"B\": 4, \"C\": 6, \"G\": 0}\nhstar = {\"S\": 8, \"A\": 5, \"B\": 6, \"C\": 4, \"G\": 0}\nprint([n for n in h if h[n] > hstar[n]])",
+      "lang": "python",
+      "options": {
+        "A": "['A', 'C']",
+        "B": "['C']",
+        "C": "['B']",
+        "D": "[]"
+      },
+      "answer": "B",
+      "explanation": "The list keeps nodes where h overestimates the true cost. S: 7 > 8? no. A: 5 > 5? no (equal is fine). B: 4 > 6? no. C: 6 > 4? yes. G: 0 > 0? no. Only C breaks admissibility, so it prints ['C'].",
+      "why": {
+        "A": "A has h = h* = 5; > is false for equal values, and equal is admissible.",
+        "B": "Correct: only h(C) = 6 is larger than the true cost 4.",
+        "C": "B underestimates (4 < 6), which is allowed.",
+        "D": "C is caught by the test, since 6 > 4 is true."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A warehouse robot's A* keeps running out of memory on a huge floor map, but it must still return the cheapest route. Which replacement fits best?",
+      "options": {
+        "A": "Greedy best-first, which saves memory by ignoring the g cost",
+        "B": "Weighted A* with w = 3, which expands far fewer nodes",
+        "C": "IDA*, which repeats depth-first passes with a rising f limit",
+        "D": "Breadth-first search, which uses a simple FIFO queue"
+      },
+      "answer": "C",
+      "explanation": "IDA* runs depth-first searches bounded by an f = g + h limit, raising the limit each round. Depth-first search stores only the current path, so memory is small, and with an admissible h it still finds the cheapest route. Greedy and weighted A* save effort but can return a costlier path; BFS uses even more memory and ignores costs.",
+      "why": {
+        "A": "Greedy can still store many nodes, and ignoring g can return a costlier route.",
+        "B": "Weighted A* still keeps every generated node and may return a path up to w times the optimum.",
+        "C": "Correct: IDA* keeps memory linear in depth and stays optimal with admissible h.",
+        "D": "BFS keeps a whole level in memory and is only optimal when all step costs are equal."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Driving from Gujranwala to Islamabad, you have driven 70 km so far and the straight-line distance still to go is 160 km. Using these as g and h, what is f for your current position?",
+      "options": {
+        "A": "160 km",
+        "B": "90 km",
+        "C": "70 km",
+        "D": "230 km"
+      },
+      "answer": "D",
+      "explanation": "g = 70 km (already driven) and h = 160 km (estimate still to go). A* scores the position as f = g + h = 70 + 160 = 230 km, an estimate of the whole trip through this point.",
+      "why": {
+        "A": "160 is h alone, the score greedy best-first would use.",
+        "B": "90 is 160 - 70; f adds the two parts, it does not subtract them.",
+        "C": "70 is g alone, the score uniform-cost search would use.",
+        "D": "Correct: f = 70 + 160 = 230."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "8-puzzle (_ is the blank). Current rows: [2 8 3], [1 6 4], [7 _ 5]. Goal rows: [1 2 3], [8 _ 4], [7 6 5]. What are h1 (misplaced tiles) and h2 (sum of Manhattan distances), not counting the blank?",
+      "options": {
+        "A": "h1 = 4, h2 = 5",
+        "B": "h1 = 5, h2 = 5",
+        "C": "h1 = 4, h2 = 4",
+        "D": "h1 = 5, h2 = 6"
+      },
+      "answer": "A",
+      "explanation": "Misplaced: 2, 8, 1 and 6 are out of place (3, 4, 7, 5 are home), so h1 = 4. Manhattan: 2 is 1 column away (1); 8 is at row 0 col 1, goal row 1 col 0 (2); 1 is 1 row away (1); 6 is 1 row away (1). h2 = 1 + 2 + 1 + 1 = 5. As expected, h2 >= h1.",
+      "why": {
+        "A": "Correct: four tiles are misplaced and their distances add to 5.",
+        "B": "h1 = 5 counts the blank as a misplaced tile.",
+        "C": "h2 = 4 counts tile 8 as one step; it is one row AND one column away, so 2 steps.",
+        "D": "5 and 6 are the values you get when the blank is counted in both heuristics."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which statement about greedy best-first TREE search (no record of visited states) is true?",
+      "options": {
+        "A": "It always returns the cheapest path when the heuristic is admissible",
+        "B": "It can bounce forever between two states that both have a low h",
+        "C": "It expands nodes in increasing order of g(n) + h(n), like A* does",
+        "D": "It terminates on every finite graph because h(goal) is always 0"
+      },
+      "answer": "B",
+      "explanation": "Greedy follows the smallest h only. In tree search it does not remember where it has been, so if two neighbouring states both have a small h, it can bounce between them forever. It is neither complete in tree search nor optimal, even with an admissible h.",
+      "why": {
+        "A": "Admissibility makes A* optimal, not greedy; greedy ignores the cost paid so far.",
+        "B": "Correct: without a visited set, greedy can bounce between two low-h states.",
+        "C": "g + h is A*'s ordering; greedy uses h alone.",
+        "D": "h(goal) = 0 does not help if the goal is never reached because of a loop."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A* frontiers are often built with Python's heapq. What does this code print?",
+      "code": "import heapq\npq = []\nfor f, name in [(9, \"D\"), (6, \"B\"), (9, \"A\"), (7, \"C\")]:\n    heapq.heappush(pq, (f, name))\nprint([heapq.heappop(pq)[1] for _ in range(4)])",
+      "lang": "python",
+      "options": {
+        "A": "['D', 'B', 'A', 'C']",
+        "B": "['B', 'C', 'D', 'A']",
+        "C": "['B', 'C', 'A', 'D']",
+        "D": "['D', 'A', 'C', 'B']"
+      },
+      "answer": "C",
+      "explanation": "heapq is a min-heap, so the smallest tuple comes out first. Tuples compare by f first: 6 (B), 7 (C), then the two 9s. For equal f the second item decides, and 'A' < 'D', so A comes before D. Order: B, C, A, D.",
+      "why": {
+        "A": "This is insertion order; a heap pops by priority, not by arrival.",
+        "B": "This breaks the f = 9 tie by arrival (D pushed first); tuples compare the name instead.",
+        "C": "Correct: smallest f first, and the tie at f = 9 is broken by the name, A before D.",
+        "D": "heapq is a min-heap, so it never pops the largest f first."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Two heuristics on four states. h1 = 2, 4, 3, 5; h2 = 3, 4, 5, 6; true costs h* = 4, 6, 5, 7. Which statement is correct?",
+      "options": {
+        "A": "h1 is better, because smaller estimates are always safer for A*",
+        "B": "Neither dominates, because the two are equal at the second state",
+        "C": "h2 is not admissible, because it equals the true cost at the third state",
+        "D": "h2 dominates h1, so A* with h2 expands no more nodes than with h1"
+      },
+      "answer": "D",
+      "explanation": "Check admissibility: every h1 and h2 value is <= h* (h2 = 5 equals h* = 5 at the third state, which is allowed). Check dominance: h2 >= h1 at every state (3 >= 2, 4 >= 4, 5 >= 3, 6 >= 5). So h2 dominates h1, and A* with h2 expands fewer or equal nodes while staying optimal.",
+      "why": {
+        "A": "Both are already safe (admissible); among safe ones, the larger one prunes more.",
+        "B": "Dominance needs h2 >= h1, and equality at some states is allowed.",
+        "C": "h <= h* allows equality; h2 = h* at one state is still admissible.",
+        "D": "Correct: both are admissible and h2 >= h1 everywhere, so h2 dominates."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Every move in the 8-puzzle costs 1. Which heuristic is admissible?",
+      "options": {
+        "A": "Number of misplaced tiles, not counting the blank",
+        "B": "Number of misplaced tiles plus 1 if the blank is misplaced",
+        "C": "Sum of Manhattan distances of the tiles, multiplied by 2",
+        "D": "The constant 8 (the number of tiles) at every non-goal state"
+      },
+      "answer": "A",
+      "explanation": "Each misplaced tile needs at least one move, so counting misplaced tiles (without the blank) never overestimates. Counting the blank fails: a state one move from the goal has one misplaced tile and a misplaced blank, giving 2 > 1. Doubling Manhattan gives 2 for that state too, and the constant 8 claims 8 moves for a state that is 1 move away.",
+      "why": {
+        "A": "Correct: every misplaced tile needs at least one move, so this never overestimates.",
+        "B": "One move from the goal this gives 1 + 1 = 2, but the true cost is 1.",
+        "C": "One move from the goal this gives 2 x 1 = 2, more than the true cost 1.",
+        "D": "A state one move from the goal would get 8, a large overestimate."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A* is complete when the branching factor is finite and step costs are positive. Which situation can stop A* from ever finding the goal?",
+      "options": {
+        "A": "A heuristic that is admissible but not consistent in tree search",
+        "B": "Step costs that keep shrinking towards 0 along an endless path",
+        "C": "A goal that lies deeper than the branching factor of the tree",
+        "D": "Two nodes in the frontier that have exactly the same f value"
+      },
+      "answer": "B",
+      "explanation": "A* expands nodes in order of f. If step costs can get closer and closer to 0 (for example 1, 1/2, 1/4, ...), an infinite path can have total cost below the optimal cost C*, so A* keeps expanding it forever. Positive costs bounded above zero rule this out. Inconsistency, depth and ties do not stop A* from finishing.",
+      "why": {
+        "A": "Admissible h is enough for optimal tree search; consistency matters for graph search efficiency.",
+        "B": "Correct: costs shrinking towards 0 let an infinite path keep f below C*.",
+        "C": "Depth and branching factor are unrelated; A* handles goals at any finite depth.",
+        "D": "Ties only decide which equal node goes first; they never block termination."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A robot moves in 8 directions (like a chess king) and every move costs 1, with no obstacles. From (1, 1) to (6, 3), what is the true minimum cost, and is Manhattan distance admissible here?",
+      "options": {
+        "A": "7, so Manhattan (7) is exact here",
+        "B": "5.39, so Euclidean distance is exact here",
+        "C": "5, so Manhattan (7) is not admissible here",
+        "D": "2, so Manhattan (7) overestimates by 5"
+      },
+      "answer": "C",
+      "explanation": "The gaps are 5 columns and 2 rows. Two diagonal moves cover 2 of each, then 3 straight moves finish: 2 + 3 = 5 = max(5, 2), the Chebyshev distance. Manhattan gives 5 + 2 = 7 > 5, so it overestimates and is not admissible when diagonal moves cost 1.",
+      "why": {
+        "A": "7 would be right with only 4-direction moves; diagonals cut the cost to 5.",
+        "B": "Moves cost 1 each, so the cost is a whole number; Euclidean 5.39 is not reachable.",
+        "C": "Correct: max(5, 2) = 5 moves, and 7 > 5 means Manhattan overestimates.",
+        "D": "2 is the smaller gap; the robot still needs to cover all 5 columns."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Heuristics often come from solving an easier (relaxed) version of the problem. Which relaxed 8-puzzle rule gives exactly the misplaced-tiles heuristic?",
+      "options": {
+        "A": "A tile may slide to an adjacent square even if it is occupied",
+        "B": "A tile may move only into the blank, as in the real puzzle",
+        "C": "Two adjacent tiles may swap places in one move",
+        "D": "A tile may jump to any square in one move"
+      },
+      "answer": "D",
+      "explanation": "If any tile can jump straight to its goal square in one move, the relaxed problem needs exactly one move per misplaced tile, so its exact cost is the number of misplaced tiles. Allowing slides onto occupied neighbours gives the Manhattan distance instead, because each tile still walks square by square.",
+      "why": {
+        "A": "Sliding one square at a time, even onto occupied squares, gives Manhattan distance.",
+        "B": "That is the original problem, not a relaxation; its exact cost is the true h*.",
+        "C": "Swapping neighbours still needs several moves for a far tile, so it is not the misplaced count.",
+        "D": "Correct: one jump per misplaced tile, so the relaxed cost is the misplaced count."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Path cost is travel TIME in hours. From a city, the straight-line distance to the goal is 120 km, and no road anywhere allows more than 120 km/h. Which heuristic for time is admissible on every map like this?",
+      "options": {
+        "A": "Straight-line distance ÷ 120 km/h, here 1 hour",
+        "B": "Straight-line distance ÷ 60 km/h, here 2 hours",
+        "C": "Straight-line distance in km, here 120",
+        "D": "Straight-line distance ÷ 80 km/h (average), here 1.5 hours"
+      },
+      "answer": "A",
+      "explanation": "No route is shorter than the straight line, and no car goes faster than 120 km/h, so no trip can take less than distance ÷ 120. That makes it a lower bound on time: admissible. Dividing by a slower speed (60 or an 80 average) can give more time than a fast motorway trip really takes, and 120 'km' is not even in hours.",
+      "why": {
+        "A": "Correct: shortest possible distance at the fastest possible speed is a true lower bound.",
+        "B": "If a motorway trip takes 1.2 hours, an estimate of 2 hours overestimates.",
+        "C": "Mixing units: 120 km read as 120 hours overestimates any real trip time.",
+        "D": "An average speed is not a maximum; a fast route can beat 1.5 hours, so this can overestimate."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Directed edges with step costs: S→A 1, S→B 4, A→C 2, C→G 5, B→G 3. Heuristic: h(S) = 2, h(A) = 1, h(B) = 2, h(C) = 1, h(G) = 0. Start S, goal G. Which path does greedy best-first search return, and what does it cost?",
+      "options": {
+        "A": "S-B-G, cost 7",
+        "B": "S-A-C-G, cost 8",
+        "C": "S-A-C-G, cost 7",
+        "D": "S-B-G, cost 6"
+      },
+      "answer": "B",
+      "explanation": "Greedy uses h only. From S: A (h = 1) vs B (h = 2), so it expands A. From A it adds C (h = 1), which beats B (h = 2), so it expands C. From C it adds G (h = 0) and stops. Path S-A-C-G costs 1 + 2 + 5 = 8, while S-B-G costs only 4 + 3 = 7. Greedy is not optimal.",
+      "why": {
+        "A": "S-B-G is the cheapest path, which A* finds; greedy never expands B.",
+        "B": "Correct: greedy follows the low h values A then C, paying 1 + 2 + 5 = 8.",
+        "C": "The path is right but the cost is 1 + 2 + 5 = 8, not 7.",
+        "D": "S-B-G costs 4 + 3 = 7, and greedy does not take it anyway."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Directed edges with step costs: S→A 1, S→B 4, A→C 2, C→G 5, B→G 3. Heuristic: h(S) = 2, h(A) = 1, h(B) = 2, h(C) = 1, h(G) = 0. Start S, goal G. Ties broken alphabetically. In what order does A* expand nodes, and what cost does it return?",
+      "options": {
+        "A": "S, A, C, G; returns cost 8",
+        "B": "S, B, G; returns cost 7",
+        "C": "S, A, C, B, G; returns cost 7",
+        "D": "S, A, B, C, G; returns cost 7"
+      },
+      "answer": "C",
+      "explanation": "f(S) = 2. Expand S: A f = 1 + 1 = 2, B f = 4 + 2 = 6. Expand A: C f = 3 + 1 = 4. Expand C: G via C has g = 8, f = 8. Now B (f = 6) beats G (f = 8), so expand B: G via B has g = 7, f = 7, which replaces the costlier entry. Pop G with cost 7. Order: S, A, C, B, G.",
+      "why": {
+        "A": "This stops when G is first generated; A* waits until G is popped with the smallest f.",
+        "B": "A (f = 2) beats B (f = 6), so A* goes down the A side first.",
+        "C": "Correct: B (f = 6) is expanded before the first copy of G (f = 8), so the cheaper path wins.",
+        "D": "After A, C has f = 4, smaller than f(B) = 6, so C comes before B."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Path S→A→B→G has step costs 2, 3, 4. Heuristic: h(S) = 7, h(A) = 7, h(B) = 1, h(G) = 0 (all admissible). The f values along the path are 7, 9, 6, 9. Which edge breaks consistency?",
+      "options": {
+        "A": "B→G, because f rises again from 6 back to 9",
+        "B": "S→A, because f jumps up from 7 to 9 on that step",
+        "C": "No edge, because every h(n) here is at most h*(n)",
+        "D": "A→B, because h(A) = 7 is more than 3 + h(B) = 4"
+      },
+      "answer": "D",
+      "explanation": "Check h(n) <= c + h(n') edge by edge. S→A: 7 <= 2 + 7 = 9, fine. A→B: 7 <= 3 + 1 = 4 is false, so this edge breaks consistency. B→G: 1 <= 4 + 0, fine. The broken edge shows up as f falling (9 to 6); with a consistent h, f never decreases along a path. Admissibility alone does not guarantee consistency.",
+      "why": {
+        "A": "A rising f is normal; only a falling f signals inconsistency.",
+        "B": "f going up is allowed; 7 <= 2 + 7 holds on this edge.",
+        "C": "Admissible does not imply consistent; the A→B edge still fails the triangle test.",
+        "D": "Correct: 7 > 4, and the drop in f from 9 to 6 is the symptom."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python greedy best-first search print?",
+      "code": "import heapq\ngraph = {\"S\": [(\"A\", 2), (\"B\", 1)], \"A\": [(\"G\", 2)], \"B\": [(\"C\", 1)], \"C\": [(\"G\", 5)], \"G\": []}\nh = {\"S\": 4, \"A\": 3, \"B\": 2, \"C\": 1, \"G\": 0}\npq, seen = [(h[\"S\"], \"S\", [\"S\"])], set()\nwhile pq:\n    _, node, path = heapq.heappop(pq)\n    if node == \"G\":\n        print(path); break\n    if node in seen: continue\n    seen.add(node)\n    for nxt, cost in graph[node]:\n        heapq.heappush(pq, (h[nxt], nxt, path + [nxt]))",
+      "lang": "python",
+      "options": {
+        "A": "['S', 'B', 'C', 'G']",
+        "B": "['S', 'A', 'G']",
+        "C": "['S', 'B', 'C']",
+        "D": "['S', 'A', 'B', 'C', 'G']"
+      },
+      "answer": "A",
+      "explanation": "The priority is h only. From S the queue holds A (3) and B (2), so B is popped. B adds C (1), which beats A (3). C adds G (0), which is popped next and printed. The path S-B-C-G costs 1 + 1 + 5 = 7, although S-A-G costs only 4: greedy ignores the cost column.",
+      "why": {
+        "A": "Correct: greedy follows B (h 2), then C (h 1), then G (h 0).",
+        "B": "S-A-G is the cheapest path, but the code never looks at costs, and A's h = 3 loses to B.",
+        "C": "The loop prints only when G is popped, and G is added to the path when pushed.",
+        "D": "A is never popped, so it never enters the printed path."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python consistency checker print?",
+      "code": "edges = [(\"S\", \"A\", 2), (\"A\", \"B\", 1), (\"S\", \"B\", 4), (\"B\", \"G\", 3)]\nh = {\"S\": 6, \"A\": 5, \"B\": 3, \"G\": 0}\nprint([(u, v) for u, v, c in edges if h[u] > c + h[v]])",
+      "lang": "python",
+      "options": {
+        "A": "[('A', 'B'), ('B', 'G')]",
+        "B": "[('A', 'B')]",
+        "C": "[]",
+        "D": "[('S', 'A'), ('A', 'B')]"
+      },
+      "answer": "B",
+      "explanation": "Test h(u) > c + h(v) on each edge. S→A: 6 > 2 + 5 = 7? no. A→B: 5 > 1 + 3 = 4? yes. S→B: 6 > 4 + 3 = 7? no. B→G: 3 > 3 + 0 = 3? no (equal is allowed). Only ('A', 'B') is listed.",
+      "why": {
+        "A": "B→G gives 3 > 3, which is false; equality keeps the edge consistent.",
+        "B": "Correct: only A→B has h(u) larger than c + h(v) (5 > 4).",
+        "C": "A→B fails the test, so the list cannot be empty.",
+        "D": "S→A gives 6 > 7, which is false."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A grid robot moves in 8 directions: straight moves cost 1 and diagonal moves cost √2 ≈ 1.414. With no obstacles, which heuristic gives the EXACT cost from (0, 0) to (4, 3)?",
+      "options": {
+        "A": "Manhattan: 4 + 3 = 7",
+        "B": "Chebyshev: max(4, 3) = 4",
+        "C": "Octile: 3 × 1.414 + 1 × 1 ≈ 5.24",
+        "D": "Euclidean: √(16 + 9) = 5"
+      },
+      "answer": "C",
+      "explanation": "The best route uses 3 diagonal moves (covering 3 rows and 3 columns) and 1 straight move for the last column: 3 × 1.414 + 1 = 5.24. That is the octile distance. Euclidean (5) and Chebyshev (4) are admissible but smaller, and Manhattan (7) is larger than 5.24, so it overestimates.",
+      "why": {
+        "A": "7 > 5.24, so Manhattan overestimates when diagonals are allowed.",
+        "B": "Chebyshev assumes diagonals cost 1; here they cost 1.414, so 4 is too low.",
+        "C": "Correct: 3 diagonals plus 1 straight step is the cheapest route, about 5.24.",
+        "D": "The robot cannot fly in a straight line; 5 is a lower bound, not the exact cost."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A* solves a problem at depth d = 2 after generating N = 12 nodes. The effective branching factor b* satisfies N + 1 = 1 + b* + (b*)². What is b*?",
+      "options": {
+        "A": "6",
+        "B": "3.46",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Put in the numbers: 12 + 1 = 13 = 1 + b + b². So b² + b - 12 = 0, which factors as (b + 4)(b - 3) = 0, giving b = 3. Check: 1 + 3 + 9 = 13. A smaller b* means the heuristic focused the search well.",
+      "why": {
+        "A": "6 is N ÷ d; b* comes from the sum of a uniform tree's levels, not a plain division.",
+        "B": "3.46 is √12, which ignores the 1 + b* terms of the formula.",
+        "C": "2 is the depth d, not the branching factor.",
+        "D": "Correct: 1 + 3 + 9 = 13 = N + 1."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Weighted A* uses f = g + w·h with an admissible h. With w = 1.5 on a problem whose optimal path costs 40, what is guaranteed about the cost of the path it returns?",
+      "options": {
+        "A": "At most 60 (1.5 × 40)",
+        "B": "Exactly 40, as with plain A*",
+        "C": "At most 41.5 (40 + 1.5)",
+        "D": "At least 60, never cheaper"
+      },
+      "answer": "A",
+      "explanation": "Inflating an admissible h by w makes the search greedier and faster, but the returned cost is bounded: cost <= w × C*. Here 1.5 × 40 = 60. The path may well cost 40 or something in between; 60 is only the worst case.",
+      "why": {
+        "A": "Correct: weighted A* is w-optimal, so cost <= 1.5 × 40 = 60.",
+        "B": "Only w = 1 (plain A*) guarantees the optimal 40.",
+        "C": "The bound multiplies by w; it does not add w to the cost.",
+        "D": "60 is an upper bound; the result is often the optimal 40 or close to it."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "IDA* on a tree. Root S has h = 5. S has children A (step 3, h = 5) and B (step 1, h = 3). B has children C (step 2, h = 4) and D (step 4, h = 1). The first iteration uses the limit f(S) = 5. What limit does the second iteration use?",
+      "options": {
+        "A": "8",
+        "B": "6",
+        "C": "7",
+        "D": "10"
+      },
+      "answer": "B",
+      "explanation": "Iteration 1 (limit 5): f(A) = 3 + 5 = 8 > 5, cut off. f(B) = 1 + 3 = 4 <= 5, so B is expanded. f(C) = 3 + 4 = 7 > 5, cut off. f(D) = 5 + 1 = 6 > 5, cut off. The next limit is the smallest f that was cut off: min(8, 7, 6) = 6.",
+      "why": {
+        "A": "8 is the first cut-off seen (A), not the smallest one.",
+        "B": "Correct: the smallest cut-off f is f(D) = 6.",
+        "C": "7 is f(C); f(D) = 5 + 1 = 6 is smaller.",
+        "D": "IDA* does not double the limit; it uses the smallest f that went over."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Directed edges: S→A 2, S→B 1, A→G 3, B→G 5. Heuristic: h(S) = 4, h(A) = 6, h(B) = 2, h(G) = 0. Which cost does A* return?",
+      "options": {
+        "A": "5 via S-A-G, the optimal path",
+        "B": "8 via S-A-G, using f(A) as the cost",
+        "C": "6 via S-B-G, though S-A-G costs 5",
+        "D": "3 via S-B, stopping at f(B) = 3"
+      },
+      "answer": "C",
+      "explanation": "From S: f(A) = 2 + 6 = 8, f(B) = 1 + 2 = 3, so B is expanded. G via B gets g = 6, f = 6, which beats f(A) = 8, so G is popped and 6 is returned. But S-A-G costs only 5. The cause: h(A) = 6 overestimates the true cost from A (3), so the heuristic is not admissible.",
+      "why": {
+        "A": "A* would find 5 only if h were admissible; h(A) = 6 > 3 is not.",
+        "B": "f(A) = 8 is a priority, not a path cost, and A is never expanded.",
+        "C": "Correct: the overestimate at A (6 > 3) hides the cheaper path.",
+        "D": "B is not the goal; A* stops only when G is popped."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "On a 4-direction grid (unit step costs), from (1, 1) to (4, 5) Euclidean distance gives 5 and Manhattan distance gives 7. Both are admissible. Which should A* use, and why?",
+      "options": {
+        "A": "Euclidean, because a smaller estimate keeps A* safer",
+        "B": "Euclidean, because it is the distance the robot really travels",
+        "C": "Either, because admissible heuristics expand the same nodes",
+        "D": "Manhattan, because it is larger and still never overestimates"
+      },
+      "answer": "D",
+      "explanation": "With 4-direction moves, the robot needs at least |4 - 1| + |5 - 1| = 3 + 4 = 7 steps, so Manhattan is admissible and in fact exact without walls. Euclidean (5) is also admissible but smaller everywhere. Manhattan dominates Euclidean here, so A* with Manhattan expands fewer or equal nodes.",
+      "why": {
+        "A": "Both are already admissible; extra caution only makes A* expand more nodes.",
+        "B": "The robot cannot move diagonally, so it travels 7 steps, not 5.",
+        "C": "A dominating heuristic expands fewer or equal nodes, so the choice matters.",
+        "D": "Correct: both are safe, and the larger safe estimate (7 vs 5) prunes more."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "At a node with true cost 9, two admissible heuristics give h1 = 6 and h2 = 8. Which statement about combining them is correct for every state, not just this one?",
+      "options": {
+        "A": "max(h1, h2) is admissible and dominates (h1 + h2) / 2",
+        "B": "h1 + h2 is admissible because each part is admissible",
+        "C": "min(h1, h2) is best because it is the safest estimate",
+        "D": "(h1 + h2) / 2 can overestimate, so it is not admissible"
+      },
+      "answer": "A",
+      "explanation": "If both are at most h*, so is the larger of the two, so max is admissible. The average is at most the max (here 7 <= 8), so it is admissible too but weaker. The sum can exceed h* (here 6 + 8 = 14 > 9). min is admissible but the weakest of all (6).",
+      "why": {
+        "A": "Correct: max stays <= h*, and it is always >= the average (8 >= 7 here).",
+        "B": "The sum here is 14 > 9, which overestimates.",
+        "C": "min is admissible but gives the smallest value, so A* expands the most nodes with it.",
+        "D": "An average of two values <= h* is also <= h*; it is admissible, just weaker than max."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "What does this Python 8-puzzle heuristic print (0 is the blank)?",
+      "code": "state = (8, 1, 3, 4, 0, 2, 7, 6, 5)\ngoal  = (1, 2, 3, 4, 5, 6, 7, 8, 0)\ntotal = 0\nfor i, tile in enumerate(state):\n    if tile:\n        r, c = divmod(i, 3)\n        gr, gc = divmod(goal.index(tile), 3)\n        total += abs(r - gr) + abs(c - gc)\nprint(total)",
+      "lang": "python",
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "12",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "This sums Manhattan distances, skipping the blank. Tile 8: (0,0) to (2,1) = 3. Tile 1: (0,1) to (0,0) = 1. Tile 2: (1,2) to (0,1) = 2. Tile 6: (2,1) to (1,2) = 2. Tile 5: (2,2) to (1,1) = 2. Tiles 3, 4, 7 are home. Total = 3 + 1 + 2 + 2 + 2 = 10.",
+      "why": {
+        "A": "5 is the number of misplaced tiles (h1), not the sum of their distances.",
+        "B": "Correct: 3 + 1 + 2 + 2 + 2 = 10.",
+        "C": "12 adds the blank's distance (2); `if tile:` skips the 0.",
+        "D": "8 counts tile 8 as 1 step; it is 2 rows and 1 column away, so 3."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An A* program generates 2 million nodes per second, keeps every generated node, and each node uses 100 bytes. Roughly how long until 8 GB (8 × 10^9 bytes) of memory is full?",
+      "options": {
+        "A": "About 4 seconds",
+        "B": "About 400 seconds",
+        "C": "About 40 seconds",
+        "D": "About 0.4 seconds"
+      },
+      "answer": "C",
+      "explanation": "Memory holds 8 × 10^9 ÷ 100 = 8 × 10^7 nodes. At 2 × 10^6 nodes per second that takes 8 × 10^7 ÷ 2 × 10^6 = 40 seconds. This is why memory, not time, is usually A*'s first limit.",
+      "why": {
+        "A": "4 seconds is 10 times too small, as if each node used 1,000 bytes.",
+        "B": "400 seconds is 10 times too large, as if each node used only 10 bytes.",
+        "C": "Correct: 80 million nodes at 2 million per second is 40 seconds.",
+        "D": "0.4 seconds is 100 times too small; recheck the powers of ten."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "On a 4-direction grid every move costs 3. Let M be the Manhattan distance (number of steps) to the goal. Which is the LARGEST heuristic that is still admissible?",
+      "options": {
+        "A": "M",
+        "B": "4 × M",
+        "C": "M + 3",
+        "D": "3 × M"
+      },
+      "answer": "D",
+      "explanation": "At least M moves are needed and each costs 3, so the true cost is at least 3M (exactly 3M with no walls). 3M is therefore admissible and as large as possible. M is admissible but weaker. 4M overestimates, and M + 3 gives 3 at the goal, where the true cost is 0.",
+      "why": {
+        "A": "M is admissible but counts steps, not cost; it is a third of the safe maximum.",
+        "B": "4M claims each move costs 4, which overestimates.",
+        "C": "At the goal M = 0, so M + 3 = 3 > 0: it overestimates there.",
+        "D": "Correct: at least M moves of cost 3 each, so 3M never overestimates."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Undirected roads: S-A 2, A-B 1, S-C 3, C-G 4. Heuristic: h(S) = 4, h(A) = 1, h(B) = 1, h(C) = 3, h(G) = 0. Greedy best-first TREE search (no visited set, ties alphabetical) starts at S. What happens?",
+      "options": {
+        "A": "It cycles A, B, A, B, ... forever and never reaches G",
+        "B": "It reaches G through C, since greedy is complete on finite graphs",
+        "C": "It stops at A, since h(A) = 1 is the lowest value it can find",
+        "D": "It reaches G through C, since tree search skips expanded nodes"
+      },
+      "answer": "A",
+      "explanation": "From S: A (h 1) beats C (h 3). Expanding A adds S (4), B (1). B is popped (h 1). Expanding B adds A (1), which beats C (3), so A is popped again, then B, and so on. Without a visited set the low h values of A and B trap greedy in a loop, so it never reaches G.",
+      "why": {
+        "A": "Correct: A and B keep re-adding each other with h = 1, below C's h = 3.",
+        "B": "Greedy tree search is not complete; with a visited set it would reach G.",
+        "C": "Greedy has no stopping rule except the goal test; it keeps expanding.",
+        "D": "Tree search does not remember expanded nodes; that is what graph search adds."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "During A* (admissible h), the goal G is generated with g = 9 while node X with f = 7 is still in the frontier. What should the algorithm do?",
+      "options": {
+        "A": "Stop and return 9, since the goal has been found",
+        "B": "Keep searching until G is popped as the smallest f",
+        "C": "Stop and return 7, the smallest f in the frontier",
+        "D": "Delete X, since its path can no longer beat the goal"
+      },
+      "answer": "B",
+      "explanation": "A path to G costing 9 has been seen, but X has f = 7, meaning a path through X might cost as little as 7. A* must keep expanding until G itself is the node with the smallest f; then no frontier node can lead to anything cheaper. Stopping at generation time is a classic bug that loses optimality.",
+      "why": {
+        "A": "Stopping at generation can return 9 when a path through X costs less.",
+        "B": "Correct: the goal test belongs at pop time, when no smaller f remains.",
+        "C": "7 is only an optimistic estimate through X, not a real path cost.",
+        "D": "f(X) = 7 < 9, so X may lead to a cheaper path; it must not be pruned."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Every 8-puzzle move costs 1. Which proposed heuristic is admissible?",
+      "options": {
+        "A": "Manhattan distance plus the number of misplaced tiles",
+        "B": "Manhattan distance of all tiles plus that of the blank",
+        "C": "Misplaced tiles counted only in the top row",
+        "D": "Twice the number of misplaced tiles on the whole board"
+      },
+      "answer": "C",
+      "explanation": "Counting misplaced tiles in one row gives a number <= the full misplaced count, which is already admissible, so it is admissible (but weak). The other three all overestimate a state that is one move from the goal: Manhattan + misplaced gives 1 + 1 = 2, adding the blank gives 1 + 1 = 2, and doubling gives 2, while the true cost is 1.",
+      "why": {
+        "A": "One move from the goal this gives 2, but one move solves it.",
+        "B": "Including the blank double-counts each move: 2 for a one-move state.",
+        "C": "Correct: it is never more than the full misplaced count, which never overestimates.",
+        "D": "Doubling gives 2 for a one-move state, more than the true cost 1."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Directed edges: S→A 1, S→B 2, A→D 1, A→F 2, D→E 2, E→G 10, F→G 9, B→G 3. Heuristic: h(S) = 5, h(A) = 6, h(B) = 3, h(D) = 5, h(E) = 6, h(F) = 5, h(G) = 0. Counting S and G, how many nodes do UCS and A* expand?",
+      "options": {
+        "A": "UCS 3, A* 3",
+        "B": "UCS 7, A* 4",
+        "C": "UCS 5, A* 3",
+        "D": "UCS 7, A* 3"
+      },
+      "answer": "D",
+      "explanation": "The cheapest path is S-B-G with cost 5. UCS expands every node with g < 5 before G: S (0), A (1), B (2), D (2), F (3), E (4), then G (5): 7 nodes. A*: f(A) = 1 + 6 = 7, f(B) = 2 + 3 = 5, so B goes first, and G via B has f = 5, which is popped next: S, B, G = 3 nodes. The heuristic steers A* away from the cheap-looking A side.",
+      "why": {
+        "A": "UCS has no heuristic, so it explores A, D, F and E, which are cheaper than 5.",
+        "B": "f(A) = 7 is above the optimal 5, so A* never expands A.",
+        "C": "E (g = 4) and F (g = 3) are below 5, so UCS expands them too.",
+        "D": "Correct: UCS explores every node cheaper than 5; A* goes straight down S-B-G."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "h is admissible. A designer uses h'(n) = h(n) + 5 for EVERY node, including the goal, and runs A* tree search. h' is not admissible. What happens to the path A* returns?",
+      "options": {
+        "A": "It stays optimal, since every f rises by 5 and the order is unchanged",
+        "B": "It may be suboptimal, since h' overestimates at every node",
+        "C": "It never terminates, since the goal's f is no longer equal to its g",
+        "D": "It returns the optimal cost plus 5, since f(goal) = g + 5"
+      },
+      "answer": "A",
+      "explanation": "Every node's f becomes g + h + 5, so all priorities shift by the same 5 and the queue order is exactly as before (ties too). A* expands the same nodes and pops the same goal, so the path is still optimal. Admissibility is a sufficient condition for optimality, not a necessary one; the returned cost is the path's g, not f.",
+      "why": {
+        "A": "Correct: a constant added to every node changes no comparison, so nothing changes.",
+        "B": "Overestimating hurts only when it changes the order; a uniform +5 does not.",
+        "C": "A* stops when the goal is popped; f(goal) = g + 5 does not block that.",
+        "D": "A* returns the path cost g; the +5 is only in the priority, not in the cost."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A game map has a free teleporter: stepping on pad X moves you instantly to pad Y on the far side of the map. Is straight-line distance to the goal still an admissible heuristic?",
+      "options": {
+        "A": "Yes, because straight-line distance is admissible on every map",
+        "B": "No, a teleporter route can cost less than the straight line",
+        "C": "Yes, as long as the teleporter is used at most once",
+        "D": "No, because teleporting makes the step costs negative"
+      },
+      "answer": "B",
+      "explanation": "Straight-line distance is admissible only because no route can be shorter than a straight line. A teleporter breaks that: from near X, the true cost to a goal near Y can be tiny while the straight line is long, so the heuristic overestimates. A fix: h(n) = min(SLD(n, goal), SLD(n, X) + SLD(Y, goal)).",
+      "why": {
+        "A": "SLD is safe only when every move covers at least its own straight-line length.",
+        "B": "Correct: the teleporter creates routes cheaper than the straight line, so SLD can overestimate.",
+        "C": "Even one teleport can make the true cost smaller than the straight line.",
+        "D": "The teleport step costs 0, not a negative amount; the problem is the shortcut."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Directed edges: S→A 1, S→B 3, A→B 1, B→G 3. Heuristic: h(S) = 0, h(A) = 4, h(B) = 0, h(G) = 0 (admissible). A* graph search is used, start S, goal G, ties broken alphabetically. If the implementation never reopens a closed node, what cost does it return?",
+      "options": {
+        "A": "5, because A* with an admissible heuristic is always optimal",
+        "B": "4, because f(A) = 1 + 4 is the cost of the route through A",
+        "C": "6, because B was closed with g = 3 before the path via A was found",
+        "D": "3, because B was expanded with f = 3 and G has h = 0"
+      },
+      "answer": "C",
+      "explanation": "f(A) = 1 + 4 = 5, f(B) = 3 + 0 = 3, so B is expanded first with g = 3 and closed; it adds G with g = 6. Next A (f = 5) is expanded and finds B with g = 2, but B is closed, so the cheaper path is thrown away. G is popped with g = 6, while S-A-B-G costs 5. The heuristic is admissible but not consistent (h(A) = 4 > 1 + h(B) = 1).",
+      "why": {
+        "A": "Admissible is enough for tree search; graph search without reopening needs consistency.",
+        "B": "f(A) = 5 is an estimate, and the real route through A costs 1 + 1 + 3 = 5, not 4.",
+        "C": "Correct: the inconsistent h lets B close with a non-optimal g, and no reopening means 6.",
+        "D": "f(B) = 3 is a priority; the path S-B-G actually costs 3 + 3 = 6."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this (buggy) Python A* code print?",
+      "code": "import heapq\ngraph = {\"S\": [(\"A\", 1), (\"G\", 10)], \"A\": [(\"B\", 2)], \"B\": [(\"G\", 3)], \"G\": []}\nh = {\"S\": 5, \"A\": 5, \"B\": 3, \"G\": 0}\npq = [(h[\"S\"], 0, \"S\")]\nwhile pq:\n    f, g, node = heapq.heappop(pq)\n    for nxt, cost in graph[node]:\n        if nxt == \"G\":\n            print(g + cost); pq = []; break\n        heapq.heappush(pq, (g + cost + h[nxt], g + cost, nxt))",
+      "lang": "python",
+      "options": {
+        "A": "6",
+        "B": "5",
+        "C": "11",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "The goal test runs when a successor is generated. Popping S first pushes A, then meets the edge S→G and prints 0 + 10 = 10 at once. The cheapest path S-A-B-G costs 1 + 2 + 3 = 6 and is never explored. Correct A* tests for the goal when a node is popped.",
+      "why": {
+        "A": "6 is the true optimum; the code stops before expanding A.",
+        "B": "5 is f(S) = h(S), a priority, not a path cost.",
+        "C": "11 adds the step to A as well; G was reached straight from S.",
+        "D": "Correct: G is reached directly from S on the first expansion, and the code stops there."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this Python weighted A* code print? (h is admissible.)",
+      "code": "import heapq\ndef wastar(graph, h, s, goal, w):\n    pq, best = [(w * h[s], 0, s)], {s: 0}\n    while pq:\n        f, g, n = heapq.heappop(pq)\n        if n == goal: return g\n        for m, c in graph[n]:\n            if g + c < best.get(m, float(\"inf\")):\n                best[m] = g + c\n                heapq.heappush(pq, (g + c + w * h[m], g + c, m))\ngraph = {\"S\": [(\"A\", 2), (\"B\", 1)], \"A\": [(\"G\", 4)], \"B\": [(\"G\", 4)], \"G\": []}\nh = {\"S\": 3, \"A\": 1, \"B\": 4, \"G\": 0}\nprint(wastar(graph, h, \"S\", \"G\", 1), wastar(graph, h, \"S\", \"G\", 3))",
+      "lang": "python",
+      "options": {
+        "A": "5 6",
+        "B": "5 5",
+        "C": "6 6",
+        "D": "6 5"
+      },
+      "answer": "A",
+      "explanation": "w = 1 (plain A*): f(A) = 2 + 1 = 3, f(B) = 1 + 4 = 5. A is expanded, G gets g = 6, f = 6; then B (f = 5) is expanded and G improves to 5, which is returned. w = 3: f(A) = 2 + 3 = 5, f(B) = 1 + 12 = 13. A is expanded, G gets f = 6 < 13, and G is popped with cost 6. Weighting h made the search trust the heuristic too much, but 6 is still within 3 × 5.",
+      "why": {
+        "A": "Correct: plain A* finds 5; weight 3 returns 6, within the bound w × C* = 15.",
+        "B": "With w = 3, f(B) = 13 is larger than G's f = 6, so the cheaper path via B is never opened.",
+        "C": "Plain A* with admissible h is optimal, so w = 1 must give 5.",
+        "D": "The order is reversed: the weighted run is the one that can return the costlier path."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Directed edges: S→A 2, A→G 2, S→G 5. True costs: h*(S) = 4, h*(A) = 2. Which heuristic is admissible but NOT consistent?",
+      "options": {
+        "A": "h(S) = 3, h(A) = 2",
+        "B": "h(S) = 4, h(A) = 1",
+        "C": "h(S) = 5, h(A) = 2",
+        "D": "h(S) = 2, h(A) = 3"
+      },
+      "answer": "B",
+      "explanation": "Option h(S) = 4, h(A) = 1: admissible (4 <= 4, 1 <= 2), but on edge S→A, 4 > 2 + 1 = 3, so it is inconsistent. h(S) = 3, h(A) = 2 passes every edge (3 <= 4, 3 <= 5, 2 <= 2), so it is consistent. h(S) = 5 overestimates S, and h(A) = 3 overestimates A, so those two are not even admissible.",
+      "why": {
+        "A": "This one is admissible and also consistent on all three edges.",
+        "B": "Correct: both values are <= h*, yet 4 > c(S, A) + h(A) = 3.",
+        "C": "h(S) = 5 > h*(S) = 4, so it is not admissible.",
+        "D": "h(A) = 3 > h*(A) = 2, so it is not admissible."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Directed edges: S→A 2, S→B 3, A→C 3, A→D 4, B→D 1, C→G 4, D→G 5, B→E 6, E→G 1. Heuristic (consistent): S 7, A 6, B 5, C 3, D 4, E 1, G 0. A* graph search, ties broken alphabetically. In what order are nodes expanded?",
+      "options": {
+        "A": "S, A, C, G",
+        "B": "S, B, E, G",
+        "C": "S, A, B, C, D, G",
+        "D": "S, A, B, D, C, E, G"
+      },
+      "answer": "C",
+      "explanation": "f(S) = 7. Expand S: A 2 + 6 = 8, B 3 + 5 = 8; tie, so A first. A adds C 5 + 3 = 8 and D 6 + 4 = 10. B (f 8, alphabetically before C) adds D with g = 4, f = 8 (cheaper, replaces 10) and E 9 + 1 = 10. C (f 8) adds G 9 + 0 = 9. D (f 8) finds G with g = 9 again, no improvement. G (f 9) is popped. Order: S, A, B, C, D, G; cost 9.",
+      "why": {
+        "A": "B, at f = 8, ties with A and comes before G (f = 9), so it cannot be skipped.",
+        "B": "This is greedy's order (h: B 5 < A 6, then E 1); A* uses f = g + h.",
+        "C": "Correct: all nodes with f = 8 (A, B, C, D) are expanded before G at f = 9.",
+        "D": "This is uniform-cost search's order by g; it also expands E, which A* skips."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "On four states, h1 = 2, 3, 1, 4 and h2 = 3, 5, 2, 4, with true costs h* = 3, 4, 2, 6. A student says 'h2 >= h1 everywhere, so h2 dominates and is the better choice for A*.' What is wrong?",
+      "options": {
+        "A": "Nothing; h2 is larger everywhere, so A* with h2 is optimal and faster",
+        "B": "h1 is not admissible either, because it is below h* at some states",
+        "C": "Dominance needs h2 > h1 at every state, and they tie at the fourth",
+        "D": "h2 = 5 exceeds h* = 4 at the second state, so it is not admissible"
+      },
+      "answer": "D",
+      "explanation": "Dominance only helps between ADMISSIBLE heuristics. Check h2 against h*: 3 <= 3, 5 <= 4 fails, 2 <= 2, 4 <= 6. Because h2 overestimates the second state, A* with h2 may return a costlier path. h1 is admissible (2 <= 3, 3 <= 4, 1 <= 2, 4 <= 6). Ties between h1 and h2 are allowed by the definition.",
+      "why": {
+        "A": "Larger is better only while both stay <= h*; h2 breaks that at the second state.",
+        "B": "Being below h* is exactly what admissible means; h1 is fine.",
+        "C": "The definition is h2 >= h1, so equal values are allowed.",
+        "D": "Correct: 5 > 4 makes h2 inadmissible, so its larger values are not a safe advantage."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A* finds a solution at depth d = 3 after generating N = 14 nodes. Using N + 1 = 1 + b* + (b*)² + (b*)³, what is the effective branching factor b*?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4.67",
+        "D": "2.41"
+      },
+      "answer": "A",
+      "explanation": "N + 1 = 15, so b + b² + b³ = 14. Try b = 2: 2 + 4 + 8 = 14. So b* = 2. (b = 3 would give 3 + 9 + 27 = 39, far too many.) A b* close to 1 means the heuristic focuses the search; 2 here is a modest branching per level.",
+      "why": {
+        "A": "Correct: 1 + 2 + 4 + 8 = 15 = N + 1.",
+        "B": "b = 3 gives 1 + 3 + 9 + 27 = 40, not 15.",
+        "C": "4.67 is N ÷ d = 14 ÷ 3, which is not how b* is defined.",
+        "D": "2.41 is the cube root of 14, which drops the lower levels of the tree."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code orders an A* frontier by f and breaks ties in favour of larger g. What does it print?",
+      "code": "frontier = [(\"P\", 4, 6), (\"Q\", 7, 3), (\"R\", 2, 8), (\"S\", 5, 6)]   # (node, g, h)\nfrontier.sort(key=lambda t: (t[1] + t[2], -t[1]))\nprint([t[0] for t in frontier])",
+      "lang": "python",
+      "options": {
+        "A": "['R', 'P', 'Q', 'S']",
+        "B": "['Q', 'P', 'R', 'S']",
+        "C": "['P', 'Q', 'R', 'S']",
+        "D": "['S', 'Q', 'P', 'R']"
+      },
+      "answer": "B",
+      "explanation": "f values: P 10, Q 10, R 10, S 11. P, Q and R tie on f, so the second key -g decides: Q (-7) < P (-4) < R (-2). S comes last with f = 11. Preferring larger g among equal f goes deeper, towards the goal, which often saves expansions.",
+      "why": {
+        "A": "This sorts ties by smaller g; the minus sign puts larger g first.",
+        "B": "Correct: among f = 10, larger g first: Q (7), P (4), R (2); then S (11).",
+        "C": "This keeps the original order for ties; the -g key reorders them.",
+        "D": "S has the largest f (11); sort() is ascending, so S goes last."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A search problem has branching factor b = 10 and solution depth d = 6. Roughly how many nodes must A* keep in memory in the worst case (about b^d), compared with IDA* (about b·d)?",
+      "options": {
+        "A": "A*: about 60; IDA*: about 1,000,000",
+        "B": "A*: about 1,000,000; IDA*: about 1,000,000",
+        "C": "A*: about 1,000,000; IDA*: about 60",
+        "D": "A*: about 1,000,000; IDA*: about 16"
+      },
+      "answer": "C",
+      "explanation": "A* keeps every generated node, which in the worst case grows like b^d = 10^6 = 1,000,000. IDA* is depth-first, so it keeps only the current path plus siblings: about b × d = 10 × 6 = 60 nodes. IDA* pays for this by re-expanding nodes in each new iteration.",
+      "why": {
+        "A": "The two are swapped; the memory problem belongs to A*, not to depth-first IDA*.",
+        "B": "IDA* does not store the whole frontier; that is its point.",
+        "C": "Correct: 10^6 for A* and 10 × 6 = 60 for IDA*.",
+        "D": "16 is b + d; the depth-first stack holds about b nodes at each of d levels."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A* tree search uses an admissible h. The optimal goal costs 11, and a worse goal G2 costs 14. Why can A* never pop G2 first?",
+      "options": {
+        "A": "h(G2) = 0, so f(G2) = 14 is smaller than every other f value",
+        "B": "The closed list stops G2 from ever being generated in tree search",
+        "C": "Admissibility makes every f equal to 11 along every path",
+        "D": "A node on the optimal path waits in the frontier with f <= 11"
+      },
+      "answer": "D",
+      "explanation": "Until the optimal goal is popped, some node n on the optimal path is in the frontier. Admissibility gives f(n) = g(n) + h(n) <= g(n) + h*(n) = 11. Since f(G2) = 14 + 0 = 14 > 11, n (and everything after it on the optimal path) is always popped before G2.",
+      "why": {
+        "A": "h(G2) = 0 makes f(G2) = 14, which is larger than f <= 11 on the optimal path.",
+        "B": "Tree search has no closed list; G2 can be generated, it just waits in the queue.",
+        "C": "f varies along paths; admissibility only bounds it by the optimal cost.",
+        "D": "Correct: admissibility keeps f <= 11 on the optimal path, below f(G2) = 14."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "An A* function checks 'if successor is the goal: return its cost' inside the loop that generates successors. Which change makes it return the optimal cost (with an admissible h)?",
+      "options": {
+        "A": "Move the goal check to just after a node is popped from the queue",
+        "B": "Make the heuristic consistent instead of only admissible",
+        "C": "Sort the successors by step cost before checking for the goal",
+        "D": "Use a FIFO queue so the goal is reached in the fewest steps"
+      },
+      "answer": "A",
+      "explanation": "Testing at generation returns the first path that touches the goal, even if a frontier node with smaller f could still lead to a cheaper one. Testing when a node is popped means the goal comes out only when its f = g is the smallest in the frontier, so no cheaper path can remain (with admissible h).",
+      "why": {
+        "A": "Correct: testing at pop time means no frontier node with smaller f remains.",
+        "B": "Even a consistent h cannot fix stopping before cheaper paths are explored.",
+        "C": "Sorting one node's successors does not consider the rest of the frontier.",
+        "D": "A FIFO queue gives fewest steps (BFS), not the cheapest cost."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Directed edges: S→A 3, S→B 2, A→G 6, B→C 2, C→G 3, B→D 1, D→G 7. Heuristic (consistent): S 6, A 3, B 4, C 3, D 3, G 0. Ties alphabetical, goal test when popped. Compared with A*, what does greedy best-first do?",
+      "options": {
+        "A": "Expands 6 nodes, the same as A*, and also returns cost 7",
+        "B": "Expands 3 nodes instead of 6, but returns cost 9 instead of 7",
+        "C": "Expands 3 nodes instead of 6, and returns the same cost 7",
+        "D": "Expands 4 nodes instead of 6, but returns cost 10 instead of 7"
+      },
+      "answer": "B",
+      "explanation": "Greedy: S, then A (h 3) beats B (h 4), then G (h 0) from A: 3 expansions, path S-A-G = 3 + 6 = 9. A*: f(A) = 3 + 3 = 6, f(B) = 2 + 4 = 6, so A, then B, then D (f = 3 + 3 = 6), then C (f = 4 + 3 = 7), then G with g = 7 (S-B-C-G): 6 expansions. Greedy is faster here but not optimal.",
+      "why": {
+        "A": "Greedy never expands B, C or D, because A's h = 3 leads it straight to G.",
+        "B": "Correct: greedy stops after S, A, G with cost 9; A* needs 6 expansions for cost 7.",
+        "C": "The greedy path S-A-G costs 3 + 6 = 9, not 7.",
+        "D": "Greedy expands only S, A, G, and S-B-D-G (cost 10) is never chosen."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python A* marks nodes as visited when they are PUSHED. The heuristic is consistent. What does it print?",
+      "code": "import heapq\ngraph = {\"S\": [(\"A\", 1), (\"B\", 4)], \"A\": [(\"B\", 2)], \"B\": [(\"G\", 1)], \"G\": []}\nh = {\"S\": 3, \"A\": 2, \"B\": 1, \"G\": 0}\npq, visited = [(h[\"S\"], 0, \"S\")], {\"S\"}\nwhile pq:\n    f, g, n = heapq.heappop(pq)\n    if n == \"G\":\n        print(g); break\n    for m, c in graph[n]:\n        if m not in visited:\n            visited.add(m)\n            heapq.heappush(pq, (g + c + h[m], g + c, m))",
+      "lang": "python",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "Popping S pushes A (g 1) and B (g 4) and marks both visited. Popping A finds B with g = 1 + 2 = 3, but B is already marked, so the cheaper path is skipped. B is popped with g = 4, pushes G with g = 5, and 5 is printed. The optimum S-A-B-G costs 4. Marking at push time freezes the first g found; a correct A* keeps the best g and updates it.",
+      "why": {
+        "A": "4 is the optimal cost, which needs B's g to be updated to 3.",
+        "B": "3 is f(S) = h(S), a priority, not a path cost.",
+        "C": "Correct: B keeps g = 4 from the direct edge, so G gets 4 + 1 = 5.",
+        "D": "6 is not the cost of any path the code builds."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Directed edges: S→A 1, S→B 3, A→B 1, B→G 3. Heuristic: h(S) = 0, h(A) = 4, h(B) = 0, h(G) = 0 (admissible). A* graph search is used, start S, goal G, ties broken alphabetically. This time the implementation DOES reopen a closed node when a cheaper path to it is found. How many times is B expanded, and what cost is returned?",
+      "options": {
+        "A": "B once; cost 5",
+        "B": "B once; cost 6",
+        "C": "B twice; cost 6",
+        "D": "B twice; cost 5"
+      },
+      "answer": "D",
+      "explanation": "B (f = 3) is expanded first with g = 3. Then A (f = 5) is expanded and finds B with g = 2 < 3, so B is reopened with f = 2 and expanded a second time, giving G g = 5. G is popped with cost 5 (S-A-B-G). Reopening repairs the damage of an inconsistent heuristic, at the price of repeated work.",
+      "why": {
+        "A": "B's first expansion (g = 3) happens before A is expanded, so B runs twice.",
+        "B": "Without reopening the answer would be 6; with reopening the cheaper path is used.",
+        "C": "The second expansion of B uses g = 2, so G's cost drops to 5.",
+        "D": "Correct: B is expanded with g = 3, then again with g = 2, and S-A-B-G costs 5."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In A* graph search with a CONSISTENT heuristic, node D was expanded with g = 7. A log shows a later path reaching D with g = 6. What does this tell you?",
+      "options": {
+        "A": "A bug, since with consistent h D's first expansion has the best g",
+        "B": "Nothing unusual, since A* often finds cheaper paths to closed nodes",
+        "C": "The heuristic is too weak, so A* should switch to greedy search",
+        "D": "D must be the goal, since only the goal can be reached twice"
+      },
+      "answer": "A",
+      "explanation": "With a consistent heuristic, f never decreases along a path, so A* expands nodes in non-decreasing order of f. That guarantees the first time a node is expanded, its g is already optimal. A cheaper g = 6 arriving later means the heuristic is not really consistent or the code is wrong (for example a bad priority or cost update).",
+      "why": {
+        "A": "Correct: consistency guarantees optimal g at first expansion, so g = 6 later means something is broken.",
+        "B": "That happens with inconsistent heuristics; consistency rules it out.",
+        "C": "A weak but consistent h still gives correct g values; switching to greedy loses optimality.",
+        "D": "Any state can be reached by several paths; that has nothing to do with being the goal."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "For the 8-puzzle, a student combines the two classic heuristics as h(n) = max(h1(n), h2(n)), where h1 is misplaced tiles and h2 is Manhattan distance. What is h(n) in practice?",
+      "options": {
+        "A": "Always equal to h1, since misplaced tiles is the safer estimate",
+        "B": "Always equal to h2, since every misplaced tile is at least 1 step away",
+        "C": "Sometimes h1 and sometimes h2, so h beats both on many states",
+        "D": "Not admissible, since the max of two heuristics can overestimate"
+      },
+      "answer": "B",
+      "explanation": "A misplaced tile adds 1 to h1 and at least 1 to h2, and a tile at home adds 0 to both. So h2 >= h1 on every state, and max(h1, h2) is simply h2. The combination is admissible but gives no gain here; max helps only when neither heuristic dominates the other.",
+      "why": {
+        "A": "max picks the larger value, and h1 is never larger than h2.",
+        "B": "Correct: h2 >= h1 on every state, so the max always picks h2.",
+        "C": "Because h2 dominates h1, h1 never wins the max.",
+        "D": "The max of admissible heuristics is admissible, since each is <= h*."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A delivery app gives cash-back on one road, so the planner models that road with cost -3 and runs A* with an admissible heuristic. Why can the result no longer be trusted?",
+      "options": {
+        "A": "A heuristic cannot be admissible on any graph that has a negative edge",
+        "B": "Negative costs make f larger, so A* stops before reaching the goal",
+        "C": "A* assumes costs >= 0, so a negative edge can leave a closed g wrong",
+        "D": "Priority queues cannot store negative numbers, so the program crashes"
+      },
+      "answer": "C",
+      "explanation": "A*, like Dijkstra and UCS, relies on path costs only growing as a path gets longer. A negative edge can make a path that looks expensive at first end up cheaper, after its nodes were already closed with a 'final' g. Negative edges need algorithms like Bellman-Ford, or the cash-back should be modelled differently.",
+      "why": {
+        "A": "Admissibility is a property of h; the failure comes from the negative edge itself.",
+        "B": "A negative edge makes f smaller, not larger, and A* still terminates on a finite graph.",
+        "C": "Correct: the 'expanded means final' reasoning breaks when costs can go down.",
+        "D": "heapq and other priority queues handle negative numbers without any problem."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A grid robot (4-direction moves, cost 1) may stop at either of two goal cells. What does this Python heuristic print?",
+      "code": "goals = [(0, 4), (6, 0)]\ndef h(p):\n    return min(abs(p[0] - gx) + abs(p[1] - gy) for gx, gy in goals)\n\nprint(h((3, 3)), h((5, 2)))",
+      "lang": "python",
+      "options": {
+        "A": "6 7",
+        "B": "10 10",
+        "C": "4 7",
+        "D": "4 3"
+      },
+      "answer": "D",
+      "explanation": "For (3, 3): to (0, 4) is 3 + 1 = 4, to (6, 0) is 3 + 3 = 6, min = 4. For (5, 2): to (0, 4) is 5 + 2 = 7, to (6, 0) is 1 + 2 = 3, min = 3. Taking the minimum over goals is admissible, because the robot only has to reach the nearest one.",
+      "why": {
+        "A": "6 and 7 are the distances to the FARTHER goal; that would overestimate.",
+        "B": "10 is the sum of both distances; the robot needs only one goal.",
+        "C": "4 7 always uses the first goal (0, 4); min() checks both.",
+        "D": "Correct: the nearest goal is 4 steps from (3, 3) and 3 steps from (5, 2)."
+      },
+      "topic": "Informed Search Heuristics and A*"
+    }
+  ]
+}

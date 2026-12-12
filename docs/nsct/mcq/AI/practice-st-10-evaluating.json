@@ -1,0 +1,1468 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A spam filter treats 'spam' as the positive class. It moves a genuine email from your teacher into the spam folder. In which cell of the confusion matrix does this email fall?",
+      "options": {
+        "A": "False positive (FP)",
+        "B": "False negative (FN)",
+        "C": "True positive (TP)",
+        "D": "True negative (TN)"
+      },
+      "answer": "A",
+      "explanation": "Read the two words separately. The model said 'spam', which is the positive class, so the second word is 'positive'. The model was wrong, because the email is genuine, so the first word is 'false'. A wrong positive prediction is a false positive.",
+      "why": {
+        "A": "Correct: the model predicted positive (spam) and that prediction was wrong.",
+        "B": "A false negative is a real spam email that the filter let into the inbox.",
+        "C": "A true positive would be a real spam email correctly sent to the spam folder.",
+        "D": "A true negative is a genuine email correctly left in the inbox."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A COVID test treats 'infected' as the positive class. Ali is infected, but his test result says 'not infected'. Which outcome is this?",
+      "options": {
+        "A": "False positive (FP)",
+        "B": "False negative (FN)",
+        "C": "True negative (TN)",
+        "D": "True positive (TP)"
+      },
+      "answer": "B",
+      "explanation": "The test predicted 'not infected', which is negative, and that prediction was wrong because Ali is infected. A wrong negative prediction is a false negative. In medical screening this is the dangerous mistake, because a sick person is sent home.",
+      "why": {
+        "A": "A false positive would be a healthy person whose test says 'infected'.",
+        "B": "Correct: the prediction was negative and it was wrong.",
+        "C": "A true negative needs Ali to be healthy; the 'not infected' result was wrong.",
+        "D": "A true positive would be an infected person whose test says 'infected'."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Recall is also known by which other name?",
+      "options": {
+        "A": "Specificity (true negative rate)",
+        "B": "Positive predictive value",
+        "C": "Sensitivity (true positive rate)",
+        "D": "False positive rate (fall-out)"
+      },
+      "answer": "C",
+      "explanation": "Recall = TP / (TP + FN): of all the real positives, the share the model caught. Doctors call this sensitivity, and on an ROC curve it is the true positive rate (the y axis). Specificity is the same idea for the negatives, and positive predictive value is another name for precision.",
+      "why": {
+        "A": "Specificity is TN / (TN + FP), the recall of the negative class.",
+        "B": "Positive predictive value is precision, TP / (TP + FP), which has FP below.",
+        "C": "Correct: recall, sensitivity and TPR are all TP / (TP + FN).",
+        "D": "The false positive rate is FP / (FP + TN), which equals 1 - specificity."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A fruit sorter is tested on 200 apples, with 'bruised' as the positive class: TP = 40, FN = 10, FP = 15, TN = 135. What is its accuracy?",
+      "options": {
+        "A": "90%",
+        "B": "80%",
+        "C": "72.7%",
+        "D": "87.5%"
+      },
+      "answer": "D",
+      "explanation": "Accuracy counts every correct answer over the total: (TP + TN) / total = (40 + 135) / 200 = 175 / 200 = 0.875 = 87.5%. The other options are other metrics from the same matrix: specificity 135 / 150 = 90%, recall 40 / 50 = 80% and precision 40 / 55 = 72.7%.",
+      "why": {
+        "A": "90% is specificity, 135 / (135 + 15), which only looks at the good apples.",
+        "B": "80% is recall, 40 / (40 + 10), which only looks at the bruised apples.",
+        "C": "72.7% is precision, 40 / (40 + 15), which only looks at apples flagged bruised.",
+        "D": "Correct: (40 + 135) / 200 = 0.875."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "An exam-cheating detector flags 24 students. Later checks show that 18 of them really cheated, 12 other cheaters were not flagged, and 64 honest students were not flagged. What is the detector's precision?",
+      "options": {
+        "A": "0.75",
+        "B": "0.60",
+        "C": "0.82",
+        "D": "0.50"
+      },
+      "answer": "A",
+      "explanation": "First fill the matrix. Flagged and cheated: TP = 18. Flagged but honest: FP = 24 - 18 = 6. Cheaters not flagged: FN = 12. Honest and not flagged: TN = 64. Precision = TP / (TP + FP) = 18 / 24 = 0.75. It answers: of the students we flagged, how many really cheated?",
+      "why": {
+        "A": "Correct: 18 of the 24 flagged students really cheated.",
+        "B": "0.60 is recall, 18 / (18 + 12), which divides by all real cheaters instead.",
+        "C": "0.82 is accuracy, (18 + 64) / 100, which also counts honest students.",
+        "D": "0.50 divides TP by TP + FP + FN; precision leaves the missed cheaters out."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A wildlife camera AI should spot leopards. The test set had 35 photos with a leopard, and the AI said 'leopard' for 21 of them. It also said 'leopard' for 7 photos with no leopard. What is its recall?",
+      "options": {
+        "A": "0.75",
+        "B": "0.60",
+        "C": "0.40",
+        "D": "0.50"
+      },
+      "answer": "B",
+      "explanation": "Recall asks: of the real leopard photos, how many did the AI catch? TP = 21 and the leopard photos it missed are FN = 35 - 21 = 14. Recall = 21 / (21 + 14) = 21 / 35 = 0.60. The 7 false alarms affect precision (21 / 28 = 0.75), not recall.",
+      "why": {
+        "A": "0.75 is precision, 21 / (21 + 7); it uses the false alarms instead of misses.",
+        "B": "Correct: 21 of the 35 real leopard photos were caught.",
+        "C": "0.40 is the miss rate, 14 / 35, which is 1 - recall.",
+        "D": "0.50 divides by TP + FP + FN = 42; recall ignores the false alarms."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A smoke-alarm model was tested on 80 situations with no fire and raised a false alarm in 8 of them. What is its specificity?",
+      "options": {
+        "A": "0.10",
+        "B": "0.11",
+        "C": "0.90",
+        "D": "It cannot be found without the number of real fires"
+      },
+      "answer": "C",
+      "explanation": "Specificity looks only at the real negatives: TN / (TN + FP). Of the 80 no-fire cases, 8 were false alarms (FP) and 80 - 8 = 72 were correct silences (TN). Specificity = 72 / 80 = 0.90. Real fires are positives, and specificity does not use them.",
+      "why": {
+        "A": "0.10 is the false positive rate, 8 / 80, which equals 1 - specificity.",
+        "B": "0.11 divides FP by TN (8 / 72); the denominator must be all negatives, TN + FP.",
+        "C": "Correct: 72 of the 80 no-fire situations were correctly left silent.",
+        "D": "Specificity uses only the negatives, so the fire cases are not needed."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A face-unlock system has a specificity of 0.97 when strangers try to unlock the phone (positive = 'owner'). What is its false positive rate, and what does it mean?",
+      "options": {
+        "A": "0.97: it unlocks for about 97 in 100 strangers",
+        "B": "0.03: it rejects about 3 in 100 tries by the owner",
+        "C": "0.97: it rejects about 97 in 100 tries by the owner",
+        "D": "0.03: it unlocks for about 3 in 100 strangers"
+      },
+      "answer": "D",
+      "explanation": "False positive rate = FP / (FP + TN) = 1 - specificity = 1 - 0.97 = 0.03. Strangers are the negatives here, so a false positive is a stranger wrongly accepted as the owner. About 3 in 100 strangers get in. Rejecting the owner would be a false negative, which belongs to recall, not to FPR.",
+      "why": {
+        "A": "0.97 is the specificity itself: the share of strangers correctly rejected.",
+        "B": "Rejecting the owner is a false negative; FPR is about strangers getting in.",
+        "C": "This mixes up specificity with the owner's miss rate, which uses positives.",
+        "D": "Correct: FPR = 1 - 0.97 = 0.03, the share of strangers wrongly accepted."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A model has precision 0.5 and recall 1.0. What is its F1 score?",
+      "options": {
+        "A": "0.67",
+        "B": "0.75",
+        "C": "0.50",
+        "D": "1.50"
+      },
+      "answer": "A",
+      "explanation": "F1 is the harmonic mean: 2 x P x R / (P + R) = 2 x 0.5 x 1.0 / (0.5 + 1.0) = 1.0 / 1.5 = 0.67. The harmonic mean is pulled towards the smaller value, so a perfect recall cannot hide a weak precision. The plain average would be 0.75.",
+      "why": {
+        "A": "Correct: 2 x 0.5 x 1.0 / 1.5 = 0.67.",
+        "B": "0.75 is the arithmetic mean (0.5 + 1.0) / 2; F1 is the harmonic mean.",
+        "C": "0.50 is just the smaller of the two; F1 is lower than the average but not the minimum.",
+        "D": "1.50 is P + R; a score above 1 is impossible for F1."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A house-price model (prices in lakh rupees) predicts 11, 12, 13 and 24 for four houses whose real prices are 10, 12, 15 and 20. What is the mean absolute error (MAE)?",
+      "options": {
+        "A": "-0.75",
+        "B": "1.75",
+        "C": "5.25",
+        "D": "2.29"
+      },
+      "answer": "B",
+      "explanation": "Errors (actual - predicted): 10 - 11 = -1, 12 - 12 = 0, 15 - 13 = 2, 20 - 24 = -4. Take absolute values: 1, 0, 2, 4. MAE = (1 + 0 + 2 + 4) / 4 = 7 / 4 = 1.75 lakh. Squaring instead gives MSE = (1 + 0 + 4 + 16) / 4 = 5.25 and RMSE = 2.29.",
+      "why": {
+        "A": "-0.75 averages the signed errors; positive and negative errors cancel out.",
+        "B": "Correct: the absolute errors 1, 0, 2, 4 average to 1.75.",
+        "C": "5.25 is the MSE: it squares the errors instead of taking absolute values.",
+        "D": "2.29 is the RMSE, the square root of the MSE, not the MAE."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "TP, FP and FN stay fixed, but the number of true negatives (TN) changes. Which metric stays exactly the same?",
+      "options": {
+        "A": "Accuracy",
+        "B": "Specificity",
+        "C": "Precision",
+        "D": "False positive rate"
+      },
+      "answer": "C",
+      "explanation": "Look at each formula. Precision = TP / (TP + FP) has no TN in it, so it cannot change. Accuracy = (TP + TN) / total, specificity = TN / (TN + FP) and FPR = FP / (FP + TN) all contain TN. This is why precision, recall and F1 are preferred when TN is huge and uninteresting.",
+      "why": {
+        "A": "Accuracy has TN on top and in the total, so it rises as TN grows.",
+        "B": "Specificity is TN / (TN + FP), so it moves whenever TN moves.",
+        "C": "Correct: TP / (TP + FP) does not contain TN at all.",
+        "D": "FPR is FP / (FP + TN); more TN makes it smaller."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A model that predicts students' exam marks scores R-squared = 0 on the test set. What does this tell you?",
+      "options": {
+        "A": "It predicts every single mark exactly, with no error at all",
+        "B": "Its predictions are wrong by zero marks on average only",
+        "C": "It explains exactly half of the variation in the marks",
+        "D": "It does no better than always predicting the average mark"
+      },
+      "answer": "D",
+      "explanation": "R-squared = 1 - SS_res / SS_tot compares the model with a baseline that always predicts the mean. R-squared = 0 means SS_res = SS_tot: the model's squared errors are as large as the mean predictor's. R-squared = 1 is perfect; 0.5 would mean half the variation is explained.",
+      "why": {
+        "A": "A perfect model has R-squared = 1, not 0.",
+        "B": "Zero average error is about MAE or bias, not R-squared; R-squared = 0 is weak.",
+        "C": "Explaining half of the variation would be R-squared = 0.5.",
+        "D": "Correct: R-squared = 0 means the model is no better than predicting the mean."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A model predicts food delivery time in minutes. In which units are its MAE, MSE and RMSE measured?",
+      "options": {
+        "A": "MAE and RMSE in minutes; MSE in minutes squared",
+        "B": "All three in minutes, since each one averages errors",
+        "C": "MAE in minutes; MSE and RMSE in minutes squared",
+        "D": "All three are unitless numbers between 0 and 1"
+      },
+      "answer": "A",
+      "explanation": "MAE averages |error|, so it stays in minutes. MSE averages error squared, so its unit is minutes squared. RMSE takes the square root of MSE, which brings it back to minutes. That is the reason RMSE is often reported instead of MSE.",
+      "why": {
+        "A": "Correct: squaring gives minutes squared; the square root brings RMSE back to minutes.",
+        "B": "MSE squares each error, so its unit is minutes squared, not minutes.",
+        "C": "RMSE takes the square root of MSE, which returns it to minutes.",
+        "D": "Only scores like R-squared are unitless; these errors carry the target's unit."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "y_true = [1, 0, 1, 1, 0, 0, 1, 0]\ny_pred = [1, 0, 0, 1, 0, 1, 1, 0]\ncorrect = sum(1 for t, p in zip(y_true, y_pred) if t == p)\nprint(correct / len(y_true))",
+      "lang": "python",
+      "options": {
+        "A": "6",
+        "B": "0.75",
+        "C": "0",
+        "D": "0.25"
+      },
+      "answer": "B",
+      "explanation": "Compare the lists position by position: they agree at positions 0, 1, 3, 4, 6 and 7 and disagree at 2 and 5. So correct = 6. Accuracy = 6 / 8 = 0.75. In Python 3, / is true division, so the result is a float.",
+      "why": {
+        "A": "6 is the count of correct predictions before dividing by 8.",
+        "B": "Correct: 6 of the 8 predictions match, and 6 / 8 = 0.75.",
+        "C": "0 is what C++ integer division would give; Python 3's / keeps the fraction.",
+        "D": "0.25 is the error rate, 2 / 8, which counts the mismatches."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "y_true = [1, 1, 0, 0, 1, 0, 1, 0, 0, 1]\ny_pred = [1, 0, 0, 1, 1, 0, 1, 1, 0, 1]\ntp = sum(t == 1 and p == 1 for t, p in zip(y_true, y_pred))\nfp = sum(t == 0 and p == 1 for t, p in zip(y_true, y_pred))\nfn = sum(t == 1 and p == 0 for t, p in zip(y_true, y_pred))\nprint(tp, fp, fn)",
+      "lang": "python",
+      "options": {
+        "A": "4 1 2",
+        "B": "3 2 1",
+        "C": "4 2 1",
+        "D": "4 2 3"
+      },
+      "answer": "C",
+      "explanation": "Pair the values: (1,1) TP, (1,0) FN, (0,0) TN, (0,1) FP, (1,1) TP, (0,0) TN, (1,1) TP, (0,1) FP, (0,0) TN, (1,1) TP. Counting gives TP = 4, FP = 2, FN = 1 (and TN = 3). sum() of True/False values counts the Trues.",
+      "why": {
+        "A": "This swaps FP and FN: FP is predicted 1 when the truth is 0.",
+        "B": "The last pair (1, 1) is also a true positive, which makes 4, not 3.",
+        "C": "Correct: 4 true positives, 2 false positives and 1 false negative.",
+        "D": "3 is the number of true negatives, not false negatives."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A bank's system automatically freezes every account it flags as fraud, with no human review. Freezing an honest customer's account causes complaints and lost customers. Which metric should the bank push highest?",
+      "options": {
+        "A": "Recall, so that every fraud is caught even with many false flags",
+        "B": "Accuracy, since fraud is rare and accuracy covers all four cells",
+        "C": "MAE, since it measures how large each wrong decision is overall",
+        "D": "Precision, so that flagged accounts are almost always real fraud"
+      },
+      "answer": "D",
+      "explanation": "Here the costly mistake is a false positive: an honest account frozen. Precision = TP / (TP + FP) is high only when few flagged accounts are honest. Recall would matter most if a human reviewed every flag cheaply. Accuracy is misleading because fraud is rare, and MAE is a regression metric.",
+      "why": {
+        "A": "Pushing recall raises false flags, which is exactly what hurts here.",
+        "B": "With rare fraud, a model that flags nobody already has very high accuracy.",
+        "C": "MAE measures numeric regression errors, not yes/no fraud decisions.",
+        "D": "Correct: an automatic freeze makes false positives the costly mistake."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A factory AI flags brake pads that might be faulty, and a worker then re-checks each flagged pad cheaply. A faulty pad that is shipped can cause a crash. Which metric matters most?",
+      "options": {
+        "A": "Recall, so that almost no faulty pad slips through",
+        "B": "Precision, so that re-checks are rarely wasted",
+        "C": "Accuracy, so that the overall hit rate looks good",
+        "D": "Specificity, so that good pads are rarely re-checked"
+      },
+      "answer": "A",
+      "explanation": "The costly mistake is a false negative: a faulty pad that is not flagged and gets shipped. Recall = TP / (TP + FN) measures how many faulty pads are caught. False alarms (FP) only cost a cheap re-check, so lower precision or specificity is acceptable.",
+      "why": {
+        "A": "Correct: missing a faulty pad (FN) is the dangerous mistake, and recall counts it.",
+        "B": "Wasted re-checks are cheap here, so precision is not the main concern.",
+        "C": "Faulty pads are rare, so accuracy can be high while many are missed.",
+        "D": "Specificity limits false alarms, which only cost a cheap re-check."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A loan dataset has 700 'repaid' and 300 'defaulted' applications. A new model reaches 72% accuracy on it. What is the most sensible conclusion?",
+      "options": {
+        "A": "It is a strong model, because 72% is well above the 50% coin-flip mark",
+        "B": "It is barely better than always predicting 'repaid', which scores 70%",
+        "C": "It is useless, because any accuracy below 90% means the model failed",
+        "D": "It must catch 72% of the defaulters, since accuracy equals their recall"
+      },
+      "answer": "B",
+      "explanation": "Always compare with a baseline. A trivial model that always predicts the majority class 'repaid' is right 700 / 1000 = 70% of the time. The new model adds only 2 points over that, so it has learned very little. Check its recall for 'defaulted' before trusting it.",
+      "why": {
+        "A": "50% is the wrong baseline; with a 70/30 split, 'always repaid' scores 70%.",
+        "B": "Correct: the majority baseline already gets 700 / 1000 = 70%.",
+        "C": "There is no fixed 90% rule; a score is judged against a baseline and the task.",
+        "D": "Accuracy mixes both classes; it says nothing direct about defaulter recall."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python code turns model scores into labels with a threshold. What does it print?",
+      "code": "scores = [0.92, 0.35, 0.50, 0.48, 0.77, 0.15, 0.66]\nlabels = [\"spam\" if s >= 0.5 else \"ham\" for s in scores]\nprint(labels.count(\"spam\"), labels.count(\"ham\"))",
+      "lang": "python",
+      "options": {
+        "A": "3 4",
+        "B": "5 2",
+        "C": "4 3",
+        "D": "2 5"
+      },
+      "answer": "C",
+      "explanation": "A score counts as spam when it is at least 0.5. The spam scores are 0.92, 0.50, 0.77 and 0.66, which is 4. The ham scores are 0.35, 0.48 and 0.15, which is 3. Note that 0.50 itself passes, because the test is >=, not >.",
+      "why": {
+        "A": "3 spam would need the test to be >, which drops the 0.50 score.",
+        "B": "0.48 is below 0.5, so it is ham, not spam.",
+        "C": "Correct: 0.92, 0.50, 0.77 and 0.66 are at least 0.5.",
+        "D": "This swaps the counts, or treats low scores as spam."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Two models score the same 91% validation accuracy. One is a depth-3 decision tree; the other is a 50-layer neural network. Which should you prefer, following standard model-choice advice?",
+      "options": {
+        "A": "The 50-layer network: deeper models always generalise better",
+        "B": "Either one: equal validation accuracy makes them equal in every way",
+        "C": "The 50-layer network: it is bound to win on the test set later",
+        "D": "The depth-3 tree: equal accuracy, simpler and easier to explain"
+      },
+      "answer": "D",
+      "explanation": "When two models perform equally well, Occam's razor says to prefer the simpler one. A shallow tree is faster, easier to explain and less likely to overfit. Speed, interpretability and fairness matter too, so equal accuracy does not make the models equal.",
+      "why": {
+        "A": "Depth does not guarantee better generalisation; big models can overfit.",
+        "B": "Speed, interpretability and fairness still differ between the two models.",
+        "C": "Nothing about equal validation scores predicts the deep model will win later.",
+        "D": "Correct: with equal scores, the simpler and more interpretable model wins."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A plagiarism checker is tested on 100 essays: TP = 30, FP = 20, FN = 10, TN = 40. What is its F1 score (to two decimal places)?",
+      "options": {
+        "A": "0.67",
+        "B": "0.68",
+        "C": "0.70",
+        "D": "0.45"
+      },
+      "answer": "A",
+      "explanation": "Precision = 30 / (30 + 20) = 0.6. Recall = 30 / (30 + 10) = 0.75. F1 = 2 x 0.6 x 0.75 / (0.6 + 0.75) = 0.9 / 1.35 = 0.667, so 0.67. The arithmetic mean 0.675 rounds to 0.68, which is the classic wrong answer.",
+      "why": {
+        "A": "Correct: 2 x 0.6 x 0.75 / 1.35 = 0.667.",
+        "B": "0.68 is the arithmetic mean (0.6 + 0.75) / 2 = 0.675 rounded; F1 is harmonic.",
+        "C": "0.70 is the accuracy, (30 + 40) / 100.",
+        "D": "0.45 is P x R without the factor 2 and the division by P + R."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A model has precision 0.8 and recall 0.5. What is its F1 score (to two decimal places)?",
+      "options": {
+        "A": "0.65",
+        "B": "0.62",
+        "C": "0.40",
+        "D": "0.80"
+      },
+      "answer": "B",
+      "explanation": "F1 = 2 x P x R / (P + R) = 2 x 0.8 x 0.5 / 1.3 = 0.8 / 1.3 = 0.615, so 0.62. It is lower than the plain average 0.65 because the harmonic mean leans towards the weaker value, recall 0.5.",
+      "why": {
+        "A": "0.65 is the arithmetic mean; F1 leans towards the smaller value.",
+        "B": "Correct: 0.8 / 1.3 = 0.615.",
+        "C": "0.40 is P x R; the formula also needs x 2 and / (P + R).",
+        "D": "0.80 is 2 x P x R without dividing by P + R (it equals the precision here)."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A tumour detector is tested on images that contain 100 real tumours. Its recall is 0.9 and its precision is 0.75. How many false positives did it make?",
+      "options": {
+        "A": "10",
+        "B": "25",
+        "C": "30",
+        "D": "120"
+      },
+      "answer": "C",
+      "explanation": "Work backwards. Recall = TP / 100 = 0.9, so TP = 90 (and FN = 10). Precision = TP / (TP + FP) = 0.75, so TP + FP = 90 / 0.75 = 120 predicted positives. FP = 120 - 90 = 30. Check: 90 / 120 = 0.75.",
+      "why": {
+        "A": "10 is the number of missed tumours (FN), not false alarms.",
+        "B": "25 applies 1 - precision to the 100 real tumours; precision is over predictions.",
+        "C": "Correct: 120 predicted positives minus 90 true positives = 30.",
+        "D": "120 is the total number of positive predictions, TP + FP."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "tp, fp, fn, tn = 12, 4, 8, 76\nprecision = tp / (tp + fp)\nrecall = tp / (tp + fn)\nprint(round(precision, 2), round(recall, 2))",
+      "lang": "python",
+      "options": {
+        "A": "0.6 0.75",
+        "B": "0.75 0.9",
+        "C": "0.88 0.6",
+        "D": "0.75 0.6"
+      },
+      "answer": "D",
+      "explanation": "Precision = 12 / (12 + 4) = 12 / 16 = 0.75. Recall = 12 / (12 + 8) = 12 / 20 = 0.6. round(0.6, 2) prints as 0.6 because Python does not add a trailing zero. TN is not used by either formula.",
+      "why": {
+        "A": "The order is swapped: precision is printed first and uses FP.",
+        "B": "0.9 is TN / (TN + FN) = 76 / 84, which is not recall.",
+        "C": "0.88 is accuracy, (12 + 76) / 100, not precision.",
+        "D": "Correct: 12 / 16 = 0.75 and 12 / 20 = 0.6."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import math\nactual = [4, 7, 10, 3]\npred = [5, 5, 10, 6]\nerrors = [a - p for a, p in zip(actual, pred)]\nmse = sum(e * e for e in errors) / len(errors)\nprint(mse, round(math.sqrt(mse), 2))",
+      "lang": "python",
+      "options": {
+        "A": "3.5 1.87",
+        "B": "1.5 1.22",
+        "C": "14 3.74",
+        "D": "3.5 1.5"
+      },
+      "answer": "A",
+      "explanation": "Errors: 4 - 5 = -1, 7 - 5 = 2, 10 - 10 = 0, 3 - 6 = -3. Squares: 1, 4, 0, 9, which sum to 14. MSE = 14 / 4 = 3.5. RMSE = sqrt(3.5) = 1.87. Squaring makes every error positive, so nothing cancels.",
+      "why": {
+        "A": "Correct: MSE = 14 / 4 = 3.5 and its square root is 1.87.",
+        "B": "1.5 is the MAE (1 + 2 + 0 + 3) / 4; the code squares the errors.",
+        "C": "14 is the sum of squares before dividing by the 4 errors.",
+        "D": "1.5 is the MAE again; the second value is the square root of the MSE."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "scores = [0.95, 0.80, 0.72, 0.65, 0.55, 0.40, 0.30, 0.10]\nlabels = [1, 1, 0, 1, 0, 1, 1, 0]\nt = 0.7\ntp = sum(1 for s, y in zip(scores, labels) if s >= t and y == 1)\nfp = sum(1 for s, y in zip(scores, labels) if s >= t and y == 0)\nfn = sum(1 for s, y in zip(scores, labels) if s < t and y == 1)\nprint(round(tp / (tp + fp), 2), round(tp / (tp + fn), 2))",
+      "lang": "python",
+      "options": {
+        "A": "0.4 0.67",
+        "B": "0.67 0.4",
+        "C": "0.75 0.6",
+        "D": "0.67 0.5"
+      },
+      "answer": "B",
+      "explanation": "Scores at or above 0.7 are 0.95 (1), 0.80 (1) and 0.72 (0): TP = 2, FP = 1. Positives below 0.7 are 0.65, 0.40 and 0.30: FN = 3. Precision = 2 / 3 = 0.67. Recall = 2 / 5 = 0.4.",
+      "why": {
+        "A": "The two values are swapped; the first one printed is precision.",
+        "B": "Correct: precision 2 / 3 and recall 2 / 5.",
+        "C": "0.75 and 0.6 are the values at threshold 0.6, where 0.65 also counts as positive.",
+        "D": "0.5 forgets that 0.65 is below 0.7, so it is a missed positive too."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "For screening a rare disease, Model A has 97% accuracy and 10% recall; Model B has 92% accuracy and 85% recall. Which model should the hospital choose?",
+      "options": {
+        "A": "Model A, since its accuracy is five percentage points higher",
+        "B": "Model A, since a high accuracy guarantees a high recall too",
+        "C": "Model B, since it catches far more of the patients who are ill",
+        "D": "Neither, since an accuracy under 95% is never acceptable"
+      },
+      "answer": "C",
+      "explanation": "With a rare disease, accuracy is dominated by healthy people, so a model can look accurate while missing most sick patients. Model A misses 90% of them. In screening, a missed patient (FN) is the costly mistake, so recall decides, and Model B catches 85%.",
+      "why": {
+        "A": "A's extra accuracy comes from the many healthy people; it misses 9 in 10 patients.",
+        "B": "Model A itself shows high accuracy with 10% recall, so no such guarantee exists.",
+        "C": "Correct: in screening, recall matters most, and B catches 85% versus 10%.",
+        "D": "There is no fixed accuracy cut-off; the cost of each mistake decides."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "5-fold cross-validation gives these fold accuracies: 0.80, 0.85, 0.78, 0.82, 0.90. Which value is normally reported as the cross-validated accuracy?",
+      "options": {
+        "A": "0.90, the best of the five fold scores",
+        "B": "0.82, the middle (median) fold score",
+        "C": "0.78, the worst of the five fold scores",
+        "D": "0.83, the mean of the five fold scores"
+      },
+      "answer": "D",
+      "explanation": "Cross-validation reports the mean over all folds, often with the spread as well: (0.80 + 0.85 + 0.78 + 0.82 + 0.90) / 5 = 4.15 / 5 = 0.83. Picking the best fold is cherry-picking and gives an optimistic estimate.",
+      "why": {
+        "A": "Reporting only the best fold is cherry-picking and is too optimistic.",
+        "B": "The standard summary is the mean; 0.82 is the median of the sorted scores.",
+        "C": "The worst fold is too pessimistic; every fold counts equally in the mean.",
+        "D": "Correct: 4.15 / 5 = 0.83."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Leave-one-out cross-validation is run on 50 labelled examples. How many models are trained, and on how many examples is each one trained?",
+      "options": {
+        "A": "50 models, each trained on 49 examples",
+        "B": "1 model, trained on 49 examples",
+        "C": "49 models, each trained on 50 examples",
+        "D": "50 models, each trained on 50 examples"
+      },
+      "answer": "A",
+      "explanation": "Leave-one-out is k-fold cross-validation with k = n. Each round holds out one example for testing and trains on the other 49. Every example is held out once, so there are 50 rounds and 50 models.",
+      "why": {
+        "A": "Correct: k = n = 50 rounds, each training on 50 - 1 = 49 examples.",
+        "B": "Every example must be held out once, which needs 50 rounds, not one.",
+        "C": "This swaps the numbers: one example is left out, so each model sees 49.",
+        "D": "Training on all 50 would include the held-out example, which leaks the test."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A student tries k = 1 to 20 for a kNN classifier, checks the test-set accuracy for each k, picks the best (k = 7, 91%) and reports 91% as the expected accuracy on new data. What is wrong?",
+      "options": {
+        "A": "Nothing, because test accuracy is always the most honest score",
+        "B": "91% is optimistic, because the test set was used to pick k",
+        "C": "91% is too low, because kNN keeps improving as k grows larger",
+        "D": "Nothing, as long as the model never trained on the test rows"
+      },
+      "answer": "B",
+      "explanation": "Choosing k by looking at test accuracy turns the test set into a tuning set. The best of 20 tries is partly luck on those particular rows, so 91% overstates future performance. k should be chosen on a validation set or with cross-validation, and the test set used once at the end.",
+      "why": {
+        "A": "Test accuracy is honest only if the test set played no part in choices.",
+        "B": "Correct: selecting by test score makes the test score optimistically biased.",
+        "C": "Accuracy does not keep rising with k; a large k underfits.",
+        "D": "Using the test set to choose k is a leak even without training on it."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A model predicts whether a patient has diabetes. One input column is 'prescribed insulin (yes/no)', which doctors fill in after diagnosis. Test accuracy is 99%. What is the most likely problem?",
+      "options": {
+        "A": "Underfitting: the model is too simple to learn the pattern",
+        "B": "Class imbalance: most patients are healthy, inflating accuracy",
+        "C": "Data leakage: that column is known only after the diagnosis",
+        "D": "Overfitting: the model memorised rows and fails on new rows"
+      },
+      "answer": "C",
+      "explanation": "The insulin column is filled in because the patient was already diagnosed, so it almost gives the answer away. At prediction time, before diagnosis, it will not exist, so the 99% will collapse in real use. This is target leakage. Drop features that are recorded after the outcome.",
+      "why": {
+        "A": "An underfitting model scores low; this one scores 99%.",
+        "B": "Imbalance can inflate accuracy, but here a column reveals the answer directly.",
+        "C": "Correct: the feature leaks the label and will not exist at prediction time.",
+        "D": "An overfit model does badly on the test set; here the test score is 99%."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "At one threshold a classifier gets TP = 60, FN = 40, FP = 20, TN = 180. Where is this point on the ROC curve, written as (x, y)?",
+      "options": {
+        "A": "(0.6, 0.1)",
+        "B": "(0.25, 0.6)",
+        "C": "(0.1, 0.75)",
+        "D": "(0.1, 0.6)"
+      },
+      "answer": "D",
+      "explanation": "The ROC curve plots FPR on the x axis and TPR on the y axis. FPR = FP / (FP + TN) = 20 / 200 = 0.1. TPR = TP / (TP + FN) = 60 / 100 = 0.6. So the point is (0.1, 0.6).",
+      "why": {
+        "A": "The axes are swapped: FPR goes on x and TPR on y.",
+        "B": "0.25 is FP / (FP + TP), the share of false alarms among predictions, not FPR.",
+        "C": "0.75 is precision, 60 / 80; the ROC y axis is recall.",
+        "D": "Correct: x = FPR = 20 / 200 and y = TPR = 60 / 100."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A model has a ROC AUC of 0.8. Which statement describes this correctly?",
+      "options": {
+        "A": "A random positive gets a higher score than a random negative 80% of the time",
+        "B": "The model labels exactly 80% of all examples correctly when the threshold is 0.5",
+        "C": "80% of the examples that the model calls positive are really positive cases",
+        "D": "The model catches 80% of the positives at every possible threshold value"
+      },
+      "answer": "A",
+      "explanation": "AUC measures ranking, not one threshold. It equals the probability that a randomly chosen positive example receives a higher score than a randomly chosen negative one. 0.5 is random ranking and 1.0 is perfect. Accuracy and precision depend on one chosen threshold.",
+      "why": {
+        "A": "Correct: AUC is the probability of ranking a random positive above a random negative.",
+        "B": "That is accuracy at one threshold; AUC summarises all thresholds.",
+        "C": "That is precision at one threshold, not the area under the ROC curve.",
+        "D": "Recall changes with the threshold; it cannot be 80% at every threshold."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Three ROC curves: Model P passes through (0.1, 0.9); Model Q lies on the diagonal from (0, 0) to (1, 1); Model R passes through (0.4, 0.5) and stays just above the diagonal. What is the most likely ranking from best to worst?",
+      "options": {
+        "A": "Q, R, P",
+        "B": "P, R, Q",
+        "C": "R, P, Q",
+        "D": "P, Q, R"
+      },
+      "answer": "B",
+      "explanation": "A better curve bends towards the top-left corner (low FPR, high TPR). P catches 90% of positives at only 10% FPR, so it is best. R is slightly above the diagonal, so slightly better than random. Q on the diagonal is random guessing (AUC 0.5), so it is worst.",
+      "why": {
+        "A": "This reverses the ranking; the diagonal is the random baseline, not the best.",
+        "B": "Correct: P hugs the top-left, R is just above random, Q is random.",
+        "C": "R's point (0.4, 0.5) is far worse than P's (0.1, 0.9).",
+        "D": "R stays above the diagonal, so it beats random model Q."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A taxi-fare model makes absolute errors of 1, 1, 1 and 9 (in tens of rupees) on four trips. What are its MAE and RMSE?",
+      "options": {
+        "A": "MAE = 3, RMSE = 3",
+        "B": "MAE about 4.58, RMSE = 3",
+        "C": "MAE = 3, RMSE about 4.58",
+        "D": "MAE = 3, RMSE = 21"
+      },
+      "answer": "C",
+      "explanation": "MAE = (1 + 1 + 1 + 9) / 4 = 12 / 4 = 3. MSE = (1 + 1 + 1 + 81) / 4 = 84 / 4 = 21, so RMSE = sqrt(21) = 4.58. The one large error of 9 pulls RMSE well above MAE, because squaring punishes big errors more.",
+      "why": {
+        "A": "RMSE equals MAE only when all errors are the same size; here one error is 9.",
+        "B": "The two values are swapped; RMSE is never smaller than MAE.",
+        "C": "Correct: MAE = 12 / 4 = 3 and RMSE = sqrt(21) = 4.58.",
+        "D": "21 is the MSE; RMSE takes its square root."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "On four houses, Model A's absolute errors are 2, 2, 2, 2 and Model B's are 0, 0, 0, 8 (in lakh rupees). Which statement is true?",
+      "options": {
+        "A": "Same RMSE of 2, but B has the higher MAE (8 versus 2)",
+        "B": "B is better on both, since three of its errors are zero",
+        "C": "A is worse on both, since every one of its errors is non-zero",
+        "D": "Same MAE of 2, but B has the higher RMSE (4 versus 2)"
+      },
+      "answer": "D",
+      "explanation": "MAE: A = 8 / 4 = 2 and B = 8 / 4 = 2, a tie. RMSE: A = sqrt(16 / 4) = 2 and B = sqrt(64 / 4) = 4. RMSE squares the errors, so B's single big miss counts heavily. If large errors are especially bad, RMSE prefers A.",
+      "why": {
+        "A": "The MAEs are equal (both 2); it is RMSE that differs.",
+        "B": "B's one error of 8 gives it the worse RMSE.",
+        "C": "A ties B on MAE and beats it on RMSE.",
+        "D": "Correct: both MAEs are 2; RMSE is 2 for A and 4 for B."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A fruit classifier's 3-class confusion matrix (rows = actual, columns = predicted, order apple, banana, mango) is: apple row 50, 3, 7; banana row 2, 40, 8; mango row 5, 5, 30. What is its overall accuracy?",
+      "options": {
+        "A": "80%",
+        "B": "79.4%",
+        "C": "75%",
+        "D": "83.3%"
+      },
+      "answer": "A",
+      "explanation": "Correct predictions sit on the diagonal: 50 + 40 + 30 = 120. The total is 60 + 50 + 40 = 150. Accuracy = 120 / 150 = 80%. The per-class recalls are apple 50 / 60 = 83.3%, banana 40 / 50 = 80% and mango 30 / 40 = 75%.",
+      "why": {
+        "A": "Correct: the diagonal sum 120 over the total 150.",
+        "B": "79.4% is the plain average of the three class recalls (macro recall).",
+        "C": "75% is only the mango recall, 30 / 40.",
+        "D": "83.3% is only the apple recall, 50 / 60."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A pet classifier's confusion matrix (rows = actual, columns = predicted, order cat, dog, rabbit) is: cat row 40, 6, 4; dog row 10, 35, 0; rabbit row 0, 9, 41. What is the precision for the class 'dog'?",
+      "options": {
+        "A": "0.78",
+        "B": "0.70",
+        "C": "0.30",
+        "D": "0.24"
+      },
+      "answer": "B",
+      "explanation": "Precision for dog looks down the 'predicted dog' column: 6 + 35 + 9 = 50 images were called dog, and 35 really were dogs. Precision = 35 / 50 = 0.70. Recall for dog would use the 'actual dog' row instead: 35 / 45 = 0.78.",
+      "why": {
+        "A": "0.78 is dog recall, 35 / 45, which reads the row instead of the column.",
+        "B": "Correct: 35 of the 50 images predicted 'dog' are dogs.",
+        "C": "0.30 is the share of wrong 'dog' predictions, 15 / 50, which is 1 - precision.",
+        "D": "0.24 divides by all 145 images instead of by the 'dog' column."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A 3-class model has per-class recall 0.9 for class A (500 examples), 0.5 for class B (100 examples) and 0.7 for class C (400 examples). What is its macro-averaged recall?",
+      "options": {
+        "A": "0.78",
+        "B": "0.90",
+        "C": "0.70",
+        "D": "0.50"
+      },
+      "answer": "C",
+      "explanation": "Macro averaging gives every class the same weight, whatever its size: (0.9 + 0.5 + 0.7) / 3 = 2.1 / 3 = 0.70. Weighting by class size instead gives (450 + 50 + 280) / 1000 = 0.78, the weighted (or micro) recall, which hides the weak class B.",
+      "why": {
+        "A": "0.78 weights each class by its size; that is weighted (micro) recall, not macro.",
+        "B": "0.90 is only class A's recall, the largest class.",
+        "C": "Correct: (0.9 + 0.5 + 0.7) / 3 = 0.70.",
+        "D": "0.50 is only class B's recall, the weakest class."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A dataset has 1,200 examples, of which 240 are fraud. A stratified 75/25 train/test split is made. How many fraud cases end up in the test set?",
+      "options": {
+        "A": "300",
+        "B": "180",
+        "C": "240",
+        "D": "60"
+      },
+      "answer": "D",
+      "explanation": "Stratified splitting keeps the class proportions in each split. Fraud is 240 / 1200 = 20% of the data. The test set has 25% of 1,200 = 300 examples, and 20% of 300 = 60 are fraud (equivalently 25% of 240 = 60). The other 180 fraud cases go to training.",
+      "why": {
+        "A": "300 is the size of the whole test set, not its fraud count.",
+        "B": "180 is the number of fraud cases in the training set.",
+        "C": "240 is every fraud case; stratifying splits them in the same 75/25 ratio.",
+        "D": "Correct: 25% of the 240 fraud cases is 60."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A disease affects 1% of 10,000 people screened. The test has 90% sensitivity and 95% specificity. Of the people who test positive, about what share really have the disease?",
+      "options": {
+        "A": "About 15%",
+        "B": "About 90%",
+        "C": "About 95%",
+        "D": "About 50%"
+      },
+      "answer": "A",
+      "explanation": "Sick people: 1% of 10,000 = 100, so TP = 90% of 100 = 90. Healthy people: 9,900, so FP = 5% of 9,900 = 495. Precision = 90 / (90 + 495) = 90 / 585 = 0.154, about 15%. Because the disease is rare, false alarms from the huge healthy group outnumber the true cases.",
+      "why": {
+        "A": "Correct: 90 / (90 + 495) is about 15%.",
+        "B": "90% is the sensitivity (recall), not the share of positives who are sick.",
+        "C": "95% is the specificity, which is about healthy people testing negative.",
+        "D": "50% guesses an even split; the 495 false positives outnumber the 90 true ones."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Eight cases have (score, true label): (0.9, +), (0.8, -), (0.7, +), (0.6, +), (0.45, -), (0.4, +), (0.3, -), (0.2, -). A score at or above the threshold means positive. The threshold moves from 0.5 to 0.35. What happens?",
+      "options": {
+        "A": "Precision rises from 0.75 to 1.0; recall falls from 0.75 to about 0.67",
+        "B": "Recall rises from 0.75 to 1.0; precision falls from 0.75 to about 0.67",
+        "C": "Both rise to 1.0, because more of the cases are now labelled positive",
+        "D": "Both stay at 0.75, because only two of the eight cases change label"
+      },
+      "answer": "B",
+      "explanation": "At 0.5: predicted positive are 0.9, 0.8, 0.7, 0.6, so TP = 3, FP = 1. There are 4 real positives, so recall = 3 / 4 = 0.75 and precision = 3 / 4 = 0.75. At 0.35, 0.45 (-) and 0.4 (+) join: TP = 4, FP = 2. Recall = 4 / 4 = 1.0, precision = 4 / 6 = 0.67.",
+      "why": {
+        "A": "Lowering the threshold raises recall, not precision; this is the reverse.",
+        "B": "Correct: lowering the threshold catches the last positive but adds a false alarm.",
+        "C": "The newly positive 0.45 case is a negative, so precision cannot reach 1.0.",
+        "D": "The two cases that change do change the counts: TP becomes 4 and FP becomes 2."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code is meant to print the recall. What does it print, and is it right?",
+      "code": "tp, fp, fn = 30, 10, 20\nrecall = tp / (tp + fp)\nprint(round(recall, 2))",
+      "lang": "python",
+      "options": {
+        "A": "It prints 0.6, which is the correct recall for these counts",
+        "B": "It prints 0.75, which is the correct recall for these counts",
+        "C": "It prints 0.75, which is the precision; the recall is 0.6",
+        "D": "It prints 0.4, which is the miss rate; the recall is 0.6"
+      },
+      "answer": "C",
+      "explanation": "The code divides by tp + fp = 40, so it prints 30 / 40 = 0.75. That formula is precision. Recall needs FN in the denominator: 30 / (30 + 20) = 0.6. Memory hook: Recall has the misses (FN); Precision has the false alarms (FP).",
+      "why": {
+        "A": "The code divides by tp + fp, so it cannot print 0.6.",
+        "B": "0.75 is printed, but a denominator with FP gives precision, not recall.",
+        "C": "Correct: 30 / 40 = 0.75 is precision; recall is 30 / 50 = 0.6.",
+        "D": "0.4 would be fn / (tp + fn); the code does not compute that."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Model X has precision 0.9 and recall 0.1. Model Y has precision 0.5 and recall 0.5. Which has the higher F1 score?",
+      "options": {
+        "A": "They tie at 0.50, because P + R equals 1.0 for both models",
+        "B": "X (0.90 versus 0.50): F1 follows the higher of P and R",
+        "C": "Y, but only slightly (0.25 versus 0.09), using F1 = P x R",
+        "D": "Y (0.50 versus 0.18): F1 punishes the very low recall of X"
+      },
+      "answer": "D",
+      "explanation": "F1(X) = 2 x 0.9 x 0.1 / (0.9 + 0.1) = 0.18 / 1.0 = 0.18. F1(Y) = 2 x 0.5 x 0.5 / 1.0 = 0.5. The arithmetic means tie at 0.5, but the harmonic mean is dragged down by X's tiny recall. F1 rewards balance.",
+      "why": {
+        "A": "Equal arithmetic means do not give equal F1; F1 is the harmonic mean.",
+        "B": "The harmonic mean leans towards the smaller value, not the larger one.",
+        "C": "P x R leaves out the 2 and the division by P + R in the F1 formula.",
+        "D": "Correct: F1 is 0.18 for X and 0.50 for Y."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A dataset has 1,000 examples, 50 of them positive. Stratified 5-fold cross-validation is used. How many positives does each validation fold contain?",
+      "options": {
+        "A": "10 positives in each fold of 200",
+        "B": "50 positives in each fold of 200",
+        "C": "Between 0 and 50, decided at random",
+        "D": "10 positives in total, across all folds"
+      },
+      "answer": "A",
+      "explanation": "Each fold holds 1000 / 5 = 200 examples. Stratification keeps the positive share at 50 / 1000 = 5% in every fold, so each fold gets 5% of 200 = 10 positives. Across the 5 folds that uses all 50 positives exactly once.",
+      "why": {
+        "A": "Correct: 5% of 200 = 10, and 5 folds x 10 = 50.",
+        "B": "Only 50 positives exist in total; each one is in exactly one fold.",
+        "C": "Random counts happen with plain k-fold; stratification fixes the proportion.",
+        "D": "10 is the count in each fold; the five folds together hold all 50."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A learning curve shows training error of about 2% and validation error of about 20%, and the gap keeps shrinking as more training data is added. Which next step is most sensible?",
+      "options": {
+        "A": "Use a more complex model, because the model is underfitting",
+        "B": "Collect more training data, because the gap is still closing",
+        "C": "Stop, because a gap between the curves means the code is broken",
+        "D": "Drop the validation set, because it only makes scores look bad"
+      },
+      "answer": "B",
+      "explanation": "Low training error with much higher validation error is high variance (overfitting). A gap that narrows as data grows shows that extra data is helping, so collecting more is a good next step; stronger regularisation would also help. A more complex model would widen the gap.",
+      "why": {
+        "A": "Underfitting shows high training error too; here training error is only 2%.",
+        "B": "Correct: high variance with a closing gap means more data should help.",
+        "C": "A train-validation gap is normal overfitting, not a sign of a coding bug.",
+        "D": "Without a validation set, the overfitting would simply go unnoticed."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Training error is 30% and validation error is 31%, and both stay flat as more data is added. The target is 5% error. Which action is most likely to help?",
+      "options": {
+        "A": "Collect many more training examples of exactly the same kind",
+        "B": "Add strong regularisation so the model becomes even simpler",
+        "C": "Use a more flexible model or add more informative features",
+        "D": "Remove features so that the model has less chance to overfit"
+      },
+      "answer": "C",
+      "explanation": "Both errors are high and close together: that is high bias (underfitting). The model is too simple to capture the pattern, and flat curves show that more data alone will not help. It needs more capacity: a more flexible model or better features. Regularising or removing features makes it simpler still.",
+      "why": {
+        "A": "Flat curves show that more of the same data will not lower the error.",
+        "B": "Regularisation fights overfitting; this model is already too simple.",
+        "C": "Correct: underfitting needs more model capacity or better features.",
+        "D": "Removing features reduces capacity, which makes underfitting worse."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A model predicts tomorrow's electricity demand from three years of daily data. Shuffled 10-fold cross-validation gives an excellent score, but the deployed model does poorly. Which validation method should have been used?",
+      "options": {
+        "A": "Shuffle again and use 20 folds so each fold is smaller and fairer",
+        "B": "Train on the latest month and validate on the older months instead",
+        "C": "Report the training accuracy, because the future cannot be tested",
+        "D": "Train on earlier days and validate on later days (forward chaining)"
+      },
+      "answer": "D",
+      "explanation": "Shuffling time-series data lets the model train on days after the days it is tested on, which leaks the future. A time-based split, training on the past and validating on the period that follows (rolling or forward-chaining validation), copies real use, where only past data is available.",
+      "why": {
+        "A": "More shuffled folds still mix future days into training.",
+        "B": "Training on the newest data to predict older data reverses time, which is still a leak.",
+        "C": "Training accuracy is the most optimistic estimate of all.",
+        "D": "Correct: a time-ordered split never lets the model see the future."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Actual values are 2, 4, 6 and a regression model predicts 3, 4, 5. What is its R-squared?",
+      "options": {
+        "A": "0.75",
+        "B": "0.25",
+        "C": "0.67",
+        "D": "0.50"
+      },
+      "answer": "A",
+      "explanation": "SS_res = (2 - 3)^2 + (4 - 4)^2 + (6 - 5)^2 = 1 + 0 + 1 = 2. The mean of the actual values is 4, so SS_tot = (2 - 4)^2 + 0 + (6 - 4)^2 = 8. R-squared = 1 - SS_res / SS_tot = 1 - 2 / 8 = 0.75.",
+      "why": {
+        "A": "Correct: 1 - 2 / 8 = 0.75.",
+        "B": "0.25 is SS_res / SS_tot; R-squared is 1 minus that ratio.",
+        "C": "0.67 is the MSE, 2 / 3, which is an error in squared units, not R-squared.",
+        "D": "0.50 would need SS_res = 4; the squared errors only add to 2."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "actual = [10, 20, 30, 40]\npred = [12, 18, 33, 37]\nmean = sum(actual) / len(actual)\nss_res = sum((a - p) ** 2 for a, p in zip(actual, pred))\nss_tot = sum((a - mean) ** 2 for a in actual)\nprint(round(1 - ss_res / ss_tot, 3))",
+      "lang": "python",
+      "options": {
+        "A": "0.052",
+        "B": "0.948",
+        "C": "0.974",
+        "D": "6.5"
+      },
+      "answer": "B",
+      "explanation": "ss_res = 2^2 + 2^2 + 3^2 + 3^2 = 4 + 4 + 9 + 9 = 26. The mean is 25, so ss_tot = 225 + 25 + 25 + 225 = 500. R-squared = 1 - 26 / 500 = 1 - 0.052 = 0.948.",
+      "why": {
+        "A": "0.052 is ss_res / ss_tot; the code subtracts it from 1.",
+        "B": "Correct: 1 - 26 / 500 = 0.948.",
+        "C": "0.974 is the square root of 0.948; the code does not take a square root.",
+        "D": "6.5 is the MSE, 26 / 4, which the code never prints."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A dataset of 10,000 product reviews contains many exact copies of the same reviews. It is split at random into training and test sets, and test accuracy comes out surprisingly high. What is the most likely reason?",
+      "options": {
+        "A": "Exact copies make the classes perfectly balanced, which raises accuracy",
+        "B": "Random splitting always gives higher scores than stratified splitting",
+        "C": "Copies of test reviews also sit in the training set, so the test is not unseen",
+        "D": "Copies lower the model's variance, which raises any test score honestly"
+      },
+      "answer": "C",
+      "explanation": "With duplicates, a random split puts copies of many test reviews into the training set as well. The model has effectively seen those test items, so the score measures memory, not generalisation. This is a form of leakage. Remove duplicates before splitting, or split by group.",
+      "why": {
+        "A": "Duplicating reviews does not balance classes; it repeats whatever is copied.",
+        "B": "There is no rule that random splits score higher than stratified ones.",
+        "C": "Correct: duplicates leak test items into training, so the test is not truly unseen.",
+        "D": "The high score is inflated by seen items, so it is not an honest estimate."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "For loan approval, the law requires that each rejected applicant is given a reason. Model A (deep network) scores 88.0% validation accuracy; Model B (logistic regression) scores 87.5%. Which should the bank deploy?",
+      "options": {
+        "A": "A: the 0.5-point higher validation accuracy should always win",
+        "B": "A: deeper models are fairer because they learn from more features",
+        "C": "B: simpler models always score higher on the final test set",
+        "D": "B: nearly equal accuracy, and each decision can be explained"
+      },
+      "answer": "D",
+      "explanation": "Model choice weighs interpretability, speed and fairness, not accuracy alone. A 0.5-point gap is tiny and may be noise, while the legal need for a reason is a hard requirement. Logistic regression weights can be read directly to explain each decision.",
+      "why": {
+        "A": "Accuracy is not the only criterion, and 0.5 points may be noise.",
+        "B": "More features or depth do not make a model fairer; they can hide bias.",
+        "C": "Simpler models do not always score higher; B is chosen for explainability.",
+        "D": "Correct: the legal need to explain decisions outweighs a 0.5-point gap."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A missed fraud (FN) costs Rs 10,000 and a false alarm (FP) costs Rs 1,000. Threshold A gives FP = 50, FN = 10; threshold B gives FP = 20, FN = 20; threshold C gives FP = 120, FN = 4. Which threshold has the lowest total cost?",
+      "options": {
+        "A": "Threshold A, with a total cost of Rs 150,000",
+        "B": "Threshold B, with a total cost of Rs 220,000",
+        "C": "Threshold C, with a total cost of Rs 160,000",
+        "D": "Threshold A, with a total cost of Rs 60,000"
+      },
+      "answer": "A",
+      "explanation": "Cost = FP x 1,000 + FN x 10,000. A: 50,000 + 100,000 = 150,000. B: 20,000 + 200,000 = 220,000. C: 120,000 + 40,000 = 160,000. A is cheapest. B has the fewest errors (40) and C the fewest misses (4), but neither minimises the cost.",
+      "why": {
+        "A": "Correct: A costs 50,000 + 100,000 = Rs 150,000, the lowest.",
+        "B": "B has the fewest total errors, but its 20 misses cost Rs 200,000.",
+        "C": "C has the fewest misses, but 120 false alarms push it to Rs 160,000.",
+        "D": "Rs 60,000 prices every error at Rs 1,000; misses cost ten times more."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this Python code runs?",
+      "code": "y_true = [1, 0, 1, 0, 0]\ny_pred = [0, 0, 0, 0, 0]\ntp = sum(t == 1 and p == 1 for t, p in zip(y_true, y_pred))\nfp = sum(t == 0 and p == 1 for t, p in zip(y_true, y_pred))\nprint(tp / (tp + fp))",
+      "lang": "python",
+      "options": {
+        "A": "It prints 0.0, because the model found no true positives",
+        "B": "It stops with ZeroDivisionError, because TP + FP is 0",
+        "C": "It prints 1.0, because the model made no false positives",
+        "D": "It prints 0.6, the accuracy, since precision falls back to it"
+      },
+      "answer": "B",
+      "explanation": "The model predicts 0 for everything, so there are no positive predictions: TP = 0 and FP = 0. Precision = 0 / 0 is undefined, and Python raises ZeroDivisionError. Libraries such as scikit-learn report 0 with a warning instead, so code must guard against an empty denominator.",
+      "why": {
+        "A": "0 / 0 is not 0.0; Python raises an error before printing anything.",
+        "B": "Correct: tp + fp is 0, and Python refuses to divide by zero.",
+        "C": "No false positives does not make precision 1; there are no predictions at all.",
+        "D": "Nothing in the code switches to accuracy; the division fails."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "y_true = [1, 0, 1, 1, 0, 1, 0, 1, 1, 0]\ny_pred = [1, 0, 1, 0, 0, 1, 1, 1, 1, 0]\ncorrect = sum(t == p for t, p in zip(y_true, y_pred))\nprint(correct, correct // len(y_true))",
+      "lang": "python",
+      "options": {
+        "A": "8 0.8",
+        "B": "8 1",
+        "C": "8 0",
+        "D": "0.8 0"
+      },
+      "answer": "C",
+      "explanation": "The lists differ only at positions 3 and 6, so correct = 8. But // is floor division in Python: 8 // 10 = 0. To get the accuracy 0.8, the code must use / instead. This bug silently reports every model as 0% accurate unless it is perfect.",
+      "why": {
+        "A": "0.8 needs true division /; // throws away the fraction.",
+        "B": "Floor division rounds down, so 0.8 becomes 0, not 1.",
+        "C": "Correct: 8 matches, and 8 // 10 floors to 0.",
+        "D": "The first value printed is the count 8, not a fraction."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A dataset has 990 negatives and 10 positives. A model predicts 'negative' for every example. What is its balanced accuracy, defined as (recall + specificity) / 2?",
+      "options": {
+        "A": "0.99",
+        "B": "0.00",
+        "C": "0.495",
+        "D": "0.50"
+      },
+      "answer": "D",
+      "explanation": "Recall = TP / (TP + FN) = 0 / 10 = 0. Specificity = TN / (TN + FP) = 990 / 990 = 1. Balanced accuracy = (0 + 1) / 2 = 0.5, the same as random guessing. Plain accuracy is 990 / 1000 = 0.99, which hides the problem.",
+      "why": {
+        "A": "0.99 is plain accuracy, which balanced accuracy is designed to correct.",
+        "B": "Specificity is 1, not 0, so the average cannot be 0.",
+        "C": "0.495 halves the plain accuracy instead of averaging recall and specificity.",
+        "D": "Correct: (0 + 1) / 2 = 0.5."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A model gets TP = 0, FP = 5, FN = 15, TN = 980 on a test set. What are its accuracy and its F1 score for the positive class?",
+      "options": {
+        "A": "98% accuracy, F1 = 0",
+        "B": "98% accuracy, F1 = 0.98",
+        "C": "98.5% accuracy, F1 = 0",
+        "D": "2% accuracy, F1 = 0"
+      },
+      "answer": "A",
+      "explanation": "Accuracy = (TP + TN) / total = (0 + 980) / 1000 = 98%. With TP = 0, precision = 0 / 5 = 0 and recall = 0 / 15 = 0, so F1 = 0. The model never finds a single positive, which accuracy hides and F1 exposes.",
+      "why": {
+        "A": "Correct: accuracy is 980 / 1000 and F1 is 0, because TP = 0.",
+        "B": "F1 is not accuracy; with no true positives, F1 must be 0.",
+        "C": "98.5% wrongly adds the 5 false positives to the correct answers.",
+        "D": "2% is the error rate, (5 + 15) / 1000, not the accuracy."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code estimates ROC AUC as the fraction of (positive, negative) pairs in which the positive has the higher score. What does it print?",
+      "code": "pos = [0.9, 0.6, 0.55]\nneg = [0.7, 0.3]\nwins = sum(1 for p in pos for n in neg if p > n)\nprint(wins, round(wins / (len(pos) * len(neg)), 2))",
+      "lang": "python",
+      "options": {
+        "A": "4 0.8",
+        "B": "4 0.67",
+        "C": "2 0.33",
+        "D": "6 1.0"
+      },
+      "answer": "B",
+      "explanation": "There are 3 x 2 = 6 pairs. 0.9 beats 0.7 and 0.3 (2 wins). 0.6 beats only 0.3 (1 win). 0.55 beats only 0.3 (1 win). Wins = 4, so AUC = 4 / 6 = 0.67. This pair-ranking view is exactly what AUC measures.",
+      "why": {
+        "A": "0.8 divides by the 5 examples; AUC divides by the 6 pairs.",
+        "B": "Correct: 4 of the 6 pairs are ranked correctly.",
+        "C": "2 counts only the pairs won by 0.9; 0.6 and 0.55 each beat 0.3.",
+        "D": "0.6 and 0.55 lose to the negative scored 0.7, so not every pair is won."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "Among 100,000 transactions, 100 are fraud. At its chosen threshold, a model catches 90 frauds with a false positive rate of 1%. About what is its precision, and what does that show?",
+      "options": {
+        "A": "About 99%: a 1% false positive rate means 99% of the alerts are correct",
+        "B": "About 90%: precision equals recall when the false positive rate is low",
+        "C": "About 8%: a 1% FPR still means 999 false alarms against 90 real frauds",
+        "D": "About 1%: precision is simply the false positive rate read the other way"
+      },
+      "answer": "C",
+      "explanation": "Negatives = 100,000 - 100 = 99,900. FP = 1% of 99,900 = 999. Precision = 90 / (90 + 999) = 90 / 1089 = 0.083, about 8%. With heavy imbalance, a small FPR still produces many false alarms, so precision or a precision-recall curve shows the real picture better than ROC.",
+      "why": {
+        "A": "FPR is FP over the negatives, not the share of alerts that are wrong.",
+        "B": "90% is the recall (90 / 100); precision is a different ratio.",
+        "C": "Correct: 90 / 1089 is about 8%; the false alarms swamp the real frauds.",
+        "D": "FPR and precision have different denominators; they are not mirror images."
+      },
+      "topic": "Evaluating models"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Model A scores 90% accuracy on one random test split of a dataset, and Model B scores 92% on a different random split of the same dataset. Which conclusion is sound?",
+      "options": {
+        "A": "Model B, because 92% is two points higher than 90% on the same data",
+        "B": "Model A, because the split it was tested on was probably the harder one",
+        "C": "Model B, because a different split always means a fresher unseen test",
+        "D": "Neither yet: test both on the same split or the same CV folds first"
+      },
+      "answer": "D",
+      "explanation": "The two scores come from different test examples, so part of the 2-point gap may simply be which examples landed in each split. A fair comparison evaluates both models on the identical test set, or better, on the same cross-validation folds, and looks at the spread across folds.",
+      "why": {
+        "A": "The splits differ, so the 2 points may come from the split, not the model.",
+        "B": "Nothing shows which split was harder; that is a guess.",
+        "C": "Both splits are unseen; being different does not make one more valid.",
+        "D": "Correct: different splits make the scores not directly comparable."
+      },
+      "topic": "Evaluating models"
+    }
+  ]
+}

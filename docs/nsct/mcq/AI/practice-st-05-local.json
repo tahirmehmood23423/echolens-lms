@@ -1,0 +1,1492 @@
+{
+  "course": "AI",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A college must produce a clash-free exam timetable for 60 papers. Nobody cares how the timetable was built, only that the final one has no clashes. Which approach fits this problem best?",
+      "options": {
+        "A": "Keep one full timetable and make small changes that cut clashes",
+        "B": "Run breadth-first search and return the shortest sequence of placements",
+        "C": "Run A* with the number of papers placed so far as the path cost g(n)",
+        "D": "Run depth-first search and print the whole path from start to goal"
+      },
+      "answer": "A",
+      "explanation": "Only the final configuration matters here; the order of decisions that produced it is irrelevant. That is exactly the setting for local search: keep one complete timetable, score it by its number of clashes and move to neighbouring timetables with fewer clashes. BFS, DFS and A* store frontiers of paths, which wastes huge memory when the path is not the answer.",
+      "why": {
+        "A": "Correct: local search keeps one complete state and improves it, which suits 'only the final answer matters'.",
+        "B": "BFS is for when the shortest path is the answer; here the path is irrelevant and BFS memory explodes.",
+        "C": "A* optimises path cost; counting placements as cost does not measure clashes at all.",
+        "D": "Printing a path is pointless here, and DFS still explores systematically instead of improving a full timetable."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "States lie on a line and each state's neighbours are the states directly left and right. The values are 3, 6, 9, 5, 4, 8, 13, 10 (index 0 to 7). Which index is a local maximum that is NOT the global maximum?",
+      "options": {
+        "A": "Index 6 (value 13)",
+        "B": "Index 2 (value 9)",
+        "C": "Index 4 (value 4)",
+        "D": "Index 7 (value 10)"
+      },
+      "answer": "B",
+      "explanation": "A local maximum is higher than both of its neighbours. Index 2 has value 9 and neighbours 6 and 5, so it is a peak, but 13 exists elsewhere, so it is only local. Index 6 (13) is higher than 8 and 10 and higher than everything, so it is the global maximum. Index 4 is a valley and index 7 has a higher neighbour (13).",
+      "why": {
+        "A": "13 is the global maximum, and the question asks for a peak that is not the best overall.",
+        "B": "Correct: 9 beats both neighbours (6 and 5) but is lower than 13.",
+        "C": "Value 4 is lower than both neighbours (5 and 8); that is a local minimum, not a maximum.",
+        "D": "Index 7 has neighbour 13, which is higher, so it is not a peak of any kind."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python hill-climbing code print?",
+      "code": "f = [2, 4, 6, 5, 7, 9, 3]\ni = 0\nwhile True:\n    nbrs = [j for j in (i - 1, i + 1) if 0 <= j < len(f)]\n    best = max(nbrs, key=lambda j: f[j])\n    if f[best] <= f[i]:\n        break\n    i = best\nprint(i, f[i])",
+      "lang": "python",
+      "options": {
+        "A": "5 9",
+        "B": "1 4",
+        "C": "2 6",
+        "D": "3 5"
+      },
+      "answer": "C",
+      "explanation": "Start at index 0 (value 2). Its only neighbour is index 1 (4), which is better, so i = 1. At index 1 the neighbours are 2 and 6; the best is index 2 (6), so i = 2. At index 2 the neighbours are 4 and 5, both below 6, so the loop breaks. It prints 2 6: a local maximum, even though 9 exists at index 5.",
+      "why": {
+        "A": "9 is the global maximum, but hill climbing cannot cross the dip at value 5 to reach it.",
+        "B": "Stopping at 4 ignores that the neighbour 6 is better, so the loop moves on.",
+        "C": "Correct: the climb goes 2 -> 4 -> 6 and stops because both neighbours of 6 are lower.",
+        "D": "Value 5 is lower than 6, and hill climbing never moves to a worse neighbour."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Along a line of states the values are 2, 5, 5, 5, 9, 3. A hill climber is on the first 5. What is the flat run of 5s called?",
+      "options": {
+        "A": "A ridge, because it is a chain of local maxima in a narrow band",
+        "B": "A global maximum, because no neighbour is higher than 5 there",
+        "C": "A local minimum, because the values on both sides are lower",
+        "D": "A shoulder, because the value rises to 9 after the flat run"
+      },
+      "answer": "D",
+      "explanation": "The run 5, 5, 5 is flat: neighbours inside it have equal value, so it is a plateau. Because the value goes up to 9 at the end of the run, it is the special kind of plateau called a shoulder; progress is possible if the search is allowed to walk across it with sideways moves. A ridge needs a rising line that single steps cannot follow.",
+      "why": {
+        "A": "A ridge is a rising chain that single-variable steps cannot climb; here the line simply goes flat then up.",
+        "B": "9 is higher than 5, so 5 is not even a local maximum, let alone the global one.",
+        "C": "The value on the left is 2 (lower) but on the right it is 9 (higher), so this is not a minimum.",
+        "D": "Correct: a flat region that later goes up is a shoulder."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Simulated annealing (maximising) is at temperature T = 6 and proposes a neighbour whose value is 3 lower than the current state. What is the probability of accepting this move?",
+      "options": {
+        "A": "About 0.61",
+        "B": "About 0.50",
+        "C": "About 1.65",
+        "D": "About 0.05"
+      },
+      "answer": "A",
+      "explanation": "For a worse move, ΔE = new − current = −3. The acceptance probability is e^(ΔE/T) = e^(−3/6) = e^(−0.5) ≈ 0.607, so about 0.61. Because ΔE is negative, the exponent is negative and the probability is between 0 and 1.",
+      "why": {
+        "A": "Correct: e^(−3/6) = e^(−0.5) ≈ 0.607.",
+        "B": "0.50 is the ratio 3/6 itself; the formula takes e to the power of −3/6.",
+        "C": "1.65 is e^(+0.5), which drops the minus sign; a probability cannot exceed 1.",
+        "D": "0.05 is e^(−3), forgetting to divide ΔE by the temperature."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Simulated annealing is at T = 5 and the random neighbour is 2 points BETTER than the current state. What is the probability that it moves there?",
+      "options": {
+        "A": "About 0.67, from e^(−2/5)",
+        "B": "1, because better moves are always accepted",
+        "C": "About 1.49, from e^(2/5)",
+        "D": "0.5, since every move is a fair coin toss"
+      },
+      "answer": "B",
+      "explanation": "In simulated annealing the formula e^(ΔE/T) is used only for worse moves (ΔE < 0). A better move (ΔE = +2) is always taken, so the probability is 1. Plugging +2 into the formula would give e^(0.4) ≈ 1.49, which is not a valid probability, a sign that the formula does not apply here.",
+      "why": {
+        "A": "e^(−2/5) is what a move 2 points worse would get; this move is better.",
+        "B": "Correct: an improving move is accepted with certainty.",
+        "C": "e^(2/5) is above 1, so it cannot be a probability; better moves skip the formula.",
+        "D": "Simulated annealing is not a coin toss; better moves are always taken and worse ones depend on ΔE and T."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A genetic algorithm for 8 queens stores individuals such as 16257483, where each digit is the row of the queen in that column. What does ONE such string represent?",
+      "options": {
+        "A": "One single move of a queen to a new row in its column",
+        "B": "The path of moves that led to the solution",
+        "C": "One complete board with all 8 queens placed",
+        "D": "The fitness score of the whole population"
+      },
+      "answer": "C",
+      "explanation": "In a GA each individual (chromosome) encodes one complete state. Here the 8 digits give the row of the queen in each of the 8 columns, so one string is one whole board. The GA then scores it with a fitness function and combines strings by crossover.",
+      "why": {
+        "A": "A move changes one queen; the string lists the positions of all 8 queens at once.",
+        "B": "Local search methods, including GAs, do not store paths; only the state matters.",
+        "C": "Correct: each chromosome encodes a full candidate state.",
+        "D": "Fitness is a number computed from a string, not the string itself."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "For the 6-queens problem, fitness is the number of non-attacking pairs of queens. What is the fitness of a solution?",
+      "options": {
+        "A": "28",
+        "B": "30",
+        "C": "6",
+        "D": "15"
+      },
+      "answer": "D",
+      "explanation": "Every pair of queens is either attacking or not. With 6 queens the number of pairs is C(6,2) = 6 x 5 / 2 = 15. In a solution no pair attacks, so all 15 pairs are non-attacking and the fitness is 15.",
+      "why": {
+        "A": "28 is C(8,2), the value for 8 queens, not 6.",
+        "B": "30 is 6 x 5, which counts each pair twice (and equals the neighbour count).",
+        "C": "6 is the number of queens, not the number of pairs.",
+        "D": "Correct: C(6,2) = 15 pairs, and none attack in a solution."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print? It performs single-point crossover after position 3.",
+      "code": "p1 = '11001010'\np2 = '00110101'\nc1 = p1[:3] + p2[3:]\nc2 = p2[:3] + p1[3:]\nprint(c1, c2)",
+      "lang": "python",
+      "options": {
+        "A": "11010101 00101010",
+        "B": "11001010 00110101",
+        "C": "00101010 11010101",
+        "D": "11010110 00101001"
+      },
+      "answer": "A",
+      "explanation": "p1[:3] is '110' and p2[3:] is '10101', so c1 = '11010101'. p2[:3] is '001' and p1[3:] is '01010', so c2 = '00101010'. Each child takes the head of one parent and the tail of the other.",
+      "why": {
+        "A": "Correct: '110' + '10101' and '001' + '01010'.",
+        "B": "These are the parents unchanged; crossover swaps the tails.",
+        "C": "This swaps which child is printed first; c1 starts with the head of p1.",
+        "D": "This flips the last two bits of each child, as if a mutation had also been applied."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Every chromosome in a GA population happens to have 0 in position 5. Why can crossover alone never produce a child with 1 in that position, and what fixes it?",
+      "options": {
+        "A": "Crossover always copies parent 1, so a larger population is needed",
+        "B": "Crossover only copies existing genes, so mutation is needed",
+        "C": "Fitness forbids 1 there, so selection must be made fully random",
+        "D": "Crossover keeps the fittest gene, so elitism must be switched off"
+      },
+      "answer": "B",
+      "explanation": "Crossover builds children only from pieces of the parents. If every parent has 0 at position 5, every child also has 0 there, whatever cut point is used. Mutation randomly changes a gene and is the only operator that can bring a missing value back, which is why it is said to keep diversity.",
+      "why": {
+        "A": "Crossover mixes both parents, and a larger population with the same gap still has no 1 there.",
+        "B": "Correct: crossover recombines what exists; mutation can create a new gene value.",
+        "C": "Fitness only scores individuals; random selection still picks parents that all have 0 there.",
+        "D": "Crossover has no notion of the fittest gene, and elitism is unrelated to this gap."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Local beam search with k = 3 and three independent hill-climbing runs both track three states. Which describes the real difference?",
+      "options": {
+        "A": "Beam search keeps every state it has ever generated in a closed list",
+        "B": "Independent runs share the best successor among the three runs",
+        "C": "Beam search pools all successors and keeps the best three overall",
+        "D": "Beam search always ends with three different local maxima found"
+      },
+      "answer": "C",
+      "explanation": "In local beam search the successors of all k states go into one pool and the best k are kept, so a promising state can fill several slots and a weak line is dropped. Independent restarts never look at each other's states. Neither method keeps a closed list, and beam search often ends with its states crowded on one hill.",
+      "why": {
+        "A": "Local search does not keep a closed list; beam search stores only k states.",
+        "B": "This describes beam search, not independent runs, which never share anything.",
+        "C": "Correct: pooling successors is how beam search shares information.",
+        "D": "Beam states often crowd into one region, so three different maxima are not guaranteed."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A state has value 10. Its neighbours, in the order they are generated, are A = 11, B = 14, C = 12, D = 7. Which neighbour does steepest-ascent hill climbing pick, and which does first-choice hill climbing pick?",
+      "options": {
+        "A": "Steepest picks A; first choice picks B",
+        "B": "Both pick B, the best neighbour",
+        "C": "Steepest picks B; first choice picks D",
+        "D": "Steepest picks B; first choice picks A"
+      },
+      "answer": "D",
+      "explanation": "Steepest ascent scores every neighbour and takes the best: B = 14. First-choice hill climbing generates neighbours one by one and takes the first that beats the current value 10; A = 11 is generated first and already beats 10, so it is taken.",
+      "why": {
+        "A": "This swaps the two rules: steepest looks at all neighbours, first choice stops early.",
+        "B": "First choice does not wait to see all neighbours; it accepts A immediately.",
+        "C": "D = 7 is worse than 10, and first choice only accepts an improving neighbour.",
+        "D": "Correct: steepest takes the maximum (14); first choice takes the first improvement (11)."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Which pair of properties correctly describes plain steepest-ascent hill climbing (no restarts, no sideways moves)?",
+      "options": {
+        "A": "Not complete, not optimal",
+        "B": "Complete but not optimal",
+        "C": "Optimal but not complete",
+        "D": "Both complete and optimal"
+      },
+      "answer": "A",
+      "explanation": "Plain hill climbing can stop at a local maximum or on a plateau, so it may fail to find a solution that exists (not complete) and may return a state that is not the best (not optimal). Random restarts make it complete with probability approaching 1, but the plain version has neither property.",
+      "why": {
+        "A": "Correct: it can get stuck, so it guarantees neither finding a goal nor finding the best.",
+        "B": "It is not complete: it can stop at a local maximum and never reach a goal.",
+        "C": "It is not optimal: the peak it stops on may be lower than the global maximum.",
+        "D": "Hill climbing gives no guarantees; that is why restarts and annealing exist."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Simulated annealing is run with a temperature that is kept extremely high for the whole run. How does it behave?",
+      "options": {
+        "A": "Like hill climbing: almost no worse move is accepted",
+        "B": "Like a random walk: almost every worse move is accepted",
+        "C": "Like beam search: it keeps the k best states",
+        "D": "Like A*: it expands the state with the lowest f"
+      },
+      "answer": "B",
+      "explanation": "With a huge T, ΔE/T is close to 0 for any reasonable ΔE, so e^(ΔE/T) is close to e^0 = 1. Nearly every worse move is accepted, so the search wanders randomly and does not settle on a peak. The opposite extreme, T near 0, gives hill climbing.",
+      "why": {
+        "A": "That is the behaviour at a very low temperature, not a very high one.",
+        "B": "Correct: e^(ΔE/T) approaches 1 as T grows, so bad moves are almost always taken.",
+        "C": "Simulated annealing keeps one state; temperature does not turn it into a beam.",
+        "D": "Annealing never uses a frontier or f = g + h; temperature cannot make it A*."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? A 4-queens state lists the row of the queen in each column.",
+      "code": "s = [0, 1, 2, 3]\nh = 0\nfor i in range(4):\n    for j in range(i + 1, 4):\n        if s[i] == s[j] or abs(s[i] - s[j]) == j - i:\n            h += 1\nprint(h)",
+      "lang": "python",
+      "options": {
+        "A": "0",
+        "B": "3",
+        "C": "6",
+        "D": "12"
+      },
+      "answer": "C",
+      "explanation": "The code counts attacking pairs. In [0, 1, 2, 3] every pair (i, j) has row difference equal to column difference, so every pair lies on the same diagonal. There are C(4,2) = 6 pairs and all attack, so h = 6.",
+      "why": {
+        "A": "0 would mean no pair attacks; the queens differ in row but share a diagonal.",
+        "B": "3 counts only neighbouring columns (0-1, 1-2, 2-3) and misses the farther pairs.",
+        "C": "Correct: all 6 pairs share a diagonal, so all are counted.",
+        "D": "12 counts each pair twice, but j starts at i + 1, so each pair is checked once."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "One hill-climbing run on a puzzle reaches the global optimum with probability 0.25. With random-restart hill climbing, what is the expected number of runs until the first success?",
+      "options": {
+        "A": "25",
+        "B": "0.25",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Each run is an independent trial with success probability p = 0.25. The expected number of trials until the first success is 1/p = 1/0.25 = 4.",
+      "why": {
+        "A": "25 reads the probability as a percentage and uses it as the count.",
+        "B": "0.25 is the success chance of one run, not the number of runs.",
+        "C": "2 is 1/(2p), halving the correct expectation for no reason.",
+        "D": "Correct: 1/p = 1/0.25 = 4 runs on average."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A hill climber on 8 queens stops early: its best neighbour has exactly the same number of attacking pairs as the current board, and a solution has not been reached. Which change most directly lets it keep going?",
+      "options": {
+        "A": "Allow a limited number of sideways moves to equal neighbours",
+        "B": "Switch to first-choice hill climbing with the same stopping test",
+        "C": "Count non-attacking pairs instead of attacking pairs as the score",
+        "D": "Use breadth-first search from this board to the nearest solution"
+      },
+      "answer": "A",
+      "explanation": "The search is on a plateau or shoulder: no neighbour is strictly better, so the test 'move only if better' stops it. Allowing a limited number of sideways moves (moves to equal-valued neighbours) lets it walk across the flat area to a place where it can climb again; the limit stops it wandering forever on a true plateau.",
+      "why": {
+        "A": "Correct: sideways moves are the fix designed for plateaus and shoulders.",
+        "B": "First choice still requires a strictly better neighbour, so it stops at the same place.",
+        "C": "Flipping cost into fitness changes nothing: equal stays equal under either score.",
+        "D": "BFS stores whole frontiers; it is not a fix to a local search stopping rule."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "An objective f(x, y) rises steadily along the diagonal line x = y, but a hill climber may only change x by 1 or y by 1 per step. Each such single step leaves the diagonal and lowers f. What is this feature called?",
+      "options": {
+        "A": "A plateau",
+        "B": "A ridge",
+        "C": "A shoulder",
+        "D": "A global maximum"
+      },
+      "answer": "B",
+      "explanation": "The line of high values keeps rising, yet every allowed move steps off it and goes down, so each point on the line looks like a local maximum. A sequence of local maxima that single steps cannot climb is a ridge. Moves that change x and y together (or restarts) are needed.",
+      "why": {
+        "A": "On a plateau neighbours are equal; here they are strictly lower.",
+        "B": "Correct: a rising line of local maxima that unit steps cannot follow is a ridge.",
+        "C": "A shoulder is a flat area that later rises, but here no neighbour is flat.",
+        "D": "f keeps rising along the diagonal, so the current point is not the best overall."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It takes one gradient descent step to minimise f(x) = x squared.",
+      "code": "x = 5.0\nlr = 0.1\ngrad = 2 * x\nx = x - lr * grad\nprint(x)",
+      "lang": "python",
+      "options": {
+        "A": "6.0",
+        "B": "4.9",
+        "C": "4.0",
+        "D": "0.0"
+      },
+      "answer": "C",
+      "explanation": "The derivative of x squared is 2x, so at x = 5 the gradient is 10. The step is x − lr x grad = 5 − 0.1 x 10 = 5 − 1 = 4.0. Gradient descent is local search in a continuous space: it moves a small step in the downhill direction.",
+      "why": {
+        "A": "6.0 adds the step (gradient ascent), but minimising subtracts it.",
+        "B": "4.9 subtracts lr alone (0.1) and forgets to multiply by the gradient 10.",
+        "C": "Correct: 5 − 0.1 x 10 = 4.0.",
+        "D": "0.0 jumps straight to the minimum; one small step only moves part of the way."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "Why can hill climbing work on an 8-queens space of about 16.7 million boards while storing almost nothing?",
+      "options": {
+        "A": "It stores every visited board so that no board is ever repeated",
+        "B": "It keeps a frontier queue but deletes it at the end",
+        "C": "It precomputes the score of every board before starting",
+        "D": "It keeps only the current board and scores its neighbours"
+      },
+      "answer": "D",
+      "explanation": "Hill climbing remembers one current state. At each step it generates the neighbours, picks a better one and forgets the rest, so memory stays constant no matter how big the space is. It keeps no visited list and no frontier, which is also why it can loop or get stuck.",
+      "why": {
+        "A": "A visited list would grow with the space; hill climbing keeps none.",
+        "B": "Hill climbing has no frontier at all; that belongs to BFS, DFS and A*.",
+        "C": "Scoring all 16.7 million boards first would cost far more time and memory.",
+        "D": "Correct: one state plus its neighbours is all it needs at any moment."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? Hill climbing maximises f over integers with neighbours x - 1 and x + 1.",
+      "code": "def f(x):\n    return -(x - 7) ** 2\nx, moves = 3, 0\nwhile True:\n    best = max([x - 1, x + 1], key=f)\n    if f(best) <= f(x):\n        break\n    x, moves = best, moves + 1\nprint(x, moves)",
+      "lang": "python",
+      "options": {
+        "A": "7 4",
+        "B": "7 3",
+        "C": "6 4",
+        "D": "8 5"
+      },
+      "answer": "A",
+      "explanation": "f has its single peak at x = 7. From 3 the better neighbour is always x + 1: 3 -> 4 -> 5 -> 6 -> 7, which is 4 moves. At 7 both neighbours (6 and 8) give −1, below f(7) = 0, so it stops. It prints 7 4.",
+      "why": {
+        "A": "Correct: four uphill moves from 3 reach the peak 7.",
+        "B": "Counting 3 moves misses one step: 3 to 7 is a distance of 4.",
+        "C": "Stopping at 6 ignores that f(7) = 0 is better than f(6) = −1.",
+        "D": "Moving to 8 would lower f to −1, and hill climbing never steps down."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It runs hill climbing from three different start indices and keeps the best result.",
+      "code": "f = [1, 5, 3, 2, 6, 8, 4, 9, 7]\ndef climb(i):\n    while True:\n        nb = [j for j in (i - 1, i + 1) if 0 <= j < len(f)]\n        b = max(nb, key=lambda j: f[j])\n        if f[b] <= f[i]:\n            return f[i]\n        i = b\nprint([climb(s) for s in (0, 3, 8)])",
+      "lang": "python",
+      "options": {
+        "A": "[5, 5, 9]",
+        "B": "[5, 8, 9]",
+        "C": "[9, 9, 9]",
+        "D": "[5, 8, 7]"
+      },
+      "answer": "B",
+      "explanation": "Start 0: 1 -> 5 (index 1), neighbours 1 and 3 are lower, stop at 5. Start 3 (value 2): neighbours 3 and 6, move to 6 (index 4); then 8 (index 5); its neighbours 6 and 4 are lower, stop at 8. Start 8 (value 7): neighbour 9 at index 7, move; neighbours 4 and 7 are lower, stop at 9. The list is [5, 8, 9]; only the third restart found the global maximum.",
+      "why": {
+        "A": "From index 3 the better neighbour is 6 on the right, not 3 on the left, so it climbs to 8.",
+        "B": "Correct: the three climbs stop at 5, 8 and 9.",
+        "C": "Most starts cannot reach 9; the dips at 3 and 4 stop them.",
+        "D": "From index 8 the neighbour 9 is better than 7, so the climb does not stop at 7."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Simulated annealing is minimising a COST. The current cost is 20, the random neighbour costs 26, and T = 4. What is the acceptance probability?",
+      "options": {
+        "A": "About 0.61",
+        "B": "About 4.48",
+        "C": "About 0.22",
+        "D": "About 0.0025"
+      },
+      "answer": "C",
+      "explanation": "The move makes things worse by 6, so ΔE = current − new = 20 − 26 = −6. P = e^(ΔE/T) = e^(−6/4) = e^(−1.5) ≈ 0.223. For a cost the 'worse' direction is up, but the probability still uses a negative exponent.",
+      "why": {
+        "A": "0.61 is e^(−0.5), which uses a difference of 2 instead of 6.",
+        "B": "4.48 is e^(+1.5): using new − old for a cost flips the sign and gives an impossible probability.",
+        "C": "Correct: e^(−6/4) = e^(−1.5) ≈ 0.22.",
+        "D": "0.0025 is e^(−6), forgetting to divide by T = 4."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It makes one simulated annealing decision using a fixed random number r.",
+      "code": "import math\ncurrent, new, T = 30, 28, 4\nr = 0.70\ndE = new - current\nif dE > 0 or r < math.exp(dE / T):\n    print('accept')\nelse:\n    print('reject')",
+      "lang": "python",
+      "options": {
+        "A": "accept",
+        "B": "accept, because dE is negative",
+        "C": "reject, because dE is positive",
+        "D": "reject"
+      },
+      "answer": "D",
+      "explanation": "dE = 28 − 30 = −2, so the move is worse and dE > 0 is false. The acceptance probability is e^(−2/4) = e^(−0.5) ≈ 0.607. The test r < 0.607 is 0.70 < 0.607, which is false, so it prints reject.",
+      "why": {
+        "A": "Accepting would need r < 0.607; r = 0.70 is too large.",
+        "B": "A negative dE does not force acceptance; it only means the probability test is used.",
+        "C": "dE is −2, not positive; a positive dE would have been accepted at once.",
+        "D": "Correct: 0.70 is not below 0.607, so the worse move is rejected."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "In simulated annealing, at what temperature T is a move that is worse by 5 accepted with probability exactly 0.5?",
+      "options": {
+        "A": "About 7.2",
+        "B": "About 3.5",
+        "C": "About 10.0",
+        "D": "About 2.5"
+      },
+      "answer": "A",
+      "explanation": "Solve e^(−5/T) = 0.5. Take the natural log: −5/T = ln 0.5 = −0.693. So T = 5 / 0.693 ≈ 7.21.",
+      "why": {
+        "A": "Correct: T = 5 / ln 2 ≈ 7.2.",
+        "B": "3.5 multiplies 5 by 0.693 instead of dividing by it.",
+        "C": "10.0 assumes probability 0.5 means T = 2 x 5, which ignores the exponential.",
+        "D": "2.5 is 5 / 2, treating the probability as a linear ratio ΔE / T."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print? It applies geometric cooling three times.",
+      "code": "T = 100\nalpha = 0.9\nfor step in range(3):\n    T = T * alpha\nprint(round(T, 1))",
+      "lang": "python",
+      "options": {
+        "A": "70.0",
+        "B": "72.9",
+        "C": "81.0",
+        "D": "65.6"
+      },
+      "answer": "B",
+      "explanation": "Each step multiplies T by 0.9: 100 -> 90 -> 81 -> 72.9. Three multiplications give 100 x 0.9^3 = 72.9. Geometric cooling shrinks T by a fixed fraction, not a fixed amount.",
+      "why": {
+        "A": "70.0 subtracts 10 each time; geometric cooling multiplies instead.",
+        "B": "Correct: 100 x 0.9 x 0.9 x 0.9 = 72.9.",
+        "C": "81.0 is after only two steps; the loop runs three times.",
+        "D": "65.6 is 100 x 0.9^4, one step too many."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which simulated annealing move is more likely to be accepted: a move worse by 2 at T = 1, or a move worse by 10 at T = 5?",
+      "options": {
+        "A": "The move worse by 2, since a smaller loss is safer",
+        "B": "The move worse by 10, since T = 5 is a hotter state",
+        "C": "They are equally likely, both about 0.135",
+        "D": "Neither, since worse moves are never taken at T <= 5"
+      },
+      "answer": "C",
+      "explanation": "Only the ratio ΔE/T matters. −2/1 = −2 and −10/5 = −2, so both probabilities are e^(−2) ≈ 0.135. A bigger loss can be balanced by a higher temperature.",
+      "why": {
+        "A": "The smaller loss is offset by the lower temperature; the ratios are the same.",
+        "B": "The higher temperature is offset by the bigger loss; the ratios are the same.",
+        "C": "Correct: both exponents equal −2, so both give e^(−2) ≈ 0.135.",
+        "D": "Worse moves are accepted with some probability at any positive temperature."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A GA population has four individuals with fitness 24, 23, 20 and 11. Using roulette-wheel (fitness-proportionate) selection, what is the chance that the individual with fitness 20 is picked in one spin?",
+      "options": {
+        "A": "About 20%",
+        "B": "25%",
+        "C": "About 83%",
+        "D": "About 26%"
+      },
+      "answer": "D",
+      "explanation": "Total fitness = 24 + 23 + 20 + 11 = 78. The chance is 20 / 78 ≈ 0.256, about 26%. Fitter individuals get a bigger slice of the wheel, but every individual keeps some chance.",
+      "why": {
+        "A": "20% treats the fitness value itself as a percentage.",
+        "B": "25% assumes all four individuals are equally likely, which ignores fitness.",
+        "C": "83% is 20 / 24, dividing by the best fitness instead of the total.",
+        "D": "Correct: 20 / 78 ≈ 25.6%."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It performs one roulette-wheel spin with a fixed random number.",
+      "code": "fit = [5, 3, 2]\nr = 0.65 * sum(fit)\ntotal = 0\nfor i, f in enumerate(fit):\n    total += f\n    if r < total:\n        print(i)\n        break",
+      "lang": "python",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "2",
+        "D": "6.5"
+      },
+      "answer": "A",
+      "explanation": "sum(fit) is 10, so r = 6.5. The running totals are 5 (index 0), then 8 (index 1). 6.5 < 5 is false, 6.5 < 8 is true, so the loop prints index 1. Individual 1 owns the slice from 5 to 8.",
+      "why": {
+        "A": "Correct: 6.5 falls in the slice 5 to 8, which belongs to index 1.",
+        "B": "Index 0 owns only 0 to 5, and 6.5 is past that slice.",
+        "C": "Index 2 owns 8 to 10; the loop stops before reaching it.",
+        "D": "6.5 is the value of r, but the code prints the index i."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It performs two-point crossover.",
+      "code": "p1 = 'AAAAAAA'\np2 = 'BBBBBBB'\nc = p1[:2] + p2[2:5] + p1[5:]\nprint(c)",
+      "lang": "python",
+      "options": {
+        "A": "AABBBBB",
+        "B": "AABBBAA",
+        "C": "ABBBBAA",
+        "D": "AAABBAA"
+      },
+      "answer": "B",
+      "explanation": "p1[:2] gives 'AA' (positions 0 and 1). p2[2:5] gives positions 2, 3 and 4: 'BBB'. p1[5:] gives positions 5 and 6: 'AA'. Joined: 'AABBBAA'. Two-point crossover swaps only the middle segment.",
+      "why": {
+        "A": "This is single-point crossover; the code returns to p1 after position 5.",
+        "B": "Correct: 'AA' + 'BBB' + 'AA'.",
+        "C": "p1[:2] keeps two A's at the start, not one.",
+        "D": "p2[2:5] has three characters, starting at index 2, not index 3."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print? It applies bit-flip mutation at chosen positions.",
+      "code": "s = list('100110')\nfor p in (1, 4):\n    s[p] = '1' if s[p] == '0' else '0'\nprint(''.join(s))",
+      "lang": "python",
+      "options": {
+        "A": "000010",
+        "B": "101111",
+        "C": "110100",
+        "D": "110110"
+      },
+      "answer": "C",
+      "explanation": "The string is 1 0 0 1 1 0 at positions 0 to 5. Position 1 is '0' and flips to '1'. Position 4 is '1' and flips to '0'. Result: 1 1 0 1 0 0 = '110100'.",
+      "why": {
+        "A": "This counts positions from 1, so it flips the first and fourth characters instead.",
+        "B": "This flips positions 2 and 5, an off-by-one shift to the right.",
+        "C": "Correct: position 1 becomes 1 and position 4 becomes 0.",
+        "D": "This flips position 1 but leaves position 4 unchanged."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It performs one step of local beam search with k = 2.",
+      "code": "succ = {'A': {'C': 8, 'D': 7, 'E': 6},\n        'B': {'F': 3, 'G': 2}}\npool = {}\nfor s in ('A', 'B'):\n    pool.update(succ[s])\nkeep = sorted(pool, key=pool.get, reverse=True)[:2]\nprint(keep)",
+      "lang": "python",
+      "options": {
+        "A": "['C', 'F']",
+        "B": "['A', 'B']",
+        "C": "['F', 'G']",
+        "D": "['C', 'D']"
+      },
+      "answer": "D",
+      "explanation": "All successors go into one pool: C 8, D 7, E 6, F 3, G 2. Sorting by value from high to low and keeping 2 gives C and D. Both come from A, so B's line is dropped; beam search does not keep one child per parent.",
+      "why": {
+        "A": "Keeping the best child of each parent is k independent searches, not beam search.",
+        "B": "The parents are replaced by successors; they are not in the pool.",
+        "C": "F and G are the lowest values; reverse=True sorts from highest to lowest.",
+        "D": "Correct: the two highest values in the pool are C (8) and D (7)."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A 4-queens state lists the row of the queen in each column (rows 0 to 3): [1, 1, 2, 3]. How many pairs of queens attack each other (same row or same diagonal)?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "3",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "Check all 6 pairs (columns i, j). (0,1): rows 1 and 1, same row, attack. (0,2): rows 1 and 2, difference 1 vs column gap 2, safe. (0,3): rows 1 and 3, difference 2 vs gap 3, safe. (1,2): rows 1 and 2, difference 1 = gap 1, attack. (1,3): rows 1 and 3, difference 2 = gap 2, attack. (2,3): rows 2 and 3, difference 1 = gap 1, attack. Total 4.",
+      "why": {
+        "A": "Correct: pairs (0,1), (1,2), (1,3) and (2,3) attack.",
+        "B": "6 counts every pair; (0,2) and (0,3) are safe.",
+        "C": "3 misses the long diagonal pair (1,3), where row and column gaps are both 2.",
+        "D": "2 counts only the same-row pair and one diagonal, missing the rest."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "In the 6-queens formulation with one queen per column, a neighbour moves one queen to a different row in its own column. How many neighbours does each state have?",
+      "options": {
+        "A": "36",
+        "B": "30",
+        "C": "15",
+        "D": "720"
+      },
+      "answer": "B",
+      "explanation": "Each of the 6 queens can move to any of the other 5 rows in its column. That gives 6 x 5 = 30 neighbours. (For 8 queens the same rule gives 8 x 7 = 56.)",
+      "why": {
+        "A": "36 = 6 x 6 counts the queen's current row as a move.",
+        "B": "Correct: 6 queens x 5 other rows = 30.",
+        "C": "15 = C(6,2) is the number of queen pairs, used for fitness, not moves.",
+        "D": "720 = 6! counts complete permutations, not single-queen moves."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Min-conflicts is solving 4 queens. The chosen queen's column gives these conflict counts for rows 0 to 3: [2, 0, 3, 1] (the queen is now in row 2). Where does min-conflicts move it?",
+      "options": {
+        "A": "Row 2",
+        "B": "Row 3",
+        "C": "Row 1",
+        "D": "Row 0"
+      },
+      "answer": "C",
+      "explanation": "Min-conflicts assigns the value with the fewest conflicts. The counts are row 0: 2, row 1: 0, row 2: 3, row 3: 1. The minimum is 0 at row 1, so the queen moves to row 1.",
+      "why": {
+        "A": "Row 2 is where it is now and has the most conflicts (3).",
+        "B": "Row 3 has 1 conflict, which is more than row 1's 0.",
+        "C": "Correct: row 1 has the fewest conflicts (0).",
+        "D": "Row 0 has 2 conflicts; picking the first row is not the rule."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Tabu search forbids the last 2 moves made (tabu tenure 2). The moves so far, in order, were swap(1,2), swap(3,4), swap(1,3). Which move is allowed next?",
+      "options": {
+        "A": "swap(3,4)",
+        "B": "swap(1,3)",
+        "C": "swap(3,1)",
+        "D": "swap(1,2)"
+      },
+      "answer": "D",
+      "explanation": "With tenure 2 only the two most recent moves are on the tabu list: swap(3,4) and swap(1,3). swap(1,2) was made three moves ago, so it has dropped off the list and is allowed again.",
+      "why": {
+        "A": "swap(3,4) is the second most recent move, still on the list.",
+        "B": "swap(1,3) is the most recent move, so it is tabu.",
+        "C": "swap(3,1) exchanges the same two items as swap(1,3), so it is the same tabu move.",
+        "D": "Correct: swap(1,2) is older than the last two moves, so it is no longer tabu."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It runs gradient ascent to maximise f(x) = -x**2 + 6x.",
+      "code": "x = 1.0\nalpha = 0.25\nfor step in range(2):\n    grad = -2 * x + 6\n    x = x + alpha * grad\nprint(x)",
+      "lang": "python",
+      "options": {
+        "A": "2.5",
+        "B": "2.0",
+        "C": "3.0",
+        "D": "4.0"
+      },
+      "answer": "A",
+      "explanation": "Step 1: grad = −2(1) + 6 = 4, x = 1 + 0.25 x 4 = 2.0. Step 2: grad = −2(2) + 6 = 2, x = 2 + 0.25 x 2 = 2.5. The steps shrink as the slope flattens near the peak at x = 3.",
+      "why": {
+        "A": "Correct: x goes 1 -> 2.0 -> 2.5.",
+        "B": "2.0 is after one step only; the loop runs twice.",
+        "C": "3.0 is the true maximum, but two small steps do not reach it.",
+        "D": "4.0 reuses the first gradient 4 again instead of recomputing it at x = 2."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It minimises f(x) = x**2 with gradient descent and a large step size.",
+      "code": "x = 3.0\nlr = 1.0\nout = []\nfor step in range(3):\n    x = x - lr * 2 * x\n    out.append(x)\nprint(out)",
+      "lang": "python",
+      "options": {
+        "A": "[0.0, 0.0, 0.0]",
+        "B": "[-3.0, 3.0, -3.0]",
+        "C": "[1.0, -1.0, 1.0]",
+        "D": "[-3.0, -9.0, -27.0]"
+      },
+      "answer": "B",
+      "explanation": "With lr = 1 each step is x − 2x = −x. So 3 becomes −3, then 3, then −3. The step is too large: it jumps over the minimum at 0 to the mirror point every time and never converges.",
+      "why": {
+        "A": "Reaching 0 needs lr = 0.5; with lr = 1 the step overshoots.",
+        "B": "Correct: x = x − 2x = −x, so the sign flips each step.",
+        "C": "This subtracts 2 instead of 2x, ignoring that the gradient scales with x.",
+        "D": "This multiplies by −3 each time; the update is x − 2x, which is just −x."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A chip-layout tool has states with about 200,000 neighbours each, and scoring a neighbour is slow. Which hill-climbing variant suits this best?",
+      "options": {
+        "A": "Steepest-ascent hill climbing, scoring all 200,000 each step",
+        "B": "Local beam search with k = 1000 to score many more states",
+        "C": "First-choice hill climbing, taking the first better neighbour",
+        "D": "Breadth-first search over neighbours to find the best layout"
+      },
+      "answer": "C",
+      "explanation": "Steepest ascent must score every neighbour before each move, which is very slow with 200,000 neighbours. First-choice hill climbing generates neighbours at random and moves as soon as one is better, so a step usually needs only a few evaluations.",
+      "why": {
+        "A": "Scoring all 200,000 neighbours per step is exactly the cost we want to avoid.",
+        "B": "A large beam multiplies the work per step instead of reducing it.",
+        "C": "Correct: stopping at the first improvement avoids scoring every neighbour.",
+        "D": "BFS is a systematic path search and is hopeless in a space this size."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Local beam search keeps k = 10 states, and each state has 20 successors. How many successors are scored per iteration, and how many states are kept afterwards?",
+      "options": {
+        "A": "200 scored, 200 kept",
+        "B": "20 scored, 10 kept",
+        "C": "30 scored, 10 kept",
+        "D": "200 scored, 10 kept"
+      },
+      "answer": "D",
+      "explanation": "All successors of all k states are generated: 10 x 20 = 200 are scored. Then only the best k = 10 of the pool are kept for the next iteration, so memory stays small.",
+      "why": {
+        "A": "Beam search keeps only k states; keeping all 200 would grow without limit.",
+        "B": "20 is the successors of one state; every one of the 10 states is expanded.",
+        "C": "30 adds k and b; the successors multiply, 10 x 20.",
+        "D": "Correct: 10 x 20 = 200 scored, best 10 kept."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print? It runs four simulated annealing proposals with fixed random numbers r.",
+      "code": "import math\nvalue, T = 50, 10\nsteps = [(-4, 0.5), (3, 0.9), (-6, 0.6), (-2, 0.1)]\nfor dE, r in steps:\n    if dE > 0 or r < math.exp(dE / T):\n        value += dE\n    T = T / 2\nprint(value)",
+      "lang": "python",
+      "options": {
+        "A": "47",
+        "B": "53",
+        "C": "41",
+        "D": "45"
+      },
+      "answer": "A",
+      "explanation": "Step 1: T = 10, P = e^(−0.4) ≈ 0.670, r = 0.5 < 0.670, accept: value 46. T becomes 5. Step 2: dE = +3, accepted: 49. T becomes 2.5. Step 3: P = e^(−6/2.5) = e^(−2.4) ≈ 0.091, r = 0.6 is not below it, reject: still 49. T becomes 1.25. Step 4: P = e^(−2/1.25) = e^(−1.6) ≈ 0.202, r = 0.1 < 0.202, accept: 47.",
+      "why": {
+        "A": "Correct: accept, accept, reject, accept gives 50 − 4 + 3 − 2 = 47.",
+        "B": "53 keeps only the better move and rejects every worse one, which is plain hill climbing.",
+        "C": "41 accepts every move, ignoring the probability test in step 3.",
+        "D": "45 accepts step 3 but rejects step 4; step 4 has P ≈ 0.20 and r = 0.1 passes."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print? Hill climbing may make up to 2 sideways moves (to equal neighbours, never back to the previous index).",
+      "code": "f = [1, 4, 4, 4, 7, 2]\ni, prev, side = 0, None, 0\nwhile True:\n    nb = [j for j in (i - 1, i + 1) if 0 <= j < len(f) and j != prev]\n    b = max(nb, key=lambda j: f[j])\n    if f[b] > f[i]:\n        prev, i = i, b\n    elif f[b] == f[i] and side < 2:\n        prev, i, side = i, b, side + 1\n    else:\n        break\nprint(i, f[i], side)",
+      "lang": "python",
+      "options": {
+        "A": "1 4 0",
+        "B": "4 7 2",
+        "C": "3 4 2",
+        "D": "4 7 0"
+      },
+      "answer": "B",
+      "explanation": "Index 0 -> 1 (4 > 1). At 1 the only allowed neighbour is 2 (value 4, equal): sideways, side = 1. At 2 the allowed neighbour is 3 (4, equal): sideways, side = 2. At 3 the allowed neighbour is 4 (7 > 4): uphill move. At 4 the allowed neighbour is 5 (2), lower, so stop. Prints 4 7 2: two sideways moves carried it across the shoulder.",
+      "why": {
+        "A": "This is plain hill climbing with no sideways moves, which stops at the first 4.",
+        "B": "Correct: two sideways moves cross the flat 4s, then it climbs to 7.",
+        "C": "The sideways limit is reached at index 3, but its neighbour 7 is strictly better, so it still climbs.",
+        "D": "Reaching 7 needed the two sideways moves, so the counter is 2, not 0."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A landscape has hundreds of separate narrow peaks and no large flat areas. Plain hill climbing usually ends on a poor peak. Which change helps most?",
+      "options": {
+        "A": "Allowing up to 100 sideways moves on equal neighbours",
+        "B": "Using first-choice instead of steepest-ascent moves",
+        "C": "Random restarts from many different starting states",
+        "D": "Counting the cost upside down as a fitness to maximise"
+      },
+      "answer": "C",
+      "explanation": "The problem is many local maxima, not plateaus. Sideways moves only help on flat regions, and first choice still stops at the first peak it reaches. Restarting from many random states gives repeated chances to start on the slope of a high peak; with enough restarts the global maximum is found with probability approaching 1.",
+      "why": {
+        "A": "Sideways moves help on plateaus, and the stem says there are no large flat areas.",
+        "B": "First choice changes which uphill neighbour is taken, not where the climb stops.",
+        "C": "Correct: restarts attack local maxima directly by trying many slopes.",
+        "D": "Maximising fitness or minimising cost is the same search; the peaks stay the same."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A simulated annealing run gives poor answers. The starting temperature is T0 = 0.01, while typical worse moves have ΔE around -50. What is the most likely diagnosis?",
+      "options": {
+        "A": "T0 is far too high, so it behaves like a random walk for the whole run",
+        "B": "The cooling is too slow, so it accepts too many worse moves",
+        "C": "Worse moves are given probability above 1 by the formula",
+        "D": "T0 is far too low, so it acts like hill climbing from the start"
+      },
+      "answer": "D",
+      "explanation": "At the start P = e^(−50/0.01) = e^(−5000), which is effectively 0. No worse move is ever accepted, so the search can never leave the first local maximum it climbs: it is greedy hill climbing. T0 should be large enough that a good share of worse moves (often around half) are accepted at first.",
+      "why": {
+        "A": "A random walk needs a huge T; 0.01 is tiny compared with ΔE = −50.",
+        "B": "Slow cooling cannot cause over-acceptance when nothing is accepted from step one.",
+        "C": "With ΔE < 0 the exponent is negative, so the probability is below 1.",
+        "D": "Correct: e^(−5000) is essentially 0, so no exploration happens."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "In simulated annealing, below what temperature is a move that is worse by 10 accepted with probability LESS than 0.05?",
+      "options": {
+        "A": "About 3.3",
+        "B": "About 0.5",
+        "C": "About 200",
+        "D": "About 6.7"
+      },
+      "answer": "A",
+      "explanation": "Solve e^(−10/T) < 0.05. Taking logs: −10/T < ln 0.05 ≈ −3.0, so 10/T > 3.0 and T < 10/3.0 ≈ 3.34.",
+      "why": {
+        "A": "Correct: T < 10 / ln 20 ≈ 3.34.",
+        "B": "0.5 is 10 x 0.05, treating the probability as a linear factor.",
+        "C": "200 is 10 / 0.05, which divides by the probability instead of its logarithm.",
+        "D": "6.7 is 2 x 3.34; it doubles the result for no reason."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It applies single-point crossover after position 3 to two 8-queens strings.",
+      "code": "p1, p2 = '32752411', '24748552'\ncut = 3\nprint(p1[:cut] + p2[cut:], p2[:cut] + p1[cut:])",
+      "lang": "python",
+      "options": {
+        "A": "32752552 24748411",
+        "B": "32748552 24752411",
+        "C": "24748552 32752411",
+        "D": "32748411 24752552"
+      },
+      "answer": "B",
+      "explanation": "p1[:3] = '327' and p2[3:] = '48552', so child 1 = '32748552'. p2[:3] = '247' and p1[3:] = '52411', so child 2 = '24752411'. The cut is after the third digit.",
+      "why": {
+        "A": "This cuts after position 5, keeping too much of each parent.",
+        "B": "Correct: '327' + '48552' and '247' + '52411'.",
+        "C": "These are the parents in swapped order, with no crossover done.",
+        "D": "This swaps only the middle segment (two-point crossover) and returns to the first parent after position 5."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print? It computes the 8-queens fitness (non-attacking pairs) of a crossover child.",
+      "code": "s = [int(c) for c in '32748552']\nattack = 0\nfor i in range(8):\n    for j in range(i + 1, 8):\n        if s[i] == s[j] or abs(s[i] - s[j]) == j - i:\n            attack += 1\nprint(28 - attack)",
+      "lang": "python",
+      "options": {
+        "A": "24",
+        "B": "28",
+        "C": "23",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "The rows are [3, 2, 7, 4, 8, 5, 5, 2] for columns 0 to 7. Checking all 28 pairs, the attacking ones are: columns 1 and 7 (both row 2), columns 5 and 6 (both row 5), columns 0 and 1 (rows 3 and 2, diagonal), columns 1 and 3 (row gap 2 = column gap 2) and columns 2 and 7 (row gap 5 = column gap 5). That is 5 attacking pairs, so fitness = 28 - 5 = 23.",
+      "why": {
+        "A": "24 is the fitness of parent 24748552; the child is a different board.",
+        "B": "28 would mean a full solution with no attacks, but rows repeat (two 2s, two 5s).",
+        "C": "Correct: 5 pairs attack, so 28 − 5 = 23.",
+        "D": "5 is the number of attacking pairs; fitness counts the non-attacking ones."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A GA for the travelling-salesman problem stores each tour as a list of cities. What does this Python code print?",
+      "code": "p1 = [1, 2, 3, 4, 5]\np2 = [3, 5, 1, 2, 4]\nchild = p1[:2] + p2[2:]\nprint(child, len(set(child)) == 5)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 2, 1, 2, 4] True",
+        "B": "[1, 2, 3, 4, 5] True",
+        "C": "[3, 5, 3, 4, 5] False",
+        "D": "[1, 2, 1, 2, 4] False"
+      },
+      "answer": "D",
+      "explanation": "p1[:2] = [1, 2] and p2[2:] = [1, 2, 4], so the child is [1, 2, 1, 2, 4]. Its set is {1, 2, 4}, only 3 distinct cities, so the test prints False. Plain single-point crossover breaks the 'visit each city once' rule, which is why permutation problems need order-preserving crossovers.",
+      "why": {
+        "A": "The child repeats cities, so its set has 3 elements, not 5.",
+        "B": "This is parent 1 unchanged; the tail comes from parent 2.",
+        "C": "This uses the head of p2 and the tail of p1, the other child.",
+        "D": "Correct: cities 1 and 2 repeat and 3 and 5 are missing, so the tour is invalid."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "In a local beam search with k = 4, after three iterations all four states are children of the same parent and the search stalls on one hill. Which variant is designed to reduce this?",
+      "options": {
+        "A": "Stochastic beam search, picking successors at random by value",
+        "B": "Steepest-ascent hill climbing run once from the best of the four",
+        "C": "A larger k that still keeps the top-k successors with no randomness",
+        "D": "First-choice hill climbing applied to each of the four states"
+      },
+      "answer": "A",
+      "explanation": "Plain beam search always keeps the top k, so one strong parent can take every slot and diversity is lost. Stochastic beam search picks the k successors randomly with probability rising with value, so weaker but different states sometimes survive, much like natural selection.",
+      "why": {
+        "A": "Correct: random, value-weighted choice keeps some diversity in the beam.",
+        "B": "One hill climb has even less diversity than a beam of four.",
+        "C": "A bigger deterministic beam can still be filled by one parent's children.",
+        "D": "First choice changes how one state picks a neighbour, not how the beam is chosen."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "A GA designer copies the single best individual of each generation unchanged into the next generation (elitism). What does this guarantee?",
+      "options": {
+        "A": "The global optimum is always found within a fixed number of generations",
+        "B": "The best fitness in the population never decreases between generations",
+        "C": "The population keeps more diversity than without elitism",
+        "D": "Mutation is no longer needed because the best is preserved"
+      },
+      "answer": "B",
+      "explanation": "Because the best individual survives unchanged, the next generation contains at least one individual that good, so the best fitness cannot go down. It does not guarantee the global optimum, and it tends to reduce diversity rather than increase it. Mutation is still needed to introduce new gene values.",
+      "why": {
+        "A": "Elitism protects what was found; it gives no time bound on finding the optimum.",
+        "B": "Correct: keeping the elite means the best score is never lost.",
+        "C": "Copying the best tends to make the population more alike, not more varied.",
+        "D": "Without mutation, gene values missing from the population can never appear."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Random-restart hill climbing on 8 queens: one run succeeds with probability 0.14, a successful run takes about 4 steps and a failed run about 3 steps. Roughly how many steps in total does it need on average?",
+      "options": {
+        "A": "About 7",
+        "B": "About 25",
+        "C": "About 22",
+        "D": "About 4"
+      },
+      "answer": "C",
+      "explanation": "Expected runs = 1/p = 1/0.14 ≈ 7.14, so about 6.14 failures and 1 success. Steps ≈ 6.14 x 3 + 1 x 4 = 18.4 + 4 ≈ 22.4, about 22.",
+      "why": {
+        "A": "7 is the expected number of runs, not steps.",
+        "B": "25 multiplies 7.14 runs by 3.5 steps; failures and the success take different step counts.",
+        "C": "Correct: about 6 failed runs of 3 steps plus 1 successful run of 4 steps gives about 22.",
+        "D": "4 is the length of one successful run, ignoring the failed runs before it."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Each hill-climbing run succeeds independently with probability 0.2. What is the probability that at least one of 10 random restarts succeeds?",
+      "options": {
+        "A": "About 0.11",
+        "B": "2.0",
+        "C": "About 0.20",
+        "D": "About 0.89"
+      },
+      "answer": "D",
+      "explanation": "P(all 10 fail) = 0.8^10 ≈ 0.107. So P(at least one succeeds) = 1 − 0.107 ≈ 0.893.",
+      "why": {
+        "A": "0.11 is 0.8^10, the chance that every run fails.",
+        "B": "2.0 adds 0.2 ten times; probabilities of 'at least one' do not add like that.",
+        "C": "0.20 is the chance for one run; ten runs raise it.",
+        "D": "Correct: 1 − 0.8^10 ≈ 0.89."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python function is meant to give the simulated annealing acceptance probability when MINIMISING a cost. What does the code print, and what is wrong?",
+      "code": "import math\ndef accept_prob(cur_cost, new_cost, T):\n    dE = new_cost - cur_cost\n    return round(math.exp(dE / T), 4)\nprint(accept_prob(10, 12, 4))",
+      "lang": "python",
+      "options": {
+        "A": "1.6487: for a cost, dE should be cur_cost - new_cost",
+        "B": "0.6065: the function is correct for a cost",
+        "C": "0.6065: the function should round to 2 places",
+        "D": "1.6487: the temperature should be squared first"
+      },
+      "answer": "A",
+      "explanation": "The new cost 12 is worse than 10, so the probability must be below 1. The code computes dE = 12 − 10 = +2 and returns e^(2/4) = e^(0.5) ≈ 1.6487, an impossible probability. For minimisation the 'improvement' is cur_cost − new_cost = −2, giving e^(−0.5) ≈ 0.6065.",
+      "why": {
+        "A": "Correct: it prints 1.6487 because the sign of dE is reversed for a cost.",
+        "B": "0.6065 is what the fixed code would print; this code prints 1.6487.",
+        "C": "Rounding does not change the sign error, and the code prints 1.6487.",
+        "D": "The formula divides by T; squaring T is not part of simulated annealing."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print? It runs steepest-ascent hill climbing on a 2-D grid, changing only x or only y by 1 per move.",
+      "code": "def f(x, y):\n    return x + y - 3 * abs(x - y)\nx, y = 0, 0\nwhile True:\n    nbrs = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]\n    bx, by = max(nbrs, key=lambda p: f(*p))\n    if f(bx, by) <= f(x, y):\n        break\n    x, y = bx, by\nprint(x, y, f(x, y))",
+      "lang": "python",
+      "options": {
+        "A": "1 1 2",
+        "B": "0 0 0",
+        "C": "1 0 -2",
+        "D": "5 5 10"
+      },
+      "answer": "B",
+      "explanation": "f rises along the diagonal x = y (f(1,1) = 2, f(2,2) = 4 ...), but every allowed move leaves it. From (0,0), f = 0. The neighbours (1,0) and (0,1) give 1 − 3 = −2, and (−1,0) and (0,−1) give −1 − 3 = −4. None beats 0, so it stops at once and prints 0 0 0. This is a ridge: the diagonal climbs, but single-variable steps cannot follow it.",
+      "why": {
+        "A": "(1,1) is better, but it needs two moves at once; each half-step goes down to −2.",
+        "B": "Correct: every single-axis step lowers f, so the climber never moves.",
+        "C": "(1,0) has f = −2, worse than 0, so hill climbing will not move there.",
+        "D": "The diagonal keeps rising, but the climber cannot get onto it with these moves."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Design choice: tune 12 real-valued controller gains. The objective is smooth, has one peak and its derivative is easy to compute. Which local search method fits best?",
+      "options": {
+        "A": "A genetic algorithm with bit-string crossover",
+        "B": "Simulated annealing with a slow cooling schedule",
+        "C": "Gradient ascent, stepping along the derivative",
+        "D": "Random-restart hill climbing on a coarse grid"
+      },
+      "answer": "C",
+      "explanation": "With a continuous, smooth, single-peaked objective and an available derivative, the gradient tells you exactly which way is up. Gradient ascent climbs straight to the peak with few evaluations. Annealing, GAs and restarts are designed for rugged landscapes with many local optima, and pay extra cost for that.",
+      "why": {
+        "A": "A GA throws away the gradient information and needs many fitness evaluations.",
+        "B": "Annealing's random worse moves only help with many local maxima, which this objective lacks.",
+        "C": "Correct: a smooth single peak with a known gradient is the ideal case for gradient ascent.",
+        "D": "With one peak there is nothing to restart from, and a coarse grid loses precision."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Design choice: a timetabling problem where good partial timetables (for example, a clash-free Monday) can be combined from different candidates, and a large population fits in memory. Which method exploits this best?",
+      "options": {
+        "A": "Steepest-ascent hill climbing, since it moves to the best neighbour",
+        "B": "Simulated annealing, since it accepts worse timetables at high T",
+        "C": "Local beam search, since it keeps the k best single-parent successors",
+        "D": "A genetic algorithm, since crossover joins good parts of two parents"
+      },
+      "answer": "D",
+      "explanation": "The key clue is that good pieces from different candidates can be combined. Crossover is the only operator here that builds a child from parts of two parents, so a GA can join a good Monday from one timetable with a good Tuesday from another. The other methods change one state at a time and cannot merge two partial successes.",
+      "why": {
+        "A": "Hill climbing edits one timetable and cannot merge parts of two.",
+        "B": "Annealing escapes local maxima but still changes a single state.",
+        "C": "Beam successors each come from one parent, so good parts are never combined.",
+        "D": "Correct: crossover is built to combine good building blocks from two parents."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It lists simulated annealing acceptance probabilities for a move worse by 2 as the temperature falls.",
+      "code": "import math\ndE = -2\nprint([round(math.exp(dE / T), 3) for T in (10, 5, 1)])",
+      "lang": "python",
+      "options": {
+        "A": "[0.819, 0.67, 0.135]",
+        "B": "[0.135, 0.67, 0.819]",
+        "C": "[0.8, 0.6, 0.0]",
+        "D": "[1.221, 1.492, 7.389]"
+      },
+      "answer": "A",
+      "explanation": "T = 10: e^(−0.2) ≈ 0.819. T = 5: e^(−0.4) ≈ 0.670, which Python rounds to 0.67 and prints without the trailing zero. T = 1: e^(−2) ≈ 0.135. As T falls, the same bad move becomes less likely to be accepted.",
+      "why": {
+        "A": "Correct: 0.819, 0.670 (printed 0.67) and 0.135.",
+        "B": "This is the right numbers in reverse order; a lower T gives a smaller probability.",
+        "C": "This uses 1 + dE/T, a straight line, instead of the exponential.",
+        "D": "These are e^(+2/T), which drop the minus sign and exceed 1."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print? It runs first-choice hill climbing with neighbours examined in a fixed order: right first, then left.",
+      "code": "f = [4, 2, 6, 3, 5, 9, 1]\ni = 3\nwhile True:\n    moved = False\n    for j in (i + 1, i - 1):\n        if 0 <= j < len(f) and f[j] > f[i]:\n            i, moved = j, True\n            break\n    if not moved:\n        break\nprint(i, f[i])",
+      "lang": "python",
+      "options": {
+        "A": "2 6",
+        "B": "5 9",
+        "C": "4 5",
+        "D": "0 4"
+      },
+      "answer": "B",
+      "explanation": "Start at index 3 (value 3). Right neighbour index 4 has 5 > 3: move. At 4, right neighbour index 5 has 9 > 5: move. At 5, right neighbour index 6 has 1 (not better), left neighbour index 4 has 5 (not better): stop. Prints 5 9. Because the right neighbour is checked first, it never tries the left neighbour 6.",
+      "why": {
+        "A": "Steepest ascent from index 3 would compare 5 and 6 and go left to 6; first choice takes 5 first.",
+        "B": "Correct: 3 -> 5 -> 9, taking the first better neighbour on the right each time.",
+        "C": "From index 4 the right neighbour 9 is better, so the climb does not stop at 5.",
+        "D": "Index 0 is never reached; the first move from index 3 goes right."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "Which statement about random-restart hill climbing on a finite state space is accurate?",
+      "options": {
+        "A": "It always finds the optimum on the second restart at most",
+        "B": "It is optimal because it keeps a list of visited peaks",
+        "C": "It is complete with probability approaching 1 as restarts grow",
+        "D": "It needs memory that grows with the number of restarts"
+      },
+      "answer": "C",
+      "explanation": "Each restart has some chance p > 0 of starting on the slope of the global optimum, so after n restarts the chance of having found it is 1 − (1 − p)^n, which tends to 1. There is no fixed bound on the number of restarts, and the method needs only the current state plus the best answer so far.",
+      "why": {
+        "A": "No fixed number of restarts is enough; success is only probable, never certain at n = 2.",
+        "B": "It is not optimal by any list; it only keeps the best result seen so far.",
+        "C": "Correct: the chance of success 1 − (1 − p)^n tends to 1 as n grows.",
+        "D": "Memory stays constant: one current state and the best state so far."
+      },
+      "topic": "Local search"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "A 5-queens GA crosses parents 31524 and 14253 after position 2. Rows are 1 to 5 and the string gives the row in each column. How many non-attacking pairs does the first child have?",
+      "options": {
+        "A": "10",
+        "B": "2",
+        "C": "7",
+        "D": "8"
+      },
+      "answer": "D",
+      "explanation": "Child 1 = '31' + '253' = 31253, i.e. rows [3, 1, 2, 5, 3] in columns 0 to 4. There are C(5,2) = 10 pairs. Columns 0 and 4 share row 3 (attack). Columns 1 and 2 have rows 1 and 2: row gap 1 = column gap 1 (diagonal attack). Every other pair has a row gap different from its column gap, e.g. columns 2 and 4: row gap 1, column gap 2 (safe). So 2 pairs attack and 10 - 2 = 8 are non-attacking.",
+      "why": {
+        "A": "10 would mean a solution, but columns 0 and 4 share row 3.",
+        "B": "2 is the number of attacking pairs; the question asks for non-attacking ones.",
+        "C": "7 wrongly counts columns 2 and 4 as a diagonal attack; their row gap 1 differs from the column gap 2.",
+        "D": "Correct: only 2 of the 10 pairs attack, leaving 8 non-attacking."
+      },
+      "topic": "Local search"
+    }
+  ]
+}

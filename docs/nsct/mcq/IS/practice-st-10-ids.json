@@ -1,0 +1,1460 @@
+{
+  "course": "IS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A sensor gets a copy of switch traffic from a SPAN port and emails the analysts whenever it spots a known exploit. It never touches the packets. What is it, and what kind of control is it?",
+      "options": {
+        "A": "An IDS working as a detective control",
+        "B": "An IPS working as a preventive control",
+        "C": "A firewall working as a preventive control",
+        "D": "An IDS working as a corrective control"
+      },
+      "answer": "A",
+      "explanation": "The sensor only watches a copy of the traffic and raises alerts, so it is an IDS. Controls that discover an event after it starts are detective controls. An IPS sits inline and blocks (preventive), and a corrective control repairs damage afterwards, such as restoring from backup.",
+      "why": {
+        "A": "Correct: it watches a copy and alerts, which is detection, not prevention.",
+        "B": "An IPS must be inline to block; a SPAN copy cannot be blocked.",
+        "C": "A firewall filters live traffic by rules; this device only observes a copy.",
+        "D": "Corrective controls fix damage (restore, patch); an alert does not repair anything."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A security device must be able to drop a malicious packet before it reaches the web server. Where must it be connected?",
+      "options": {
+        "A": "On a SPAN port that mirrors the server's switch port",
+        "B": "Inline, in the traffic path between router and server",
+        "C": "On a passive network tap that copies the server link",
+        "D": "On the central log server that receives syslog events"
+      },
+      "answer": "B",
+      "explanation": "To drop a packet, the device must be in the path the packet travels, so every packet passes through it first. That is inline placement, which is how an IPS works. A SPAN port or tap only gives the device a copy, so the original packet has already gone on to the server.",
+      "why": {
+        "A": "A SPAN port sends a mirror copy; the real packet is already delivered.",
+        "B": "Correct: only an inline device sees the packet before it is forwarded.",
+        "C": "A tap also copies traffic; it is out-of-band, so it cannot stop anything.",
+        "D": "A log server sees events after they happen and is not in the traffic path."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An attacker copies the customer database to an outside server over two nights, and the IDS stays silent the whole time. Which alert outcome is this?",
+      "options": {
+        "A": "A false positive, which wastes analysts' time",
+        "B": "A true negative, since no alert was needed",
+        "C": "A false negative, the most dangerous outcome",
+        "D": "A true positive, since the event was logged"
+      },
+      "answer": "C",
+      "explanation": "Read the two words separately: 'negative' means no alert was raised, and 'false' means that was wrong, because an attack really happened. A false negative is the most dangerous outcome because nobody knows to respond, so the attacker keeps going.",
+      "why": {
+        "A": "A false positive is an alert with no attack; here there was no alert at all.",
+        "B": "A true negative is silence when there is no attack, but there was one.",
+        "C": "Correct: a real attack (should be positive) produced no alert (negative).",
+        "D": "A true positive needs an alert; quietly logging traffic is not an alert."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "At 2 a.m. the anomaly IDS raises 'possible data exfiltration' because 40 GB left the network. The analyst checks and finds it was the scheduled offsite backup. How is this alert classed?",
+      "options": {
+        "A": "True positive",
+        "B": "False negative",
+        "C": "True negative",
+        "D": "False positive"
+      },
+      "answer": "D",
+      "explanation": "An alert was raised, so it is a 'positive'. The activity was harmless, so the alert was wrong, which makes it 'false'. Anomaly-based systems often produce false positives like this when legitimate activity is unusual; adding the backup to the baseline or a whitelist fixes it.",
+      "why": {
+        "A": "A true positive needs a real attack; the backup was legitimate.",
+        "B": "A false negative is a missed attack; here an alert was raised.",
+        "C": "A true negative means no alert, but this event did raise one.",
+        "D": "Correct: an alert (positive) was raised for harmless activity (false)."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Snort, Suricata and Zeek are installed on sensors that watch the traffic of a whole network segment. Which category do they belong to?",
+      "options": {
+        "A": "Network-based IDS (NIDS) sensors",
+        "B": "Host-based IDS (HIDS) endpoint agents",
+        "C": "File integrity checking tools",
+        "D": "SIEM log correlation platforms"
+      },
+      "answer": "A",
+      "explanation": "Snort, Suricata and Zeek read packets on the wire, so they are network-based. One sensor at a good point (for example behind the firewall) covers many hosts. Host-based tools such as OSSEC, Wazuh and Tripwire run on each machine instead.",
+      "why": {
+        "A": "Correct: they inspect packets on a network segment, covering many hosts.",
+        "B": "HIDS agents run on one machine (e.g. OSSEC, Wazuh), not on a traffic sensor.",
+        "C": "File integrity checkers like Tripwire hash files on a host; they read no packets.",
+        "D": "A SIEM collects logs from many tools; it does not sniff packets itself."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A Wazuh agent on a web server reports that /etc/passwd was modified and a new root cron job appeared. What type of IDS produced this alert?",
+      "options": {
+        "A": "A network-based IDS reading packet payloads",
+        "B": "A host-based IDS watching that one machine",
+        "C": "A wireless IDS scanning for rogue access points",
+        "D": "A honeynet recording attacker keystrokes"
+      },
+      "answer": "B",
+      "explanation": "File changes and new scheduled jobs happen inside the operating system and never appear as packets on the network. Only an agent on the host itself can see them. That is a HIDS; Wazuh, OSSEC and Tripwire are standard examples.",
+      "why": {
+        "A": "A NIDS sees packets; editing a local file sends nothing over the network.",
+        "B": "Correct: file and cron changes are local events that only a host agent sees.",
+        "C": "A wireless IDS watches radio traffic for rogue APs, not files on a server.",
+        "D": "A honeynet is a set of decoys; this is a real production server."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A brand-new ransomware strain that no vendor has seen before enters the network. A purely signature-based IDS with fully up-to-date rules will most likely do what?",
+      "options": {
+        "A": "Flag it, because it differs from normal traffic",
+        "B": "Block it, because rules cover all malicious code",
+        "C": "Miss it, because no pattern exists for it yet",
+        "D": "Alert on it many times, as false positives"
+      },
+      "answer": "C",
+      "explanation": "A signature IDS can only match patterns that someone has already written. 'Up to date' means it has every pattern published so far, and a zero-day has none. Spotting something only because it differs from normal is what an anomaly-based IDS does.",
+      "why": {
+        "A": "Comparing with normal behaviour is anomaly detection, not signature matching.",
+        "B": "Signatures cover only known patterns, and an IDS alerts rather than blocks.",
+        "C": "Correct: no signature has been written for a never-seen attack.",
+        "D": "Alerts on a real attack would be true positives, and none would fire here."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "AI/ML practice",
+      "difficulty": "easy",
+      "stem": "A company installs an anomaly-based IDS on a brand-new network. What must happen before its alerts can be trusted?",
+      "options": {
+        "A": "It must download the vendor's latest signatures",
+        "B": "It must be moved inline so that it can block",
+        "C": "It must decrypt every TLS session on the network",
+        "D": "It must learn a baseline of normal traffic first"
+      },
+      "answer": "D",
+      "explanation": "Anomaly detection asks 'is this different from normal?', so it needs to know what normal looks like. It learns a baseline during a training period. If the training data already contains attacks, they become part of 'normal', so the training period must be clean.",
+      "why": {
+        "A": "Vendor signatures belong to signature-based detection, not anomaly detection.",
+        "B": "Inline placement is about blocking; it does not create a baseline.",
+        "C": "Decryption helps payload inspection but does not teach it what normal is.",
+        "D": "Correct: without a learned baseline there is nothing to compare against."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An HTTP request arrives with a 9,000-character method field and commands sent in an order the protocol never allows. Which detection method is designed for exactly this kind of misuse?",
+      "options": {
+        "A": "Stateful protocol analysis",
+        "B": "Signature matching of exploits",
+        "C": "Learned-baseline anomaly detection",
+        "D": "File integrity hash monitoring"
+      },
+      "answer": "A",
+      "explanation": "Stateful protocol analysis compares traffic with what the protocol standard allows, tracking the state of each session. Oversized fields and illegal command orders break the standard even when no signature exists. Its weakness is that tracking every session is resource-heavy.",
+      "why": {
+        "A": "Correct: it checks traffic against the protocol's rules and session state.",
+        "B": "Signatures match known exploit patterns, not general protocol violations.",
+        "C": "A baseline shows what is common on this network, not what the RFC allows.",
+        "D": "File integrity monitoring hashes files on disk; it does not parse HTTP."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A fake account called admin_backup, used by no one, is planted in the user database. Any login attempt with it raises an immediate alert. What is this decoy called?",
+      "options": {
+        "A": "A honeypot",
+        "B": "A honeytoken",
+        "C": "A honeynet",
+        "D": "A DNS sinkhole"
+      },
+      "answer": "B",
+      "explanation": "A honeytoken is a piece of fake data, such as a credential, record or document, that has no legitimate use, so any use of it signals an intruder. A honeypot is a whole decoy system, and a honeynet is a network of honeypots.",
+      "why": {
+        "A": "A honeypot is an entire decoy machine, not a single fake account.",
+        "B": "Correct: it is fake data (a credential), not a whole system.",
+        "C": "A honeynet is a network of several decoy systems.",
+        "D": "A sinkhole redirects malicious domains to a controlled address."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Within ten minutes the firewall logs failed VPN logins for user sara, the file server logs a successful login by sara, and the proxy logs a 3 GB upload from her PC. Which tool is built to join these into one alert?",
+      "options": {
+        "A": "A HIDS agent installed on the file server only",
+        "B": "A signature NIDS placed at the internet edge",
+        "C": "A SIEM, which correlates events across sources",
+        "D": "A honeypot placed in the DMZ to lure attackers"
+      },
+      "answer": "C",
+      "explanation": "Each event alone looks normal, and each lives in a different log. A SIEM collects logs from many sources, normalises them and runs correlation rules such as 'failed logins, then success, then large upload, same user, within 10 minutes'. Single sensors only see their own piece.",
+      "why": {
+        "A": "A HIDS on one server would only see the login, not the firewall or proxy logs.",
+        "B": "A NIDS sees packets at one point and does not read firewall or proxy logs.",
+        "C": "Correct: correlation across many log sources is the SIEM's main job.",
+        "D": "A honeypot attracts attackers; it does not combine production logs."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Look at this Snort rule: alert tcp any any -> 10.0.0.5 22 (msg:\"SSH attempt\"; sid:1000002;). Which part is the rule header?",
+      "options": {
+        "A": "msg:\"SSH attempt\"; sid:1000002;",
+        "B": "Only the action word alert",
+        "C": "Only tcp any any -> 10.0.0.5",
+        "D": "alert tcp any any -> 10.0.0.5 22"
+      },
+      "answer": "D",
+      "explanation": "A Snort rule has two parts. The header comes first and holds the action (alert), protocol (tcp), source IP and port (any any), direction (->) and destination IP and port (10.0.0.5 22). The options sit inside the brackets: the message, content to match, the SID and so on.",
+      "why": {
+        "A": "Everything inside the brackets is the options section, not the header.",
+        "B": "The action is only the first field of the header; the header continues.",
+        "C": "This drops the action and destination port, which are also in the header.",
+        "D": "Correct: action, protocol, addresses, ports and direction form the header."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Malware is confirmed on three laptops, and the team now unplugs them from the network so it cannot spread. Which phase of the NIST incident response cycle is the team in?",
+      "options": {
+        "A": "Containment, Eradication and Recovery",
+        "B": "Detection and Analysis",
+        "C": "Post-Incident Activity",
+        "D": "Preparation"
+      },
+      "answer": "A",
+      "explanation": "The NIST cycle is Preparation, then Detection and Analysis, then Containment, Eradication and Recovery, then Post-Incident Activity. Confirming the malware was Detection and Analysis; isolating the laptops to stop the spread is containment.",
+      "why": {
+        "A": "Correct: isolating infected machines to stop spread is containment.",
+        "B": "Detection and Analysis ended when the malware was confirmed.",
+        "C": "Post-incident activity is the lessons-learned review after recovery.",
+        "D": "Preparation happens before any incident: plans, tools and training."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In the car park, an access point appears that broadcasts the same SSID as the company Wi-Fi and is trying to lure staff laptops. Which kind of IDS is designed to detect it?",
+      "options": {
+        "A": "A host-based IDS (HIDS)",
+        "B": "A wireless IDS (WIDS)",
+        "C": "A wired network IDS (NIDS)",
+        "D": "A file integrity monitor"
+      },
+      "answer": "B",
+      "explanation": "A rogue or 'evil twin' access point works over radio, so its beacons never cross the wired network that a normal NIDS watches. A wireless IDS listens on the radio channels and compares the access points it hears with the list of approved ones.",
+      "why": {
+        "A": "A HIDS watches one host's files and logs, not the radio around the building.",
+        "B": "Correct: a WIDS listens to radio traffic and spots unapproved access points.",
+        "C": "A wired NIDS only sees packets on cables; the fake AP never touches them.",
+        "D": "File integrity monitoring checks file hashes; it cannot hear Wi-Fi beacons."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An inline IPS crashes. It is configured to fail closed. What happens to the traffic that normally passes through it?",
+      "options": {
+        "A": "It keeps flowing, just without any inspection",
+        "B": "Only the alerts stop; traffic is not affected",
+        "C": "All of it stops until the IPS is working again",
+        "D": "It is sent to the SIEM, which blocks it instead"
+      },
+      "answer": "C",
+      "explanation": "An inline device is in the traffic path. Fail closed (fail secure) means that when it breaks, nothing passes, which keeps security but causes an outage. Fail open would let traffic through uninspected, keeping availability but losing protection. A passive IDS failing never affects traffic.",
+      "why": {
+        "A": "That describes fail open, the opposite setting.",
+        "B": "That is true of a passive IDS, which is not in the traffic path.",
+        "C": "Correct: fail closed means a broken inline device passes nothing.",
+        "D": "A SIEM analyses logs; it is not in the path and cannot take over blocking."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A perimeter NIDS sees an exploit sent over HTTPS to the company web server but raises no alert, although a matching signature exists. What is the most likely reason?",
+      "options": {
+        "A": "A NIDS only reads log files on the web server itself",
+        "B": "HTTPS runs over UDP, which the NIDS ignores by default",
+        "C": "The NIDS has not finished learning its normal baseline",
+        "D": "The payload is encrypted, so content rules can't match"
+      },
+      "answer": "D",
+      "explanation": "A signature looks for content such as 'UNION SELECT'. With HTTPS, the payload between the client and the server is encrypted, so the NIDS sees only random-looking bytes. Fixes include a HIDS on the server, or inspecting traffic after TLS is terminated.",
+      "why": {
+        "A": "Reading host logs is what a HIDS does; a NIDS reads packets.",
+        "B": "HTTPS normally runs over TCP port 443, which a NIDS inspects.",
+        "C": "Baselines belong to anomaly detection; this is a signature that failed.",
+        "D": "Correct: encryption hides the content that the signature needs to see."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Why is almost every connection to a honeypot treated as suspicious, giving it very few false positives?",
+      "options": {
+        "A": "It runs no real service, so no legitimate user should ever reach it",
+        "B": "It blocks every packet inline, so only attackers get through to it",
+        "C": "It uses the newest signatures, so it can recognise every attack",
+        "D": "It encrypts all traffic, so only attackers know how to connect"
+      },
+      "answer": "A",
+      "explanation": "A honeypot is a decoy with no production role: no real users, no real service and no reason for anyone to connect. So any connection is, by definition, unexpected, and is worth investigating. That is why honeypots give early warning with very few false alarms.",
+      "why": {
+        "A": "Correct: with no legitimate use, any contact at all is suspicious.",
+        "B": "Honeypots are not inline blockers; they attract and watch attackers.",
+        "C": "No signature set catches every attack, and honeypots do not rely on one.",
+        "D": "Encryption has nothing to do with why honeypot traffic is suspicious."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An attacker probes one port every ten minutes, from a different IP address each time, so no scan threshold is ever crossed. Which evasion technique is this?",
+      "options": {
+        "A": "Packet fragmentation",
+        "B": "A low-and-slow scan",
+        "C": "Payload encryption",
+        "D": "Encoding obfuscation"
+      },
+      "answer": "B",
+      "explanation": "Scan detectors usually count events per source in a time window, for example '20 ports in 60 seconds'. Spreading the probes out in time (and over many sources) keeps every count below the threshold. This is called a low-and-slow scan.",
+      "why": {
+        "A": "Fragmentation splits one packet's content into pieces; timing is not used.",
+        "B": "Correct: spreading probes out keeps every per-window count below the limit.",
+        "C": "Encryption hides content; this attack hides by timing, not by content.",
+        "D": "Obfuscation disguises the payload, for example with URL encoding."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An attacker splits a malicious string across several small IP fragments so that no single packet contains the full pattern. Which IDS feature defeats this trick?",
+      "options": {
+        "A": "Raising the anomaly threshold to cut down on false alarms",
+        "B": "Adding more honeytokens to the user account database",
+        "C": "Reassembling fragments and TCP streams before matching",
+        "D": "Changing the inline IPS from fail-closed to fail-open"
+      },
+      "answer": "C",
+      "explanation": "The receiving host puts the fragments back together, so the attack works there. If the IDS checks each packet on its own, the pattern is never complete in any one of them. Modern IDSs reassemble fragments and TCP streams first, exactly as the target would, and then match signatures.",
+      "why": {
+        "A": "A higher threshold means fewer alerts overall; it does not rejoin pieces.",
+        "B": "Honeytokens catch use of fake data; they do not inspect fragmented packets.",
+        "C": "Correct: after reassembly the full pattern is visible and can be matched.",
+        "D": "Fail-open versus fail-closed only decides what happens when the IPS breaks."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "During a test, 40 real attacks were launched and the IDS alerted on 36 of them. What is its detection rate (recall, or true positive rate)?",
+      "options": {
+        "A": "10%",
+        "B": "36%",
+        "C": "11%",
+        "D": "90%"
+      },
+      "answer": "D",
+      "explanation": "Detection rate = TP / (TP + FN) = attacks caught / all real attacks. Here TP = 36 and FN = 40 - 36 = 4, so recall = 36 / 40 = 0.90 = 90%. The 4 missed attacks give the miss rate (false negative rate) of 4 / 40 = 10%.",
+      "why": {
+        "A": "10% is the miss rate, 4 / 40, the opposite of the detection rate.",
+        "B": "36 is the count of attacks caught, not a rate out of 40.",
+        "C": "11% is 4 / 36, dividing the misses by the hits, which is no standard metric.",
+        "D": "Correct: 36 caught out of 40 real attacks is 36 / 40 = 90%."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Out of 2,000 events, 100 are real attacks. The IDS raises 120 alerts, and 80 of those alerts are real attacks. What is the IDS's precision?",
+      "options": {
+        "A": "About 67%",
+        "B": "80%",
+        "C": "About 2.1%",
+        "D": "6%"
+      },
+      "answer": "A",
+      "explanation": "Precision = TP / (TP + FP) = how many alerts were real. TP = 80 and FP = 120 - 80 = 40, so precision = 80 / 120 = 0.667, about 67%. Recall is a different number: 80 / 100 = 80%. The false-positive rate is 40 / 1,900 = 2.1%.",
+      "why": {
+        "A": "Correct: 80 real out of 120 alerts is 80 / 120, about 67%.",
+        "B": "80% is the recall, 80 / 100, which divides by attacks, not by alerts.",
+        "C": "2.1% is the false-positive rate, 40 / 1,900 benign events.",
+        "D": "6% is 120 / 2,000, the share of events that raised any alert."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A test has 20 real attacks and 5,000 benign events. The IDS catches 15 attacks and raises 50 false alarms. How many false negatives are there, and what is the false-positive rate?",
+      "options": {
+        "A": "15 false negatives, false-positive rate 1%",
+        "B": "5 false negatives, false-positive rate 1%",
+        "C": "5 false negatives, false-positive rate 77%",
+        "D": "20 false negatives, false-positive rate 50%"
+      },
+      "answer": "B",
+      "explanation": "False negatives are missed attacks: 20 - 15 = 5. The false-positive rate divides false alarms by all benign events: FP / (FP + TN) = 50 / 5,000 = 1%. A common mistake is to divide by the alerts instead: 50 / 65 = 77%, but that is the false discovery rate (1 - precision).",
+      "why": {
+        "A": "15 is the number of attacks caught (true positives), not missed.",
+        "B": "Correct: 20 - 15 = 5 missed, and 50 / 5,000 = 1% of benign events flagged.",
+        "C": "77% is 50 / 65, false alarms over alerts; the FPR divides by benign events.",
+        "D": "20 is all attacks, and 50% has no basis in these counts."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A log of 10,000 events contains 10 attacks. A broken IDS never raises any alert at all. What are its accuracy and its detection rate?",
+      "options": {
+        "A": "Accuracy 0.1%, detection rate 0%",
+        "B": "Accuracy 99.9%, detection rate 99.9%",
+        "C": "Accuracy 99.9%, detection rate 0%",
+        "D": "Accuracy 50%, detection rate 50%"
+      },
+      "answer": "C",
+      "explanation": "With no alerts, the 9,990 benign events are all true negatives and the 10 attacks are all false negatives. Accuracy = (TP + TN) / total = (0 + 9,990) / 10,000 = 99.9%. Detection rate = TP / (TP + FN) = 0 / 10 = 0%. Because attacks are rare, accuracy hides total failure: this is the accuracy paradox.",
+      "why": {
+        "A": "0.1% is the share of events that are attacks, not the accuracy.",
+        "B": "Accuracy is high, but catching 0 of 10 attacks is a detection rate of 0%.",
+        "C": "Correct: 9,990 correct silences give 99.9% accuracy, yet 0 of 10 attacks are caught.",
+        "D": "A silent IDS is not guessing; rare attacks make its accuracy high, not 50%."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A network carries 100,000 connections a day and 0.1% of them are attacks. The IDS detects 95% of attacks and falsely alerts on 2% of benign connections. About what share of its alerts are real attacks?",
+      "options": {
+        "A": "95%",
+        "B": "98%",
+        "C": "About 45%",
+        "D": "About 4.5%"
+      },
+      "answer": "D",
+      "explanation": "Attacks = 100,000 x 0.001 = 100, so benign = 99,900. TP = 100 x 0.95 = 95. FP = 99,900 x 0.02 = 1,998. Precision = 95 / (95 + 1,998) = 95 / 2,093 = 4.5%. Even a 2% false-positive rate swamps the real alerts because benign traffic is 999 times more common: the base-rate fallacy.",
+      "why": {
+        "A": "95% is the detection rate; it ignores the 1,998 false alarms.",
+        "B": "98% is 1 - FPR (the specificity), not the share of alerts that are real.",
+        "C": "This is ten times too high, a slip of one decimal place in 95 / 2,093.",
+        "D": "Correct: 95 real alerts out of 2,093 total is about 4.5%."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A bank wants to catch a clerk who suddenly downloads 50 times more customer records than usual. There is no known attack pattern to write a rule for. Which detection method fits best?",
+      "options": {
+        "A": "Anomaly-based detection against each user's baseline",
+        "B": "Signature-based detection using the vendor's rule set",
+        "C": "Stateful protocol analysis of the database protocol",
+        "D": "A honeynet built to imitate the customer database"
+      },
+      "answer": "A",
+      "explanation": "The clerk uses valid credentials and normal commands, so no signature or protocol rule is broken. What is unusual is the volume compared with that user's normal behaviour, and that is exactly what anomaly (behaviour) detection measures. This is the idea behind user behaviour analytics.",
+      "why": {
+        "A": "Correct: the only sign is a big change from the user's normal behaviour.",
+        "B": "No known pattern exists, so there is nothing for a signature to match.",
+        "C": "The queries follow the protocol correctly; only the amount is unusual.",
+        "D": "A honeynet catches attackers who touch decoys; the clerk uses the real data."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "All traffic to the payment server is TLS-encrypted end to end, and the team wants to see which commands are run on it and which files change. What should they deploy?",
+      "options": {
+        "A": "A second NIDS sensor next to the first one",
+        "B": "A HIDS agent on the payment server itself",
+        "C": "A honeypot that copies the payment server",
+        "D": "A faster firewall with deep inspection on"
+      },
+      "answer": "B",
+      "explanation": "A network sensor sees only encrypted bytes, and commands and file changes never cross the network as readable packets anyway. A host-based IDS runs on the server, after decryption, and reads its logs, processes and file hashes. This is the classic case where HIDS beats NIDS.",
+      "why": {
+        "A": "Another network sensor still sees only ciphertext and no local commands.",
+        "B": "Correct: on the host, the data is decrypted and local activity is visible.",
+        "C": "A decoy shows attacks on itself, not what happens on the real server.",
+        "D": "A firewall cannot read inside end-to-end TLS or see local file changes."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A hospital's network for life-support devices must never be interrupted by a wrong block, but the security team still wants to see attacks. Which choice fits best?",
+      "options": {
+        "A": "An inline IPS set to fail closed to stop all attacks",
+        "B": "An inline IPS that drops on every anomaly it detects",
+        "C": "A passive IDS on a tap; a false positive only alerts",
+        "D": "No monitoring at all, since any sensor adds danger"
+      },
+      "answer": "C",
+      "explanation": "An inline IPS can drop legitimate traffic on a false positive, or stop all traffic if it fails closed, which is unacceptable here. A passive IDS on a tap or SPAN port is out-of-band: if it is wrong or breaks, the devices keep working, and analysts still get alerts.",
+      "why": {
+        "A": "Fail closed means an IPS crash cuts off every device: the worst outcome here.",
+        "B": "Anomaly detection has many false positives, so dropping on each is dangerous.",
+        "C": "Correct: out-of-band monitoring gives visibility with no risk of blocking.",
+        "D": "A passive tap adds no risk to traffic, so giving up visibility is not needed."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A NIDS placed outside the firewall raises thousands of alerts a day about scans that the firewall already drops. What would moving the sensor to just inside the firewall mainly do?",
+      "options": {
+        "A": "Let it read HTTPS payloads without any decryption",
+        "B": "Turn it into an IPS able to block bad packets",
+        "C": "Stop it seeing any attacks from the internet",
+        "D": "Limit alerts to traffic the firewall let through"
+      },
+      "answer": "D",
+      "explanation": "Outside the firewall the sensor sees every scan on the internet, most of which the firewall drops anyway. Just inside, it sees only what passed the firewall, which is the traffic that can actually harm you, so alerts become fewer and more useful. Location does not change encryption or make it inline.",
+      "why": {
+        "A": "Encryption is the same on both sides of a firewall; moving does not decrypt.",
+        "B": "Being passive or inline depends on how it is wired, not on which side it is.",
+        "C": "Attacks that pass the firewall are exactly what it will still see.",
+        "D": "Correct: it now reports only traffic that got past the firewall."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "This Python code is a tiny anomaly detector for logins per hour. What does it print?",
+      "code": "baseline = [48, 52, 50, 49, 51]\nmean = sum(baseline) / len(baseline)\nstd = (sum((x - mean) ** 2 for x in baseline) / len(baseline)) ** 0.5\nflagged = [c for c in [53, 51, 47] if abs(c - mean) / std > 2]\nprint(flagged)",
+      "lang": "python",
+      "options": {
+        "A": "[53, 47]",
+        "B": "[53]",
+        "C": "[]",
+        "D": "[53, 51, 47]"
+      },
+      "answer": "A",
+      "explanation": "mean = 250 / 5 = 50. Squared deviations are 4, 4, 0, 1, 1, so variance = 10 / 5 = 2 and std = 1.414. Scores: 53 gives 3 / 1.414 = 2.12, 51 gives 0.71, and 47 gives |-3| / 1.414 = 2.12. Only scores above 2 are flagged, so 53 and 47. abs() means unusually low counts are flagged too.",
+      "why": {
+        "A": "Correct: 53 and 47 are both 2.12 standard deviations from the mean of 50.",
+        "B": "abs() flags drops as well as rises, so 47 (z = -2.12) is also flagged.",
+        "C": "The std is about 1.41, not 3, so a 3-login gap is more than 2 std.",
+        "D": "51 is only 0.71 std away, well inside the normal band."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code compares checking each packet alone with checking the reassembled stream. What does it print?",
+      "code": "signature = \"/etc/passwd\"\npackets = [\"GET /etc/pa\", \"sswd HTTP/1.1\"]\nper_packet = any(signature in p for p in packets)\nreassembled = signature in \"\".join(packets)\nprint(per_packet, reassembled)",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False True",
+        "C": "False False",
+        "D": "True False"
+      },
+      "answer": "B",
+      "explanation": "Neither packet alone contains '/etc/passwd': the first has '/etc/pa' and the second 'sswd'. So per_packet is False. Joining them gives 'GET /etc/passwd HTTP/1.1', which contains the signature, so reassembled is True. This is why an IDS must reassemble streams before matching.",
+      "why": {
+        "A": "No single packet holds the full string, so any() over packets is False.",
+        "B": "Correct: the pattern is split, so only the joined stream matches.",
+        "C": "Joining the two pieces does rebuild '/etc/passwd', so the second is True.",
+        "D": "This reverses the results: splitting hides the pattern, joining shows it."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python brute-force detector alerts when more than 10 failed logins arrive inside a 60-second window. What does it print?",
+      "code": "times = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]\nlimit, window = 10, 60\nalerts = 0\nfor i, t in enumerate(times):\n    recent = [x for x in times[:i + 1] if t - x < window]\n    if len(recent) > limit:\n        alerts += 1\nprint(alerts)",
+      "lang": "python",
+      "options": {
+        "A": "12",
+        "B": "1",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "All 12 times are within 55 seconds of each other, so every earlier attempt is still 'recent'. At i = 10 (t = 50), recent has 11 items and 11 > 10, so alerts = 1. At i = 11 (t = 55), recent has 12 items, so alerts = 2. Before that the counts are 10 or fewer.",
+      "why": {
+        "A": "12 counts every attempt; the first ten never exceed the limit.",
+        "B": "The check runs after each attempt, so the 12th adds a second alert.",
+        "C": "Correct: only the 11th and 12th attempts push the count above 10.",
+        "D": "11 and 12 attempts within 60 seconds both exceed the limit of 10."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "The firewall log shows the attacker's connection to the web server at 10:02. The web server's own log shows the exploit at 09:57, five minutes before the connection. What is the most likely explanation?",
+      "options": {
+        "A": "The server's clock runs about five minutes ahead",
+        "B": "A second attacker connected earlier and was not logged",
+        "C": "The firewall writes its log entries in UTC only",
+        "D": "The server's clock runs about five minutes behind"
+      },
+      "answer": "D",
+      "explanation": "The exploit cannot happen before the connection that carries it. If the server's clock is behind (slow), its timestamps come out earlier than the real time, which fits 09:57 versus 10:02. This is why logs need time synchronisation (NTP) before events from different devices can be correlated.",
+      "why": {
+        "A": "A fast clock would stamp the exploit later than 10:02, not earlier.",
+        "B": "Nothing suggests a missed connection; a clock offset explains it simply.",
+        "C": "A time-zone change shifts by whole hours, not by five minutes.",
+        "D": "Correct: a slow clock stamps events earlier than they really happened."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which traffic makes this Snort rule fire? alert tcp $EXTERNAL_NET any -> $HOME_NET 445 (msg:\"SMB exploit attempt\"; content:\"|FF|SMB\"; sid:1000010; rev:2;)",
+      "options": {
+        "A": "TCP from outside to a home host on port 445 with bytes FF 53 4D 42",
+        "B": "TCP from a home host to the outside on port 445 with bytes FF 53 4D 42",
+        "C": "Any UDP or TCP packet to port 445, whatever its payload contains",
+        "D": "TCP from outside to port 445, which Snort then silently drops"
+      },
+      "answer": "A",
+      "explanation": "Read the header left to right: protocol tcp, source $EXTERNAL_NET on any port, direction ->, destination $HOME_NET port 445. The content option needs the payload to contain the hex byte FF followed by 'SMB' (53 4D 42). The action is alert, so Snort reports it but does not drop it.",
+      "why": {
+        "A": "Correct: header and content together describe inbound SMB with that pattern.",
+        "B": "The arrow points from $EXTERNAL_NET to $HOME_NET, so it is inbound.",
+        "C": "The protocol is tcp only, and the content option must also match.",
+        "D": "The action alert only reports; dropping would need the drop action."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Snort now runs inline as an IPS. To make an existing rule block matching packets instead of only reporting them, which part of the rule must change?",
+      "options": {
+        "A": "The sid number inside the rule options",
+        "B": "The header action, from alert to drop",
+        "C": "The msg text inside the rule options",
+        "D": "The direction arrow, from -> to <>"
+      },
+      "answer": "B",
+      "explanation": "The action is the first word of the header and says what to do on a match. alert only writes an alert, while drop (in inline mode) blocks the packet and logs it. The sid is just the rule's ID, msg is the text shown to analysts, and <> makes the rule match both directions.",
+      "why": {
+        "A": "The SID is only an identifier for the rule; it has no effect on blocking.",
+        "B": "Correct: the action decides between reporting (alert) and blocking (drop).",
+        "C": "msg is the message analysts read; it cannot stop a packet.",
+        "D": "<> makes the rule match traffic in both directions; it still only alerts."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Put these incident actions in NIST order. P: reimage the infected server. Q: disconnect it from the network. R: write the lessons-learned report. S: confirm that the alerts are a real incident.",
+      "options": {
+        "A": "Q, S, P, R",
+        "B": "S, P, Q, R",
+        "C": "S, Q, P, R",
+        "D": "Q, P, S, R"
+      },
+      "answer": "C",
+      "explanation": "First comes Detection and Analysis: confirm the incident is real (S). Then Containment: isolate the server (Q). Then Eradication and Recovery: reimage it (P). Finally Post-Incident Activity: lessons learned (R). So S, Q, P, R.",
+      "why": {
+        "A": "Disconnecting before confirming may cut off a system over a false alarm.",
+        "B": "Reimaging before isolating lets the malware keep spreading meanwhile.",
+        "C": "Correct: confirm, contain, eradicate and recover, then learn lessons.",
+        "D": "This wipes the server before anyone has even confirmed an incident."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code is a small file integrity monitor for a web folder. What does it print?",
+      "code": "import hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nbaseline = {\"index.php\": h(b\"home\"), \"login.php\": h(b\"v1 code\")}\nnow = {\"index.php\": b\"home\", \"login.php\": b\"v1 code + backdoor\",\n       \"shell.php\": b\"<?php system($_GET[1]); ?>\"}\nreport = []\nfor name in sorted(now):\n    if name not in baseline:\n        report.append(name + \" NEW\")\n    elif h(now[name]) != baseline[name]:\n        report.append(name + \" CHANGED\")\nprint(\", \".join(report))",
+      "lang": "python",
+      "options": {
+        "A": "index.php CHANGED, login.php CHANGED",
+        "B": "shell.php NEW, login.php CHANGED",
+        "C": "login.php CHANGED",
+        "D": "login.php CHANGED, shell.php NEW"
+      },
+      "answer": "D",
+      "explanation": "The names are processed in sorted order: index.php, login.php, shell.php. index.php has the same content, so its hash matches and nothing is reported. login.php's content changed, so its SHA-256 differs: CHANGED. shell.php is not in the baseline: NEW.",
+      "why": {
+        "A": "index.php still holds b'home', so its hash matches the baseline.",
+        "B": "sorted() puts login.php before shell.php, so the order is reversed here.",
+        "C": "New files are reported too: shell.php is missing from the baseline.",
+        "D": "Correct: login.php's hash changed and shell.php has no baseline entry."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A team wants a high-interaction honeypot: a real, fully working server for attackers to break into. What is the main extra risk it must plan for?",
+      "options": {
+        "A": "An attacker may take it over and attack real systems from it",
+        "B": "It will flood analysts with false positives from normal staff",
+        "C": "It must be placed inline, which slows down production traffic",
+        "D": "Its signature set will quickly go stale and miss new attacks"
+      },
+      "answer": "A",
+      "explanation": "A high-interaction honeypot is a real system, so an attacker who breaks in has a real foothold. Without strict isolation and outbound controls, they could pivot to production or attack others from it. Honeypots have few false positives, are not inline, and do not depend on signatures.",
+      "why": {
+        "A": "Correct: a real system can be used as a launch pad unless it is isolated.",
+        "B": "Honeypots have almost no false positives, because no real user needs them.",
+        "C": "Honeypots are decoys off the traffic path, not inline devices.",
+        "D": "Honeypots learn from what attackers do; they do not rely on signatures."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "One analyst is on duty at a time, around the clock, and each alert takes 4 minutes to triage. The IDS produces 600 alerts a day. How many alerts are left untriaged each day?",
+      "options": {
+        "A": "0",
+        "B": "240",
+        "C": "360",
+        "D": "480"
+      },
+      "answer": "B",
+      "explanation": "Capacity = 24 hours x 60 minutes / 4 minutes per alert = 1,440 / 4 = 360 alerts a day. Untriaged = 600 - 360 = 240. Unchecked alerts pile up and lead to alert fatigue, so the fixes are tuning out false positives or adding analysts.",
+      "why": {
+        "A": "Round-the-clock cover still gives only 1,440 minutes, enough for 360.",
+        "B": "Correct: 360 can be handled, so 600 - 360 = 240 are left over.",
+        "C": "360 is the number handled, not the number left over.",
+        "D": "480 counts one 8-hour shift only (120 handled); cover is round the clock."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "An anomaly IDS alerts when activity is more than 2 standard deviations from normal. The team raises the threshold to 4 standard deviations. What is the most likely effect?",
+      "options": {
+        "A": "Fewer false positives and fewer false negatives",
+        "B": "More false positives but fewer false negatives",
+        "C": "Fewer false positives but more false negatives",
+        "D": "No change, since the baseline itself is unchanged"
+      },
+      "answer": "C",
+      "explanation": "A higher threshold needs a bigger deviation before alerting. Harmless oddities between 2 and 4 standard deviations no longer alert (fewer false positives), but attacks in that range are now missed too (more false negatives). Tuning a threshold always trades one error for the other.",
+      "why": {
+        "A": "Moving one threshold cannot reduce both errors; it trades one for the other.",
+        "B": "That is the effect of lowering the threshold, not raising it.",
+        "C": "Correct: a stricter trigger means fewer false alarms but more missed attacks.",
+        "D": "The same baseline with a new threshold still changes which events alert."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A company wants its NIDS to inspect the HTTPS traffic going to its own web servers. Which approach actually gives the sensor readable traffic?",
+      "options": {
+        "A": "Move the NIDS outside the firewall to see the raw stream",
+        "B": "Switch the NIDS to anomaly mode to read encrypted data",
+        "C": "Put a honeypot in the DMZ to decrypt the HTTPS sessions",
+        "D": "End TLS at a reverse proxy and put the sensor behind it"
+      },
+      "answer": "D",
+      "explanation": "Content can only be inspected after decryption. If TLS ends at a reverse proxy or load balancer the company controls, the traffic behind it is plain HTTP and the sensor can match signatures. Moving the sensor or changing the detection method does not remove the encryption.",
+      "why": {
+        "A": "Outside the firewall the traffic is just as encrypted as inside.",
+        "B": "Anomaly mode can see sizes and timing, but it cannot read encrypted payloads.",
+        "C": "A honeypot is a decoy; it has no keys for real users' sessions.",
+        "D": "Correct: after TLS termination the sensor sees plain HTTP it can inspect."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "This Python code works out the base-rate problem for an IDS. What does it print?",
+      "code": "events = 1_000_000\nattacks = events * 0.0001\ntpr, fpr = 0.99, 0.01\ntp = attacks * tpr\nfp = (events - attacks) * fpr\nprint(round(tp), round(fp), f\"{tp / (tp + fp):.1%}\")",
+      "lang": "python",
+      "options": {
+        "A": "99 9999 1.0%",
+        "B": "99 10000 99.0%",
+        "C": "100 9999 50.0%",
+        "D": "99 9999 99.0%"
+      },
+      "answer": "A",
+      "explanation": "attacks = 1,000,000 x 0.0001 = 100. tp = 100 x 0.99 = 99. fp = 999,900 x 0.01 = 9,999. Precision = 99 / (99 + 9,999) = 99 / 10,098 = 0.0098, printed as 1.0%. A 99%-accurate detector still gives about 100 false alarms for every real one because attacks are so rare.",
+      "why": {
+        "A": "Correct: 99 hits, 9,999 false alarms, and 99 / 10,098 is about 1.0%.",
+        "B": "fp uses the 999,900 benign events, not all 1,000,000; 99% is the TPR.",
+        "C": "Not every attack is caught (tp = 99), and precision is nowhere near 50%.",
+        "D": "The counts are right, but 99% is the TPR, not the precision."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "An IDS sees 1,000,000 events with 100 attacks, at TPR 99% and FPR 1%, so its precision is about 1%. Which single upgrade raises precision more?",
+      "options": {
+        "A": "Raising TPR to 100%, giving precision near 50%",
+        "B": "Cutting FPR to 0.1%, giving precision near 9%",
+        "C": "Raising TPR to 100%, giving precision near 99%",
+        "D": "Either one, as both give precision near 5%"
+      },
+      "answer": "B",
+      "explanation": "Raise TPR to 100%: TP = 100, FP = 9,999, precision = 100 / 10,099 = 0.99%, almost no change. Cut FPR to 0.1%: TP = 99, FP = 999,900 x 0.001 = 999.9, precision = 99 / 1,098.9 = 9.0%. With rare attacks, false alarms dominate, so lowering the FPR matters far more.",
+      "why": {
+        "A": "TP only rises from 99 to 100 while 9,999 false alarms remain: still about 1%.",
+        "B": "Correct: FP falls from 9,999 to about 1,000, so precision rises to about 9%.",
+        "C": "Catching one more attack cannot outweigh 9,999 false alarms.",
+        "D": "The two upgrades differ: about 1% versus about 9%."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "An IDS model has precision 0.75 and recall 0.60. What is its F1 score, the harmonic mean of the two?",
+      "options": {
+        "A": "0.675",
+        "B": "0.45",
+        "C": "About 0.67",
+        "D": "0.15"
+      },
+      "answer": "C",
+      "explanation": "F1 = 2PR / (P + R) = 2 x 0.75 x 0.60 / (0.75 + 0.60) = 0.90 / 1.35 = 0.667. The harmonic mean is pulled towards the smaller value, so it is a little below the ordinary average of 0.675. One weak metric cannot be hidden by a strong one.",
+      "why": {
+        "A": "0.675 is the ordinary (arithmetic) mean, not the harmonic mean.",
+        "B": "0.45 is P x R alone, missing the factor 2 and the division by P + R.",
+        "C": "Correct: 0.90 / 1.35 is about 0.667.",
+        "D": "0.15 is the difference P - R, which is not a combined score."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Each missed attack costs Rs 50,000 and each false alarm costs Rs 20 of analyst time. IDS A gives 10 misses and 500 false alarms a month; IDS B gives 2 misses and 3,000 false alarms. Which is cheaper per month, and by how much?",
+      "options": {
+        "A": "A, by Rs 350,000",
+        "B": "A, by Rs 50,000",
+        "C": "B, by Rs 60,000",
+        "D": "B, by Rs 350,000"
+      },
+      "answer": "D",
+      "explanation": "A: 10 x 50,000 + 500 x 20 = 500,000 + 10,000 = Rs 510,000. B: 2 x 50,000 + 3,000 x 20 = 100,000 + 60,000 = Rs 160,000. B is cheaper by 510,000 - 160,000 = Rs 350,000. When misses are expensive, accepting more false alarms is worth it.",
+      "why": {
+        "A": "Counting only alarms makes A look better, but misses cost far more.",
+        "B": "Rs 50,000 is the cost of a single missed attack, not the difference.",
+        "C": "Rs 60,000 is only B's false-alarm cost, not the gap between A and B.",
+        "D": "Correct: Rs 510,000 for A minus Rs 160,000 for B is Rs 350,000."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An online shop has internet, then a firewall, then DMZ web servers that terminate TLS themselves, then an internal database. Which monitoring design covers it best?",
+      "options": {
+        "A": "NIDS/IPS at the edge, HIDS on the web servers, all logs into a SIEM",
+        "B": "One NIDS outside the firewall, which sees all traffic before filtering",
+        "C": "HIDS on the database server only, as the data is the main target",
+        "D": "A honeypot in the DMZ only, because it has hardly any false alarms"
+      },
+      "answer": "A",
+      "explanation": "Defence in depth: the edge sensor catches known attacks in clear traffic, but TLS ends on the web servers, so only a HIDS there can see decrypted requests and local changes. A SIEM then correlates all sources. Each single-tool option leaves a blind spot.",
+      "why": {
+        "A": "Correct: each layer covers what the others miss, and the SIEM links them.",
+        "B": "Outside the firewall it sees mostly noise and still cannot read the TLS traffic.",
+        "C": "Watching only the database misses the web-server compromise that comes first.",
+        "D": "A honeypot sees only attacks on itself, not attacks on the real servers."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Find the bug. This Snort rule should catch SQL injection sent to the company web servers, but it never fires on such attacks: alert tcp $HOME_NET any -> $EXTERNAL_NET 80 (msg:\"Inbound SQLi\"; content:\"UNION SELECT\"; nocase; sid:1000020;)",
+      "options": {
+        "A": "The content option needs a hex string, not readable text like this",
+        "B": "Source and destination are swapped, so it watches outbound traffic",
+        "C": "The nocase option makes it skip upper-case text such as UNION",
+        "D": "The sid is under 1,000,000, which Snort reserves for its own rules"
+      },
+      "answer": "B",
+      "explanation": "The header says 'from $HOME_NET to $EXTERNAL_NET port 80', which is our own users browsing outside websites. Attacks on our web servers travel from $EXTERNAL_NET to $HOME_NET port 80, so the two networks must be swapped. Text content is fine, nocase makes matching case-insensitive, and 1000020 is in the local-rule range.",
+      "why": {
+        "A": "content accepts plain text; hex in |..| is only needed for raw bytes.",
+        "B": "Correct: the arrow direction makes it match outbound browsing, not inbound attacks.",
+        "C": "nocase makes the match case-insensitive, so it widens matching.",
+        "D": "1000020 is above 1,000,000, the range kept for local rules."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A Snort rule uses content:\"union select\"; with no other options. Attackers send \"UNION SELECT\" and \"UnIoN sElEcT\", and both get through unflagged. What is the fix?",
+      "options": {
+        "A": "Change the rule action from alert to drop for this content",
+        "B": "Change the protocol in the header from tcp to ip",
+        "C": "Add the nocase option so content matching ignores case",
+        "D": "Add a rev option so that Snort reloads this rule"
+      },
+      "answer": "C",
+      "explanation": "Snort's content match is case-sensitive by default, so 'union select' does not match 'UNION SELECT'. SQL keywords work in any case, so attackers just change the case. Adding nocase makes the match case-insensitive. Changing the action or protocol would not make the pattern match.",
+      "why": {
+        "A": "drop only changes what happens on a match; the pattern still never matches.",
+        "B": "The traffic is already TCP; changing the protocol does not fix the case.",
+        "C": "Correct: nocase makes the content match regardless of letter case.",
+        "D": "rev is only a revision number for tracking edits to the rule."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A web request contains %55NION %53ELECT instead of UNION SELECT, and the web server decodes it back to UNION SELECT, yet the IDS signature misses it. What should the IDS do to catch this?",
+      "options": {
+        "A": "Reassemble IP fragments, since the string arrived in separate pieces",
+        "B": "Lower its anomaly threshold until the encoded request raises an alert",
+        "C": "Block every request containing a % sign, as legitimate URLs never do",
+        "D": "Decode and normalise the URL before matching, as the server does"
+      },
+      "answer": "D",
+      "explanation": "%55 is the URL encoding of 'U' and %53 of 'S'. The server decodes them, so the attack works, but a literal signature compares the encoded bytes and misses. This is obfuscation. HTTP normalisation (as in Snort's http_inspect) decodes the request the same way the server will, then matches.",
+      "why": {
+        "A": "The request was not fragmented; the problem is encoding, not splitting.",
+        "B": "Lowering a threshold creates many false positives and does not decode anything.",
+        "C": "Normal URLs often contain % encoding (spaces, symbols), so this blocks real users.",
+        "D": "Correct: matching the decoded form defeats encoding tricks."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code scores an IDS against the true list of attack event IDs. What does it print?",
+      "code": "attacks = {3, 8, 15, 21, 30}\nalerts = {3, 8, 11, 15, 19, 27}\ntp = len(attacks & alerts)\nfp = len(alerts - attacks)\nfn = len(attacks - alerts)\nprint(tp, fp, fn, round(tp / (tp + fp), 2), round(tp / (tp + fn), 2))",
+      "lang": "python",
+      "options": {
+        "A": "3 3 2 0.5 0.6",
+        "B": "3 2 3 0.6 0.5",
+        "C": "3 3 2 0.6 0.5",
+        "D": "6 3 2 0.67 0.75"
+      },
+      "answer": "A",
+      "explanation": "attacks & alerts = {3, 8, 15}, so tp = 3. alerts - attacks = {11, 19, 27}, so fp = 3. attacks - alerts = {21, 30}, so fn = 2. Precision = 3 / 6 = 0.5 and recall = 3 / 5 = 0.6.",
+      "why": {
+        "A": "Correct: tp 3, fp 3, fn 2, precision 3 / 6 = 0.5, recall 3 / 5 = 0.6.",
+        "B": "fp and fn are swapped: three alerts were false and two attacks were missed.",
+        "C": "Precision divides by alerts (6) and recall by attacks (5); these are swapped.",
+        "D": "len(alerts) is 6, but tp counts only the shared IDs, which is 3."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "An intruder with root access replaced /bin/ls, then re-ran the integrity tool's 'update baseline' command. The next scan reported no changes. What design flaw allowed this?",
+      "options": {
+        "A": "The tool used SHA-256, whose hashes are rather easy to forge",
+        "B": "The baseline was kept writable on the host it protects",
+        "C": "File integrity checks cannot detect changed binaries",
+        "D": "The scan ran daily, when it needed to run each hour"
+      },
+      "answer": "B",
+      "explanation": "File integrity monitoring compares current hashes with a trusted baseline. If an attacker with root can rewrite that baseline, the bad hash becomes the 'trusted' one. The baseline (and ideally the tool) should be stored off the host or on read-only media, or signed, so the attacker cannot change it.",
+      "why": {
+        "A": "SHA-256 is not forgeable here; the attacker simply replaced the stored hash.",
+        "B": "Correct: a baseline the attacker can update no longer proves anything.",
+        "C": "Replaced binaries are exactly what FIM detects when the baseline is safe.",
+        "D": "Any schedule fails if the attacker can rewrite the baseline before the scan."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An inline IPS handles 2,000,000 legitimate requests a day and wrongly blocks 0.05% of them. How many legitimate requests does it block each day?",
+      "options": {
+        "A": "100",
+        "B": "10,000",
+        "C": "1,000",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "0.05% = 0.05 / 100 = 0.0005. Blocked = 2,000,000 x 0.0005 = 1,000 legitimate requests a day. On an IDS these would only be false alerts, but an inline IPS turns every false positive into a real failed request for a customer.",
+      "why": {
+        "A": "100 uses 0.005%, moving the decimal point one place too far.",
+        "B": "10,000 uses 0.5%, treating 0.05% as 0.005 instead of 0.0005.",
+        "C": "Correct: 2,000,000 x 0.0005 = 1,000.",
+        "D": "An inline IPS really drops traffic on a false positive; it does not only log."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A workstation is beaconing to a command-and-control server. The team needs to stop it spreading and also keep evidence for the investigation. Which first step fits best?",
+      "options": {
+        "A": "Power it off at once to stop the malware running",
+        "B": "Reimage it at once so the malware is fully removed",
+        "C": "Leave it connected and watch it for some more weeks",
+        "D": "Isolate it from the network but leave it powered on"
+      },
+      "answer": "D",
+      "explanation": "Network isolation (for example with the EDR's isolate feature) cuts the attacker's channel and stops the spread. Keeping the machine on preserves volatile evidence such as running processes, network connections and keys in memory. Powering off loses memory, reimaging destroys everything, and watching for weeks allows spread.",
+      "why": {
+        "A": "Power-off destroys memory evidence such as processes and connections.",
+        "B": "Reimaging is eradication; doing it first destroys all forensic evidence.",
+        "C": "Leaving it connected lets the attacker keep working and spreading.",
+        "D": "Correct: isolation contains it, while staying powered on keeps memory evidence."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which detection rule needs a SIEM, because no single sensor holds all the data it uses?",
+      "options": {
+        "A": "VPN login from a new country right after badge entry in Lahore",
+        "B": "Alert when any single HTTP request contains the text UNION SELECT",
+        "C": "Alert when /etc/shadow changes on the main database server",
+        "D": "Alert when one IP touches 100 ports within ten seconds"
+      },
+      "answer": "A",
+      "explanation": "A VPN login abroad while the same user's badge was just used in the Lahore office is impossible travel. The VPN log and the badge system are separate sources, and only a SIEM that collects and correlates both can join them. The other rules each use data from one sensor: a NIDS, a HIDS and a scan detector.",
+      "why": {
+        "A": "Correct: it joins VPN logs with physical badge logs, two separate sources.",
+        "B": "A single NIDS sees the request and can match this content alone.",
+        "C": "A HIDS or file integrity monitor on that server sees this on its own.",
+        "D": "One NIDS sees all the packets from that IP, so it can count ports itself."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A threat-intelligence feed lists the SHA-256 hash of a malware file as an IOC. The attacker recompiles the malware and changes one byte. What happens to hash-based detection?",
+      "options": {
+        "A": "It still matches, since only one byte was changed",
+        "B": "It misses the new file, since the whole hash changes",
+        "C": "It flags the file, since the hash is now just one bit off",
+        "D": "It matches, since SHA-256 ignores the binary's padding"
+      },
+      "answer": "B",
+      "explanation": "Because of the avalanche effect, changing even one byte gives a completely different SHA-256 hash, so an exact-hash IOC no longer matches. File hashes are the easiest indicators for attackers to change. Behaviour-based detection, or IOCs such as C2 domains, are harder to evade.",
+      "why": {
+        "A": "Hash IOCs are exact-match; any change at all breaks the match.",
+        "B": "Correct: one changed byte gives a completely different hash.",
+        "C": "About half the hash bits change, not one, and IOC matching is exact anyway.",
+        "D": "SHA-256 hashes every byte of the file; nothing is ignored."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A team wants full packet capture (pcap) on a 1 Gbps link that averages 30% utilisation. About how much storage does one day of capture need?",
+      "options": {
+        "A": "About 10.8 TB",
+        "B": "About 25.9 TB",
+        "C": "About 3.2 TB",
+        "D": "About 135 GB"
+      },
+      "answer": "C",
+      "explanation": "Average rate = 0.3 x 1 Gbps = 300 Mbps. One day is 86,400 s, so 300,000,000 x 86,400 = 25.92 x 10^12 bits. Divide by 8 for bytes: 3.24 x 10^12 bytes, about 3.2 TB a day. This is why many teams keep NetFlow summaries long term and full pcap for only a short time.",
+      "why": {
+        "A": "10.8 TB assumes the link is 100% busy, ignoring the 30% average.",
+        "B": "25.9 TB is the figure in terabits; it forgets to divide by 8.",
+        "C": "Correct: 0.3 x 10^9 x 86,400 / 8 is about 3.24 x 10^12 bytes.",
+        "D": "135 GB is only one hour of capture, not 24 hours."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "AI/ML practice",
+      "difficulty": "hard",
+      "stem": "This Python code tries three alert thresholds on anomaly scores (alert when score >= t). What does it print?",
+      "code": "normal = [1, 2, 2, 3, 3, 4, 5, 6]\nattack = [4, 6, 7, 8]\nfor t in (4, 6, 8):\n    fp = sum(s >= t for s in normal)\n    fn = sum(s < t for s in attack)\n    print(t, fp, fn, end=\"; \")",
+      "lang": "python",
+      "options": {
+        "A": "4 2 1; 6 0 2; 8 0 4;",
+        "B": "4 0 3; 6 1 1; 8 3 0;",
+        "C": "4 3 0; 6 2 1; 8 1 3;",
+        "D": "4 3 0; 6 1 1; 8 0 3;"
+      },
+      "answer": "D",
+      "explanation": "t = 4: normal scores 4, 5, 6 alert, so fp = 3; no attack is below 4, so fn = 0. t = 6: only normal 6 alerts (fp = 1); attack 4 is below 6 (fn = 1). t = 8: no normal alerts (fp = 0); attacks 4, 6, 7 are below 8 (fn = 3). Raising t trades false positives for false negatives.",
+      "why": {
+        "A": "This uses > instead of >=, so scores equal to t are treated wrongly.",
+        "B": "fp and fn are swapped: fp counts normal scores, fn counts attacks.",
+        "C": "At t = 6 only the normal score 6 alerts; 5 is below the threshold.",
+        "D": "Correct: fp falls 3, 1, 0 while fn rises 0, 1, 3 as t goes up."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A new NIDS is plugged into an ordinary port on the office switch. It sees only broadcast traffic and its own packets, and never the traffic between other PCs. Why, and what is the fix?",
+      "options": {
+        "A": "Switches send unicast only to its port; use SPAN or a tap",
+        "B": "Its signatures are out of date; update the rule set first",
+        "C": "NIDS only works on Wi-Fi; move it to a wireless network",
+        "D": "The traffic is encrypted; install a HIDS on every PC"
+      },
+      "answer": "A",
+      "explanation": "A switch learns which MAC address is on which port and forwards unicast frames only to the destination port. Other ports see broadcasts only. To let a sensor see everyone's traffic, configure a SPAN (port mirroring) session or install a network tap on the link it should watch.",
+      "why": {
+        "A": "Correct: switched networks need port mirroring or a tap for a sensor to see traffic.",
+        "B": "Outdated rules would cause missed matches, not missing packets.",
+        "C": "A NIDS works on wired networks; switching, not cabling, is the issue.",
+        "D": "Encrypted packets would still arrive at the sensor; here none arrive."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Six switch ports, each a 1 Gbps link averaging 400 Mbps of traffic, are mirrored to one 1 Gbps SPAN port feeding the NIDS. What happens?",
+      "options": {
+        "A": "The traffic fits, since each port carries only 400 Mbps on average",
+        "B": "2.4 Gbps goes into 1 Gbps, so packets drop and attacks are missed",
+        "C": "The switch slows down the six ports so that the mirror can keep up",
+        "D": "The NIDS turns inline and starts blocking traffic to cut the load"
+      },
+      "answer": "B",
+      "explanation": "Total mirrored traffic = 6 x 400 Mbps = 2.4 Gbps, but the SPAN port carries at most 1 Gbps. The switch silently drops the excess mirror copies, so the NIDS never sees some packets and can miss attacks. Fixes include fewer mirrored ports, a 10 Gbps monitor port or a tap aggregator.",
+      "why": {
+        "A": "Each port fits alone, but the mirror adds all six together: 2.4 Gbps.",
+        "B": "Correct: 6 x 0.4 = 2.4 Gbps cannot fit into a 1 Gbps port.",
+        "C": "A switch drops extra mirror copies; it never throttles real traffic for SPAN.",
+        "D": "A sensor on a SPAN port is passive and cannot become inline."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A vendor brochure says: 'Our IDS detects 99.9% of attacks.' Before buying, what else must you know to estimate how many false alarms you will get each day?",
+      "options": {
+        "A": "Its detection rate on zero-day attacks, measured separately in labs",
+        "B": "How many signatures it ships with and how often they update",
+        "C": "Its false-positive rate and your daily volume of benign events",
+        "D": "Whether it runs on a physical appliance or a virtual machine"
+      },
+      "answer": "C",
+      "explanation": "False alarms per day = benign events per day x false-positive rate. The 99.9% figure is the detection rate (TPR), which says nothing about false alarms. With 1,000,000 benign events a day, even a 0.5% FPR gives 5,000 false alarms.",
+      "why": {
+        "A": "Zero-day detection is another kind of hit rate; it says nothing about false alarms.",
+        "B": "Signature count does not tell you how often harmless traffic is flagged.",
+        "C": "Correct: false alarms = benign volume x FPR; neither is in the brochure.",
+        "D": "The hardware platform affects speed, not how many alerts are false."
+      },
+      "topic": "Intrusion detection"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A brute-force rule allows at most 5 failed logins from one IP in any 60-second window and alerts on more. An attacker spaces attempts evenly to stay under it. What is the most attempts per hour without any alert?",
+      "options": {
+        "A": "360",
+        "B": "5",
+        "C": "3,600",
+        "D": "300"
+      },
+      "answer": "D",
+      "explanation": "At most 5 attempts fit in each 60-second window, so the even pace is one attempt every 12 seconds. One hour has 3,600 / 12 = 300 such slots (5 per minute x 60 minutes = 300). That is 7,200 guesses a day with no alert: a low-and-slow attack, which needs longer windows or per-account limits.",
+      "why": {
+        "A": "360 is one attempt every 10 seconds, which puts 6 in a minute and alerts.",
+        "B": "5 is the limit per 60-second window, not the hourly total.",
+        "C": "3,600 is one attempt per second, 60 per minute, far over the limit.",
+        "D": "Correct: 5 per minute x 60 minutes = 300 attempts per hour."
+      },
+      "topic": "Intrusion detection"
+    }
+  ]
+}

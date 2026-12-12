@@ -103,7 +103,7 @@ In the service's **Environment** section, add:
 | Key | Value |
 |---|---|
 | `NODE_ENV` | `production` |
-| `JWT_SECRET` | a long random string (see below). **Required**: the app will not start without it. |
+| `JWT_SECRET` | a long random string (see below). **Required**, at least 32 characters: the app will not start without it. |
 | `APP_URL` | your Render URL, e.g. `https://echolens-lms.onrender.com` |
 | `DB_PATH` | `/data/echolens.json` |
 | `UPLOAD_DIR` | `/data/uploads` |

@@ -5,7 +5,7 @@
  * nsct_questions, then rebuilds the practice tests.
  *
  * File format:
- *   { "course": "OS", "pool": "base", "questions": [ {      pool: base | standard_full | premium | premium_full | practice
+ *   { "course": "OS", "pool": "base", "questions": [ {      pool: base | standard_full | premium | premium_full | practice | core_full
  *       "id": "ps-001",                  unique inside course + pool
  *       "topic": "Process scheduling",   portal topic title (case-insensitive)
  *       "slot": "subtopic" | "mock",     optional; which test type it is written for
@@ -26,7 +26,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const MCQ_DIR = path.join(__dirname, '..', 'docs', 'nsct', 'mcq');
-const POOLS = ['base', 'standard_full', 'premium', 'premium_full', 'practice'];
+const POOLS = ['base', 'standard_full', 'premium', 'premium_full', 'practice', 'core_full'];
 const LEVELS = ['Understand', 'Apply', 'Analyze', 'Evaluate'];
 const GAS = ['GA2', 'GA3', 'GA4', 'GA5'];
 const DIFFICULTIES = ['easy', 'medium', 'hard'];

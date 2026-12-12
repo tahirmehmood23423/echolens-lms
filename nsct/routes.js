@@ -501,13 +501,14 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         programme = rows[0] && rows[0].programme ? String(rows[0].programme).toUpperCase() : '';
       }
       const tests = await testsWithStatus(req.nsctUser.id, "t.kind IN ('full_mock', 'domain_test')", []);
-      const programmes = [...new Set(tests.map((t) => t.programme))].sort();
+      // Overall core mocks (programme 'CORE') are shown to every programme.
+      const programmes = [...new Set(tests.map((t) => t.programme))].filter((p) => p !== 'CORE').sort();
       if (!programmes.includes(programme)) programme = programmes.includes('CS') ? 'CS' : (programmes[0] || '');
       res.json({
         access: acc,
         programme,
         programmes,
-        tests: tests.filter((t) => t.programme === programme).map((t) => ({ ...t, locked: !canTakeTest(acc, t) })),
+        tests: tests.filter((t) => t.programme === programme || t.programme === 'CORE').map((t) => ({ ...t, locked: !canTakeTest(acc, t) })),
       });
     } catch (err) {
       console.error('NSCT full mocks error:', err);

@@ -621,46 +621,55 @@ function courseTestsHtml(data, opts) {
   opts = opts || {};
   const mocks = data.tests.filter(t => t.kind === 'course_mock');
   const subtopic = data.tests.filter(t => t.kind === 'subtopic_test');
+  const practice = data.tests.filter(t => t.kind === 'practice_test');
+  // Core courses are laid out in three levels: subtopic tests, course mocks, overall core mocks.
+  const levels = !!opts.core;
   let html = '<div class="course-tests-section">';
   if (!opts.noHeading) html += '<div class="course-topics-heading">Practice Tests</div>';
   html += '<p class="course-tests-note">Every answer comes with an explanation and the reason each wrong option is wrong. No question repeats across your package.</p>';
+  if (levels) html += '<p class="course-tests-note">Prepare in three levels: master each subtopic first, then take the course mocks, then the overall core mocks across all 10 core courses.</p>';
   if (data.tests.some(t => t.locked)) html += '<p class="course-tests-note"><strong>Locked:</strong> unlock this course with Single Course (Rs 500) or Bundle of 5 (Rs 1,500), or every course with Standard (Rs 2,500). <a href="/nsct#pricing">See plans</a></p>';
-  if (mocks.length) {
-    html += '<div class="course-tests-group"><div class="course-tests-label">Course mocks · 50 MCQs · 100 min</div><div class="test-chip-row">';
-    mocks.forEach(t => { html += testButton(t, 'Mock ' + t.seq + (t.tier === 'premium' ? ' ★' : '')); });
-    html += '</div></div>';
-  }
-  if (subtopic.length) {
+
+  const mockGroup = () => {
+    if (!mocks.length) return '';
+    let h = '<div class="course-tests-group"><div class="course-tests-label">' + (levels ? 'Level 2 · Course mocks' : 'Course mocks') + ' · 50 MCQs · 100 min</div><div class="test-chip-row">';
+    mocks.sort((a, b) => a.seq - b.seq).forEach(t => { h += testButton(t, 'Mock ' + t.seq + (t.tier === 'premium' ? ' ★' : '')); });
+    return h + '</div></div>';
+  };
+
+  if (!levels) html += mockGroup();
+
+  if (subtopic.length || practice.length) {
+    // One row per subtopic with its short tests and its practice tests together.
     const byTopic = new Map();
-    subtopic.forEach(t => {
-      if (!byTopic.has(t.topic_id)) byTopic.set(t.topic_id, { title: t.topic_title, sort: t.topic_sort, tests: [] });
-      byTopic.get(t.topic_id).tests.push(t);
-    });
-    html += '<div class="course-tests-group"><div class="course-tests-label">Subtopic tests · 10 MCQs · 20 min</div>';
+    const add = (t, key) => {
+      if (!byTopic.has(t.topic_id)) byTopic.set(t.topic_id, { title: t.topic_title, sort: t.topic_sort, subtopic: [], practice: [] });
+      byTopic.get(t.topic_id)[key].push(t);
+    };
+    subtopic.forEach(t => add(t, 'subtopic'));
+    practice.forEach(t => add(t, 'practice'));
+    const oneEach = subtopic.length === new Set(subtopic.map(t => t.topic_id)).size && !practice.length;
+    let label = levels ? 'Level 1 · Subtopic tests' : 'Subtopic tests';
+    if (subtopic.length && practice.length) label += ' · Tests: 10 MCQs, 20 min · Practice: 20 MCQs, 40 min, every option explained';
+    else if (practice.length) label += ' · 20 MCQs · 40 min · every option explained';
+    else label += ' · 10 MCQs · 20 min';
+    html += '<div class="course-tests-group"><div class="course-tests-label">' + label + '</div>';
     [...byTopic.values()].sort((a, b) => a.sort - b.sort).forEach(g => {
       html += '<div class="subtopic-test-row"><div class="subtopic-test-title">' + esc(g.title) + '</div><div class="test-chip-row">';
-      g.tests.sort((a, b) => a.seq - b.seq).forEach(t => {
+      g.subtopic.sort((a, b) => a.seq - b.seq).forEach(t => {
         // Domain courses have one test per subtopic, so label it by name rather than "Test 1".
-        html += testButton(t, (subtopic.length === byTopic.size ? 'Start test' : 'Test ' + t.seq) + (t.tier === 'premium' ? ' ★' : ''));
+        html += testButton(t, (oneEach ? 'Start test' : 'Test ' + t.seq) + (t.tier === 'premium' ? ' ★' : ''));
       });
+      g.practice.sort((a, b) => a.seq - b.seq).forEach(t => { html += testButton(t, 'Practice ' + t.seq); });
       html += '</div></div>';
     });
     html += '</div>';
   }
-  const practice = data.tests.filter(t => t.kind === 'practice_test');
-  if (practice.length) {
-    const byTopic = new Map();
-    practice.forEach(t => {
-      if (!byTopic.has(t.topic_id)) byTopic.set(t.topic_id, { title: t.topic_title, sort: t.topic_sort, tests: [] });
-      byTopic.get(t.topic_id).tests.push(t);
-    });
-    html += '<div class="course-tests-group"><div class="course-tests-label">Practice tests · 20 MCQs · 40 min · every option explained</div>';
-    [...byTopic.values()].sort((a, b) => a.sort - b.sort).forEach(g => {
-      html += '<div class="subtopic-test-row"><div class="subtopic-test-title">' + esc(g.title) + '</div><div class="test-chip-row">';
-      g.tests.sort((a, b) => a.seq - b.seq).forEach(t => { html += testButton(t, 'Practice ' + t.seq); });
-      html += '</div></div>';
-    });
-    html += '</div>';
+
+  if (levels) {
+    html += mockGroup();
+    html += '<div class="course-tests-group"><div class="course-tests-label">Level 3 · Overall core mocks · 50 MCQs from all 10 core courses · 100 min</div>'
+      + '<a class="btn btn-teal" href="#mocks">Go to the overall core mocks &rsaquo;</a></div>';
   }
   if (data.tests.some(t => t.tier === 'premium')) html += '<p class="course-tests-note">★ Premium tests use hard questions.</p>';
   html += '</div>';
@@ -679,7 +688,7 @@ async function loadCourseTests(code) {
       const prog = String(course.programme || '').split(',')[0];
       link = '<a class="btn btn-primary programme-test-link" href="#programme/' + esc(prog) + '">Take the ' + esc(PROGRAMME_NAMES[prog] || prog) + ' domain test (all 3 courses) &rsaquo;</a>';
     }
-    box.innerHTML = link + courseTestsHtml(data);
+    box.innerHTML = link + courseTestsHtml(data, { core: !!course && course.section === 'I' });
   } catch (ex) {
     box.innerHTML = '';
   }
@@ -747,8 +756,21 @@ async function showFullMocks(programme) {
       html += '<option value="' + esc(p) + '"' + (p === data.programme ? ' selected' : '') + '>' + esc(PROGRAMME_NAMES[p] || p) + '</option>';
     });
     html += '</select>';
+    const coreMocks = data.tests.filter(t => t.programme === 'CORE').sort((a, b) => a.seq - b.seq);
+    const fullMocks = data.tests.filter(t => t.programme !== 'CORE');
+    const mockRow = t => '<div class="full-mock-row"><div><strong>' + esc(t.title) + '</strong>' + (t.tier === 'premium' ? ' <span class="premium-badge">Premium · hard</span>' : '')
+        + '<div style="color:var(--gray-500); font-size:0.85rem;">' + t.question_count + ' MCQs · ' + t.duration_minutes + ' min'
+        + (t.attempts ? ' · best ' + t.best + '/' + t.question_count : '') + '</div></div>'
+        + '<div>' + testButton(t, t.locked ? 'Locked' : t.in_progress ? 'Resume' : t.attempts ? 'Retake' : 'Start') + '</div></div>';
+    if (coreMocks.length) {
+      html += '<h2 style="color:var(--navy); margin:8px 0 4px;">Overall core mocks</h2>';
+      html += '<p style="color:var(--gray-500); margin-bottom:12px;">The third level of preparation, after subtopic tests and course mocks: 50 MCQs, 5 from each of the 10 Computing Core courses.</p>';
+      html += '<div class="test-chip-row" style="flex-direction:column; align-items:stretch; margin-bottom:20px;">';
+      coreMocks.forEach(t => { html += mockRow(t); });
+      html += '</div><h2 style="color:var(--navy); margin:8px 0 4px;">Full NSCT mocks (with your programme\'s domain section)</h2>';
+    }
     html += '<div class="test-chip-row" style="flex-direction:column; align-items:stretch;">';
-    data.tests.forEach(t => {
+    fullMocks.forEach(t => {
       html += '<div class="full-mock-row"><div><strong>' + esc(t.title) + '</strong>' + (t.tier === 'premium' ? ' <span class="premium-badge">Premium · hard</span>' : '')
         + '<div style="color:var(--gray-500); font-size:0.85rem;">' + t.question_count + ' MCQs · ' + t.duration_minutes + ' min'
         + (t.attempts ? ' · best ' + t.best + '/' + t.question_count : '') + '</div></div>'

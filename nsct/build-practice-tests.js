@@ -3,11 +3,12 @@
 /**
  * Builds the NSCT practice tests from the question pools.
  *
- *   base          -> core courses: 3 course mocks of 50 + 3 subtopic tests of 10 per topic
+ *   base          -> core courses: 5 course mocks of 50 + 3 subtopic tests of 10 per topic
  *                    domain courses: 1 subtopic test of 10 per topic, and one 45-MCQ domain test per
  *                    programme (15 from each of its 3 courses, slot 'mock')
  *   standard_full -> 3 full NSCT mocks per programme (45 Section I + 15 Section II)
- *   premium       -> course mocks 4-10 + subtopic tests 4-10 (hard)
+ *   core_full     -> 5 overall core mocks of 50 (5 from each of the 10 core courses), Standard
+ *   premium       -> course mocks 6-12 + subtopic tests 4-10 (hard)
  *   premium_full  -> full NSCT mocks 4-10 per programme (hard)
  *   practice      -> 3 practice tests of 20 per subtopic (every course), same access as the
  *                    course's subtopic tests
@@ -15,7 +16,7 @@
  * Each pool feeds exactly one set of tests and every question is placed at
  * most once in that set, so no question repeats inside a package
  * (Single/Bundle = base; Standard = base + standard_full;
- * Premium = base + standard_full + premium + premium_full).
+ * Premium = base + standard_full + premium + premium_full; core_full goes with standard_full).
  * Only complete tests are created; anything short is reported.
  *
  * Usage: DATABASE_URL=... node nsct/build-practice-tests.js [--dry-run]
@@ -23,9 +24,15 @@
 
 const { PROGRAMMES } = require('./domain-courses');
 
-const SIZES = { course_mock: 50, subtopic_test: 10, practice_test: 20, full_mock_core: 45, full_mock_domain_per_course: 5, domain_test_per_course: 15 };
-const DURATION_MIN = { course_mock: 100, subtopic_test: 20, practice_test: 40, full_mock: 120, domain_test: 90 };
+const SIZES = { course_mock: 50, subtopic_test: 10, practice_test: 20, full_mock_core: 45, full_mock_domain_per_course: 5, domain_test_per_course: 15, core_mock_per_course: 5 };
+const DURATION_MIN = { course_mock: 100, subtopic_test: 20, practice_test: 40, full_mock: 120, domain_test: 90, core_mock: 100 };
+// Subtopic tests and course mocks are numbered separately: base has 3 subtopic tests and 5 course mocks.
 const TIER_SEQ = { base: [1, 2, 3], premium: [4, 5, 6, 7, 8, 9, 10] };
+const MOCK_SEQ = { base: [1, 2, 3, 4, 5], premium: [6, 7, 8, 9, 10, 11, 12] };
+const CORE_SEQ = [1, 2, 3, 4, 5];
+// Questions written later for course mocks 4 and 5 (ids "cm2-...") go after the
+// older ones, so mocks 1-3 keep the questions they already had.
+const LATE_MOCK = /-CM2-/;
 const PRACTICE_SEQ = [1, 2, 3];
 const FULL_SEQ = { standard_full: [1, 2, 3], premium_full: [4, 5, 6, 7, 8, 9, 10] };
 
@@ -97,8 +104,9 @@ function planCourseTier(course, pool, tier, report) {
 
   // Course mocks: slot 'mock' plus anything the subtopic tests did not take.
   const rest = pool.filter((q) => !used.has(q.id) && q.slot !== 'subtopic');
-  const ordered = roundRobinByTopic(rest, topicOrder);
-  seqs.forEach((seq, i) => {
+  const late = (q) => LATE_MOCK.test(q.code || '');
+  const ordered = [...roundRobinByTopic(rest.filter((q) => !late(q)), topicOrder), ...roundRobinByTopic(rest.filter(late), topicOrder)];
+  MOCK_SEQ[tier].forEach((seq, i) => {
     const slice = ordered.slice(i * SIZES.course_mock, (i + 1) * SIZES.course_mock);
     if (slice.length < SIZES.course_mock) {
       report.push(`${course.code} ${tier} course mock ${seq}: ${slice.length}/${SIZES.course_mock}`);
@@ -136,6 +144,36 @@ function planPracticeTests(course, pool, report) {
         title: `${t.title}: Practice Test ${seq}`, duration_minutes: DURATION_MIN.practice_test,
         question_ids: slice.map((q) => q.id),
       });
+    });
+  });
+  return tests;
+}
+
+/**
+ * Overall core mocks: 5 mocks of 50 from the 'core_full' pool, 5 questions from
+ * each of the 10 core courses, so a student can test the whole computing core
+ * in one sitting. They sit with the full mocks (Standard) under programme 'CORE'.
+ */
+function planCoreMocks(courses, report) {
+  const core = courses.filter((c) => c.section === 'I').sort((a, b) => a.sort_order - b.sort_order);
+  if (!core.some((c) => c.questions.some((q) => q.pool === 'core_full'))) return [];
+  const n = SIZES.core_mock_per_course;
+  const pools = core.map((c) => roundRobinByTopic(c.questions.filter((q) => q.pool === 'core_full'),
+    new Map([...c.topics].sort((a, b) => a.sort_order - b.sort_order).map((t, i) => [t.id, i]))));
+  const tests = [];
+  CORE_SEQ.forEach((seq, i) => {
+    const ids = [];
+    let ok = core.length === 10;
+    core.forEach((c, k) => {
+      const slice = pools[k].slice(i * n, (i + 1) * n);
+      if (slice.length < n) { ok = false; report.push(`${c.code} core_full overall core mock ${seq}: ${slice.length}/${n}`); }
+      ids.push(...slice.map((q) => q.id));
+    });
+    if (!ok) return;
+    tests.push({
+      code: `NSCT-FM-CORE-${seq}`, kind: 'full_mock', tier: 'standard', seq, programme: 'CORE',
+      title: `Overall Core Mock ${seq} (all 10 core courses)`, duration_minutes: DURATION_MIN.core_mock,
+      question_ids: ids,
     });
   });
   return tests;
@@ -233,6 +271,7 @@ function planAllTests(courses) {
   });
   tests.push(...planDomainTests(courses, report));
   tests.push(...planFullMocks(courses, 'standard_full', report));
+  tests.push(...planCoreMocks(courses, report));
   tests.push(...planFullMocks(courses, 'premium_full', report));
   return { tests, report };
 }
@@ -240,7 +279,7 @@ function planAllTests(courses) {
 /** Tests a buyer of each package sees (full mocks: one programme's version). */
 function packageTests(tests, pkg, programme) {
   const tiers = { single: ['base'], standard: ['base', 'standard'], premium: ['base', 'standard', 'premium'] }[pkg];
-  return tests.filter((t) => tiers.includes(t.tier) && (!['full_mock', 'domain_test'].includes(t.kind) || t.programme === programme));
+  return tests.filter((t) => tiers.includes(t.tier) && (!['full_mock', 'domain_test'].includes(t.kind) || t.programme === programme || t.programme === 'CORE'));
 }
 
 /** Question ids placed more than once within one package's tests. */
@@ -311,13 +350,13 @@ async function buildPracticeTests(db, { dryRun = false, log = console.log } = {}
 
   const count = (k, tier) => tests.filter((t) => t.kind === k && t.tier === tier).length;
   log(`Practice tests: base ${count('course_mock', 'base')} course mocks, ${count('subtopic_test', 'base')} subtopic tests, ${count('practice_test', 'base')} practice tests, ${count('domain_test', 'base')} domain tests; `
-    + `standard ${count('full_mock', 'standard')} full mocks; premium ${count('course_mock', 'premium')} course mocks, `
+    + `standard ${count('full_mock', 'standard')} full mocks (incl. overall core mocks); premium ${count('course_mock', 'premium')} course mocks, `
     + `${count('subtopic_test', 'premium')} subtopic tests, ${count('full_mock', 'premium')} full mocks.`);
   log(`Incomplete (not built): ${report.length}`);
   return { tests, report };
 }
 
-module.exports = { testableTopics, planAllTests, planDomainTests, planCourseTier, planPracticeTests, planFullMocks, packageTests, duplicatesInPackage, buildPracticeTests, SIZES };
+module.exports = { testableTopics, planAllTests, planDomainTests, planCourseTier, planPracticeTests, planFullMocks, planCoreMocks, packageTests, duplicatesInPackage, buildPracticeTests, SIZES };
 
 if (require.main === module) {
   const db = require('../db');

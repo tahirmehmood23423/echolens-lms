@@ -24,7 +24,7 @@ const fill = (n, topics, slot) => Array.from({ length: n }, (_, i) => ({ topic_i
 const perTopic = (n, topics, slot) => topics.flatMap((t) => Array.from({ length: n }, () => ({ topic_id: t.id, slot })));
 
 const FULL = {
-  base: (c, t) => (c.section === 'I' ? [...perTopic(30, t, 'subtopic'), ...fill(150, t, 'mock')] : [...perTopic(10, t, 'subtopic'), ...fill(15, t, 'mock')]),
+  base: (c, t) => (c.section === 'I' ? [...perTopic(30, t, 'subtopic'), ...fill(250, t, 'mock')] : [...perTopic(10, t, 'subtopic'), ...fill(15, t, 'mock')]),
   standard_full: (c, t) => fill(c.section === 'I' ? 15 : 15, t),
   premium: (c, t) => [...perTopic(70, t, 'subtopic'), ...fill(350, t, 'mock')],
   premium_full: (c, t) => fill(35, t),
@@ -37,7 +37,7 @@ test('a fully written catalogue builds every test at the right size', () => {
   const n = (kind, tier) => tests.filter((t) => t.kind === kind && t.tier === tier).length;
   const nCore = courses.filter((c) => c.section === 'I').length;
   const nDomain = courses.length - nCore;
-  assert.strictEqual(n('course_mock', 'base'), nCore * 3);
+  assert.strictEqual(n('course_mock', 'base'), nCore * 5);
   assert.strictEqual(n('subtopic_test', 'base'), nCore * 2 * 3 + nDomain * 2);
   assert.strictEqual(n('domain_test', 'base'), PROGRAMMES.length);
   assert.strictEqual(n('course_mock', 'premium'), courses.length * 7);
@@ -161,4 +161,40 @@ test('the practice MCQ files in the repo pass the validator', () => {
     mine.forEach((q) => perTopicCount.set(q.topic_id, (perTopicCount.get(q.topic_id) || 0) + 1));
     perTopicCount.forEach((n) => assert.strictEqual(n % 20, 0));
   });
+});
+
+test('course mocks 4 and 5 use the later cm2 questions and leave mocks 1-3 as they were', () => {
+  const old = catalogue({ perPool: { base: (c, t) => (c.section === 'I' ? fill(150, t, 'mock') : []) } });
+  const before = planAllTests(old).tests.filter((t) => t.kind === 'course_mock');
+  assert.strictEqual(before.length, 10 * 3);
+  // Add 100 cm2 questions to every core course: mocks 1-3 must not change.
+  let qid = 1e6;
+  old.forEach((c) => { if (c.section === 'I') for (let i = 0; i < 100; i++) c.questions.push({ id: ++qid, code: `${c.code}-BASE-CM2-${String(i).padStart(3, '0')}`, pool: 'base', slot: 'mock', topic_id: c.topics[i % 2].id }); });
+  const after = planAllTests(old).tests.filter((t) => t.kind === 'course_mock');
+  assert.strictEqual(after.length, 10 * 5);
+  before.forEach((t) => assert.deepStrictEqual(after.find((x) => x.code === t.code).question_ids, t.question_ids, t.code));
+  after.filter((t) => t.seq > 3).forEach((t) => t.question_ids.forEach((id) => assert.ok(id > 1e6, t.code)));
+});
+
+test('overall core mocks: 5 mocks of 50, 5 from each core course, Standard, no repeats', () => {
+  const courses = catalogue({ perPool: { ...FULL, core_full: (c, t) => (c.section === 'I' ? fill(25, t) : []) } });
+  const { tests, report } = planAllTests(courses);
+  assert.deepStrictEqual(report, []);
+  const core = tests.filter((t) => t.programme === 'CORE');
+  assert.strictEqual(core.length, 5);
+  const courseOf = new Map(courses.flatMap((c) => c.questions.map((q) => [q.id, c.code])));
+  core.forEach((t) => {
+    assert.strictEqual(t.kind, 'full_mock');
+    assert.strictEqual(t.tier, 'standard');
+    assert.strictEqual(t.question_ids.length, 50, t.code);
+    const per = new Map();
+    t.question_ids.forEach((id) => per.set(courseOf.get(id), (per.get(courseOf.get(id)) || 0) + 1));
+    assert.strictEqual(per.size, 10);
+    per.forEach((n) => assert.strictEqual(n, 5));
+  });
+  ['standard', 'premium'].forEach((pkg) => PROGRAMMES.forEach((p) => {
+    const mine = packageTests(tests, pkg, p.code);
+    assert.strictEqual(mine.filter((t) => t.programme === 'CORE').length, 5);
+    assert.deepStrictEqual(duplicatesInPackage(mine), [], `${pkg}/${p.code}`);
+  }));
 });

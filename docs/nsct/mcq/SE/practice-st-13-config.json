@@ -1,0 +1,1462 @@
+{
+  "course": "SE",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s13-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A tester asks for the login screen to show an Urdu option. The request is logged, its cost is analysed and a board approves it before anyone edits code. Which of the four SCM activities is this?",
+      "options": {
+        "A": "Change management",
+        "B": "Version control",
+        "C": "System building",
+        "D": "Release management"
+      },
+      "answer": "A",
+      "explanation": "SCM has four activities: version control, system building, change management and release management. Logging a request, analysing its cost and getting a board's approval before any edit is the formal change-management process (submit, analyse, CCB decision, implement, verify). Version control only starts once someone actually edits the files.",
+      "why": {
+        "A": "Correct: a logged, analysed and approved request is formal change management.",
+        "B": "Version control records edits to files; here no file has been edited yet.",
+        "C": "System building compiles and links code into a working system, not requests.",
+        "D": "Release management prepares versions for customers, not individual change requests."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A CI server pulls the latest code, compiles every module and links them into one runnable application. Which SCM activity is the server carrying out?",
+      "options": {
+        "A": "Change management",
+        "B": "System building",
+        "C": "Release management",
+        "D": "Configuration auditing"
+      },
+      "answer": "B",
+      "explanation": "System building means compiling and linking components into a working system, usually with build tools such as make, Maven or Gradle and a CI server. Nothing is being requested, approved or shipped to customers here; the server is only turning source into an executable.",
+      "why": {
+        "A": "Change management handles change requests and approvals, not compiling code.",
+        "B": "Correct: compiling and linking components into a working system is system building.",
+        "C": "Release management ships chosen versions to customers; this build may never ship.",
+        "D": "An audit checks a release against its approved baseline; it does not compile anything."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "After a formal review, the team freezes SRS version 1.0 and rules that from now on it may change only through the change-control process. What has SRS 1.0 become?",
+      "options": {
+        "A": "A branch",
+        "B": "A release",
+        "C": "A baseline",
+        "D": "A merge request"
+      },
+      "answer": "C",
+      "explanation": "A baseline is a formally reviewed and agreed version of one or more configuration items that can then change only through change control. The two clues are 'formal review' and 'only through change control'. A release is a version given to customers, which an internal SRS is not.",
+      "why": {
+        "A": "A branch is a separate line of development, not a frozen and approved version.",
+        "B": "A release is a version handed to customers; an internal SRS is not shipped.",
+        "C": "Correct: reviewed, agreed and protected by change control is the definition of a baseline.",
+        "D": "A merge request proposes combining branches; it does not freeze a document."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Build 2.3.0-rc.1 goes only to the in-house QA team, and build 2.3.0 is later shipped to customers. Which statement uses the SCM terms correctly?",
+      "options": {
+        "A": "Both builds are releases, as each has its own number",
+        "B": "2.3.0-rc.1 is a release, and 2.3.0 is a baseline only",
+        "C": "Neither build is a version until it reaches customers",
+        "D": "Both builds are versions, and only 2.3.0 is a release"
+      },
+      "answer": "D",
+      "explanation": "Every distinct instance of the system is a version, so both builds are versions. A release is a version that is distributed to customers, so only 2.3.0 is a release. Giving a build a number does not make it a release; who receives it does.",
+      "why": {
+        "A": "A number alone does not make a release; rc.1 never left the company.",
+        "B": "This swaps the roles: the internal build is not the release, the shipped one is.",
+        "C": "A version exists as soon as it differs from other instances, shipped or not.",
+        "D": "Correct: every distinct build is a version; only the one given to customers is a release."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "On a flight with no internet, a developer wants to make three separate commits and browse the whole project history. Which kind of version control system makes this possible?",
+      "options": {
+        "A": "A distributed VCS such as Git or Mercurial",
+        "B": "A centralised VCS such as Subversion or CVS",
+        "C": "Any VCS, since all of them commit to the local disk",
+        "D": "No VCS, because a commit always needs the server"
+      },
+      "answer": "A",
+      "explanation": "In a distributed VCS every clone holds the full history, so commits are made locally and pushed later; history can be read offline too. In a centralised VCS the history lives on one server, so committing and reading old versions need a connection.",
+      "why": {
+        "A": "Correct: every Git clone has the full history, so commits work offline.",
+        "B": "SVN and CVS keep history on the central server, so a commit needs a connection.",
+        "C": "Centralised systems send each commit straight to the server, not to the local disk.",
+        "D": "Only centralised systems need the server; Git commits locally and pushes later."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "The only server of a team's version control system has a disk failure and there are no backups. Which statement about losing the project history is true?",
+      "options": {
+        "A": "With Git the history is lost; with SVN each working copy holds it all",
+        "B": "With SVN the history is lost; with Git any full clone can restore it",
+        "C": "Both lose the history, since each keeps it only on the server",
+        "D": "Neither loses anything, since both copy history to every PC"
+      },
+      "answer": "B",
+      "explanation": "A centralised system (SVN) keeps the history on the server; a working copy holds only one checked-out version. A distributed system (Git) gives every clone the complete history, so any developer's clone can be pushed to a new server. This is one of the main practical advantages of a DVCS.",
+      "why": {
+        "A": "This is reversed: an SVN working copy holds one version, a Git clone holds all history.",
+        "B": "Correct: Git clones carry the whole history, SVN working copies do not.",
+        "C": "Git does not keep history only on the server; each clone has all of it.",
+        "D": "SVN does not copy the history to developers; only Git does."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "In Git you have edited report.py. Which command puts that change into the staging area (index) so the next commit will include it?",
+      "options": {
+        "A": "git commit report.py",
+        "B": "git push report.py",
+        "C": "git add report.py",
+        "D": "git stash report.py"
+      },
+      "answer": "C",
+      "explanation": "Git has three areas: the working directory, the staging area (index) and the repository. git add copies the current state of a file into the staging area. git commit then saves everything staged as a snapshot, and git push sends commits to a remote.",
+      "why": {
+        "A": "git commit saves what is already staged; it is the step after staging.",
+        "B": "git push sends existing commits to a remote; it never stages a file.",
+        "C": "Correct: git add moves the working-directory change into the staging area.",
+        "D": "git stash shelves uncommitted work away; it does not prepare it for a commit."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "These commands run in a Git repository where a.txt is already tracked. Which content is saved in the new commit, and what does git status show afterwards?",
+      "code": "echo v2 > a.txt\ngit add a.txt\necho v3 > a.txt\ngit commit -m \"update a\"",
+      "lang": "text",
+      "options": {
+        "A": "The commit holds v3, and the working tree is clean",
+        "B": "The commit holds v3, and a.txt shows as staged",
+        "C": "The commit holds v2, and the working tree is clean",
+        "D": "The commit holds v2, and a.txt shows as modified"
+      },
+      "answer": "D",
+      "explanation": "git add takes a snapshot of the file at that moment (v2) into the index. The later edit to v3 is only in the working directory. git commit saves the index, so the commit contains v2, and status then reports a.txt as modified ( M) because the disk copy (v3) differs from the commit.",
+      "why": {
+        "A": "git commit saves the staged snapshot, not the newest file on disk.",
+        "B": "The v3 edit was never added, so it cannot be staged or committed.",
+        "C": "The v3 edit is still on disk, so the tree is not clean after the commit.",
+        "D": "Correct: the staged v2 is committed, and the later v3 edit is still unstaged."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A library is at version 1.9.3. The next release adds a new, backward compatible function and changes nothing else. Under semantic versioning, what is the new version?",
+      "options": {
+        "A": "1.10.0",
+        "B": "2.0.0",
+        "C": "1.9.4",
+        "D": "1.10.3"
+      },
+      "answer": "A",
+      "explanation": "A new backward compatible feature increments MINOR and resets PATCH to 0: 1.9.3 becomes 1.10.0. Each part is a separate number, so 9 + 1 = 10; it does not roll over into MAJOR. MAJOR changes only for incompatible API changes.",
+      "why": {
+        "A": "Correct: MINOR goes 9 to 10 and PATCH resets to 0.",
+        "B": "MINOR does not roll over at 9; MAJOR changes only for breaking changes.",
+        "C": "A PATCH bump is for bug fixes only; a new function is a feature.",
+        "D": "PATCH must reset to 0 whenever MINOR is incremented."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A payment library that your code uses moves from version 4.0.9 to 5.0.0. If its authors follow semantic versioning, what should you expect before upgrading?",
+      "options": {
+        "A": "Only bug fixes, so the upgrade is always safe",
+        "B": "Some API changes may break your existing code",
+        "C": "New features that keep your code working as is",
+        "D": "Nothing, since only the build number has changed"
+      },
+      "answer": "B",
+      "explanation": "In MAJOR.MINOR.PATCH, a MAJOR increment (4 to 5) signals incompatible API changes. Calls that worked with 4.x may fail with 5.0.0, so read the release notes and test before upgrading. Bug fixes alone would give 4.0.10 and compatible features 4.1.0.",
+      "why": {
+        "A": "Bug-fix-only releases bump PATCH, which would give 4.0.10.",
+        "B": "Correct: a MAJOR bump announces incompatible API changes.",
+        "C": "Compatible new features bump MINOR, which would give 4.1.0.",
+        "D": "The first number is MAJOR, the most significant part, not a build counter."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Developers merge into the shared mainline several times a day, and every push automatically triggers a build and the unit tests. Which practice is this?",
+      "options": {
+        "A": "Continuous deployment",
+        "B": "Release management",
+        "C": "Continuous integration",
+        "D": "Git Flow branching"
+      },
+      "answer": "C",
+      "explanation": "Continuous integration means merging small changes often into the mainline, with every commit triggering an automated build and tests so integration problems show up within minutes. Nothing in the scenario says the changes go to production, so it is not continuous deployment.",
+      "why": {
+        "A": "Continuous deployment also releases each passing change to production automatically.",
+        "B": "Release management is about shipping versions to customers, not per-push builds.",
+        "C": "Correct: frequent merges plus an automatic build and test on every push is CI.",
+        "D": "Git Flow is a branching model with long-lived branches, not an automated build."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In a team's pipeline, every change that passes all automated stages goes straight to the live production servers, with no human approval step. What is this practice called?",
+      "options": {
+        "A": "Continuous delivery",
+        "B": "Continuous integration",
+        "C": "Trunk-based development",
+        "D": "Continuous deployment"
+      },
+      "answer": "D",
+      "explanation": "Continuous delivery keeps every passing change ready to release, but a person decides when to deploy. Continuous deployment removes that manual step: every change that passes is released to production automatically. 'No human approval' is the deciding clue.",
+      "why": {
+        "A": "Continuous delivery keeps a manual approval before production; here there is none.",
+        "B": "CI builds and tests each merge but does not by itself release to production.",
+        "C": "Trunk-based development is a branching style, not an automatic release step.",
+        "D": "Correct: automatic release of every passing change is continuous deployment."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A Git repository has a tag v2.1.0 and a branch release-2.1, both on the same commit. A developer switches to release-2.1 and commits a fix. Where do the two names point now?",
+      "options": {
+        "A": "The tag stays on the old commit; the branch moves to the fix",
+        "B": "Both names move to the fix, as they shared the same commit",
+        "C": "The branch stays on the old commit; the tag moves to the fix",
+        "D": "Neither name moves until the fix is pushed to the remote"
+      },
+      "answer": "A",
+      "explanation": "A tag is a fixed name for one commit, which is why releases are tagged. A branch is a movable pointer: each new commit on the branch moves it forward. So v2.1.0 still marks the released code, while release-2.1 now points to the new fix commit.",
+      "why": {
+        "A": "Correct: tags never move; the checked-out branch advances with each commit.",
+        "B": "Sharing a commit does not tie the names together; only the branch advances.",
+        "C": "This swaps the behaviours: tags are fixed, branches move.",
+        "D": "A local commit moves the local branch at once; pushing is not needed."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A commit pushed to the shared main branch an hour ago broke the build, and three teammates have already pulled it. What is the safest way to undo its changes?",
+      "options": {
+        "A": "Run git reset --hard to before it and force-push main",
+        "B": "Run git revert on that commit and push the new commit",
+        "C": "Delete the commit's files by hand and amend the last commit",
+        "D": "Rebase main to drop the commit and force-push the result"
+      },
+      "answer": "B",
+      "explanation": "git revert creates a new commit that applies the opposite of the bad one. History only moves forward, so teammates who already pulled can simply pull again. reset, amend or rebase plus a force-push rewrite shared history, and everyone who pulled the old commits ends up with diverged branches.",
+      "why": {
+        "A": "reset plus force-push rewrites history others already have, causing diverged branches.",
+        "B": "Correct: revert adds an undo commit and leaves the shared history intact.",
+        "C": "Amending rewrites the last commit, which is still a history rewrite on a shared branch.",
+        "D": "Dropping a commit by rebase also rewrites shared history and needs a force-push."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A repository has three commits that set file f to 1, then 2, then 3. The commands below are run. What do they print?",
+      "code": "git revert --no-edit HEAD\ngit log --oneline | wc -l\ncat f",
+      "lang": "text",
+      "options": {
+        "A": "2, then 2",
+        "B": "3, then 3",
+        "C": "4, then 2",
+        "D": "4, then 3"
+      },
+      "answer": "C",
+      "explanation": "git revert HEAD does not delete the third commit. It adds a fourth commit that undoes the third one's change, so the log has 4 commits. Undoing 'change 2 to 3' puts f back to 2. Removing the commit itself would need reset, which rewrites history.",
+      "why": {
+        "A": "2 commits would mean the third was removed, which is what reset does, not revert.",
+        "B": "revert does create a commit and changes f; nothing stays at 3 commits.",
+        "C": "Correct: a new undo commit is added (4 commits) and f returns to 2.",
+        "D": "The new commit undoes the change, so f cannot still read 3."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Change request CR-114 has been submitted and an engineer has finished analysing its impact and cost. In a formal change-control process, what happens next?",
+      "options": {
+        "A": "A developer starts coding it on the main branch",
+        "B": "Testers verify that the change works correctly",
+        "C": "The change is tagged and shipped to customers",
+        "D": "The Change Control Board approves or rejects it"
+      },
+      "answer": "D",
+      "explanation": "The order is: submit the request, analyse its impact and cost, let the Change Control Board decide, implement if approved, then verify. Analysis is done, so the CCB's decision is next. Coding before approval would skip the very control the process exists for.",
+      "why": {
+        "A": "Coding before the CCB decides skips the approval step.",
+        "B": "Verification comes after implementation, which has not happened yet.",
+        "C": "Release is the last step; nothing has been built or tested yet.",
+        "D": "Correct: after analysis the CCB decides whether the change goes ahead."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Branch A changes line 3 of config.py and branch B changes line 40 of the same file; nothing else differs. What happens when B is merged into A with Git?",
+      "options": {
+        "A": "Git merges both edits automatically with no conflict",
+        "B": "Git reports a conflict because the same file changed",
+        "C": "Git keeps B's version of config.py and drops line 3",
+        "D": "Git refuses and asks for the file to be locked first"
+      },
+      "answer": "A",
+      "explanation": "Git merges line by line, not file by file. A conflict happens only when both branches change the same or overlapping lines. Lines 3 and 40 are far apart, so the three-way merge keeps both edits automatically. A tested run showed both changes in the merged file and a clean status.",
+      "why": {
+        "A": "Correct: edits to separate parts of a file merge cleanly.",
+        "B": "A conflict needs overlapping lines; touching the same file is not enough.",
+        "C": "Git combines both edits; it does not prefer one branch's whole file.",
+        "D": "Git uses copy-modify-merge, not file locking."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A team follows the Git Flow branching model. From which branch should a developer create a new feature branch?",
+      "options": {
+        "A": "main",
+        "B": "develop",
+        "C": "release",
+        "D": "hotfix"
+      },
+      "answer": "B",
+      "explanation": "Git Flow uses main for released code, develop for integrating the next release, and short-lived feature, release and hotfix branches. Feature branches start from develop and merge back into develop. Only hotfix branches start from main.",
+      "why": {
+        "A": "main holds released code; only hotfix branches start from it.",
+        "B": "Correct: feature branches start from develop and merge back into it.",
+        "C": "A release branch is for stabilising a release, not for new features.",
+        "D": "A hotfix branch is for an urgent fix to production, not new feature work."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "debug.log was committed last week. Today a developer adds a .gitignore with *.log, commits it, edits debug.log and creates new.log. What does git status --short list?",
+      "options": {
+        "A": "Neither file, as *.log now ignores both of them",
+        "B": "new.log as untracked, and debug.log is not listed",
+        "C": "debug.log as modified, and new.log is not listed",
+        "D": "Both files, one as modified and one as untracked"
+      },
+      "answer": "C",
+      "explanation": ".gitignore only stops untracked files from being added. debug.log is already tracked, so Git keeps watching it and reports it as modified ( M). new.log is untracked and matches *.log, so it is hidden. To stop tracking debug.log you must also run git rm --cached debug.log.",
+      "why": {
+        "A": "A tracked file stays tracked even if a .gitignore pattern matches it.",
+        "B": "This reverses the rule: the untracked file is the one that gets ignored.",
+        "C": "Correct: tracked files ignore .gitignore; the new untracked log is hidden.",
+        "D": "new.log matches *.log and is untracked, so status hides it."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A Java project's repository could hold these artefacts. Which one should normally be produced by the build and left out of version control?",
+      "options": {
+        "A": "The Gradle build script that compiles the project",
+        "B": "The JUnit test classes for the payment module",
+        "C": "The architecture design document for the system",
+        "D": "The compiled .class files in the build folder"
+      },
+      "answer": "D",
+      "explanation": "Configuration items are the artefacts you need to rebuild and understand the system: source, build scripts, tests and design documents. Compiled .class files are generated from source by the build, so they can always be recreated; committing them causes noisy diffs and conflicts. They usually go in .gitignore.",
+      "why": {
+        "A": "The build script is needed to reproduce the build, so it is a CI.",
+        "B": "Test code is source that must be versioned with the code it tests.",
+        "C": "Design documents are classic configuration items under change control.",
+        "D": "Correct: generated output is rebuilt from source, so it is not stored."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Put these change-control steps in the right order: (1) implement the change, (2) CCB decision, (3) submit the change request, (4) verify the change, (5) analyse impact and cost.",
+      "options": {
+        "A": "3, 5, 2, 1, 4",
+        "B": "3, 2, 5, 1, 4",
+        "C": "5, 3, 2, 1, 4",
+        "D": "3, 5, 1, 2, 4"
+      },
+      "answer": "A",
+      "explanation": "A request must exist before anyone can analyse it (3 then 5). The CCB needs that analysis to decide (2). Only an approved change is implemented (1), and the implemented change is then verified (4). So the order is 3, 5, 2, 1, 4.",
+      "why": {
+        "A": "Correct: submit, analyse, decide, implement, verify.",
+        "B": "The CCB cannot decide sensibly before the impact and cost are known.",
+        "C": "Nothing can be analysed before the change request has been submitted.",
+        "D": "Implementing before the CCB decision skips the approval step."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A library is at 4.2.7. The next release has two bug fixes and one new optional parameter that old callers can ignore. Under semantic versioning, what is the new version?",
+      "options": {
+        "A": "4.3.2",
+        "B": "4.3.0",
+        "C": "4.2.9",
+        "D": "5.0.0"
+      },
+      "answer": "B",
+      "explanation": "A release takes the single highest bump its changes need. An optional parameter is a backward compatible feature, so MINOR goes up and PATCH resets: 4.2.7 becomes 4.3.0. The bug fixes are included in that release; you do not add one PATCH step per fix.",
+      "why": {
+        "A": "PATCH resets to 0 on a MINOR bump; fixes are not added on top.",
+        "B": "Correct: the compatible feature bumps MINOR and PATCH resets to 0.",
+        "C": "Counting one PATCH step per fix ignores the new feature.",
+        "D": "Old callers still work, so this is not a breaking change."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A project at 1.0.0 makes five releases in this order: a bug fix, a compatible feature, a bug fix, a breaking API change, then a compatible feature. What is the version after the fifth release?",
+      "options": {
+        "A": "2.1.2",
+        "B": "2.2.0",
+        "C": "2.1.0",
+        "D": "3.1.0"
+      },
+      "answer": "C",
+      "explanation": "Step by step: fix gives 1.0.1; feature gives 1.1.0 (PATCH resets); fix gives 1.1.1; breaking change gives 2.0.0 (MINOR and PATCH reset); feature gives 2.1.0. Each bump resets every part to its right.",
+      "why": {
+        "A": "This forgets that the MAJOR bump resets PATCH to 0.",
+        "B": "This counts both features after the MAJOR bump, but MINOR resets at 2.0.0.",
+        "C": "Correct: 1.0.1, 1.1.0, 1.1.1, 2.0.0, 2.1.0.",
+        "D": "Only one breaking change happened, so MAJOR rises once, to 2."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A release script compares version strings. What does this Python code print?",
+      "code": "a, b = \"1.10.0\", \"1.9.0\"\nprint(a > b, tuple(map(int, a.split(\".\"))) > tuple(map(int, b.split(\".\"))))",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False False",
+        "C": "True False",
+        "D": "False True"
+      },
+      "answer": "D",
+      "explanation": "Comparing strings goes character by character: '1' = '1', '.' = '.', then '1' < '9', so '1.10.0' > '1.9.0' is False. Splitting on dots and converting to int gives (1, 10, 0) and (1, 9, 0); tuples compare part by part and 10 > 9, so the second test is True. Version numbers must be compared numerically.",
+      "why": {
+        "A": "Strings compare character by character, so '1' < '9' makes the first test False.",
+        "B": "The tuples hold ints, so 10 > 9 makes the second test True.",
+        "C": "This swaps the two results; the string comparison is the faulty one.",
+        "D": "Correct: the string test is False and the numeric tuple test is True."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "main has one commit, c1. Branch feature was created from c1 and has commits c2 and c3; main has no new commits. After these commands, which statement is true?",
+      "code": "git switch main\ngit merge feature",
+      "lang": "text",
+      "options": {
+        "A": "Git fast-forwards main to c3; the log shows 3 commits",
+        "B": "Git makes a merge commit; the log shows 4 commits",
+        "C": "Git copies c2 and c3 as new commits; the log shows 5",
+        "D": "Git squashes the work into one commit; the log shows 2"
+      },
+      "answer": "A",
+      "explanation": "main has not moved since feature branched off, so feature's tip is directly ahead of main. Git just moves the main pointer forward to c3 (a fast-forward); no merge commit is needed. git log then lists c3, c2, c1, and the tip has one parent.",
+      "why": {
+        "A": "Correct: with no new commits on main, Git simply moves main forward.",
+        "B": "A merge commit is needed only when both branches have new commits.",
+        "C": "A fast-forward reuses the same commits; it does not copy them.",
+        "D": "Squashing happens only with git merge --squash."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "From commit c1, branch feature gets commit c2 while main gets commit c3. On main, git merge feature runs with no conflicts. What does the history now hold?",
+      "options": {
+        "A": "A fast-forward of main to c2; 3 commits in all",
+        "B": "A new merge commit with two parents; 4 commits in all",
+        "C": "c2 replayed on top of c3; 3 commits, all in one line",
+        "D": "A new merge commit with one parent; 4 commits in all"
+      },
+      "answer": "B",
+      "explanation": "Both branches moved after c1, so Git cannot fast-forward. It performs a three-way merge using c1 as the common base and records a merge commit whose two parents are c3 and c2. The log then has c1, c2, c3 and the merge commit: 4 commits.",
+      "why": {
+        "A": "A fast-forward is impossible because main has its own new commit, c3.",
+        "B": "Correct: diverged branches need a merge commit with both tips as parents.",
+        "C": "Replaying commits on top of another branch is what rebase does, not merge.",
+        "D": "A merge commit records both branch tips, so it has two parents, not one."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On branch main a developer ran git merge feature and settings.ini now looks like this. Which value came from main?",
+      "code": "<<<<<<< HEAD\ntimeout = 45\n=======\ntimeout = 60\n>>>>>>> feature",
+      "lang": "text",
+      "options": {
+        "A": "60, the text between ======= and >>>>>>> feature",
+        "B": "Both, as Git has already kept them side by side",
+        "C": "45, the text between <<<<<<< HEAD and =======",
+        "D": "Neither, as these lines show the old base value"
+      },
+      "answer": "C",
+      "explanation": "In a conflict Git shows the current branch (HEAD, here main) first, between <<<<<<< HEAD and =======, and the incoming branch after =======, up to >>>>>>> feature. So 45 is main's value and 60 is feature's. A person must choose or combine them, delete the markers, then git add and commit.",
+      "why": {
+        "A": "The section after ======= is the incoming branch, feature.",
+        "B": "The markers mean the conflict is unresolved; the file will not run as it is.",
+        "C": "Correct: the HEAD section is the branch you are on, main.",
+        "D": "The common base value is not shown in the default conflict style."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A local, never-pushed repository has three commits that set file f to 1, 2 and 3. What do these commands print?",
+      "code": "git reset --hard HEAD~1\ngit log --oneline | wc -l\ncat f",
+      "lang": "text",
+      "options": {
+        "A": "3, then 2",
+        "B": "2, then 3",
+        "C": "4, then 2",
+        "D": "2, then 2"
+      },
+      "answer": "D",
+      "explanation": "HEAD~1 is the commit before HEAD, the second one. reset --hard moves the branch back to it, drops the third commit from the branch, and resets both the index and the working files. So the log has 2 commits and f reads 2. This is fine for unpushed work but rewrites history.",
+      "why": {
+        "A": "3 commits would mean a new undo commit was added, which is what revert does.",
+        "B": "--hard also resets the working files, so f cannot still read 3.",
+        "C": "reset adds no commit; it moves the branch pointer backwards.",
+        "D": "Correct: the last commit is removed and the files match the second commit."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In a local, unpushed repository, three commits set f to 1, 2 and 3. The developer then runs git reset --soft HEAD~1. What is the state afterwards?",
+      "options": {
+        "A": "2 commits; f still reads 3 and the change is staged",
+        "B": "2 commits; f reads 2 and the working tree is clean",
+        "C": "3 commits; f reads 3 and nothing is staged at all",
+        "D": "2 commits; f reads 3 but the change is unstaged"
+      },
+      "answer": "A",
+      "explanation": "reset --soft moves only the branch pointer: the third commit leaves the branch, but the index and working files keep its content. git status then shows 'M  f' (staged), ready to be committed again, for example with a better message. --mixed would leave it unstaged and --hard would discard it.",
+      "why": {
+        "A": "Correct: --soft keeps the commit's changes staged in the index.",
+        "B": "Resetting the files back to 2 is what --hard does.",
+        "C": "The branch does move back one commit, so only 2 commits remain.",
+        "D": "Unstaged changes are the result of the default --mixed mode, not --soft."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A developer has half-finished, uncommitted edits when an urgent bug on main must be fixed now. They want a clean working tree without committing the work. Which command fits?",
+      "options": {
+        "A": "git reset --hard, then redo the edits later",
+        "B": "git stash, then git stash pop afterwards",
+        "C": "git revert HEAD, then reapply the edits",
+        "D": "git tag wip, then switch over to main"
+      },
+      "answer": "B",
+      "explanation": "git stash saves uncommitted changes on a stack and leaves the working tree clean, so the developer can switch to main and fix the bug. git stash pop later restores the work. A tested run showed a clean status after stash and the edit back after pop.",
+      "why": {
+        "A": "reset --hard throws the uncommitted work away for good.",
+        "B": "Correct: stash shelves uncommitted work and pop brings it back.",
+        "C": "revert undoes a committed change; the work here is not committed.",
+        "D": "A tag names a commit; it does not save uncommitted edits."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team uses trunk-based development. A feature will take three weeks, but code must be merged into main every day without customers seeing the unfinished feature. What should they do?",
+      "options": {
+        "A": "Keep the work on one feature branch and merge after three weeks",
+        "B": "Merge daily but skip the CI tests for the unfinished parts",
+        "C": "Hide the new code behind a feature flag that is off in production",
+        "D": "Commit the code to main as comments and enable it at the end"
+      },
+      "answer": "C",
+      "explanation": "Trunk-based development keeps branches short-lived and merges to main often. A feature flag lets unfinished code be merged, built and tested every day while staying switched off for users. When the feature is ready the flag is turned on, with no big merge.",
+      "why": {
+        "A": "A three-week branch is a long-lived branch, the opposite of trunk-based work.",
+        "B": "Skipping tests defeats CI and lets broken code into main.",
+        "C": "Correct: a feature flag lets incomplete work live on main safely.",
+        "D": "Commented-out code is never compiled or tested, so it hides problems."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A Git Flow team finds a serious bug in production version 2.3.0 while develop already holds unfinished 2.4 work. How should the fix be handled?",
+      "options": {
+        "A": "Fix it on develop, then release develop at once as 2.3.1",
+        "B": "Branch hotfix from develop, fix it, merge into main only",
+        "C": "Commit the fix to main and leave develop as it currently is",
+        "D": "Branch hotfix from main, fix it, merge into main and develop"
+      },
+      "answer": "D",
+      "explanation": "In Git Flow a hotfix branch starts from main, which holds the released code, so unfinished 2.4 work is not shipped. After the fix it is merged into main (tagged 2.3.1) and also into develop, so the bug does not come back in 2.4.",
+      "why": {
+        "A": "Releasing develop would ship the unfinished 2.4 features.",
+        "B": "Branching from develop drags unfinished 2.4 code into the hotfix.",
+        "C": "Skipping develop means the bug comes back in the 2.4 release.",
+        "D": "Correct: hotfix from main, then merge into both main and develop."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Following the Semantic Versioning 2.0.0 specification, a library at 3.4.2 marks an old function as deprecated; the function still works and nothing else changes. What is the next version?",
+      "options": {
+        "A": "3.5.0",
+        "B": "3.4.3",
+        "C": "4.0.0",
+        "D": "3.4.2-deprecated"
+      },
+      "answer": "A",
+      "explanation": "The SemVer 2.0.0 specification says MINOR must be incremented when public API functionality is marked as deprecated. The function still works, so nothing breaks, and MAJOR stays. 3.4.2 becomes 3.5.0. MAJOR goes up later, in the release that actually removes the function.",
+      "why": {
+        "A": "Correct: deprecation is a MINOR change under SemVer 2.0.0.",
+        "B": "PATCH is only for bug fixes; deprecation changes the public API's status.",
+        "C": "Nothing breaks yet; MAJOR goes up when the function is actually removed.",
+        "D": "A hyphen suffix marks a pre-release, not a deprecation."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Under semantic versioning precedence rules, which list puts these versions in order from lowest to highest: 2.0.0, 2.0.0-rc.1, 1.9.9, 2.0.0-beta?",
+      "options": {
+        "A": "1.9.9, 2.0.0, 2.0.0-beta, 2.0.0-rc.1",
+        "B": "1.9.9, 2.0.0-beta, 2.0.0-rc.1, 2.0.0",
+        "C": "1.9.9, 2.0.0-rc.1, 2.0.0-beta, 2.0.0",
+        "D": "2.0.0-beta, 2.0.0-rc.1, 1.9.9, 2.0.0"
+      },
+      "answer": "B",
+      "explanation": "A pre-release version is lower than the normal version with the same numbers, so both 2.0.0-beta and 2.0.0-rc.1 come before 2.0.0, but after 1.9.9. Pre-release labels compare as text here, and 'beta' < 'rc'. npm's semver library sorts them the same way.",
+      "why": {
+        "A": "A pre-release is lower than its final version, not higher.",
+        "B": "Correct: pre-releases sit between 1.9.9 and the final 2.0.0, beta before rc.",
+        "C": "Labels compare as text, and 'beta' comes before 'rc'.",
+        "D": "Pre-releases of 2.0.0 are still higher than 1.9.9, because 2 > 1."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A CI pipeline runs checkout (1 min), build (4 min), then unit tests (6 min) and static analysis (3 min) in parallel, then integration tests (8 min) and deploy to staging (2 min). How long does one run take?",
+      "options": {
+        "A": "24 minutes",
+        "B": "18 minutes",
+        "C": "21 minutes",
+        "D": "13 minutes"
+      },
+      "answer": "C",
+      "explanation": "Sequential stages add up; parallel stages cost only the longest of them. Total = 1 + 4 + max(6, 3) + 8 + 2 = 1 + 4 + 6 + 8 + 2 = 21 minutes. Running every stage one after another would take 24 minutes.",
+      "why": {
+        "A": "24 adds the 3-minute stage too, as if the two ran one after the other.",
+        "B": "18 takes the shorter parallel stage (3) instead of the longer one (6).",
+        "C": "Correct: 1 + 4 + 6 + 8 + 2 = 21, as the parallel pair costs 6 minutes.",
+        "D": "13 leaves out the 8-minute integration stage: 1 + 4 + 6 + 2."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A bug appeared somewhere in 200 suspect commits. git bisect halves the suspects with each build-and-test. In the worst case, about how many builds-and-tests are needed to find the bad commit?",
+      "options": {
+        "A": "7",
+        "B": "100",
+        "C": "200",
+        "D": "8"
+      },
+      "answer": "D",
+      "explanation": "Binary search halves the suspects each step: 200, 100, 50, 25, 13, 7, 4, 2, 1. That is ceil(log2 200) = 8 steps, since 2^7 = 128 is too few and 2^8 = 256 covers 200. A linear search could need up to 200 tests.",
+      "why": {
+        "A": "2^7 = 128 is less than 200, so 7 steps cannot always isolate one commit.",
+        "B": "100 is just half of the suspects, as if the search stopped halving after one step.",
+        "C": "200 is a one-by-one linear search, which bisect avoids.",
+        "D": "Correct: ceil(log2 200) = 8, because 2^8 = 256 is the first power of 2 that covers 200."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A developer pushed a commit containing a cloud API secret key to the shared repository, then pushed a second commit that deletes the key from the file. What must still be done?",
+      "options": {
+        "A": "Revoke and replace the key, since it remains in the history",
+        "B": "Nothing more, since the latest commit no longer holds the key",
+        "C": "Add the file to .gitignore, which hides it in older commits",
+        "D": "Run git revert on the second commit to remove the key again"
+      },
+      "answer": "A",
+      "explanation": "Every commit is kept, so anyone with access can still read the key in the first commit, and clones may already have it. The key must be treated as leaked: revoke it and issue a new one. History can also be rewritten to purge it, but that does not reach copies already pulled.",
+      "why": {
+        "A": "Correct: the key is still in history, so it must be revoked and rotated.",
+        "B": "Old commits are still readable; deleting the key later does not remove it.",
+        "C": ".gitignore only affects untracked files; it changes nothing in history.",
+        "D": "Reverting the deletion would put the key back into the latest version."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A game studio stores large binary 3D model files that cannot be merged line by line. Two artists editing one model at once lose work. Which version control approach suits these files best?",
+      "options": {
+        "A": "Copy-modify-merge, letting Git combine both artists' edits",
+        "B": "File locking, so only one person edits a model at a time",
+        "C": "Rebasing each artist's work so the history stays linear",
+        "D": "Merging more often, so each conflict is smaller to resolve"
+      },
+      "answer": "B",
+      "explanation": "Copy-modify-merge works for text, where a tool can combine non-overlapping lines. Binary files cannot be merged, so one artist's work would be thrown away. Lock-modify-unlock (exclusive checkout, for example Git LFS locking or SVN locks) prevents two people editing the same file at once.",
+      "why": {
+        "A": "Git cannot merge two edited binary files; one version would be lost.",
+        "B": "Correct: locking stops parallel edits to files that cannot be merged.",
+        "C": "Rebasing reorders commits but still cannot merge binary contents.",
+        "D": "Merging often makes text conflicts smaller, but binary files still cannot merge."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A feature branch lived for three months without taking in changes from main. Merging it now produces hundreds of conflicts. Which practice would have prevented most of this pain?",
+      "options": {
+        "A": "Deleting the branch and rewriting the feature from scratch",
+        "B": "Using a centralised VCS so that branches cannot drift apart",
+        "C": "Integrating with main often, in small and frequent merges",
+        "D": "Tagging the feature branch every week as it was developed"
+      },
+      "answer": "C",
+      "explanation": "Conflicts grow with the time and amount of change between integrations. Merging main into the branch often, or keeping branches short-lived and merging back often (the CI idea), keeps each merge small. Long-lived branches cause 'integration hell'.",
+      "why": {
+        "A": "Rewriting from scratch wastes the work and does not fix the habit.",
+        "B": "Centralised systems have branches too; they drift apart just the same.",
+        "C": "Correct: small, frequent integrations keep each merge easy.",
+        "D": "Tags only name commits; they do not bring in changes from main."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A helper function bumps semantic version numbers. What does this Python code print?",
+      "code": "def bump(v, part):\n    major, minor, patch = map(int, v.split(\".\"))\n    if part == \"major\":\n        major, minor, patch = major + 1, 0, 0\n    elif part == \"minor\":\n        minor += 1\n    else:\n        patch += 1\n    return f\"{major}.{minor}.{patch}\"\n\nprint(bump(\"2.4.1\", \"minor\"), bump(\"2.4.1\", \"major\"))",
+      "lang": "python",
+      "options": {
+        "A": "2.5.0 3.0.0",
+        "B": "2.5.1 3.4.1",
+        "C": "2.4.2 3.0.0",
+        "D": "2.5.1 3.0.0"
+      },
+      "answer": "D",
+      "explanation": "For 'minor' the code adds 1 to minor but never resets patch, so 2.4.1 gives 2.5.1. For 'major' it sets major + 1 and resets the others, giving 3.0.0. So it prints 2.5.1 3.0.0, which exposes a bug: a correct MINOR bump of 2.4.1 is 2.5.0.",
+      "why": {
+        "A": "2.5.0 is the correct semver answer, but this code never resets patch for 'minor'.",
+        "B": "The major branch does reset minor and patch to 0.",
+        "C": "'minor' takes the elif branch, which changes minor, not patch.",
+        "D": "Correct: the minor branch forgets to reset patch, the major branch resets both."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "feature has commits f1 and f2 on top of c1; main has since gained c2. On feature the developer runs git rebase main. Which statement about feature afterwards is true?",
+      "options": {
+        "A": "History is c1, c2, f1', f2' in one line, and f1, f2 get new hashes",
+        "B": "History is c1, c2, f1, f2 in one line, with the same hashes as before",
+        "C": "A merge commit joins c2 and f2, so feature now holds 5 commits",
+        "D": "main moves forward to f2, and feature is left unchanged at f2"
+      },
+      "answer": "A",
+      "explanation": "Rebase replays feature's commits one by one on top of main's tip. Each replayed commit has a new parent, so it is a new commit with a new hash (f1', f2'). The result is linear with no merge commit; main itself is not moved. A tested run showed log f2, f1, c2, c1, no merges and a changed tip hash.",
+      "why": {
+        "A": "Correct: commits are replayed onto c2 as new commits with new hashes.",
+        "B": "A commit's hash includes its parent, so replayed commits must get new hashes.",
+        "C": "Rebase never creates a merge commit; that is what git merge does.",
+        "D": "Rebase moves the current branch (feature); main is not touched."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A developer rebases the shared develop branch, which five teammates have already pulled, and force-pushes it. Why do most teams forbid this?",
+      "options": {
+        "A": "Rebase deletes the code changes contained in the rebased commits",
+        "B": "Teammates' copies still hold the old commits, so histories split",
+        "C": "Force-pushing is blocked by Git for any branch named develop",
+        "D": "Rebased commits cannot be merged into main again in the future"
+      },
+      "answer": "B",
+      "explanation": "Rebase replaces commits with new ones that have new hashes. Teammates who pulled the old commits now have a history the remote no longer has; their next pull or push creates duplicates and confusing conflicts. The rule is: do not rewrite history that others already have.",
+      "why": {
+        "A": "Rebase keeps the code changes; it re-creates the commits with new hashes.",
+        "B": "Correct: rewriting shared history leaves teammates on diverged copies.",
+        "C": "Git has no built-in rule for a branch name; hosts may add protection, but Git does not.",
+        "D": "Rebased commits are normal commits and can be merged like any other."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "An npm package.json lists the dependency range ^1.4.2. Which of these versions can npm install for it?",
+      "options": {
+        "A": "2.0.0",
+        "B": "1.4.1",
+        "C": "1.9.0",
+        "D": "1.3.9"
+      },
+      "answer": "C",
+      "explanation": "In npm a caret range allows changes that keep the left-most non-zero part fixed. For ^1.4.2 that means >= 1.4.2 and < 2.0.0, so new MINOR and PATCH versions are accepted but not a new MAJOR. 1.9.0 is in range; npm's semver library confirms it.",
+      "why": {
+        "A": "A caret range on 1.x stops below 2.0.0, as a new MAJOR may break code.",
+        "B": "1.4.1 is lower than the minimum 1.4.2.",
+        "C": "Correct: 1.9.0 is >= 1.4.2 and < 2.0.0.",
+        "D": "1.3.9 is lower than the minimum 1.4.2."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "An npm project lists ^0.3.1 for a library still in initial development. Which version is the highest of these that npm may install for this range?",
+      "options": {
+        "A": "0.4.0",
+        "B": "1.0.0",
+        "C": "0.3.0",
+        "D": "0.3.9"
+      },
+      "answer": "D",
+      "explanation": "The caret keeps the left-most non-zero part fixed. In 0.3.1 that part is the MINOR 3, so ^0.3.1 means >= 0.3.1 and < 0.4.0. npm treats a 0.x minor bump as possibly breaking. Of the options only 0.3.9 is allowed; 0.3.0 is below the minimum.",
+      "why": {
+        "A": "With major 0 the caret locks the minor, so 0.4.0 is outside the range.",
+        "B": "1.0.0 changes the first part, which no caret range allows.",
+        "C": "0.3.0 is below the minimum version 0.3.1.",
+        "D": "Correct: ^0.3.1 allows >= 0.3.1 and < 0.4.0, so 0.3.9 is the highest allowed."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A team's internal library is at version 0.8.0. According to the Semantic Versioning 2.0.0 specification, what does the leading 0 tell its users?",
+      "options": {
+        "A": "It is in initial development and its API may change at any time",
+        "B": "It has had zero breaking changes since the project began",
+        "C": "It is a pre-release that must carry a hyphen label next",
+        "D": "It is stable, but its first bug fix has not shipped yet"
+      },
+      "answer": "A",
+      "explanation": "SemVer 2.0.0 says major version zero (0.y.z) is for initial development: anything may change at any time and the public API should not be considered stable. Version 1.0.0 is what defines the first stable public API.",
+      "why": {
+        "A": "Correct: 0.y.z means initial development with no stable API promise.",
+        "B": "The 0 is not a count of breaking changes; under 0.y.z anything may break.",
+        "C": "Pre-releases are marked with a hyphen suffix such as -alpha, not a leading 0.",
+        "D": "1.0.0 is what declares a stable API; 0.y.z promises no stability."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Two builds are labelled 1.4.0+build.77 and 1.4.0+build.12. Under semantic versioning precedence rules, how do they compare?",
+      "options": {
+        "A": "1.4.0+build.77 is higher, because 77 is greater than 12",
+        "B": "They have equal precedence, as build metadata is ignored",
+        "C": "1.4.0+build.12 is lower, because it is a pre-release build",
+        "D": "They cannot be compared until one gets a different PATCH"
+      },
+      "answer": "B",
+      "explanation": "Text after a plus sign is build metadata. The SemVer specification says build metadata must be ignored when working out precedence, so both versions rank the same as 1.4.0. npm's semver.compare returns 0 for this pair. Only a hyphen (pre-release) label affects the order.",
+      "why": {
+        "A": "Build numbers after + are ignored, so 77 vs 12 does not decide the order.",
+        "B": "Correct: everything after + is metadata and does not affect precedence.",
+        "C": "Pre-release labels use a hyphen; a plus sign marks build metadata.",
+        "D": "They can be compared: precedence uses only 1.4.0, which is equal."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A bug fix was committed on develop, after a new unfinished feature commit. Only the fix must go into the release-2.3 branch. Which approach fits?",
+      "options": {
+        "A": "On release-2.3, git merge develop to bring in the fix",
+        "B": "On develop, git rebase release-2.3 to move the fix over",
+        "C": "On release-2.3, git cherry-pick the fix commit's hash",
+        "D": "On release-2.3, git revert the unfinished feature commit"
+      },
+      "answer": "C",
+      "explanation": "git cherry-pick applies the changes of one chosen commit onto the current branch as a new commit (with a new hash). Merging develop would also bring the unfinished feature. A tested run showed release-2.3 gaining only the fix file and commit.",
+      "why": {
+        "A": "Merging develop also brings the unfinished feature into the release.",
+        "B": "Rebasing develop rewrites develop; it does not put the fix on release-2.3.",
+        "C": "Correct: cherry-pick copies exactly one commit's changes onto the branch.",
+        "D": "The feature commit was never on release-2.3, so there is nothing to revert."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "feature has five commits that main lacks. On main the developer runs git merge --squash feature, then git commit -m \"Add search\". What does main's history gain?",
+      "options": {
+        "A": "One merge commit with two parents, linking to feature's tip",
+        "B": "All five feature commits, replayed one by one with new hashes",
+        "C": "Nothing, because --squash only stages and never commits",
+        "D": "One ordinary commit, with one parent, holding all five changes"
+      },
+      "answer": "D",
+      "explanation": "--squash puts the combined changes of the five commits into the index without committing or recording a merge. The following git commit creates one normal commit with a single parent. A tested run showed main going from 1 to 2 commits, with one parent on the new tip.",
+      "why": {
+        "A": "A squash records no merge, so the new commit has only one parent.",
+        "B": "Replaying each commit with new hashes is what rebase does.",
+        "C": "--squash alone does not commit, but the git commit that follows does.",
+        "D": "Correct: squash stages everything and the commit adds one single-parent commit."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A bank's rules require a named manager to sign off every production release, but the team wants automated builds and tests on every change. Which practice best fits?",
+      "options": {
+        "A": "Continuous delivery with a manual approval step",
+        "B": "Continuous deployment of every passing change",
+        "C": "Monthly manual builds with no automated tests",
+        "D": "Continuous integration with no automated tests"
+      },
+      "answer": "A",
+      "explanation": "Continuous delivery automates build, test and packaging so every passing change is ready to release, while the final deploy waits for a human decision. That meets the sign-off rule. Continuous deployment would release without the manager's approval.",
+      "why": {
+        "A": "Correct: delivery keeps automation and adds the required human sign-off.",
+        "B": "Continuous deployment releases automatically, breaking the sign-off rule.",
+        "C": "Dropping automation throws away what the team wants and adds risk.",
+        "D": "CI without automated tests misses the point of CI and gives no test feedback."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "QA approved artefact app-2.3.0.jar on staging. For production, the ops team rebuilds 2.3.0 from source on the production server. What is the main risk?",
+      "options": {
+        "A": "The tag 2.3.0 may be changed by rebuilding it",
+        "B": "The rebuilt jar may differ from the one QA tested",
+        "C": "The source code is altered when rebuilt on a server",
+        "D": "Production servers are unable to compile Java code"
+      },
+      "answer": "B",
+      "explanation": "A rebuild can pick up different dependency versions, compiler settings or environment, so the production jar may not be the artefact that passed QA. Good practice is 'build once, deploy many': store the tested artefact in a repository and promote the same binary through staging to production.",
+      "why": {
+        "A": "Building from a tag reads it; it does not move or change it.",
+        "B": "Correct: a fresh build is not guaranteed to match the tested artefact.",
+        "C": "Compiling reads the source; it does not modify it.",
+        "D": "Servers can compile Java; the problem is that the result was never tested."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Yesterday's CI build passed. Today it fails, yet no one changed the code. requirements.txt lists 'requests' and 'pandas' with no version numbers. What is the likely cause, and the fix?",
+      "options": {
+        "A": "The CI server lost its cache; rerun the job until it passes",
+        "B": "Someone rebased main overnight; revert the most recent commit",
+        "C": "A new library version was installed; pin versions in a lock file",
+        "D": "The tests are flaky; mark the failing tests to be skipped"
+      },
+      "answer": "C",
+      "explanation": "With no versions given, each build installs the newest releases. If a library released a change overnight, the same code can break. Pinning exact versions (for example with pip freeze or a lock file) makes builds reproducible, and upgrades become deliberate, tested changes.",
+      "why": {
+        "A": "A lost cache would slow the build, not change its result.",
+        "B": "No code changed, so there is no new commit to blame or revert.",
+        "C": "Correct: unpinned dependencies changed under the build; pin them.",
+        "D": "Skipping tests hides a real dependency problem instead of fixing it."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A manager asks for a report listing every change request, its current state, and which approved changes went into each release. Which SCM function produces this report?",
+      "options": {
+        "A": "Configuration identification",
+        "B": "System building and integration",
+        "C": "Version branching and merging",
+        "D": "Configuration status accounting"
+      },
+      "answer": "D",
+      "explanation": "The classic SCM functions (as in IEEE 828) are configuration identification, change control, status accounting and auditing. Status accounting records and reports the state of configuration items and change requests: what changed, when, and what is in each version.",
+      "why": {
+        "A": "Identification chooses and names the configuration items; it does not report change status.",
+        "B": "Building turns source into an executable; it keeps no change-request records.",
+        "C": "Branching and merging handle parallel work, not status reporting.",
+        "D": "Correct: status accounting records and reports change and version status."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Before the CCB meets, an engineer lists the modules, tests and documents that a requested change would touch and estimates its effort and risk. What is this step called?",
+      "options": {
+        "A": "Impact analysis",
+        "B": "Configuration audit",
+        "C": "Regression testing",
+        "D": "Release planning"
+      },
+      "answer": "A",
+      "explanation": "Impact analysis works out what a proposed change affects and what it will cost, so the Change Control Board can make an informed decision. It comes between submitting the request and the CCB decision.",
+      "why": {
+        "A": "Correct: listing affected items and estimating effort is impact analysis.",
+        "B": "An audit checks a finished configuration against its baseline, after the work.",
+        "C": "Regression testing reruns tests after the change is made, not before approval.",
+        "D": "Release planning schedules releases; it does not assess one change request."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Team X runs a web service and deploys 20 times a day. Team Y sells desktop software and supports versions 3.x and 4.x at once. Which branching approaches suit them best?",
+      "options": {
+        "A": "X: long-lived release branches; Y: trunk-based development",
+        "B": "X: trunk-based development; Y: long-lived release branches",
+        "C": "Both teams: one feature branch merged once per quarter",
+        "D": "Both teams: a single branch with no tags or release lines"
+      },
+      "answer": "B",
+      "explanation": "Frequent deployment needs small changes merged to main all the time, which is trunk-based development with CI and feature flags. Supporting several released versions needs a maintained line per version (release or maintenance branches, as in Git Flow) so fixes can be made to 3.x and 4.x separately.",
+      "why": {
+        "A": "This is reversed: release branches slow rapid deployment, and one trunk cannot hold two versions.",
+        "B": "Correct: trunk-based suits rapid deployment; release branches suit parallel versions.",
+        "C": "Quarterly merges cause huge conflicts and cannot support 20 releases a day.",
+        "D": "Without tags or release lines, Y cannot fix 3.x separately from 4.x."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Customers run 1.8.4 and 2.3.1. A backward compatible security fix is needed in both lines, and both are maintained on release branches. Which new versions should ship?",
+      "options": {
+        "A": "2.3.2 only, and 1.x users upgrade",
+        "B": "1.9.0 and 2.4.0",
+        "C": "1.8.5 and 2.3.2",
+        "D": "3.0.0 for both groups"
+      },
+      "answer": "C",
+      "explanation": "A backward compatible fix is a PATCH change. Applying it on each maintained branch (for example by cherry-picking) gives 1.8.4 to 1.8.5 and 2.3.1 to 2.3.2. Forcing 1.x users to 2.x would mean a breaking upgrade just to get a security fix.",
+      "why": {
+        "A": "Moving to 2.x is a breaking MAJOR upgrade for 1.x users.",
+        "B": "A fix with no new features is a PATCH, not a MINOR change.",
+        "C": "Correct: each maintained line gets a PATCH bump.",
+        "D": "A compatible fix never needs a MAJOR bump, and two lines cannot share one number."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "The CI build on main has just turned red after a teammate's commit, and two other developers are about to push their own finished work. What is the best team response?",
+      "options": {
+        "A": "Push the other work too, then fix everything tomorrow",
+        "B": "Turn off the failing tests so that the build goes green",
+        "C": "Create a new branch from main and carry on working there",
+        "D": "Fix or revert the breaking commit first, then push more"
+      },
+      "answer": "D",
+      "explanation": "In CI a broken mainline is the top priority. Piling more commits on a red build hides which change caused which failure. The usual rule is 'stop the line': the author fixes it within minutes or reverts the commit, and others wait until main is green.",
+      "why": {
+        "A": "Pushing onto a red build mixes new failures with the old one.",
+        "B": "Disabling tests hides the defect instead of fixing it.",
+        "C": "A new branch from a broken main inherits the broken code.",
+        "D": "Correct: restoring a green main comes before adding new work."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On main, a developer runs git branch -d spike, but spike holds one commit that was never merged anywhere. What happens?",
+      "options": {
+        "A": "Git refuses, saying spike is not fully merged; -D would force it",
+        "B": "Git deletes spike and also removes its commit from main's log",
+        "C": "Git deletes spike and merges its unmerged commit into main",
+        "D": "Git deletes spike quietly, as -d never checks merge status"
+      },
+      "answer": "A",
+      "explanation": "-d is the safe delete: Git checks whether the branch's commits are reachable from the current branch or its upstream. Here they are not, so it fails with 'the branch spike is not fully merged' and suggests git branch -D spike. -D deletes it anyway. A tested run showed exactly this.",
+      "why": {
+        "A": "Correct: -d protects unmerged work; only -D forces the delete.",
+        "B": "The commit was never on main, so main's log cannot lose it.",
+        "C": "Deleting a branch never merges anything into another branch.",
+        "D": "Checking merge status is precisely what -d does; -D skips the check."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "config.env, holding database passwords, was committed earlier. The developer runs git rm --cached config.env and commits. Which statement is true afterwards?",
+      "options": {
+        "A": "It is deleted from disk and also wiped from every older commit",
+        "B": "It stays on disk and is untracked, but older commits still hold it",
+        "C": "It stays tracked, since --cached only clears Git's local cache",
+        "D": "It is removed from all older commits but is kept on disk too"
+      },
+      "answer": "B",
+      "explanation": "git rm --cached removes the file from the index only, so the next commit no longer contains it and the file becomes untracked, while the copy on disk stays. History is not rewritten: the earlier commit still holds the passwords. A tested run confirmed both. Add it to .gitignore and rotate the passwords.",
+      "why": {
+        "A": "--cached keeps the disk copy, and no history is rewritten.",
+        "B": "Correct: untracked from now on, kept on disk, still present in history.",
+        "C": "The 'cache' here is the index, so the file does stop being tracked.",
+        "D": "Removing a file from older commits needs a history rewrite, not git rm."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A developer runs git checkout v1.0 (a tag), commits a quick fix, then runs git switch main without creating a branch. What is the risk?",
+      "options": {
+        "A": "The tag v1.0 has moved forward to the fix commit",
+        "B": "The fix commit was added to main automatically",
+        "C": "The fix commit is on no branch and may be lost",
+        "D": "Git refuses the commit while on a detached HEAD"
+      },
+      "answer": "C",
+      "explanation": "Checking out a tag gives a detached HEAD: HEAD points at a commit, not a branch. A commit made there belongs to no branch. On switching away Git warns that it is 'leaving 1 commit behind, not connected to any of your branches'; unless a branch is created, garbage collection can later remove it.",
+      "why": {
+        "A": "Tags never move; the new commit does not change v1.0.",
+        "B": "Nothing joins main unless the commit is merged or cherry-picked.",
+        "C": "Correct: commits on a detached HEAD belong to no branch.",
+        "D": "Git allows commits on a detached HEAD; it only warns afterwards."
+      },
+      "topic": "Configuration management"
+    },
+    {
+      "id": "s13-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A deploy script must pick the newest release from a list of tags. What does this Python code print?",
+      "code": "tags = [\"1.10.0\", \"1.2.10\", \"1.9.0\", \"1.2.9\"]\nprint(sorted(tags)[-1], max(tags, key=lambda t: tuple(map(int, t.split(\".\")))))",
+      "lang": "python",
+      "options": {
+        "A": "1.10.0 1.10.0",
+        "B": "1.2.9 1.10.0",
+        "C": "1.9.0 1.9.0",
+        "D": "1.9.0 1.10.0"
+      },
+      "answer": "D",
+      "explanation": "sorted() on strings sorts them as text: '1.10.0' < '1.2.10' < '1.2.9' < '1.9.0', because '1' < '2' < '9' at the third character. So the last item is 1.9.0. The max() call compares tuples of ints, (1, 10, 0) being the largest, so it gives 1.10.0, the real newest release.",
+      "why": {
+        "A": "Text sorting puts '1.10.0' first, not last, as '1' < '9'.",
+        "B": "'1.2.9' < '1.9.0' as text, so 1.2.9 is not the last item.",
+        "C": "The key converts parts to int, so 10 > 9 and max gives 1.10.0.",
+        "D": "Correct: text sorting picks 1.9.0, numeric comparison picks 1.10.0."
+      },
+      "topic": "Configuration management"
+    }
+  ]
+}

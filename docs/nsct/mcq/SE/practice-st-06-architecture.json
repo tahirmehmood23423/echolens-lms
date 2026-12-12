@@ -1,0 +1,1456 @@
+{
+  "course": "SE",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A team is starting a new system. Which of these decisions is an architectural decision rather than a detailed design decision?",
+      "options": {
+        "A": "Splitting it into a web front end, an order service and a database, and how they talk",
+        "B": "Choosing whether the discount calculation inside one class uses a for loop or a while loop",
+        "C": "Deciding the names of the private fields and local variables used inside the Invoice class",
+        "D": "Picking the button colour, font size and icon set used on the checkout page of the website"
+      },
+      "answer": "A",
+      "explanation": "Architecture is the high-level structure: the main components, how they relate and communicate, and the principles behind them. Splitting the system into a front end, a service and a database and deciding how they communicate is exactly that. Loop choice, field names and colours are decisions inside one component (detailed design or UI design) and can be changed cheaply later.",
+      "why": {
+        "A": "Correct: main components and their connections are the architecture.",
+        "B": "A loop inside one class is detailed design; changing it touches only that class.",
+        "C": "Field and variable names are coding details, invisible at the architecture level.",
+        "D": "Colours and fonts are UI design choices, not the structure of the system."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Architectural decisions have the strongest effect on which kind of requirement of a system?",
+      "options": {
+        "A": "Functional requirements such as which fields appear on the admission form",
+        "B": "Non-functional qualities such as performance, security and availability",
+        "C": "Business rules such as the exact formula for calculating a late-fee penalty",
+        "D": "User interface wording such as the text shown on each error message box"
+      },
+      "answer": "B",
+      "explanation": "The same functions (admit a student, compute a fee) can be built on almost any architecture. What changes from one architecture to another is how fast, secure, available and maintainable the system is. That is why architecture is said to shape the non-functional requirements most.",
+      "why": {
+        "A": "Form fields are functional; any architecture can show the same form.",
+        "B": "Correct: structure decides speed, security, availability and ease of change.",
+        "C": "A fee formula is a business rule coded inside one component, whatever the structure.",
+        "D": "Message wording is a UI detail that any architecture can support equally."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In the 'city plan' analogy for software architecture, what do the roads that link the residential, commercial and industrial zones stand for?",
+      "options": {
+        "A": "The individual classes and functions written inside each of the components",
+        "B": "The test cases that check whether each separate building meets its own spec",
+        "C": "The connectors: the calls, messages and data flows between components",
+        "D": "The programming language chosen for the code that runs inside every zone"
+      },
+      "answer": "C",
+      "explanation": "In the analogy the zones are the major components and the roads are how those components are connected and communicate. Architecture fixes both before individual buildings (classes, functions) are designed, which is why moving a zone or a main road later is so expensive.",
+      "why": {
+        "A": "Classes and functions are the rooms inside a building, not the roads between zones.",
+        "B": "Testing a building is quality checking, not part of the layout of the city.",
+        "C": "Correct: roads connect zones just as connectors link components.",
+        "D": "The language is like the building material; it is not what links the zones."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A system uses strict three-layer architecture (Presentation, Business, Data). A developer makes the student-list web page read the Students table straight from the Data layer. Which rule does this break?",
+      "options": {
+        "A": "Each layer must call every other layer at least once, so Presentation must also call Data",
+        "B": "Only the Data layer may call another layer, so Presentation should never make calls at all",
+        "C": "Layers must be deployed on separate machines, so Presentation cannot share a server with Data",
+        "D": "Each layer may use only the layer directly below it, so Presentation must go through Business"
+      },
+      "answer": "D",
+      "explanation": "In strict layering a layer talks only to the one directly beneath it: Presentation calls Business, Business calls Data. Skipping the Business layer ties the web page to the table structure and bypasses any rules or checks in the Business layer, so a later change to the Data layer could break the page.",
+      "why": {
+        "A": "Layering limits calls; it never requires a layer to call every other layer.",
+        "B": "Calls go downward from the top; it is the top layer that starts most calls.",
+        "C": "Layers are a logical split; they may run on one machine or several.",
+        "D": "Correct: Presentation skipped the Business layer it is meant to go through."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In an MVC university portal, a browser sends the request \"GET /transcript\". Which part of MVC receives this request first?",
+      "options": {
+        "A": "The Controller",
+        "B": "The Model",
+        "C": "The View",
+        "D": "The database server"
+      },
+      "answer": "A",
+      "explanation": "The Controller handles input. It receives \"GET /transcript\", asks the Model (Student, Course, Enrollment) for the student's grades, and then picks the View (the HTML transcript page) to display them. The Model never reads HTTP requests and the View only displays.",
+      "why": {
+        "A": "Correct: input handling, including incoming requests, is the Controller's job.",
+        "B": "The Model holds data and logic; it is asked for data by the Controller.",
+        "C": "The View only shows the result once the Controller has chosen it.",
+        "D": "The database sits behind the Model; requests never reach it directly."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In an MVC university portal, the Enrollment class stores which student is in which course and saves rows to the database. Which MVC part does it belong to?",
+      "options": {
+        "A": "View",
+        "B": "Model",
+        "C": "Controller",
+        "D": "Router"
+      },
+      "answer": "B",
+      "explanation": "The Model holds the application's data and business logic, including database access. Enrollment, together with Student and Course, is part of the Model. Views display that data and Controllers handle input.",
+      "why": {
+        "A": "The View displays data; it does not store or save enrollment records.",
+        "B": "Correct: data, rules and database access live in the Model.",
+        "C": "The Controller handles input and coordinates; it does not own the data.",
+        "D": "A router only maps URLs to controllers; it is not one of the three MVC parts."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In the shell command cat app.log | grep ERROR | sort | uniq -c, what are cat, grep, sort and uniq in architectural terms?",
+      "options": {
+        "A": "Clients, with each | acting as a server that answers the client's request",
+        "B": "Layers, with each | acting as a rule that a layer may only call the one below",
+        "C": "Filters, with each | acting as a pipe that carries data to the next filter",
+        "D": "Peers, with each | acting as a link where both sides share files as equals"
+      },
+      "answer": "C",
+      "explanation": "This is the classic pipe-and-filter example. Each command is a filter: it reads a stream of text, transforms it, and writes a stream. Each | is a pipe that passes one filter's output into the next filter's input. No filter knows which filter comes before or after it.",
+      "why": {
+        "A": "No program here serves requests; data simply flows in one direction.",
+        "B": "Filters do not call each other; they only pass data down the chain.",
+        "C": "Correct: each command transforms a stream, and pipes connect them.",
+        "D": "Peers swap roles as client and server; these programs only pass data on."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In an IDE, the editor, compiler, debugger and refactoring tool all read and update one shared project database of symbols and files. Which architectural style is this?",
+      "options": {
+        "A": "Pipe and filter",
+        "B": "Peer to peer",
+        "C": "Client server",
+        "D": "Repository"
+      },
+      "answer": "D",
+      "explanation": "When several components work by reading and writing one central data store, rather than sending data directly to each other, the style is repository. IDEs and management systems are the standard examples. Its weak point is that the central store can become a bottleneck.",
+      "why": {
+        "A": "Pipe and filter passes data along a chain; here every tool uses the same store.",
+        "B": "Peer to peer has equal nodes swapping data directly, with no central store.",
+        "C": "In client server the tools would send requests to a service, not share one store.",
+        "D": "Correct: the tools cooperate through one central shared store."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A file-sharing app lets every laptop upload pieces of a file to other laptops while it downloads pieces from them, with no central file server. Which style is this?",
+      "options": {
+        "A": "Peer to peer",
+        "B": "Client server",
+        "C": "Layered",
+        "D": "Repository"
+      },
+      "answer": "A",
+      "explanation": "Every node acts as both a client (downloading) and a server (uploading), and there is no central server holding the files. That is peer to peer, as used in BitTorrent-style file sharing and in blockchains.",
+      "why": {
+        "A": "Correct: each laptop is both client and server at the same time.",
+        "B": "Client server needs a central server; here there is none.",
+        "C": "Layered is about stacking responsibilities, not about equal nodes sharing data.",
+        "D": "A repository is one central store, which this design avoids on purpose."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which feature most clearly separates classic Service Oriented Architecture (SOA) from a microservices architecture?",
+      "options": {
+        "A": "SOA services are always deployed together as one unit, exactly like a single monolith",
+        "B": "SOA services usually connect through a central enterprise service bus and middleware",
+        "C": "SOA forbids any reuse of a service, while microservices exist mainly to reuse services",
+        "D": "SOA services must each keep their own private database, while microservices share one"
+      },
+      "answer": "B",
+      "explanation": "SOA builds reusable enterprise services connected by an enterprise service bus (ESB), which routes and transforms messages; that middleware is heavy. Microservices are smaller, independently deployable, each owns its own data, and they talk over lightweight APIs without a central bus.",
+      "why": {
+        "A": "SOA services are separate services; being deployed as one unit describes a monolith.",
+        "B": "Correct: the central enterprise bus and heavy middleware mark classic SOA.",
+        "C": "Reuse is a main goal of SOA, so it certainly does not forbid reuse.",
+        "D": "This is reversed: owning private data is a microservices rule."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team switched to publish-subscribe events. Now, when a bug appears, they struggle to work out which components reacted to an event and in what order. Which known weakness of event-driven architecture is this?",
+      "options": {
+        "A": "The components are tightly coupled because every publisher must call each subscriber by name",
+        "B": "The system cannot react in real time because events are processed only once each night",
+        "C": "The flow of control is hard to trace because publishers do not know their subscribers",
+        "D": "The broker forces every component to share one database table, which hides the data flow"
+      },
+      "answer": "C",
+      "explanation": "In publish-subscribe a component emits an event to a broker and does not know who listens. This loose coupling is the main benefit, but it also means there is no single place in the code that shows the full chain of reactions, so the flow is hard to trace and debug.",
+      "why": {
+        "A": "This is the opposite: publishers do not call subscribers by name, so coupling is loose.",
+        "B": "Event-driven systems are known for real-time reaction, not nightly batches.",
+        "C": "Correct: hidden, indirect reactions make the flow hard to follow.",
+        "D": "A broker passes events; it does not make components share one table."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A results website has one central server and thousands of student browsers as clients. On result day the server crashes and nobody can see results. Which weakness of client-server does this show?",
+      "options": {
+        "A": "Clients hold copies of the data, so they disagree with each other",
+        "B": "Data has to pass through too many layers before it is shown",
+        "C": "Events are delivered out of order by the message broker",
+        "D": "The server is a single point of failure and a bottleneck"
+      },
+      "answer": "D",
+      "explanation": "In client-server all clients depend on the server. When the load is too high or the server fails, every client is affected at once. That is why the table lists 'server is a bottleneck / single point of failure' under watch out for. Redundant servers behind a load balancer reduce this risk.",
+      "why": {
+        "A": "Clients here only request data; disagreeing copies is a peer-to-peer concern.",
+        "B": "Layer overhead slows a layered system; it does not cause a total crash.",
+        "C": "There is no broker in this design; it is a request-reply system.",
+        "D": "Correct: one overloaded server took down the whole service."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "In Kruchten's 4+1 view model, which view shows how the source code is split into modules and packages that different developer teams work on?",
+      "options": {
+        "A": "Development view",
+        "B": "Logical view",
+        "C": "Process (run-time) view",
+        "D": "Physical view"
+      },
+      "answer": "A",
+      "explanation": "The development view is the programmer's view: the modules, packages, libraries and how the code is organised for building and team ownership. The logical view shows key abstractions (classes), the process view run-time processes, and the physical view hardware.",
+      "why": {
+        "A": "Correct: code organisation for developers is the development view.",
+        "B": "The logical view shows key abstractions such as classes, not packages and team split.",
+        "C": "The process view shows running processes and how they interact at run time.",
+        "D": "The physical view maps software onto hardware and the network."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "An architect draws a diagram showing that the order service runs as three concurrent processes that pass jobs through a queue. Which 4+1 view does this diagram belong to?",
+      "options": {
+        "A": "Development view",
+        "B": "Process view",
+        "C": "Logical view",
+        "D": "Scenarios view"
+      },
+      "answer": "B",
+      "explanation": "Run-time processes, concurrency and how processes interact (here through a queue) are the subject of the process view. The diagram says nothing about classes (logical), source modules (development) or a use case (scenarios).",
+      "why": {
+        "A": "The development view shows source modules and packages, not running processes.",
+        "B": "Correct: concurrent processes and their interaction are the process view.",
+        "C": "The logical view shows classes and abstractions, not concurrency.",
+        "D": "Scenarios are use cases that tie the views together, not a process diagram."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "What is the role of the \"+1\" (scenarios) in the 4+1 view model?",
+      "options": {
+        "A": "A fifth diagram that lists the hardware servers and network links of the system",
+        "B": "A view that shows how the code is divided into packages for the build process",
+        "C": "Use cases that tie the four views together and show that they work as one design",
+        "D": "A view of the database tables, with each column and key defined in full detail"
+      },
+      "answer": "C",
+      "explanation": "The scenarios are a small set of important use cases. Walking each one through the logical, process, development and physical views shows how the views fit together and checks that the architecture actually supports what users need.",
+      "why": {
+        "A": "Hardware and network links are the physical view.",
+        "B": "Package structure for building is the development view.",
+        "C": "Correct: scenarios link and validate the other four views.",
+        "D": "Database schema detail is not one of the 4+1 views at all."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A class diagram showing Student, Course and Enrollment and their associations belongs to which 4+1 view?",
+      "options": {
+        "A": "Physical view",
+        "B": "Process view",
+        "C": "Development view",
+        "D": "Logical view"
+      },
+      "answer": "D",
+      "explanation": "The logical view captures the key abstractions of the problem, usually as classes and their relationships. Student, Course and Enrollment are exactly such abstractions.",
+      "why": {
+        "A": "The physical view is about machines and networks, not classes.",
+        "B": "The process view is about running processes and concurrency.",
+        "C": "The development view is about modules and packages of code, not domain classes.",
+        "D": "Correct: key abstractions such as classes form the logical view."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "For a security-critical system, what does the standard architectural guideline say about where the most critical assets (for example card data) should be placed?",
+      "options": {
+        "A": "In the innermost layers of a layered structure, behind several outer layers",
+        "B": "In the outermost presentation layer so they can be checked by every user",
+        "C": "Copied into every component so that each one can verify them on its own",
+        "D": "Inside the client application so that the server never needs to store them"
+      },
+      "answer": "A",
+      "explanation": "A layered structure with the critical assets in the inner layers means an attacker must get past several layers, each with its own checks, before reaching them. This is defence in depth.",
+      "why": {
+        "A": "Correct: inner layers protect critical assets with several outer barriers.",
+        "B": "The outer layer is the most exposed; critical data should be furthest from it.",
+        "C": "Copying sensitive data everywhere increases the places that can leak it.",
+        "D": "Clients are the least trusted part of a system and easy to tamper with."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which architectural property most improves maintainability, according to the usual quality-attribute guidelines?",
+      "options": {
+        "A": "A few very large components so that most calls stay inside one component",
+        "B": "Fine-grained, loosely coupled components that can be replaced one at a time",
+        "C": "Copies of every component on separate servers in case one of them fails",
+        "D": "Placing all data in one global structure that every component may change"
+      },
+      "answer": "B",
+      "explanation": "Maintainability means a change should touch as little as possible. Small, loosely coupled, replaceable components let you change or swap one without disturbing the others. Large components help performance, and redundant copies help availability.",
+      "why": {
+        "A": "Few large components is the performance guideline, and makes change harder.",
+        "B": "Correct: small, loosely coupled parts can be changed independently.",
+        "C": "Redundant copies serve availability, not ease of change.",
+        "D": "Global shared data couples everything, so one change ripples everywhere."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A stock-trading engine must match orders within a few microseconds. Which architectural guideline fits this need best?",
+      "options": {
+        "A": "Split matching into many tiny services that call each other over the network",
+        "B": "Add more layers between the order screen and the matching code for safety",
+        "C": "Keep the critical operations inside a few components to cut communication",
+        "D": "Store each order in a shared repository and let other tools poll it slowly"
+      },
+      "answer": "C",
+      "explanation": "Every call between components, and especially across a network, adds delay. For tight performance, the guideline is to localise critical operations in a small number of components and reduce communication between them.",
+      "why": {
+        "A": "Many network calls add latency on every order, which hurts performance.",
+        "B": "Extra layers add overhead to each request; they suit security, not speed.",
+        "C": "Correct: fewer components on the critical path means fewer slow hops.",
+        "D": "Polling a shared store adds waiting time and makes the store a bottleneck."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Three developers are building the first version of a small booking app and want to release in six weeks. Which architecture fits best?",
+      "options": {
+        "A": "Microservices, since a small team gains most from many independently deployed parts",
+        "B": "Peer to peer, since a booking app needs every user's phone to act as a server too",
+        "C": "SOA with an enterprise service bus, since a new app must integrate legacy systems",
+        "D": "A monolith, since one deployable unit is simplest for a small team at an early stage"
+      },
+      "answer": "D",
+      "explanation": "A monolith suits small teams and early-stage products: one code base, one build, one deployment, no network calls between parts. Microservices bring distributed complexity that only pays off with many teams and parts that must scale on their own.",
+      "why": {
+        "A": "Microservices add network failures and data-consistency work a tiny team cannot afford.",
+        "B": "Bookings need one authoritative record; peers acting as servers add consistency risk.",
+        "C": "There are no legacy systems here; an ESB is heavy middleware for no gain.",
+        "D": "Correct: a monolith keeps a small early project simple to build and deploy."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A payroll job reads a CSV of hours, validates each row, computes tax, formats a payslip and finally prints it. Each step only needs the output of the previous one. Which style fits, and why?",
+      "options": {
+        "A": "Pipe and filter, because data flows through a fixed chain of transformation steps",
+        "B": "MVC, because the payslip is a view that must update while the user edits the hours",
+        "C": "Peer to peer, because each step should act both as a client and as a server to others",
+        "D": "Event driven, because each payslip step must be triggered by a click from a clerk"
+      },
+      "answer": "A",
+      "explanation": "The job is a batch of data passing through a sequence of independent transformations: read, validate, compute, format, print. That is the pipe-and-filter style. Each step can be tested and replaced on its own, and new steps can be inserted in the chain.",
+      "why": {
+        "A": "Correct: a one-way chain of transformations is pipe and filter.",
+        "B": "MVC is for interactive UIs; this is a batch run with no user editing.",
+        "C": "The steps do not serve each other as equals; data just flows forward.",
+        "D": "Nothing waits for a user event; the run is a straight batch."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A ride-hailing company has 40 teams. The driver-matching part needs ten times more servers at rush hour, while payments and ratings stay steady. Which architecture fits best?",
+      "options": {
+        "A": "A monolith, so that every team shares a single build and a single release date",
+        "B": "Microservices, so matching can be scaled and deployed on its own by its team",
+        "C": "Pipe and filter, so a ride request flows through matching, payment and ratings",
+        "D": "Repository, so all teams read and write one shared central database together"
+      },
+      "answer": "B",
+      "explanation": "Two clues point to microservices: many teams that need to work and deploy independently, and one part (matching) that must scale separately. In a monolith you would have to scale the whole application just to add capacity for matching.",
+      "why": {
+        "A": "A monolith must be scaled and released as a whole, slowing 40 teams down.",
+        "B": "Correct: independent scaling and many teams are what microservices are for.",
+        "C": "Ride handling is interactive and ongoing, not a one-way batch of transforms.",
+        "D": "One shared store becomes a bottleneck and couples all 40 teams together."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A price feed produces a 'price changed' message. Dashboards, an alert service and a logger react to it, and new consumers keep being added without changing the feed. Which style fits?",
+      "options": {
+        "A": "Strict layered architecture with the feed in the top layer",
+        "B": "Pipe and filter, with each consumer in one fixed sequence",
+        "C": "Event driven publish-subscribe through a message broker",
+        "D": "Client server, with the feed polling each consumer in turn"
+      },
+      "answer": "C",
+      "explanation": "The feed publishes events without knowing who listens; consumers subscribe through a broker. Adding a new consumer needs no change to the feed. This loose coupling and real-time reaction is what event-driven publish-subscribe is for.",
+      "why": {
+        "A": "Layers fix who calls whom; adding a consumer would mean changing the layer above.",
+        "B": "The consumers react independently, not as one fixed sequence of transforms.",
+        "C": "Correct: publishers emit, subscribers react, and new subscribers plug in freely.",
+        "D": "Polling each consumer means the feed must know them all, which is tight coupling."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A bank's web app uses Presentation, Business and Data layers. Where should the code that calculates monthly profit on a savings account go?",
+      "options": {
+        "A": "Presentation layer",
+        "B": "Data layer",
+        "C": "Inside the database driver",
+        "D": "Business layer"
+      },
+      "answer": "D",
+      "explanation": "The profit calculation is a business rule. Putting it in the Business layer keeps it in one place, so the web page, a mobile app and a batch job can all reuse it, and the database can change without touching the rule.",
+      "why": {
+        "A": "The Presentation layer should only show data and collect input.",
+        "B": "The Data layer stores and fetches data; it should not hold banking rules.",
+        "C": "A driver is low-level plumbing; rules there would be hidden and hard to change.",
+        "D": "Correct: rules and calculations belong in the Business layer."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a hospital system, the admissions, pharmacy and billing modules all read and write one central patient database. As use grows, everything slows down together. What is the style and its likely cause?",
+      "options": {
+        "A": "Repository; the central data store has become a bottleneck",
+        "B": "Pipe and filter; one slow filter is holding up the others",
+        "C": "Peer to peer; the peers disagree about the patient records",
+        "D": "Microservices; network calls between the services are slow"
+      },
+      "answer": "A",
+      "explanation": "Modules that cooperate through one shared central store follow the repository style. Every module depends on that store, so when it is overloaded all modules slow down at once. That is the main 'watch out' for repository.",
+      "why": {
+        "A": "Correct: a shared store that every module uses becomes the choke point.",
+        "B": "There is no chain of transformations; modules work on the same store.",
+        "C": "There is one central database here, not equal peers holding copies.",
+        "D": "Microservices each own their data; here all modules share one database."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "To improve security, an architect adds two extra layers (an authentication gateway and an audit layer) in front of the business logic. Which quality attribute is most likely to get worse?",
+      "options": {
+        "A": "Security, since more layers give an attacker more ways to get in",
+        "B": "Performance, since every request now passes through more layers",
+        "C": "Functionality, since layers remove features available to users",
+        "D": "Portability, since layers tie the system to one operating system"
+      },
+      "answer": "B",
+      "explanation": "Each layer adds processing and calls for every request, so response time goes up. This is the classic trade-off: more layers improve security and maintainability but can hurt performance.",
+      "why": {
+        "A": "Extra checking layers are added to make attacks harder, not easier.",
+        "B": "Correct: extra hops on every request add latency.",
+        "C": "Layers change structure, not which features the system offers.",
+        "D": "Layers are a logical split and do not depend on any one operating system."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Two identical web servers each have 99% availability and fail independently. The site is up if at least one server is up. What is the site's availability?",
+      "options": {
+        "A": "98.01%",
+        "B": "99.5%",
+        "C": "99.99%",
+        "D": "99%"
+      },
+      "answer": "C",
+      "explanation": "The site is down only if both servers are down. Each is down 1% of the time, so both are down 0.01 x 0.01 = 0.0001 of the time. Availability = 1 - 0.0001 = 0.9999 = 99.99%. This is why redundancy is the main tactic for availability.",
+      "why": {
+        "A": "98.01% = 0.99 x 0.99, the formula for two parts that must both be up.",
+        "B": "Averaging does not apply; a second copy can only raise availability.",
+        "C": "Correct: 1 - 0.01 x 0.01 = 0.9999.",
+        "D": "99% ignores the second server, which covers most of the first one's downtime."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A request needs the web server (99.9% available), the app server (99.9%) and the database (99.5%), all three working. With independent failures, what is the overall availability, to two decimal places?",
+      "options": {
+        "A": "99.50%",
+        "B": "99.77%",
+        "C": "99.90%",
+        "D": "99.30%"
+      },
+      "answer": "D",
+      "explanation": "When every part must work (a series chain), multiply the availabilities: 0.999 x 0.999 x 0.995 = 0.99301, so about 99.30%. The chain is always weaker than its weakest part (99.5%).",
+      "why": {
+        "A": "99.50% is just the weakest part; the other two add their own downtime.",
+        "B": "99.77% is the average of the three, but availability multiplies in series.",
+        "C": "99.90% takes the best part and ignores the weaker database.",
+        "D": "Correct: 0.999 x 0.999 x 0.995 = 0.99301."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A service promises 99.9% availability over a 365-day year. About how much downtime does that allow per year?",
+      "options": {
+        "A": "8.76 hours",
+        "B": "87.6 hours",
+        "C": "52.6 minutes",
+        "D": "3.65 days"
+      },
+      "answer": "A",
+      "explanation": "Downtime fraction = 1 - 0.999 = 0.001. Hours in a year = 365 x 24 = 8760. Allowed downtime = 8760 x 0.001 = 8.76 hours.",
+      "why": {
+        "A": "Correct: 8760 h x 0.001 = 8.76 h.",
+        "B": "87.6 hours is 1% downtime, which is 99% availability.",
+        "C": "52.6 minutes is the figure for 99.99% (four nines).",
+        "D": "3.65 days is 1% of a year, again the 99% figure."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A request passes down through 3 layer boundaries to the database and the reply passes back up through the same 3. Each boundary crossing adds 2 ms, and the database work takes 25 ms. What is the total response time?",
+      "options": {
+        "A": "31 ms",
+        "B": "37 ms",
+        "C": "25 ms",
+        "D": "43 ms"
+      },
+      "answer": "B",
+      "explanation": "There are 3 crossings on the way down and 3 on the way up, so 6 crossings x 2 ms = 12 ms of layer overhead. Total = 25 ms + 12 ms = 37 ms. This is the performance cost of layering.",
+      "why": {
+        "A": "31 ms counts only the way down (3 crossings) and forgets the reply.",
+        "B": "Correct: 25 + 6 x 2 = 37 ms.",
+        "C": "25 ms ignores layer overhead completely.",
+        "D": "43 ms counts 9 crossings, one more set than the request actually makes."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python program is built in pipe-and-filter style with generators. What does it print?",
+      "code": "def read(lines):\n    for line in lines:\n        yield line.strip()\n\ndef keep_errors(items):\n    for s in items:\n        if s.startswith(\"ERR\"):\n            yield s\n\ndef unique(items):\n    seen = set()\n    for s in items:\n        if s not in seen:\n            seen.add(s)\n            yield s\n\nlogs = [\"ERR disk\\n\", \"OK boot\\n\", \"ERR net\\n\", \"WARN fan\\n\", \"ERR disk\\n\"]\nprint(len(list(unique(keep_errors(read(logs))))))",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "Data flows read -> keep_errors -> unique. read strips the newlines. keep_errors passes only lines starting with ERR: 'ERR disk', 'ERR net', 'ERR disk' (3 items). unique drops the repeated 'ERR disk', leaving 'ERR disk' and 'ERR net'. len gives 2.",
+      "why": {
+        "A": "3 forgets that the unique filter removes the second 'ERR disk'.",
+        "B": "5 counts every log line, as if no filter ran.",
+        "C": "Correct: three ERR lines, one of them a repeat, leave two.",
+        "D": "1 would need both ERR messages to be the same text; 'disk' and 'net' differ."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python program is a tiny publish-subscribe system. What does it print?",
+      "code": "subs = {}\ndef subscribe(topic, fn):\n    subs.setdefault(topic, []).append(fn)\ndef publish(topic, msg):\n    for fn in subs.get(topic, []):\n        fn(msg)\n\nlog = []\nsubscribe(\"order\", lambda m: log.append(\"bill:\" + m))\nsubscribe(\"order\", lambda m: log.append(\"ship:\" + m))\nsubscribe(\"refund\", lambda m: log.append(\"audit:\" + m))\npublish(\"order\", \"A1\")\npublish(\"payment\", \"A2\")\nprint(log)",
+      "lang": "python",
+      "options": {
+        "A": "['bill:A1', 'ship:A1', 'audit:A2']",
+        "B": "['bill:A1', 'ship:A1', 'bill:A2', 'ship:A2']",
+        "C": "['bill:A1']",
+        "D": "['bill:A1', 'ship:A1']"
+      },
+      "answer": "D",
+      "explanation": "publish('order', 'A1') calls both 'order' subscribers in the order they subscribed, adding 'bill:A1' then 'ship:A1'. publish('payment', 'A2') finds no subscribers (subs.get returns []), so nothing happens. The 'refund' subscriber is never triggered.",
+      "why": {
+        "A": "The audit subscriber listens to 'refund', not 'payment', so it never runs.",
+        "B": "The order subscribers react only to 'order'; 'payment' is a different topic.",
+        "C": "Every subscriber of a topic is called, not just the first one.",
+        "D": "Correct: only the two 'order' subscribers run; 'payment' has none."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In an MVC web app, a developer writes SQL queries directly inside the HTML template that shows the transcript. Which MVC principle is broken, and what is the fix?",
+      "options": {
+        "A": "The View is doing data access; move the queries into the Model",
+        "B": "The Model is doing display; move the HTML into the Controller",
+        "C": "The Controller is missing; move the template into the database",
+        "D": "Nothing is broken; Views are meant to run their own SQL queries"
+      },
+      "answer": "A",
+      "explanation": "MVC separates data/logic (Model), display (View) and input handling (Controller). A template that runs SQL mixes display with data access, so any schema change breaks the page. The queries belong in the Model; the Controller passes the results to the View.",
+      "why": {
+        "A": "Correct: data access belongs in the Model, not in the display template.",
+        "B": "The template is the View, not the Model, and HTML belongs in the View.",
+        "C": "Templates belong in the View layer; a database does not hold display code.",
+        "D": "Separating data access from display is the whole point of MVC."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In an MVC course-registration app a student clicks \"Enroll\". Which order of events is correct?",
+      "options": {
+        "A": "View saves the enrollment to the database, then tells the Controller to refresh itself",
+        "B": "Controller gets the click, updates the Model, then picks the View to show the result",
+        "C": "Model reads the click from the browser, then draws the updated page for the student",
+        "D": "Controller draws the page first, then the View updates the Model with the enrollment"
+      },
+      "answer": "B",
+      "explanation": "Input goes to the Controller. It asks the Model to record the enrollment (business rules and database work live there). Then the Controller selects the View that displays the new state.",
+      "why": {
+        "A": "Views only display; saving data is the Model's job.",
+        "B": "Correct: input -> Controller -> Model -> View is the MVC flow.",
+        "C": "The Model never reads raw input or draws pages.",
+        "D": "Drawing is the View's job, and Views do not update the Model."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A student writes a 60-line personal script that converts temperatures, with one input box and one result label. A friend says it must be rebuilt with full MVC. What is the best judgement?",
+      "options": {
+        "A": "MVC is required for any program that has a user interface of any size",
+        "B": "MVC would improve its performance, since three parts run faster than one",
+        "C": "MVC adds extra complexity that a tiny single-screen app does not need",
+        "D": "MVC is wrong because it is only meant for batch jobs with no interface"
+      },
+      "answer": "C",
+      "explanation": "MVC pays off for interactive apps with several views of shared data or many screens. For a tiny single-screen script, splitting it into three parts adds files and indirection for no real gain. The table lists 'extra complexity for small apps' as MVC's watch-out.",
+      "why": {
+        "A": "Many small UIs are fine without MVC; it is a choice, not a rule.",
+        "B": "More parts add indirection; MVC is chosen for maintainability, not speed.",
+        "C": "Correct: MVC's extra structure is overhead for a very small app.",
+        "D": "MVC is an interactive UI pattern; batch jobs suit pipe and filter."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a 'microservices' system, the Orders and Inventory services both read and write the same Stock table in one shared database. Which microservice principle is broken?",
+      "options": {
+        "A": "Each service should be written in a different programming language",
+        "B": "Each service should run on its own physical machine in its own room",
+        "C": "Each service should call every other service on each user request",
+        "D": "Each service should own its data and expose it only through its API"
+      },
+      "answer": "D",
+      "explanation": "A defining rule of microservices is that each service owns its data. If two services share a table, a change to its columns by one team can break the other service, and they can no longer be deployed independently. Inventory should own Stock, and Orders should ask Inventory through its API.",
+      "why": {
+        "A": "Services may use different languages, but nothing requires it.",
+        "B": "Services are deployed independently, but not necessarily on separate hardware.",
+        "C": "Calling every service on each request adds coupling and latency.",
+        "D": "Correct: shared tables couple services; each should own its own data."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A customer places an order. The Payment service charges the card, but the call to the Inventory service times out, so stock is never reserved. Which microservices watch-out does this show?",
+      "options": {
+        "A": "Network failures leave data inconsistent across services",
+        "B": "The single central server is a bottleneck for all clients",
+        "C": "Too many layers slow down each request through the system",
+        "D": "The shared repository gets overloaded by every component"
+      },
+      "answer": "A",
+      "explanation": "In microservices one business action spans several services that talk over a network. If one call fails after another succeeded, the services disagree (paid but not reserved). Handling these partial failures and keeping data consistent is the main cost of the distributed design.",
+      "why": {
+        "A": "Correct: a network failure mid-action left the services out of step.",
+        "B": "There is no single central server here; that is a client-server weakness.",
+        "C": "Layer overhead adds delay; it does not leave a payment without a reservation.",
+        "D": "Microservices each own their data; there is no shared repository here."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A college library has one catalogue database. 200 desktop programs in different rooms send search and issue requests to it and show the replies. Which style is this, and what should the college watch?",
+      "options": {
+        "A": "Peer to peer; each desktop may hold a different catalogue",
+        "B": "Client server; the one server is a single point of failure",
+        "C": "Pipe and filter; desktops cannot get interactive responses",
+        "D": "Microservices; each desktop must own its own private data"
+      },
+      "answer": "B",
+      "explanation": "Many clients send requests to a central server that holds the shared data: client server. Its weakness is that the server is a bottleneck and single point of failure, so backups, a standby server or load balancing are worth planning.",
+      "why": {
+        "A": "The desktops do not serve each other; all data is in one database.",
+        "B": "Correct: clients request, one server answers; that server is the risk.",
+        "C": "Request-reply between client and server is interactive, not a batch chain.",
+        "D": "Desktop clients do not own data; the server holds the shared catalogue."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A deployment diagram shows a load balancer, two web servers in one data centre and a database server on a separate machine. Which 4+1 view is this?",
+      "options": {
+        "A": "Logical view",
+        "B": "Process view",
+        "C": "Physical view",
+        "D": "Development view"
+      },
+      "answer": "C",
+      "explanation": "Mapping software onto machines, servers and network links is the physical view. It is where availability tactics such as redundant servers and separate database hosts are documented.",
+      "why": {
+        "A": "The logical view shows classes and abstractions, not servers.",
+        "B": "The process view shows running processes and how they interact.",
+        "C": "Correct: hardware and distribution form the physical view.",
+        "D": "The development view shows source modules, not hardware."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "The Registration service publishes a 'StudentRegistered' event. Later the Library team adds a service that listens for it and creates a library card, with no change to Registration. Which benefit does this show?",
+      "options": {
+        "A": "Strong consistency: every reader sees the same data at the same time",
+        "B": "Fewer messages: the event replaces all network traffic between teams",
+        "C": "Easy tracing: the flow of control can be read in one place in the code",
+        "D": "Loose coupling: publishers need not know who reacts to their events"
+      },
+      "answer": "D",
+      "explanation": "In event-driven architecture the publisher sends an event to a broker without knowing its subscribers. New consumers can be added without touching the publisher, which is the loose coupling the style is chosen for.",
+      "why": {
+        "A": "Events are usually asynchronous; readers may briefly see different data.",
+        "B": "Events are still messages on the network; they do not remove traffic.",
+        "C": "Tracing is the weakness of event-driven design, not a benefit.",
+        "D": "Correct: new subscribers were added without changing the publisher."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A four-person startup plans 25 microservices for its first product, with no paying users yet. As their architect, what is the best advice?",
+      "options": {
+        "A": "Start with a modular monolith and split out services later when scaling or teams demand it",
+        "B": "Go ahead, because more services always make a system faster and more reliable from day one",
+        "C": "Use peer to peer instead, so that users' devices carry the load and no servers are needed",
+        "D": "Use pipe and filter for the whole product so every request goes through 25 fixed stages"
+      },
+      "answer": "A",
+      "explanation": "Microservices pay off with many teams and parts that must scale separately. A team of four with no users would carry the full cost of distributed complexity (network failures, data consistency, deployment of 25 services) for no current gain. A monolith with clean internal modules is easy to split later.",
+      "why": {
+        "A": "Correct: keep it simple now, with module boundaries ready for a later split.",
+        "B": "More services add network hops and failure points; they are not automatically faster.",
+        "C": "Peer to peer brings security and consistency problems and does not fit most products.",
+        "D": "Interactive products do not suit a fixed chain of transformations."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A large online shop is a monolith. During sales only search and checkout are overloaded, yet the whole application must be copied to more servers. Which reason best justifies moving to microservices?",
+      "options": {
+        "A": "Microservices remove the need for any network calls between parts of the shop",
+        "B": "Search and checkout could then be scaled on their own without copying the rest",
+        "C": "Microservices make data consistency simpler than in the single monolith today",
+        "D": "Microservices guarantee fewer bugs because each service has much less code"
+      },
+      "answer": "B",
+      "explanation": "The monolith's watch-out is that it is hard to scale parts independently. With microservices only the overloaded services get extra instances, which saves servers and cost. The move does add network calls and consistency work, so those are costs, not benefits.",
+      "why": {
+        "A": "This is reversed: microservices add network calls between parts.",
+        "B": "Correct: independent scaling of the hot parts is the key gain here.",
+        "C": "Consistency gets harder across services, not easier.",
+        "D": "Smaller services do not guarantee fewer bugs; distributed bugs appear too."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A payment platform stores card tokens. Which layered arrangement best follows the security guideline for architecture?",
+      "options": {
+        "A": "Token vault in the web UI layer -> business services -> API gateway -> database at the very bottom",
+        "B": "Every service keeps its own copy of the card tokens so that a check never needs another layer",
+        "C": "Web UI -> authenticating API gateway -> business services -> innermost token vault",
+        "D": "The mobile app stores the card tokens itself and sends them to the server only when paying"
+      },
+      "answer": "C",
+      "explanation": "The guideline is a layered structure with the most critical assets in the innermost layer. An attacker must get past the UI, the authenticating gateway and the business services before reaching the vault, and each layer can apply its own checks.",
+      "why": {
+        "A": "Putting the vault in the outermost layer exposes it first to attackers.",
+        "B": "Copies everywhere multiply the places that can leak card data.",
+        "C": "Correct: the most critical asset sits behind every other layer.",
+        "D": "Clients are the least trusted part; keeping tokens there invites theft."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An architect splits a system into very fine-grained components for maintainability. Load tests then show slow response on the busiest operation. Which change best balances the two goals?",
+      "options": {
+        "A": "Merge every component into one large module so that no operation ever crosses a boundary",
+        "B": "Split the busiest path into even smaller components so each one has less work to do each time",
+        "C": "Add another layer on top of the busiest path so that its requests can be checked more carefully",
+        "D": "Merge the components on the busiest path into fewer, larger ones and keep the rest fine-grained"
+      },
+      "answer": "D",
+      "explanation": "Performance wants critical operations localised in a few components; maintainability wants small replaceable components. The trade-off is resolved per part: make the hot path coarse-grained to cut communication, and keep the rest fine-grained so it stays easy to change.",
+      "why": {
+        "A": "Merging everything wins speed but throws away maintainability for the whole system.",
+        "B": "Smaller pieces mean more calls between them, making the slow path slower.",
+        "C": "An extra layer adds overhead to the very operation that is already too slow.",
+        "D": "Correct: coarse on the critical path, fine-grained elsewhere, balances both."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Six tools in a CASE environment share one repository. The team wants to change how a 'Requirement' record is stored. Which consequence of the repository style matters most here?",
+      "options": {
+        "A": "Every tool that reads the record must be updated, since all depend on one shared data model",
+        "B": "Only the tool that created the record needs a change, since tools never share their data",
+        "C": "The record must be sent through a chain of filters, so only the last filter needs a change",
+        "D": "Each tool keeps its own private copy, so the change has to be synchronised among peers"
+      },
+      "answer": "A",
+      "explanation": "In the repository style all tools agree on one central data model. That makes sharing easy, but a change to the model affects every tool that uses it, and the central store is a single point of failure and a possible bottleneck.",
+      "why": {
+        "A": "Correct: one shared data model means a change ripples to every tool.",
+        "B": "Tools in a repository share data; that is the point of the style.",
+        "C": "That describes pipe and filter, where data flows through a chain.",
+        "D": "Private copies synced among peers describe peer to peer, not a repository."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An online store uses MVC in its web front end, a layered structure inside each service, and microservices for the back end. A reviewer says 'a system must use exactly one architectural style'. Which response is correct?",
+      "options": {
+        "A": "The reviewer is right, and the store must pick one style and rebuild the other parts",
+        "B": "Real systems often combine styles at different levels, so this design can be valid",
+        "C": "Mixing styles is allowed only if every part uses the same programming language too",
+        "D": "Mixing styles is allowed only in small apps, never in large systems with many teams"
+      },
+      "answer": "B",
+      "explanation": "Architectural styles are tools applied at different levels. It is normal for a front end to be MVC, each service to be layered internally, and the overall system to be microservices. The choice at each level should match that level's needs.",
+      "why": {
+        "A": "There is no rule of one style per system; large systems usually mix them.",
+        "B": "Correct: combining styles at different levels is common and sound.",
+        "C": "Styles are about structure, not about programming language.",
+        "D": "Large systems are where mixing styles is most common."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Two app servers (each 99% available) run in parallel, and either one is enough. Both depend on one database that is 99.9% available. Failures are independent. What is the system's availability, to two decimal places?",
+      "options": {
+        "A": "99.99%",
+        "B": "98.91%",
+        "C": "99.89%",
+        "D": "99.90%"
+      },
+      "answer": "C",
+      "explanation": "First the parallel pair: 1 - 0.01 x 0.01 = 0.9999. Then the pair and the database are in series, so multiply: 0.9999 x 0.999 = 0.9989, about 99.89%. The single database now limits the system.",
+      "why": {
+        "A": "99.99% is the app pair alone; it forgets the database in series.",
+        "B": "98.91% treats the two app servers as a series chain (0.99 x 0.99 x 0.999).",
+        "C": "Correct: (1 - 0.01^2) x 0.999 = 0.9989.",
+        "D": "99.90% is the database alone, as if the app servers never failed."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A chain of web server (99.99%), app server (99.9%) and database (99.0%) must all work. The budget allows duplicating one of them as an independent redundant pair. Which choice raises overall availability most?",
+      "options": {
+        "A": "Duplicate the app server",
+        "B": "Duplicate the web server",
+        "C": "All three give the same gain",
+        "D": "Duplicate the database"
+      },
+      "answer": "D",
+      "explanation": "Now: 0.9999 x 0.999 x 0.99 = 0.98891. Duplicating the database makes it 1 - 0.01^2 = 0.9999, giving 0.9999 x 0.999 x 0.9999 = 0.99880. Duplicating the app server gives about 0.98990 and the web server about 0.98901. Redundancy helps most at the weakest link.",
+      "why": {
+        "A": "The app server is already 99.9%; doubling it only reaches about 98.99% overall.",
+        "B": "The web server is already 99.99%; doubling it barely changes the total.",
+        "C": "Gains differ because each part starts with a different downtime.",
+        "D": "Correct: the 99.0% database is the weakest link, so the gain is largest there."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "In a peer-to-peer file-sharing network, a malicious peer sends corrupted chunks of a popular file to other peers. Which P2P watch-out does this show, and what helps?",
+      "options": {
+        "A": "Security; check each chunk against a trusted hash before using it",
+        "B": "Performance; add more layers so every chunk is processed slowly",
+        "C": "Maintainability; split each peer into many smaller microservices",
+        "D": "Bottleneck; route every chunk through one central file server"
+      },
+      "answer": "A",
+      "explanation": "In P2P any node can serve data, and nodes cannot be trusted by default, so security and consistency are the main concerns. Comparing each chunk's hash with a trusted value lets a peer reject corrupted or tampered data.",
+      "why": {
+        "A": "Correct: untrusted peers are a security risk; hashes detect bad chunks.",
+        "B": "The problem is bad data, not speed; extra layers do not detect tampering.",
+        "C": "Splitting peers into services does not stop a peer sending bad data.",
+        "D": "A central server would turn the design into client server, losing P2P's benefit."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In this Python event system, handlers run as soon as an event is emitted. What does it print?",
+      "code": "handlers = {}\ndef on(evt):\n    def reg(fn):\n        handlers.setdefault(evt, []).append(fn)\n        return fn\n    return reg\n\ndef emit(evt, data):\n    for fn in handlers.get(evt, []):\n        fn(data)\n\nout = []\n@on(\"paid\")\ndef ship(d):\n    out.append(\"ship \" + d)\n    emit(\"shipped\", d)\n\n@on(\"paid\")\ndef receipt(d):\n    out.append(\"receipt \" + d)\n\n@on(\"shipped\")\ndef notify(d):\n    out.append(\"notify \" + d)\n\nemit(\"paid\", \"#7\")\nprint(out)",
+      "lang": "python",
+      "options": {
+        "A": "['ship #7', 'receipt #7', 'notify #7']",
+        "B": "['ship #7', 'notify #7', 'receipt #7']",
+        "C": "['receipt #7', 'ship #7', 'notify #7']",
+        "D": "['ship #7', 'receipt #7']"
+      },
+      "answer": "B",
+      "explanation": "emit('paid') calls the 'paid' handlers in registration order. ship runs first: it appends 'ship #7' and then emits 'shipped', which immediately runs notify and appends 'notify #7'. Only after ship returns does receipt run and append 'receipt #7'. Nested events like this are why event flows are hard to trace.",
+      "why": {
+        "A": "This order would need events to be queued and run later; here emit runs at once.",
+        "B": "Correct: the nested 'shipped' event runs before ship returns to the loop.",
+        "C": "ship was registered first, so it runs before receipt.",
+        "D": "ship's emit('shipped') does trigger notify, so 'notify #7' appears."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code is meant to follow strict layering (ui -> service -> repo). Which call breaks the strict layering rule?",
+      "code": "# data layer\ndef repo_get_marks(sid):\n    return {\"s1\": [70, 80], \"s2\": [55]}.get(sid, [])\n\n# business layer\ndef service_average(sid):\n    m = repo_get_marks(sid)\n    return sum(m) / len(m) if m else 0\n\n# presentation layer\ndef ui_show(sid):\n    print(\"Average:\", service_average(sid))\n    print(\"Count:\", len(repo_get_marks(sid)))",
+      "lang": "python",
+      "options": {
+        "A": "repo_get_marks(sid) inside service_average",
+        "B": "service_average(sid) inside ui_show",
+        "C": "repo_get_marks(sid) inside ui_show",
+        "D": "print(...) inside ui_show"
+      },
+      "answer": "C",
+      "explanation": "In strict layering each layer may call only the layer directly below. service_average (business) calling repo_get_marks (data) is fine, and ui_show (presentation) calling service_average (business) is fine. But ui_show also calls repo_get_marks directly, skipping the business layer. The fix is a service function that returns the count.",
+      "why": {
+        "A": "Business calling the data layer just below it is exactly what layering allows.",
+        "B": "Presentation calling the business layer just below it is allowed.",
+        "C": "Correct: the presentation layer reaches past the business layer to the data layer.",
+        "D": "Printing is the presentation layer's own job of showing output."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Which pairing of a documentation concern with its 4+1 view is correct?",
+      "options": {
+        "A": "Which team owns which source package and its build files: physical view",
+        "B": "Which classes model a Course and its prerequisites: development view",
+        "C": "Which servers sit in which data centre and how they link: logical view",
+        "D": "How many threads serve requests and how they synchronise: process view"
+      },
+      "answer": "D",
+      "explanation": "Threads and their synchronisation are run-time concerns, so they belong in the process view. Package ownership and builds belong in the development view, domain classes in the logical view, and servers and data centres in the physical view.",
+      "why": {
+        "A": "Packages and build files belong to the development view, not physical.",
+        "B": "Domain classes belong to the logical view, not development.",
+        "C": "Servers and data centres belong to the physical view, not logical.",
+        "D": "Correct: threads and synchronisation are run-time process concerns."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python program wires one Model to two Views, MVC style. What does it print?",
+      "code": "class Model:\n    def __init__(self):\n        self.marks, self.views = {}, []\n    def attach(self, v):\n        self.views.append(v)\n    def set_mark(self, name, m):\n        self.marks[name] = m\n        for v in self.views:\n            v.render(self)\n\nclass TableView:\n    def render(self, model):\n        print(\"table\", len(model.marks))\n\nclass ChartView:\n    def render(self, model):\n        print(\"chart\", max(model.marks.values()))\n\nm = Model()\nm.attach(TableView())\nm.set_mark(\"Ali\", 72)\nm.attach(ChartView())\nm.set_mark(\"Sara\", 85)",
+      "lang": "python",
+      "options": {
+        "A": "table 1, then table 2, then chart 85 (three lines)",
+        "B": "table 1, then chart 72, then table 2, then chart 85",
+        "C": "table 2, then chart 85 (two lines only)",
+        "D": "table 1, then table 2, then chart 72 (three lines)"
+      },
+      "answer": "A",
+      "explanation": "When Ali's mark is set, only TableView is attached, so it prints 'table 1'. ChartView is attached next. Setting Sara's mark notifies both views in attach order: 'table 2' (two marks) and 'chart 85' (the maximum of 72 and 85). Both views show the same Model, so they stay consistent.",
+      "why": {
+        "A": "Correct: the chart joins only after the first update, then both views render.",
+        "B": "ChartView was not attached yet when Ali's mark was set, so no 'chart 72'.",
+        "C": "The first set_mark already renders the table once with one mark.",
+        "D": "max(72, 85) is 85; the chart shows the largest mark, not the first one."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A video service processes uploads as decode -> scale -> encode -> package, each stage a separate program connected by streams. Which change is easiest because of this style?",
+      "options": {
+        "A": "Letting a viewer pause the video and drag a slider that edits frames while they play",
+        "B": "Inserting a new watermark stage between scale and encode without changing other stages",
+        "C": "Making every stage read and update one shared table of frames in a central store",
+        "D": "Letting each stage call the others directly to ask for frames whenever it needs them"
+      },
+      "answer": "B",
+      "explanation": "In pipe and filter each filter only reads its input stream and writes its output stream, and does not know its neighbours. A new filter can be slotted into the chain without changing the others. Interactive editing is the style's weak point.",
+      "why": {
+        "A": "Interactive, user-driven editing is what pipe and filter handles badly.",
+        "B": "Correct: filters are independent, so a new one slots into the chain.",
+        "C": "A shared central store is the repository style, not pipe and filter.",
+        "D": "Filters do not call each other; direct calls would couple the stages."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A classroom quiz app must keep one authoritative score list that the teacher and all 40 students see the same way. Which style fits better, and why?",
+      "options": {
+        "A": "Peer to peer, since each student device should keep its own copy of scores",
+        "B": "Pipe and filter, since each answer flows once through a fixed chain of steps",
+        "C": "Client server, since one server holds the single shared copy of the scores",
+        "D": "SOA with a service bus, since the app must link many old enterprise systems"
+      },
+      "answer": "C",
+      "explanation": "Client server suits shared data that must have one authoritative copy: every client asks the server, so everyone sees the same list. In peer to peer each node may hold its own copy, which brings consistency problems.",
+      "why": {
+        "A": "Separate copies on each device can disagree, which is P2P's consistency risk.",
+        "B": "A live quiz is interactive and shared, not a one-way transformation chain.",
+        "C": "Correct: one server keeps the single true copy for every client.",
+        "D": "There are no legacy enterprise systems to join, so an ESB adds needless weight."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A large bank must connect 15 existing systems written in COBOL, Java and .NET. Messages need format translation and central routing between departments. Which style fits best?",
+      "options": {
+        "A": "A brand-new monolith that rewrites all 15 systems as one program",
+        "B": "Peer to peer, so each system swaps data directly with all the rest",
+        "C": "Pipe and filter, so each system's data passes through a fixed chain",
+        "D": "SOA with an enterprise service bus to route and transform messages"
+      },
+      "answer": "D",
+      "explanation": "Integrating existing enterprise systems with reusable services and a bus that routes and translates messages is exactly what SOA is for. Its watch-out is heavy middleware, which a bank integrating many old systems can justify.",
+      "why": {
+        "A": "Rewriting 15 working systems is very risky and does not answer the integration need.",
+        "B": "Direct links between 15 systems give up to 105 connections to maintain.",
+        "C": "Departments exchange many kinds of messages, not one fixed chain of transforms.",
+        "D": "Correct: enterprise integration through a service bus is SOA's purpose."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Two services, Cart and Pricing, call each other synchronously on every request and must always be deployed together. What does this most likely show?",
+      "options": {
+        "A": "The service boundary is wrong; they act as one unit and may be merged",
+        "B": "The design is ideal, since frequent calls prove the services are reused",
+        "C": "The services need a shared database so they can stop calling each other",
+        "D": "The services should be split again into four smaller services to fix it"
+      },
+      "answer": "A",
+      "explanation": "Microservices should be independently deployable and loosely coupled. Two services that chat on every request and must ship together keep all the network cost of microservices but none of the independence. That points to a poor boundary; merging them, or redrawing the split, is the usual fix.",
+      "why": {
+        "A": "Correct: always deployed together means they are really one component.",
+        "B": "Constant calls are coupling, not reuse; they also add latency to every request.",
+        "C": "Sharing a database couples them even more and breaks data ownership.",
+        "D": "Splitting further adds even more calls between the tightly linked parts."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A page needs data from 4 microservices. Each call takes 30 ms of work plus 10 ms of network time. The calls are independent. What is the page's data time if they run one after another, and if they run in parallel?",
+      "options": {
+        "A": "120 ms in sequence, 30 ms in parallel",
+        "B": "160 ms in sequence, 40 ms in parallel",
+        "C": "160 ms in sequence, 160 ms in parallel",
+        "D": "40 ms in sequence, 10 ms in parallel"
+      },
+      "answer": "B",
+      "explanation": "Each call costs 30 + 10 = 40 ms. In sequence the times add: 4 x 40 = 160 ms. In parallel they overlap, so the page waits only for the slowest call: 40 ms. Network time is part of each call, so it cannot be dropped.",
+      "why": {
+        "A": "This forgets the 10 ms network time on every call.",
+        "B": "Correct: 4 x 40 = 160 ms one by one; max(40) = 40 ms in parallel.",
+        "C": "Parallel calls overlap, so their times do not add up.",
+        "D": "40 ms is a single call, and 10 ms is only the network part of one call."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "To improve availability, a design keeps copies of sensitive patient data on five servers instead of one. Which quality attribute becomes harder to guarantee as a result?",
+      "options": {
+        "A": "Availability, since five copies make the data less reachable",
+        "B": "Usability, since users must choose which server to log into",
+        "C": "Security, since there are now five places to protect from attack",
+        "D": "Functionality, since copies remove features from the system"
+      },
+      "answer": "C",
+      "explanation": "Redundancy improves availability, but every copy of sensitive data is another place that must be secured, patched and access-controlled. This is a typical quality-attribute trade-off: availability up, security harder.",
+      "why": {
+        "A": "Copies are added to raise availability, which they do.",
+        "B": "A load balancer routes users; they do not pick a server themselves.",
+        "C": "Correct: more copies mean a larger attack surface to defend.",
+        "D": "Copies of data do not change what the system can do."
+      },
+      "topic": "Architectural design"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "To speed up read-only screens, a team lets the presentation layer query the data layer directly, skipping the business layer (relaxed layering). What is the main cost of this choice?",
+      "options": {
+        "A": "The screens become slower, because skipping a layer adds an extra network hop",
+        "B": "The business rules now run twice on every request, once in each of two layers",
+        "C": "The data layer must now call the presentation layer back to deliver its results",
+        "D": "The screens become coupled to the data schema, so data changes now break the UI"
+      },
+      "answer": "D",
+      "explanation": "Relaxed layering trades maintainability for performance. Removing a hop makes reads faster, but the presentation code now depends on table structure directly, and any business rules (such as hiding a field) are bypassed. A schema change can break screens that used to be shielded by the business layer.",
+      "why": {
+        "A": "Skipping a layer removes a hop; it makes the read faster, not slower.",
+        "B": "The business layer is skipped for these reads, so its rules run zero times.",
+        "C": "Data still flows back as return values; lower layers do not call upward.",
+        "D": "Correct: skipping the layer exposes the UI to every change in the data layer."
+      },
+      "topic": "Architectural design"
+    }
+  ]
+}

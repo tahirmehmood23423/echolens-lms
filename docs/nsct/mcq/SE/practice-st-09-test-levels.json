@@ -1,0 +1,1486 @@
+{
+  "course": "SE",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A reviewer compares the design document line by line with the approved SRS to confirm that every requirement is handled. Which activity is this?",
+      "options": {
+        "A": "Verification, because it checks the work against its specification",
+        "B": "Validation, because it confirms the product meets the users' real needs",
+        "C": "Acceptance testing, because the SRS was approved by the client",
+        "D": "System testing, because the whole design is being examined"
+      },
+      "answer": "A",
+      "explanation": "Verification asks 'are we building the product right?': it compares one work product (the design) with the document it was built from (the SRS). Nothing is shown to users and no code runs. Validation would ask whether the product suits the users' real needs, for example through a demo or acceptance test.",
+      "why": {
+        "A": "Correct: design is compared with its specification, which is verification.",
+        "B": "Validation judges fitness for real needs with users, not a document-to-document check.",
+        "C": "Acceptance testing runs the finished system with the client; this is a desk review.",
+        "D": "System testing executes the whole built system; here only a document is read."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "The specification says orders of 10 items or fewer pay a fixed shipping fee. A programmer writes `if (qty < 10)`, and a customer who orders exactly 10 items is charged the wrong fee. In this story, what is the fault?",
+      "options": {
+        "A": "The programmer's slip of thinking while writing the line",
+        "B": "The wrong condition qty < 10 that sits in the code",
+        "C": "The wrong shipping fee that the customer is charged",
+        "D": "The specification sentence that says 10 items or fewer"
+      },
+      "answer": "B",
+      "explanation": "The chain is error, then fault, then failure. The programmer's slip is the error (a human action). The wrong code it leaves behind, `qty < 10` instead of `qty <= 10`, is the fault (defect). The wrong fee the customer sees when that code runs with qty = 10 is the failure.",
+      "why": {
+        "A": "The human slip is the error that caused the fault, not the fault.",
+        "B": "Correct: the fault is the defective code itself.",
+        "C": "The visible wrong fee is the failure, which appears when the fault runs.",
+        "D": "The specification is correct here; the code disagrees with it."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A function contains a fault, but no test and no user ever calls that function. Which statement is true?",
+      "options": {
+        "A": "There is no fault, because a fault needs a visible wrong result",
+        "B": "A failure has already happened, because the code itself is wrong",
+        "C": "The fault exists, but it causes no failure until that code runs",
+        "D": "The fault turns into an error the next time the program is built"
+      },
+      "answer": "C",
+      "explanation": "A fault is the wrong code; it exists whether or not anyone runs it. A failure is the observable wrong behaviour, and it can only appear when the faulty code is executed (with an input that triggers it). So an unexecuted fault is latent: real, but not yet seen.",
+      "why": {
+        "A": "That describes a failure; a fault is the wrong code, seen or not.",
+        "B": "A failure needs the code to run and misbehave; it has not run.",
+        "C": "Correct: faults are latent until executed; only then can a failure appear.",
+        "D": "An error is the human mistake that came first, not a later stage."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A developer tests calculateTax() on its own, replacing the database it normally reads with a fake object that returns fixed tax rates. Which test level is this?",
+      "options": {
+        "A": "Integration testing",
+        "B": "System testing",
+        "C": "Acceptance testing",
+        "D": "Unit testing"
+      },
+      "answer": "D",
+      "explanation": "One function is tested in isolation by its developer, and its dependency (the database) is replaced by a fake. That is the definition of unit testing. Integration testing would join the real database module to check the interface between them.",
+      "why": {
+        "A": "Integration testing would use the real database to test the interface.",
+        "B": "System testing checks the whole integrated system against the SRS.",
+        "C": "Acceptance testing is done by the client or users, not one developer.",
+        "D": "Correct: one unit, in isolation, by the developer, with a fake dependency."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "The low-level DatabaseAccess module is finished, but the OrderService module that will call it has not been written yet. What does the tester write to exercise DatabaseAccess now?",
+      "options": {
+        "A": "A driver that calls DatabaseAccess and checks its results",
+        "B": "A stub that replaces DatabaseAccess and returns fixed data",
+        "C": "A mock user interface that shows the database rows on screen",
+        "D": "Nothing: the module has to wait for big bang integration"
+      },
+      "answer": "A",
+      "explanation": "The missing piece is the caller (OrderService), so something must stand in for the module that calls. That stand-in is a driver, and it is typical of bottom-up integration. A stub stands in for a module that is called, which here is DatabaseAccess itself, the very thing we want to test.",
+      "why": {
+        "A": "Correct: a driver stands in for the missing caller.",
+        "B": "A stub replaces a called module; DatabaseAccess is the module under test.",
+        "C": "A user interface is not needed; a small calling program is enough.",
+        "D": "Waiting for big bang delays testing and makes faults hard to locate."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which integration approach leaves the top-level module (for example the main menu) to be integrated and tested last?",
+      "options": {
+        "A": "Top-down integration",
+        "B": "Bottom-up integration",
+        "C": "Big bang integration",
+        "D": "Sandwich (hybrid) integration"
+      },
+      "answer": "B",
+      "explanation": "Bottom-up integration starts with the lowest-level modules, using drivers to call them, and works upward. The top module is therefore the last to join. Top-down starts with it, big bang joins everything at once, and sandwich works from the top and the bottom at the same time.",
+      "why": {
+        "A": "Top-down integrates the top module first and stubs the rest.",
+        "B": "Correct: bottom-up climbs from the leaves, so the top comes last.",
+        "C": "Big bang joins every module in one step; nothing is 'last'.",
+        "D": "Sandwich tests the top layer from the start, working down with stubs."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Twelve modules are combined in one step and the very first run fails. Why is big bang integration a poor choice here?",
+      "options": {
+        "A": "It needs a stub for every one of the twelve modules before it can start",
+        "B": "It needs a driver for each module, which doubles the coding effort",
+        "C": "The fault could be in any module or interface, so it is hard to locate",
+        "D": "It can only be used when every module is written in the same language"
+      },
+      "answer": "C",
+      "explanation": "Big bang joins all modules at once, so a failure gives almost no clue where the fault is: any of 12 modules or any interface between them. Incremental approaches add one module at a time, so a new failure points at the module just added. Big bang needs no stubs or drivers at all, because every real module is present.",
+      "why": {
+        "A": "Big bang uses the real modules, so it needs no stubs.",
+        "B": "Drivers are a bottom-up tool; big bang needs none.",
+        "C": "Correct: with everything joined at once, fault localisation is hard.",
+        "D": "Integration strategy has nothing to do with programming language."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A games studio gives a pre-release build to 500 players, who play it on their own PCs at home and report problems. What kind of testing is this?",
+      "options": {
+        "A": "Alpha testing",
+        "B": "Smoke testing",
+        "C": "System testing",
+        "D": "Beta testing"
+      },
+      "answer": "D",
+      "explanation": "Real external users try a pre-release version in their own environment: that is beta testing, a form of acceptance testing. Alpha testing happens at the developer's site, usually with internal staff, before beta.",
+      "why": {
+        "A": "Alpha testing is done at the developer's site, not in players' homes.",
+        "B": "Smoke testing is a quick internal check that a build starts.",
+        "C": "System testing is done by the independent QA team, not by end users.",
+        "D": "Correct: real users, their own site, before release."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "An independent QA team tests the fully integrated hospital system against the whole SRS: every feature, plus a check that pages load within 2 seconds. Which test level is this?",
+      "options": {
+        "A": "System testing",
+        "B": "Integration testing",
+        "C": "Acceptance testing",
+        "D": "Unit testing"
+      },
+      "answer": "A",
+      "explanation": "System testing checks the whole integrated system against its requirements, both functional (every feature) and non-functional (the 2-second response time). It is usually done by an independent QA team using black box techniques. Acceptance testing would be done by the hospital itself to decide whether to accept the system.",
+      "why": {
+        "A": "Correct: whole system, whole SRS, independent QA, including non-functional checks.",
+        "B": "Integration testing focuses on interfaces between modules, not the full SRS.",
+        "C": "Acceptance testing is done by the client or users, not the QA team.",
+        "D": "Unit testing covers single functions or classes in isolation."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which single test input gives 100% statement coverage of this Python function?",
+      "code": "def fee(x):\n    f = 10\n    if x > 100:\n        f = 0\n    return f",
+      "lang": "python",
+      "options": {
+        "A": "fee(100)",
+        "B": "fee(150)",
+        "C": "fee(50)",
+        "D": "fee(-1)"
+      },
+      "answer": "B",
+      "explanation": "The body has 4 statements: f = 10, the if, f = 0 and return. Only an input with x > 100 enters the if body, so only fee(150) runs all 4 statements (4/4 = 100%). fee(100) checks 100 > 100, which is false, so f = 0 is skipped and coverage is 3/4 = 75%.",
+      "why": {
+        "A": "100 > 100 is false; the strict > excludes 100, so f = 0 is skipped.",
+        "B": "Correct: 150 > 100 is true, so all four statements run.",
+        "C": "50 takes the false branch, so f = 0 never runs (75%).",
+        "D": "A negative value also takes the false branch and skips f = 0."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Which statement about white box coverage criteria is always true?",
+      "options": {
+        "A": "100% statement coverage guarantees 100% branch coverage",
+        "B": "100% statement coverage guarantees 100% path coverage",
+        "C": "100% branch coverage guarantees 100% statement coverage",
+        "D": "100% branch coverage guarantees 100% path coverage"
+      },
+      "answer": "C",
+      "explanation": "Every statement lies on some branch outcome (or on the straight-line code everyone runs), so taking every branch outcome runs every statement. The reverse fails: an if with no else can have all its statements run while the false branch is never taken. Path coverage is stronger than both, because paths combine branch outcomes.",
+      "why": {
+        "A": "An if without else can reach 100% statements with its false branch untaken.",
+        "B": "Statement coverage is the weakest criterion; it says nothing about paths.",
+        "C": "Correct: branch coverage subsumes statement coverage.",
+        "D": "Two sequential ifs need 4 paths but branch coverage needs only 2 tests."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "What is the cyclomatic complexity V(G) of this C fragment?",
+      "code": "if (marks >= 85) grade = 'A';\nelse if (marks >= 70) grade = 'B';\nelse if (marks >= 50) grade = 'C';\nelse grade = 'F';",
+      "lang": "c",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "8",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Count the decisions: three conditions (>= 85, >= 70, >= 50), so V(G) = 3 + 1 = 4. The final plain else is not a new decision; it is the false outcome of the third test. There are also exactly 4 routes through the chain (A, B, C, F).",
+      "why": {
+        "A": "3 counts the decisions but forgets the + 1.",
+        "B": "5 wrongly counts the final else as another decision.",
+        "C": "8 = 2^3 treats the chain like three independent ifs; an else-if chain has 4 routes.",
+        "D": "Correct: 3 decision points + 1 = 4."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "The control flow graph of one function (one connected component) has 14 edges and 11 nodes. What is its cyclomatic complexity?",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "4",
+        "D": "25"
+      },
+      "answer": "A",
+      "explanation": "Use V(G) = E - N + 2P with P = 1: 14 - 11 + 2 = 5. So at least 5 test cases are needed for basis path coverage.",
+      "why": {
+        "A": "Correct: 14 - 11 + 2 x 1 = 5.",
+        "B": "3 is E - N; it forgets the + 2P term.",
+        "C": "4 adds only 1 instead of 2P = 2.",
+        "D": "25 adds edges and nodes; the formula subtracts them."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A function has cyclomatic complexity 6. What does this number tell the tester?",
+      "options": {
+        "A": "Exactly 6 test cases will execute every possible path through the code",
+        "B": "At least 6 test cases are needed to cover its basis (independent) paths",
+        "C": "The function contains exactly 6 statements that must each be covered",
+        "D": "The function contains 6 defects that the tests are expected to find"
+      },
+      "answer": "B",
+      "explanation": "V(G) equals the number of linearly independent paths, which is the minimum number of tests for basis path coverage. It is not the number of all paths: with loops or sequential decisions there can be far more (or infinitely many) complete paths. It measures decision structure, not statements or defects.",
+      "why": {
+        "A": "All paths can far exceed V(G); three sequential ifs give V(G) = 4 but 8 paths.",
+        "B": "Correct: V(G) = number of independent paths = minimum basis path tests.",
+        "C": "V(G) counts decisions + 1, not statements.",
+        "D": "Complexity predicts risk; it is not a count of defects."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A new nightly build arrives. Before any deeper testing, a tester spends 10 minutes checking that the app starts, users can log in and the main screen loads. What is this called?",
+      "options": {
+        "A": "Sanity testing",
+        "B": "Regression testing",
+        "C": "Smoke testing",
+        "D": "Stress testing"
+      },
+      "answer": "C",
+      "explanation": "A quick, broad and shallow check that the main functions of a new build work ('does it switch on?') is smoke testing. If it fails, the build is rejected before wasting time on detailed tests. Sanity testing is narrower: it checks that one specific fix works.",
+      "why": {
+        "A": "Sanity testing checks one specific fix or feature, not the whole build.",
+        "B": "Regression testing re-runs the existing suite and takes far longer.",
+        "C": "Correct: broad, shallow, quick check of a new build.",
+        "D": "Stress testing pushes load beyond limits; nothing here is about load."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "After upgrading a logging library, the team re-runs all 800 tests that passed last week, to make sure nothing that used to work has broken. Which kind of testing is this?",
+      "options": {
+        "A": "Sanity testing",
+        "B": "Mutation testing",
+        "C": "Acceptance testing",
+        "D": "Regression testing"
+      },
+      "answer": "D",
+      "explanation": "Re-running existing tests after any change (a fix, a new feature or, as here, a library upgrade) to catch unintended side effects is regression testing. Because it is repeated after every change, it is the main reason to automate tests in CI.",
+      "why": {
+        "A": "Sanity testing checks one fix narrowly, not the whole old suite.",
+        "B": "Mutation testing changes the code to grade the tests; nothing is mutated here.",
+        "C": "Acceptance testing is the client's go/no-go decision, not a re-run.",
+        "D": "Correct: re-running old tests after a change to catch breakage."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A web app is run at its normal expected load for 48 hours without stopping, to see whether memory use slowly grows until it crashes. Which performance test is this?",
+      "options": {
+        "A": "Soak (endurance) testing",
+        "B": "Stress (breaking point) testing",
+        "C": "Spike (sudden burst) testing",
+        "D": "Load (peak volume) testing"
+      },
+      "answer": "A",
+      "explanation": "Normal load held for a long time, looking for slow problems such as memory leaks or growing log files, is soak or endurance testing. The key is duration, not the amount of load. Stress testing raises the load beyond limits, and spike testing applies a sudden jump.",
+      "why": {
+        "A": "Correct: normal load over a long period finds slow leaks.",
+        "B": "Stress testing pushes past capacity; here the load stays normal.",
+        "C": "Spike testing is a sudden jump in traffic, not 48 steady hours.",
+        "D": "Load testing checks expected volume over a short run; the long duration is the point here."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A team meets to examine source code, with a moderator, a reader and a recorder, using a checklist of common defects. No code is run. What is this?",
+      "options": {
+        "A": "A walkthrough, a kind of dynamic testing",
+        "B": "A formal inspection, a kind of static testing",
+        "C": "A unit test session, a kind of white box testing",
+        "D": "A smoke test, a kind of acceptance testing"
+      },
+      "answer": "B",
+      "explanation": "Defined roles (moderator, reader, recorder), a checklist and a defect log are the marks of a formal inspection. Because the code is examined, not executed, it is static testing. A walkthrough is informal and led by the author, and it is also static.",
+      "why": {
+        "A": "A walkthrough is informal and author-led, and it is static, not dynamic.",
+        "B": "Correct: formal roles and a checklist, with no execution.",
+        "C": "Unit testing runs code; here nothing is executed.",
+        "D": "A smoke test runs the build quickly; it has no roles or checklist."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A team's test suite takes 3 hours to run because 70% of its tests drive the full user interface in a browser. What does the test pyramid suggest?",
+      "options": {
+        "A": "Add more UI tests so that every screen is checked end to end each run",
+        "B": "Replace all of the unit tests with integration tests to save run time",
+        "C": "Move most logic checks into fast unit tests and keep only a few UI tests",
+        "D": "Run the UI tests only after the product has been released to users"
+      },
+      "answer": "C",
+      "explanation": "The pyramid says: many fast unit tests at the base, fewer integration tests, and very few slow end-to-end UI tests at the top. This suite is upside down (an 'ice-cream cone'). Business logic checked through the UI can usually be checked directly with unit tests in milliseconds, which cuts the run time and the fragility.",
+      "why": {
+        "A": "More UI tests make the suite slower and more fragile, the opposite of the pyramid.",
+        "B": "Integration tests are slower than unit tests; removing the base makes it worse.",
+        "C": "Correct: push checks down to fast unit tests, keep a thin UI layer.",
+        "D": "Testing only after release lets users find the defects."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "This Python snippet computes the defect removal efficiency (DRE) of a release, as a whole-number percentage. What does it print?",
+      "code": "before, after = 168, 32\ndre = before / (before + after) * 100\nprint(round(dre))",
+      "lang": "python",
+      "options": {
+        "A": "19",
+        "B": "16",
+        "C": "81",
+        "D": "84"
+      },
+      "answer": "D",
+      "explanation": "DRE = defects found before release / (before + after). Here 168 / (168 + 32) = 168 / 200 = 0.84, and x 100 gives 84. So 84% of all known defects were removed before customers saw them.",
+      "why": {
+        "A": "19 is 32 / 168 x 100: after over before, upside down.",
+        "B": "16 is 32 / 200 x 100: the share that escaped, not the share removed.",
+        "C": "81 is (168 - 32) / 168 x 100, which is not the DRE formula.",
+        "D": "Correct: 168 / 200 x 100 = 84."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A module of 7,200 lines of code has 18 known defects. What is its defect density?",
+      "options": {
+        "A": "2.5 defects per KLOC",
+        "B": "0.25 defects per KLOC",
+        "C": "400 defects per KLOC",
+        "D": "25 defects per KLOC"
+      },
+      "answer": "A",
+      "explanation": "Defect density = defects / size in KLOC. 7,200 lines = 7.2 KLOC, so 18 / 7.2 = 2.5 defects per KLOC.",
+      "why": {
+        "A": "Correct: 18 / 7.2 = 2.5.",
+        "B": "0.25 divides by 72 instead of 7.2; the KLOC conversion slipped a place.",
+        "C": "400 is 7,200 / 18, lines per defect, the formula upside down.",
+        "D": "25 divides by 0.72; the KLOC conversion slipped the other way."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A mutation tool creates 50 mutants. 5 of them are equivalent (no test can ever tell them apart from the original), and the test suite kills 36 of the rest. What is the mutation score?",
+      "options": {
+        "A": "72%",
+        "B": "80%",
+        "C": "90%",
+        "D": "10%"
+      },
+      "answer": "B",
+      "explanation": "Equivalent mutants cannot be killed, so they are left out: 50 - 5 = 45 killable mutants. Mutation score = 36 / 45 = 0.8 = 80%.",
+      "why": {
+        "A": "72% is 36 / 50; it wrongly keeps the 5 equivalent mutants in the total.",
+        "B": "Correct: 36 / (50 - 5) = 36 / 45 = 80%.",
+        "C": "90% is 45 / 50, the share of killable mutants, not the share killed.",
+        "D": "10% is 5 / 50, the share of equivalent mutants."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python script runs a small test suite against three mutants of is_adult(). What does it print?",
+      "code": "def orig(age): return age >= 18\nmutants = [lambda a: a > 18, lambda a: a <= 18, lambda a: a >= 19]\ntests = [30, 10]\nkilled = 0\nfor m in mutants:\n    if any(m(t) != orig(t) for t in tests):\n        killed += 1\nprint(killed, \"of\", len(mutants))",
+      "lang": "python",
+      "options": {
+        "A": "3 of 3",
+        "B": "2 of 3",
+        "C": "1 of 3",
+        "D": "0 of 3"
+      },
+      "answer": "C",
+      "explanation": "A mutant is killed if some test gives a different result from the original. For 30: orig True; > 18 True, <= 18 False, >= 19 True. For 10: orig False; > 18 False, <= 18 True, >= 19 False. Only the <= 18 mutant ever differs, so killed = 1. Tests far from the boundary 18 cannot tell > from >=.",
+      "why": {
+        "A": "Killing all three needs a test at the boundary, such as 18.",
+        "B": "The > 18 mutant agrees with the original on both 30 and 10, so it survives.",
+        "C": "Correct: only the <= 18 mutant gives a different answer.",
+        "D": "The <= 18 mutant flips both answers, so at least one mutant dies."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A test suite for this Python function contains only label(15), and it passes. Which statement is true?",
+      "code": "def label(x):\n    if x > 10:\n        y = \"big\"\n    return y",
+      "lang": "python",
+      "options": {
+        "A": "Statement coverage is only 75%, because the false branch has a statement",
+        "B": "Branch coverage is already 100%, since the only if statement was run",
+        "C": "The function is correct, because every statement ran without an error",
+        "D": "Statement coverage is 100%, but a branch test with x <= 10 would crash"
+      },
+      "answer": "D",
+      "explanation": "label(15) runs all three statements (if, y = 'big', return), so statement coverage is 100%. But the false branch of the if is never taken. Branch coverage forces a test like label(5), where y is never assigned and return y raises UnboundLocalError. This is the classic case of a fault that statement coverage misses.",
+      "why": {
+        "A": "There is no statement on the false branch; all 3 statements ran (100%).",
+        "B": "Only the true outcome was taken, so branch coverage is 50%.",
+        "C": "label(5) raises UnboundLocalError, so the function is not correct.",
+        "D": "Correct: all statements ran, yet the untaken false branch hides a crash."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "What is the minimum number of test cases that gives 100% branch coverage of this C fragment? (a and b can be set independently.)",
+      "code": "if (a > 0) x = x + 1;\nif (b > 0) x = x * 2;",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "There are 4 branch outcomes: a > 0 true/false and b > 0 true/false. One test can take one outcome of each decision, so test 1 (a = 1, b = 1) takes both trues and test 2 (a = 0, b = 0) takes both falses. 2 tests cover all 4 outcomes. Covering all 4 paths would need 4 tests, but that is path coverage.",
+      "why": {
+        "A": "Correct: (a>0, b>0) then (a<=0, b<=0) covers all four outcomes.",
+        "B": "4 is the number of paths (TT, TF, FT, FF), which path coverage needs.",
+        "C": "One test takes only one outcome of each decision, so 2 outcomes stay untaken.",
+        "D": "3 tests work but are not the minimum; the two decisions are independent."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "For this C fragment, how many distinct complete paths are there, and what is its cyclomatic complexity?",
+      "code": "if (late)    fine = fine + 50;\nif (damaged) fine = fine + 200;\nif (student) fine = fine / 2;",
+      "lang": "c",
+      "options": {
+        "A": "6 paths, V(G) = 4",
+        "B": "8 paths, V(G) = 4",
+        "C": "8 paths, V(G) = 3",
+        "D": "4 paths, V(G) = 8"
+      },
+      "answer": "B",
+      "explanation": "Each if is independent and has two outcomes, so the number of complete paths multiplies: 2 x 2 x 2 = 8. Cyclomatic complexity adds instead: 3 decisions + 1 = 4. So 4 tests give basis path coverage while 8 are needed for full path coverage.",
+      "why": {
+        "A": "6 adds 2 + 2 + 2; independent ifs multiply their outcomes.",
+        "B": "Correct: paths 2 x 2 x 2 = 8; V(G) = 3 + 1 = 4.",
+        "C": "V(G) = 3 forgets the + 1 after counting three decisions.",
+        "D": "This swaps the two numbers: V(G) counts independent paths, which is the smaller."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "What is the cyclomatic complexity of this C fragment?",
+      "code": "for (i = 0; i < n; i++) {\n    if (a[i] < 0)\n        neg++;\n}",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "n + 1"
+      },
+      "answer": "C",
+      "explanation": "There are two decision points: the loop condition i < n and the if condition a[i] < 0. V(G) = 2 + 1 = 3. The number does not depend on n: a loop is one decision however many times it runs.",
+      "why": {
+        "A": "2 counts only the if, or forgets the + 1; the loop test is a decision too.",
+        "B": "4 counts the loop as two decisions; a for loop has one condition.",
+        "C": "Correct: 2 decisions (for, if) + 1 = 3.",
+        "D": "V(G) is a fixed property of the code; it does not grow with n."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Count each simple condition inside a compound condition as its own decision point (the convention used for basis path testing). What is V(G) of this C fragment?",
+      "code": "if (age >= 18 && hasID)\n    allow();\nelse\n    deny();",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Under this convention, `age >= 18 && hasID` is split into two decision nodes: first age >= 18, then (if it is true) hasID. So there are 2 decision points and V(G) = 2 + 1 = 3. The 3 basis paths are: age < 18 (deny), age >= 18 without ID (deny), and age >= 18 with ID (allow).",
+      "why": {
+        "A": "2 counts the whole if as one decision, which the stated convention rules out.",
+        "B": "4 also counts the else as a decision; else is just the false outcome.",
+        "C": "1 is the complexity of straight-line code with no decisions.",
+        "D": "Correct: two simple conditions = 2 decisions, + 1 = 3."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "For the decision `if (isAdmin || isOwner) allowEdit();` a tester runs two tests: (isAdmin = T, isOwner = F) and (isAdmin = F, isOwner = T). Which coverage do these tests achieve?",
+      "options": {
+        "A": "Condition coverage, but not branch coverage",
+        "B": "Branch coverage, but not condition coverage",
+        "C": "Both condition coverage and branch coverage",
+        "D": "Neither condition coverage nor branch coverage"
+      },
+      "answer": "A",
+      "explanation": "Each simple condition takes both true and false (isAdmin: T then F; isOwner: F then T), so condition coverage is achieved. But T || F and F || T are both true, so the decision never takes its false branch and branch coverage is only 50%. Adding (F, F) would complete it.",
+      "why": {
+        "A": "Correct: every condition is both T and F, but the decision is always true.",
+        "B": "Both tests make the decision true, so the false branch is missing.",
+        "C": "Branch coverage fails because the decision is never false.",
+        "D": "Condition coverage is met: each condition took both values."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Which set of tests (values of A, B) achieves MC/DC for the decision (A && B)?",
+      "options": {
+        "A": "(F,F), (F,T), (T,F)",
+        "B": "(T,T), (F,T), (T,F)",
+        "C": "(T,T), (F,F)",
+        "D": "(T,F), (F,T)"
+      },
+      "answer": "B",
+      "explanation": "MC/DC needs, for each condition, a pair of tests where only that condition changes and the outcome changes. (T,T) gives true; (F,T) changes only A and gives false, so A is shown. (T,F) changes only B and gives false, so B is shown. That is n + 1 = 3 tests for 2 conditions.",
+      "why": {
+        "A": "Without (T,T) the outcome is always false, so no condition ever flips it.",
+        "B": "Correct: TT vs FT shows A, TT vs TF shows B.",
+        "C": "(T,T) and (F,F) change both conditions at once, so neither is shown alone.",
+        "D": "Both tests give false; with no outcome change nothing is shown."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Why is 100% path coverage usually impossible for a function that contains a loop?",
+      "options": {
+        "A": "Loops contain no branches, so path tools cannot measure them at all",
+        "B": "A loop body runs only once per test, so the other paths stay hidden",
+        "C": "Each extra loop iteration makes a new path, so paths can be unlimited",
+        "D": "Path coverage counts statements, and loop statements are not counted"
+      },
+      "answer": "C",
+      "explanation": "A path is a complete route from entry to exit. Going round a loop 0, 1, 2, 3... times gives a different path each time, so with an unbounded loop the number of paths is unbounded. That is why basis path testing (V(G) independent paths) is used instead of all paths.",
+      "why": {
+        "A": "A loop condition is a branch: continue or exit.",
+        "B": "A loop body can run many times in one test.",
+        "C": "Correct: 0, 1, 2, ... iterations each give a different path.",
+        "D": "Path coverage counts routes, not statements."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "The user interface that will call parse_date() has not been built yet. What role does this Python script play?",
+      "code": "from dates import parse_date\n\nfor text, want in [(\"2026-12-12\", (2026, 12, 12)), (\"2026-02-30\", None)]:\n    got = parse_date(text)\n    print(text, \"PASS\" if got == want else \"FAIL\")",
+      "lang": "python",
+      "options": {
+        "A": "A test stub: it stands in for a module that parse_date() itself calls",
+        "B": "A test oracle only: it holds expected values without calling any code",
+        "C": "A mutant: a changed copy of parse_date() used to grade the test suite",
+        "D": "A test driver: it calls the module under test and checks the results"
+      },
+      "answer": "D",
+      "explanation": "The script takes the place of the missing caller (the UI): it calls parse_date() with inputs and compares what comes back with expected values. A stand-in for a calling module is a driver, typical of bottom-up testing. A stub would replace something parse_date() calls.",
+      "why": {
+        "A": "A stub is called by the unit; here the script does the calling.",
+        "B": "The want values act as an oracle, but the script also calls the code, so its role is driver.",
+        "C": "A mutant changes the code under test; this script does not change parse_date().",
+        "D": "Correct: it stands in for the caller and exercises the unit."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "M1 calls M2 and M3; M2 calls M4 and M5; M3 calls M6. In top-down integration, M1 and M2 have been integrated and are now being tested together. How many stubs are needed?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "Stubs replace modules that are called by real (integrated) modules but are not integrated yet. M1 calls M3 (not integrated) and M2 calls M4 and M5 (not integrated): 3 stubs. M6 needs no stub yet, because its only caller M3 is itself still a stub.",
+      "why": {
+        "A": "Correct: stubs for M3, M4 and M5.",
+        "B": "4 adds a stub for M6, but only the stub M3 would call it.",
+        "C": "2 is the count when M1 alone is tested (stubs for M2 and M3).",
+        "D": "5 counts every module except M1, as if M2 were also a stub."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "M1 calls M2 and M3; M2 calls M4 and M5; M3 calls M6. In bottom-up integration, which modules are tested first, and what stands in for their callers?",
+      "options": {
+        "A": "M1 on its own, with stubs standing in for M2 and M3",
+        "B": "M4, M5 and M6, with drivers standing in for M2 and M3",
+        "C": "M2 and M3, with stubs for M4 to M6 and a driver for M1",
+        "D": "M4, M5 and M6, with stubs standing in for M2 and M3"
+      },
+      "answer": "B",
+      "explanation": "Bottom-up starts at the leaves of the call tree, which are M4, M5 and M6. Their real callers (M2 and M3) do not exist yet, so drivers call them. Then M2 and M3 join (with a driver for M1), and M1 comes last.",
+      "why": {
+        "A": "Starting at M1 with stubs is top-down, not bottom-up.",
+        "B": "Correct: leaves first, with drivers replacing the missing callers.",
+        "C": "Starting in the middle with both stubs and drivers is sandwich.",
+        "D": "Callers are replaced by drivers; stubs replace called modules."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Before signing off, nurses and doctors at the client hospital run their real daily tasks on the new system to decide whether to accept it. Which test level is this?",
+      "options": {
+        "A": "System testing",
+        "B": "Integration testing",
+        "C": "User acceptance testing",
+        "D": "Alpha testing by the developers"
+      },
+      "answer": "C",
+      "explanation": "The client's own users check that the system meets their real needs and decide whether to accept it: user acceptance testing (UAT), the last level before release. It is validation, not verification.",
+      "why": {
+        "A": "System testing is done by the independent QA team against the SRS.",
+        "B": "Integration testing checks interfaces between modules.",
+        "C": "Correct: real users decide whether to accept the system.",
+        "D": "Alpha testing is at the developer's site; this is the client's sign-off."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Which of these activities is validation rather than verification?",
+      "options": {
+        "A": "Checking that the class diagram matches every requirement in the SRS",
+        "B": "Running a static analysis tool to find unused variables in the code",
+        "C": "Inspecting the test plan against the company's testing standard",
+        "D": "Showing a working prototype to the shop owner to see if it suits the shop"
+      },
+      "answer": "D",
+      "explanation": "Validation asks whether we are building the right product, so it involves the customer judging fitness for their real need, as in a prototype demo. The other three compare a work product with a specification, rule or standard: that is verification.",
+      "why": {
+        "A": "Class diagram against SRS compares with a specification: verification.",
+        "B": "Static analysis checks code against rules: verification.",
+        "C": "A test plan inspected against a standard is verification.",
+        "D": "Correct: the customer judges whether it suits the real need."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A bug in the password reset email was fixed. In the new build, a tester checks only that the reset email now arrives with a working link, then moves on. What is this?",
+      "options": {
+        "A": "Sanity testing",
+        "B": "Smoke testing",
+        "C": "Regression testing",
+        "D": "Soak testing"
+      },
+      "answer": "A",
+      "explanation": "A narrow, focused check that one specific fix works is sanity testing. Checking that the fix broke nothing else would be regression testing, and a broad check that the build starts would be smoke testing.",
+      "why": {
+        "A": "Correct: narrow check of one fix.",
+        "B": "Smoke testing is a broad check of the main functions of a new build.",
+        "C": "Regression testing re-runs old tests to find side effects elsewhere.",
+        "D": "Soak testing holds normal load for a long time."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Concert tickets go on sale at 10:00 and traffic jumps from 1,000 to 50,000 users within one minute. Which performance test best checks that the site survives this?",
+      "options": {
+        "A": "Soak testing",
+        "B": "Spike testing",
+        "C": "Load testing at the usual daily volume",
+        "D": "Usability testing"
+      },
+      "answer": "B",
+      "explanation": "A sudden, sharp jump in traffic is exactly what spike testing applies. Soak testing holds normal load for hours, and load testing at the usual volume never reaches 50,000 users or the sudden jump.",
+      "why": {
+        "A": "Soak testing is about long duration at normal load.",
+        "B": "Correct: spike testing applies a sudden burst of users.",
+        "C": "The usual daily volume is far below the 50,000-user burst.",
+        "D": "Usability testing checks ease of use, not traffic."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python test replaces the real email service with a fake that records each call. What does it print?",
+      "code": "calls = []\ndef send_email_fake(to, msg):\n    calls.append(to)\n\ndef notify_overdue(books, send):\n    for title, days in books:\n        if days > 14:\n            send(\"member@lib.pk\", title + \" is overdue\")\n\nnotify_overdue([(\"SE\", 20), (\"DB\", 14), (\"OS\", 15)], send_email_fake)\nprint(len(calls))",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "The fake stands in for the email service, so the unit can be tested without sending real mail. Trace: SE has 20 > 14, so one call; DB has 14 > 14, which is false, so no call; OS has 15 > 14, so one call. calls holds 2 entries.",
+      "why": {
+        "A": "3 counts DB too, but 14 > 14 is false.",
+        "B": "1 misses OS; 15 is greater than 14.",
+        "C": "Correct: SE (20) and OS (15) are over 14; DB (14) is not.",
+        "D": "The fake records calls in the list, so it is not empty."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code records which branch outcomes run. After the two tests, what does it print?",
+      "code": "covered = set()\ndef grade(m):\n    if m >= 50:\n        covered.add(\"pass-T\")\n        if m >= 80:\n            covered.add(\"A-T\")\n        else:\n            covered.add(\"A-F\")\n    else:\n        covered.add(\"pass-F\")\n\nfor m in [90, 65]:\n    grade(m)\nprint(len(covered), \"of 4 branches\")",
+      "lang": "python",
+      "options": {
+        "A": "4 of 4 branches",
+        "B": "2 of 4 branches",
+        "C": "1 of 4 branches",
+        "D": "3 of 4 branches"
+      },
+      "answer": "D",
+      "explanation": "m = 90 takes pass-T and A-T. m = 65 takes pass-T again and A-F. A set keeps each label once, so it holds pass-T, A-T and A-F: 3 of 4. The pass-F outcome needs a test with m below 50, so branch coverage is 75%.",
+      "why": {
+        "A": "No test has m < 50, so pass-F is never added.",
+        "B": "2 counts only one test's outcomes; 65 adds A-F.",
+        "C": "1 forgets that each test adds a label in the inner if too.",
+        "D": "Correct: pass-T, A-T and A-F are covered; pass-F is not."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A flow graph analysed as one unit holds two separate functions (2 connected components), with 15 edges and 13 nodes in total. What is V(G) = E - N + 2P?",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "3",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "With P = 2: V(G) = 15 - 13 + 2 x 2 = 2 + 4 = 6. It equals the sum of the two functions' complexities, since each component contributes its own + 2.",
+      "why": {
+        "A": "Correct: 15 - 13 + 4 = 6.",
+        "B": "4 uses P = 1 and ignores the second component.",
+        "C": "3 adds only 1 to E - N.",
+        "D": "2 is just E - N, with no 2P term."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A planar flow graph divides the page into 4 enclosed regions plus the unbounded outer region. What is the cyclomatic complexity?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "When V(G) is computed from regions, the outer region is counted too. So V(G) = 4 enclosed + 1 outer = 5.",
+      "why": {
+        "A": "4 leaves out the outer region, which the rule counts.",
+        "B": "Correct: 4 enclosed regions + the outer region = 5.",
+        "C": "6 adds an extra + 1 as if using the decisions formula on top.",
+        "D": "3 subtracts instead of adding the outer region."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What is the cyclomatic complexity of this Python function?",
+      "code": "def classify(nums):\n    count = 0\n    for n in nums:\n        if n < 0:\n            continue\n        elif n % 2 == 0:\n            count += 2\n        else:\n            count += 1\n    return count",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "4",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "Decision points: the for loop (another item or stop), if n < 0, and elif n % 2 == 0. That is 3 decisions, so V(G) = 3 + 1 = 4. The plain else and the continue statement add no new decision.",
+      "why": {
+        "A": "3 forgets the + 1, or misses the loop as a decision.",
+        "B": "5 counts the else (or continue) as an extra decision.",
+        "C": "Correct: for, if, elif = 3 decisions, + 1 = 4.",
+        "D": "2 counts only the if and elif and treats the loop as plain code."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Counting each line of the function body as one statement, what statement coverage does the single test shipping(3, True) give for this Python function?",
+      "code": "def shipping(weight, express):\n    cost = 200\n    if weight > 5:\n        cost += 100\n    if express:\n        cost *= 2\n    return cost",
+      "lang": "python",
+      "options": {
+        "A": "67% (4 of 6)",
+        "B": "50% (3 of 6)",
+        "C": "100% (6 of 6)",
+        "D": "83% (5 of 6)"
+      },
+      "answer": "D",
+      "explanation": "The body has 6 statements. With weight = 3 and express = True: cost = 200 runs, if weight > 5 runs (false), cost += 100 is skipped, if express runs (true), cost *= 2 runs, return runs. 5 of 6 = 83%.",
+      "why": {
+        "A": "4 of 6 also skips cost *= 2, but express is True, so it runs.",
+        "B": "3 of 6 counts only the assignments and return as statements that ran.",
+        "C": "100% would need weight > 5 as well, so cost += 100 runs.",
+        "D": "Correct: only cost += 100 is skipped, so 5 / 6 = 83%."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "For this Python function, what branch coverage does the single test late_fee(10, False) give, and which second test brings branch coverage to 100%?",
+      "code": "def late_fee(days, member):\n    fee = 0\n    if days > 7:\n        fee = days * 20\n    if member:\n        fee = fee // 2\n    return fee",
+      "lang": "python",
+      "options": {
+        "A": "50%; add late_fee(3, True)",
+        "B": "50%; add late_fee(12, True)",
+        "C": "75%; add late_fee(3, False)",
+        "D": "100%; no second test is needed"
+      },
+      "answer": "A",
+      "explanation": "There are 4 branch outcomes: days > 7 true/false and member true/false. late_fee(10, False) takes days-true and member-false: 2 of 4 = 50%. The missing outcomes are days-false and member-true, and late_fee(3, True) takes both at once.",
+      "why": {
+        "A": "Correct: 2 of 4 outcomes, and (3, True) takes the two missing ones.",
+        "B": "12 takes days-true again, so days-false stays uncovered.",
+        "C": "A single test takes one outcome per decision, so it cannot reach 75%.",
+        "D": "The test runs most statements but takes only 2 of the 4 branch outcomes."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "What is the minimum number of test cases for 100% branch coverage of this C fragment?",
+      "code": "if (balance >= amount) {\n    if (amount > 50000) status = REVIEW;\n    else status = OK;\n}\nelse status = DECLINED;",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "Each test follows one route, and there are three routes: outer false (DECLINED), outer true and inner true (REVIEW), outer true and inner false (OK). Each route takes a branch outcome that no other route takes, so all three are needed. Unlike two sequential ifs, nested ifs cannot share outcomes across two tests.",
+      "why": {
+        "A": "2 works for sequential ifs; here the inner if is skipped when the outer is false.",
+        "B": "Correct: three routes, each with an outcome only it takes.",
+        "C": "4 assumes 2 x 2 combinations, but the inner if only runs when the outer is true.",
+        "D": "One test takes just one outcome of each decision."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A function has V(G) = 4. A tester's suite has 3 tests, each following a different independent path. Which conclusion is correct?",
+      "options": {
+        "A": "Basis path coverage is complete, because 3 paths is more than half of 4",
+        "B": "The function must be rewritten, because any V(G) above 3 is too complex",
+        "C": "At least one independent path is untested, so basis path coverage is incomplete",
+        "D": "Branch coverage cannot be reached until a fourth test has been added"
+      },
+      "answer": "C",
+      "explanation": "V(G) = 4 means a basis set has 4 independent paths, so basis path coverage needs at least 4 tests; 3 leave one path uncovered. Branch coverage may already be reached with 3 tests (it can need fewer tests than V(G)), and the usual 'too complex' warning starts above 10, not 3.",
+      "why": {
+        "A": "Coverage is not a majority vote; every independent path is needed.",
+        "B": "The common threshold for 'too complex' is above 10.",
+        "C": "Correct: basis path coverage needs V(G) = 4 tests, so one is missing.",
+        "D": "Branch coverage can need fewer tests than V(G), so 3 may already suffice."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "For this Python function, tests with age = 30 and age = 10 leave mutants M1 and M2 alive. Which single new test kills both?",
+      "code": "def is_adult(age): return age >= 18\n# surviving mutants\n#   M1: return age > 18\n#   M2: return age >= 19",
+      "lang": "python",
+      "options": {
+        "A": "age = 19",
+        "B": "age = 17",
+        "C": "age = 0",
+        "D": "age = 18"
+      },
+      "answer": "D",
+      "explanation": "A test kills a mutant when the mutant's answer differs from the original's. At age = 18: original 18 >= 18 is True, M1 18 > 18 is False, M2 18 >= 19 is False, so both die. At 19 all three say True, and at 17 or 0 all three say False.",
+      "why": {
+        "A": "At 19 the original and both mutants all return True.",
+        "B": "At 17 all three return False, so nothing is killed.",
+        "C": "0 is far from the boundary; all three return False.",
+        "D": "Correct: at 18 the original says True and both mutants say False."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A mutation tool changes `if x > 0:` to `if x >= 0:` in this Python function, and no test can ever kill the mutant. Why?",
+      "code": "def magnitude(x):\n    if x > 0:\n        return x\n    return -x",
+      "lang": "python",
+      "options": {
+        "A": "At x = 0 both versions return 0, so the mutant is an equivalent mutant",
+        "B": "The test suite is too small; one boundary test at x = 0 would kill it",
+        "C": "The mutant only changes how the code looks, so the tool never runs it",
+        "D": "Comparison mutants can only be killed by stress tests with huge inputs"
+      },
+      "answer": "A",
+      "explanation": "x > 0 and x >= 0 give different decisions only when x = 0. There the original returns -0, which is 0, and the mutant returns 0. Every input gives the same output, so the mutant is equivalent, and equivalent mutants are left out of the mutation score.",
+      "why": {
+        "A": "Correct: the only differing input gives the same output, so it is equivalent.",
+        "B": "At x = 0 both return 0, so even a boundary test cannot tell them apart.",
+        "C": "The mutant is real, runnable code; it just behaves the same.",
+        "D": "Input size is irrelevant; the outputs match for every x."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Reviews found 35 defects, testing found 85, and customers reported 30 after release. What is the defect removal efficiency (DRE)?",
+      "options": {
+        "A": "57%",
+        "B": "80%",
+        "C": "25%",
+        "D": "71%"
+      },
+      "answer": "B",
+      "explanation": "All defects removed before release count: 35 + 85 = 120. Total = 120 + 30 = 150. DRE = 120 / 150 = 80%.",
+      "why": {
+        "A": "57% is 85 / 150; it forgets the defects removed by reviews.",
+        "B": "Correct: (35 + 85) / (35 + 85 + 30) = 120 / 150 = 80%.",
+        "C": "25% is 30 / 120, escaped over removed.",
+        "D": "71% is 85 / 120, testing's share of removed defects."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Module A has 30 defects in 12 KLOC. Module B has 18 defects in 4.5 KLOC. Judged by defect density, which module should get extra review first?",
+      "options": {
+        "A": "A, because it has 30 defects against B's 18",
+        "B": "A, with 2.5 defects/KLOC against B's 4.0",
+        "C": "B, with 4.0 defects/KLOC against A's 2.5",
+        "D": "B, with 0.25 defects/KLOC against A's 0.4"
+      },
+      "answer": "C",
+      "explanation": "Density = defects / KLOC. A: 30 / 12 = 2.5. B: 18 / 4.5 = 4.0. B is smaller but more defect-dense, so each KLOC of B is more likely to hide another defect. Raw counts mislead when modules differ in size.",
+      "why": {
+        "A": "Raw counts ignore size; A is almost three times bigger.",
+        "B": "The numbers are right but a lower density means fewer defects per KLOC, not more risk.",
+        "C": "Correct: B's 4.0 per KLOC is the higher density.",
+        "D": "These are KLOC per defect (4.5 / 18, 12 / 30), the formula upside down."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Flight-control software must show that every condition in each decision independently affects the decision's outcome. Which coverage criterion is this?",
+      "options": {
+        "A": "Statement coverage",
+        "B": "Branch coverage",
+        "C": "Path coverage",
+        "D": "MC/DC"
+      },
+      "answer": "D",
+      "explanation": "Modified condition/decision coverage (MC/DC) requires each condition to be shown to change the outcome on its own, with the other conditions held fixed. It is demanded for the most critical aviation software (DO-178C Level A). It needs about n + 1 tests for n conditions, far fewer than path coverage.",
+      "why": {
+        "A": "Statement coverage only runs each statement; it ignores conditions.",
+        "B": "Branch coverage takes each decision true and false, not each condition.",
+        "C": "Path coverage is about routes, not about each condition's effect, and it is often infeasible.",
+        "D": "Correct: MC/DC proves each condition's independent effect."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "What is the minimum number of tests that achieves MC/DC for the decision A && (B || C)?",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "8",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "With n = 3 conditions, MC/DC needs at least n + 1 = 4 tests, and 4 are enough: (T,T,F) true, (F,T,F) false shows A; (T,F,F) false shows B against (T,T,F); (T,F,T) true shows C against (T,F,F). Three tests give at most 2 changing pairs, too few for 3 conditions.",
+      "why": {
+        "A": "Correct: n + 1 = 4 tests, e.g. TTF, FTF, TFF, TFT.",
+        "B": "3 tests can show at most 2 conditions with unique-cause pairs.",
+        "C": "8 is every combination (2^3), which is multiple condition coverage.",
+        "D": "6 is 2n, more than MC/DC needs."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Which claim about coverage criteria is correct?",
+      "options": {
+        "A": "Statement coverage subsumes branch coverage for any program",
+        "B": "Condition coverage alone does not guarantee branch coverage",
+        "C": "MC/DC is weaker than condition coverage because it needs fewer tests",
+        "D": "Path coverage is weaker than branch coverage when loops are present"
+      },
+      "answer": "B",
+      "explanation": "With a || b, tests (T,F) and (F,T) cover each condition both ways, yet the decision is true both times, so branch coverage is not reached. The other claims reverse the real order: branch subsumes statement, MC/DC includes condition and decision coverage, and path coverage is the strongest.",
+      "why": {
+        "A": "It is the reverse: branch coverage subsumes statement coverage.",
+        "B": "Correct: (T,F), (F,T) on a || b covers conditions but never the false branch.",
+        "C": "MC/DC is stronger: it includes both condition and decision coverage.",
+        "D": "Path coverage is the strongest; loops only make it harder to reach."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "One group tests the UI layer downward using stubs while another tests the database layer upward using drivers; the two meet at the business-logic layer. Which integration strategy is this?",
+      "options": {
+        "A": "Big bang integration of all layers",
+        "B": "Top-down integration using drivers",
+        "C": "Sandwich (hybrid) integration",
+        "D": "Bottom-up integration using stubs"
+      },
+      "answer": "C",
+      "explanation": "Working down from the top with stubs and up from the bottom with drivers at the same time, meeting in the middle layer, is sandwich (hybrid) integration. It gets early tests of both the UI and the low-level services.",
+      "why": {
+        "A": "Big bang joins everything in one step, with no stubs or drivers.",
+        "B": "Top-down uses stubs, not drivers, and does not start from the bottom.",
+        "C": "Correct: top-down and bottom-up at once, meeting in the middle.",
+        "D": "Bottom-up uses drivers, not stubs, and does not start from the top."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Module A sends dates as DD/MM/YYYY, but module B expects YYYY-MM-DD. Each module passes all of its own unit tests. Which test level should first reveal the mismatch?",
+      "options": {
+        "A": "Unit testing",
+        "B": "Acceptance testing",
+        "C": "Static testing of module A",
+        "D": "Integration testing"
+      },
+      "answer": "D",
+      "explanation": "Each module is correct by its own tests; the defect lies in the interface between them. Interface defects are exactly what integration testing targets, as soon as A and B are joined. Leaving it to acceptance testing would find it far later and at higher cost.",
+      "why": {
+        "A": "Unit tests test each module alone, and both already pass.",
+        "B": "Acceptance testing could show it, but much later than integration.",
+        "C": "Reviewing A alone cannot reveal what B expects.",
+        "D": "Correct: the defect is in the interface, which integration testing checks."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "In test-driven development, a developer has just written a test for applyCoupon() and run it. It fails because the function does not exist yet. What is the next step?",
+      "options": {
+        "A": "Write the simplest code that makes this test pass",
+        "B": "Refactor the code to remove duplication before going on",
+        "C": "Write all the remaining tests for the whole module first",
+        "D": "Delete the test, since a failing test means the test is wrong"
+      },
+      "answer": "A",
+      "explanation": "TDD cycles red, green, refactor. The failing test is the red step. Next comes green: the simplest code that makes it pass. Refactoring happens only once the tests are green, and new tests are written one at a time.",
+      "why": {
+        "A": "Correct: red, then green with the simplest passing code.",
+        "B": "Refactoring comes after the test passes (green), not before.",
+        "C": "TDD adds one test at a time, not a whole batch up front.",
+        "D": "In TDD a new test is expected to fail first; that is the red step."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A suite has 2,000 unit tests (3 minutes), 150 integration tests (12 minutes) and a 48-hour soak test. Which CI arrangement best fits the test pyramid and fast feedback?",
+      "options": {
+        "A": "All three on every commit, so no defect can slip through any change untested",
+        "B": "Unit tests on every commit, integration tests on merge, soak test before release",
+        "C": "Only the soak test on every commit, since it finds the most serious defects",
+        "D": "Unit tests only once before release, since developers already run them locally"
+      },
+      "answer": "B",
+      "explanation": "Fast feedback means the quick tests run most often: 3-minute unit tests on every commit, 12-minute integration tests on each merge, and the 48-hour soak test nightly or before a release. Running a 48-hour test per commit would block the team, and leaving unit tests until release throws away CI's main benefit.",
+      "why": {
+        "A": "A 48-hour soak per commit would stall every change for two days.",
+        "B": "Correct: run each kind as often as its run time allows.",
+        "C": "Soak tests find slow leaks; they cannot give per-commit feedback.",
+        "D": "CI exists to run unit tests on every change, not once at the end."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python test uses a stub for the live exchange-rate service. What does it print?",
+      "code": "def get_rate_stub(currency):\n    return 280.0          # stands in for the live exchange-rate service\n\ndef to_pkr(amount, currency, get_rate):\n    if amount < 0:\n        raise ValueError(\"negative\")\n    return round(amount * get_rate(currency), 2)\n\n# test driver\nprint(to_pkr(2.5, \"USD\", get_rate_stub))",
+      "lang": "python",
+      "options": {
+        "A": "700",
+        "B": "2.5",
+        "C": "700.0",
+        "D": "ValueError: negative"
+      },
+      "answer": "C",
+      "explanation": "The stub always returns 280.0, so the result does not depend on the internet or today's rate. amount = 2.5 is not negative, so the check passes. 2.5 x 280.0 = 700.0, a float, and round(700.0, 2) is still the float 700.0, which Python prints as 700.0.",
+      "why": {
+        "A": "Multiplying by a float gives a float; round(x, 2) keeps it a float.",
+        "B": "The function returns the converted amount, not the input.",
+        "C": "Correct: 2.5 x 280.0 = 700.0, and a float prints with .0.",
+        "D": "2.5 is positive, so the ValueError branch is not taken."
+      },
+      "topic": "Test levels and strategies"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The specification says 10% off for totals of 5000 or more. This Python unit test checks the rule. What does it print?",
+      "code": "def discount(total):\n    if total > 5000:\n        return total * 0.9\n    return total\n\ntests = {6000: 5400.0, 5000: 4500.0, 1000: 1000}\nfor t, want in tests.items():\n    print(\"PASS\" if discount(t) == want else \"FAIL\", end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "PASS PASS PASS",
+        "B": "FAIL FAIL PASS",
+        "C": "PASS FAIL FAIL",
+        "D": "PASS FAIL PASS"
+      },
+      "answer": "D",
+      "explanation": "6000 > 5000, so 6000 x 0.9 = 5400.0 and the test passes. 5000 > 5000 is false, so 5000 is returned instead of 4500.0: FAIL, exposing the fault (> should be >=). 1000 is returned unchanged and equals 1000: PASS. Dicts keep insertion order, so the output is PASS FAIL PASS.",
+      "why": {
+        "A": "5000 > 5000 is false, so 5000 gets no discount and fails.",
+        "B": "6000 is clearly above 5000 and gets 5400.0, so it passes.",
+        "C": "1000 is returned unchanged, which matches the expected 1000.",
+        "D": "Correct: only the boundary value 5000 fails."
+      },
+      "topic": "Test levels and strategies"
+    }
+  ]
+}

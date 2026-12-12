@@ -1,0 +1,1516 @@
+{
+  "course": "SE",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "On the usual worst-to-best scale of cohesion, which type is the strongest (best) for a module?",
+      "options": {
+        "A": "Functional",
+        "B": "Sequential",
+        "C": "Communicational",
+        "D": "Logical"
+      },
+      "answer": "A",
+      "explanation": "The scale from worst to best is Coincidental, Logical, Temporal, Procedural, Communicational, Sequential, Functional. A functionally cohesive module does exactly one well defined task, such as computeTax(), so every line in it serves that single task.",
+      "why": {
+        "A": "Correct: functional cohesion (one well defined task) is the top of the scale.",
+        "B": "Sequential is second best: parts are chained output to input, but it is not the very top.",
+        "C": "Communicational sits below sequential: parts only share the same data.",
+        "D": "Logical is near the bottom: parts are grouped only because they are the same kind of job."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which type of coupling is the worst, where one module directly changes the internal data or code of another?",
+      "options": {
+        "A": "Data coupling",
+        "B": "Content coupling",
+        "C": "Stamp coupling",
+        "D": "Control coupling"
+      },
+      "answer": "B",
+      "explanation": "Content coupling is the tightest form: one module reaches inside another and changes its internals (for example writes its private fields or jumps into the middle of its code). Any internal change in the second module can break the first, so it sits at the worst end of the scale: Content, Common, External, Control, Stamp, Data, No coupling.",
+      "why": {
+        "A": "Data coupling passes only the simple values needed; it is the best kind, not the worst.",
+        "B": "Correct: reaching into another module's internals is content coupling, the worst kind.",
+        "C": "Stamp coupling passes a whole structure when part is needed; it is loose compared with content.",
+        "D": "Control coupling passes a flag that steers behaviour; bad, but it never touches internals."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A class named Helpers contains formatDate(), calculateTax(), playBeep() and resizeImage(). The methods have nothing in common; they were dumped together because there was no other place for them. What cohesion does Helpers have?",
+      "options": {
+        "A": "Logical",
+        "B": "Temporal",
+        "C": "Coincidental",
+        "D": "Functional"
+      },
+      "answer": "C",
+      "explanation": "When parts of a module are grouped for no meaningful reason, the cohesion is coincidental, the worst type. Date formatting, tax, sound and images do not share a category, a time of execution or any data, so no higher type applies.",
+      "why": {
+        "A": "Logical cohesion needs a shared category, such as 'all input/output'; these share none.",
+        "B": "Temporal cohesion needs the parts to run at the same time, such as at start-up.",
+        "C": "Correct: the methods are together by chance, which is coincidental cohesion.",
+        "D": "Functional cohesion means one single task; this class does four unrelated ones."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "The Billing module and the Reports module both read and write a global variable currentTaxRate. Which coupling exists between them?",
+      "options": {
+        "A": "Content coupling",
+        "B": "Data coupling",
+        "C": "External coupling",
+        "D": "Common coupling"
+      },
+      "answer": "D",
+      "explanation": "Modules that share global data are common coupled. A change to currentTaxRate by Billing silently changes what Reports sees, and a bug in either can corrupt the value for both, which is why it is ranked just below content coupling.",
+      "why": {
+        "A": "Content coupling means one module changes the other's internals; here they share a global instead.",
+        "B": "Data coupling passes values as parameters; a global variable is not passed at all.",
+        "C": "External coupling is sharing an outside format, device or protocol, not a program variable.",
+        "D": "Correct: shared global data is the definition of common coupling."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A caller computes room cost with rent(length, width, ratePerSqFt), passing exactly the three numbers the function needs and nothing else. Which coupling is this?",
+      "options": {
+        "A": "Data coupling",
+        "B": "Stamp coupling",
+        "C": "Control coupling",
+        "D": "Common coupling"
+      },
+      "answer": "A",
+      "explanation": "Passing only the simple values a function needs, as parameters, is data coupling: the loosest kind short of no coupling at all. The function does not depend on any record layout, flag or global variable of the caller.",
+      "why": {
+        "A": "Correct: only the needed simple values are passed, which is data coupling.",
+        "B": "Stamp coupling would pass a whole record (such as a Room object) when only part is used.",
+        "C": "Control coupling would pass a flag that tells the function what to do; none is passed.",
+        "D": "Common coupling would share a global variable; everything here travels as parameters."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In this C++ code the caller decides what printValue() does by passing asPercent. What coupling exists between the caller and printValue()?",
+      "code": "void printValue(double amount, bool asPercent) {\n    if (asPercent) cout << amount * 100 << \"%\\n\";\n    else           cout << amount << \"\\n\";\n}\n\n// caller\nprintValue(0.25, true);   // prints 25%",
+      "lang": "cpp",
+      "options": {
+        "A": "Data coupling",
+        "B": "Control coupling",
+        "C": "Stamp coupling",
+        "D": "Content coupling"
+      },
+      "answer": "B",
+      "explanation": "asPercent is a flag that selects which branch of printValue() runs, so the caller must know how the function works inside. Passing a flag that controls behaviour is control coupling. A cleaner design has two functions, printAmount() and printPercent(), each called with data only.",
+      "why": {
+        "A": "amount is plain data, but asPercent is a control flag, which makes the coupling worse than data.",
+        "B": "Correct: a flag that steers the function's logic is control coupling.",
+        "C": "No whole structure is passed, only a double and a bool, so it is not stamp coupling.",
+        "D": "The caller does not touch printValue()'s internals; it only passes arguments."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which one of these Gang of Four patterns belongs to the behavioural group?",
+      "options": {
+        "A": "Prototype",
+        "B": "Facade",
+        "C": "Template Method",
+        "D": "Bridge"
+      },
+      "answer": "C",
+      "explanation": "Behavioural patterns are about how objects interact and share work. Template Method fixes the order of an algorithm's steps and lets subclasses fill them in, so it is behavioural. Prototype is creational (it creates objects by cloning); Facade and Bridge are structural (they deal with how objects are composed).",
+      "why": {
+        "A": "Prototype is about creating objects by cloning, so it is creational.",
+        "B": "Facade composes a simple front over a subsystem, so it is structural.",
+        "C": "Correct: Template Method describes how an algorithm's steps are shared out, a behavioural concern.",
+        "D": "Bridge separates abstraction from implementation, a structural concern."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which design pattern does this C++ Config class implement?",
+      "code": "class Config {\n    Config() { cout << \"load \"; }\npublic:\n    static Config& get() {\n        static Config instance;\n        return instance;\n    }\n    Config(const Config&) = delete;\n    void operator=(const Config&) = delete;\n};\n\n// Config& a = Config::get(); Config& b = Config::get();\n// cout << (&a == &b ? \"same\" : \"different\");   prints: load same",
+      "lang": "cpp",
+      "options": {
+        "A": "Prototype",
+        "B": "Factory Method",
+        "C": "Facade",
+        "D": "Singleton"
+      },
+      "answer": "D",
+      "explanation": "The constructor is private, copying is deleted, and the only way to reach an object is the static get(), which returns one static local instance created on first use. So exactly one Config exists and everyone shares it: the Singleton pattern. The trace shows 'load' printed once and both references pointing to the same object.",
+      "why": {
+        "A": "Prototype makes new objects by cloning; here copying is deliberately deleted.",
+        "B": "Factory Method lets subclasses choose a class to create; get() always returns the same object.",
+        "C": "A Facade simplifies a subsystem of several classes; Config wraps no subsystem.",
+        "D": "Correct: private constructor + static access point + one shared instance is Singleton."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which design pattern is used by the Channel class in this Java code?",
+      "code": "interface Subscriber { void update(String video); }\n\nclass Channel {\n    private List<Subscriber> subs = new ArrayList<>();\n    void subscribe(Subscriber s) { subs.add(s); }\n    void upload(String video) {\n        for (Subscriber s : subs) s.update(video);\n    }\n}\n\nclass EmailAlert implements Subscriber {\n    public void update(String v) { System.out.println(\"Email: \" + v); }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Observer",
+        "B": "Strategy",
+        "C": "Iterator",
+        "D": "Command"
+      },
+      "answer": "A",
+      "explanation": "Channel (the subject) keeps a list of Subscriber objects and, when its state changes (a new upload), calls update() on every one of them. Subscribers can be added at run time and the channel knows them only through the interface. One change notifying many dependents is the Observer pattern.",
+      "why": {
+        "A": "Correct: one subject notifying a list of registered dependents is Observer.",
+        "B": "Strategy holds one swappable algorithm object; Channel broadcasts to many listeners.",
+        "C": "Iterator is about walking a collection; the loop here exists only to notify subscribers.",
+        "D": "Command wraps a request as an object to queue or undo; nothing here is queued or undone."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which design pattern lets this C++ Ranking class change its sorting behaviour?",
+      "code": "class SortStrategy {\npublic:\n    virtual void sort(vector<int>& v) = 0;\n    virtual ~SortStrategy() {}\n};\nclass Ascending : public SortStrategy {\npublic:\n    void sort(vector<int>& v) override { std::sort(v.begin(), v.end()); }\n};\nclass Descending : public SortStrategy {\npublic:\n    void sort(vector<int>& v) override { std::sort(v.rbegin(), v.rend()); }\n};\nclass Ranking {\n    SortStrategy* s;\npublic:\n    Ranking(SortStrategy* st) : s(st) {}\n    void setOrder(SortStrategy* st) { s = st; }\n    void show(vector<int> v) { s->sort(v); for (int x : v) cout << x; cout << \"\\n\"; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "State",
+        "B": "Strategy",
+        "C": "Template Method",
+        "D": "Decorator"
+      },
+      "answer": "B",
+      "explanation": "Ranking holds a pointer to a SortStrategy and delegates the sorting to it. The client can plug in Ascending or Descending, even at run time with setOrder(), without changing Ranking. A family of interchangeable algorithms behind one interface, chosen by the client, is the Strategy pattern. The run prints 123 then 321.",
+      "why": {
+        "A": "In State the object switches its own state objects as it changes; here the client picks the order.",
+        "B": "Correct: interchangeable algorithm objects chosen by the client is Strategy.",
+        "C": "Template Method varies steps through subclasses of the class itself; Ranking is never subclassed.",
+        "D": "A Decorator wraps an object to add behaviour; no sorter wraps another sorter here."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In the kitchen analogy, you can replace the stove without rebuilding the fridge. Which design property does this illustrate?",
+      "options": {
+        "A": "High cohesion",
+        "B": "High coupling",
+        "C": "Low coupling",
+        "D": "Low cohesion"
+      },
+      "answer": "C",
+      "explanation": "Coupling measures how much modules depend on each other. If one appliance can be swapped without touching another, they depend on each other very little: low coupling. High cohesion is the other half of the analogy (each drawer holds one kind of thing).",
+      "why": {
+        "A": "High cohesion is about what is inside one module (all spoons in one drawer), not between modules.",
+        "B": "High coupling would mean the stove and fridge depend on each other, the opposite of the example.",
+        "C": "Correct: replacing one part without changing another means they are loosely coupled.",
+        "D": "Low cohesion describes a muddled single module; it says nothing about replacing one part independently."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An interface Worker declares work(), eat() and sleep(). A Robot class must implement it, so it writes empty eat() and sleep() methods. Which SOLID principle is being broken?",
+      "options": {
+        "A": "Single Responsibility",
+        "B": "Open/Closed",
+        "C": "Dependency Inversion",
+        "D": "Interface Segregation"
+      },
+      "answer": "D",
+      "explanation": "Interface Segregation says many small, specific interfaces are better than one fat interface, so that no class is forced to depend on methods it does not use. Splitting Worker into Workable, Eater and Sleeper lets Robot implement only Workable.",
+      "why": {
+        "A": "SRP is about a class having one reason to change; the issue here is the interface's size.",
+        "B": "Open/Closed is about extending without editing existing code; nothing here forces such edits.",
+        "C": "Dependency Inversion is about depending on abstractions; Robot already depends on an interface.",
+        "D": "Correct: Robot is forced to implement methods it does not need, a fat-interface problem."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Code written for any Bird crashes when given a Penguin from this Java hierarchy. Which SOLID principle does Penguin violate?",
+      "code": "class Bird {\n    void fly() { System.out.println(\"Flying\"); }\n}\n\nclass Penguin extends Bird {\n    @Override\n    void fly() {\n        throw new UnsupportedOperationException(\"Penguins can't fly\");\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Liskov Substitution",
+        "B": "Interface Segregation",
+        "C": "Single Responsibility",
+        "D": "Dependency Inversion"
+      },
+      "answer": "A",
+      "explanation": "Liskov Substitution says a subclass must work wherever its parent is expected without breaking behaviour. Any code holding a Bird may call fly(); a Penguin throws instead, so it cannot be substituted for a Bird. The usual fix is to move fly() into a FlyingBird subtype that Penguin does not extend.",
+      "why": {
+        "A": "Correct: a subclass that throws for a method its parent supports breaks Liskov Substitution.",
+        "B": "ISP is about fat interfaces; the real problem is a subclass breaking its parent's promise.",
+        "C": "Penguin has one job; the issue is substitutability, not number of responsibilities.",
+        "D": "No class here depends on a concrete low-level class; dependency direction is not the issue."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "The client asked only for PDF export. A developer also builds export to Excel, XML, Word, EPUB and LaTeX 'in case someone needs it later'. Which principle does this ignore?",
+      "options": {
+        "A": "DRY",
+        "B": "YAGNI",
+        "C": "Law of Demeter",
+        "D": "Liskov Substitution"
+      },
+      "answer": "B",
+      "explanation": "YAGNI (You Aren't Gonna Need It) warns against building features just in case. The five extra exporters cost time, need testing and maintenance, and may never be used. Build PDF now and add others when a real requirement appears.",
+      "why": {
+        "A": "DRY is about repeated code or knowledge, not about building unrequested features.",
+        "B": "Correct: building features 'just in case' is exactly what YAGNI warns against.",
+        "C": "The Law of Demeter is about long call chains through other objects.",
+        "D": "Liskov Substitution is about subclasses honouring their parent's behaviour."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "The same 12-line CNIC validation code is copied into the signup, profile, checkout and admin screens. A rule change now needs four edits. Which principle is violated?",
+      "options": {
+        "A": "KISS",
+        "B": "YAGNI",
+        "C": "DRY",
+        "D": "Open/Closed"
+      },
+      "answer": "C",
+      "explanation": "DRY (Don't Repeat Yourself) says each piece of knowledge should live in one place. Copying the validation four times means four places to update and a high chance one copy is missed. Moving it into one validateCnic() function fixes this.",
+      "why": {
+        "A": "KISS is about avoiding needless complexity; the copied code is simple but repeated.",
+        "B": "YAGNI is about unrequested features; validation is a real requirement.",
+        "C": "Correct: the same logic copied into four places is a DRY violation.",
+        "D": "Open/Closed is about extending without modifying; the core issue here is duplication."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design guideline does the last line of this Java code break?",
+      "code": "String city = order.getCustomer().getAddress().getCity();",
+      "lang": "java",
+      "options": {
+        "A": "DRY",
+        "B": "Liskov Substitution",
+        "C": "Interface Segregation",
+        "D": "Law of Demeter"
+      },
+      "answer": "D",
+      "explanation": "The Law of Demeter says talk only to your immediate friends. This line talks to Order, then to a Customer it got from Order, then to an Address it got from Customer. The caller now depends on the internal structure of all three classes. A method such as order.getShippingCity() keeps that knowledge inside Order.",
+      "why": {
+        "A": "Nothing is repeated; DRY is about duplicated code or knowledge.",
+        "B": "No subclass is replacing a parent here, so Liskov Substitution is not involved.",
+        "C": "No class is forced to implement unused methods, so it is not an ISP issue.",
+        "D": "Correct: chaining through objects returned by other objects breaks the Law of Demeter."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Before a large refactoring of the billing module, what must the team have so it can show that external behaviour did not change?",
+      "options": {
+        "A": "A good suite of automated tests that pass before and after the change",
+        "B": "A new requirements document that lists the features to be added",
+        "C": "A design pattern catalogue that names every class to be created",
+        "D": "A UML class diagram that has been approved by the client"
+      },
+      "answer": "A",
+      "explanation": "Refactoring improves internal structure without changing external behaviour. The practical proof is a set of tests that pass before the change and still pass after it. Diagrams and documents describe a design, but only running tests show that behaviour is unchanged.",
+      "why": {
+        "A": "Correct: passing tests before and after is how you show behaviour is unchanged.",
+        "B": "Refactoring adds no features, so a list of new features is the wrong tool.",
+        "C": "Patterns may guide the new structure but cannot prove behaviour is the same.",
+        "D": "A diagram shows structure; it cannot check what the code actually does."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Adding one new currency to an app means editing the Price, Invoice, Report, Tax and Export classes, a few lines in each. Which code smell is this?",
+      "options": {
+        "A": "Long method",
+        "B": "Shotgun surgery",
+        "C": "Feature envy",
+        "D": "Long parameter list"
+      },
+      "answer": "B",
+      "explanation": "Shotgun surgery is when one logical change forces many small edits spread across many classes, like pellets from a shotgun. It shows that the knowledge about currencies is scattered. The fix is to gather that knowledge in one place, for example a Currency class.",
+      "why": {
+        "A": "A long method is one oversized method; here the problem is spread across five classes.",
+        "B": "Correct: one change scattered across many classes is shotgun surgery.",
+        "C": "Feature envy is a method using another class's data more than its own.",
+        "D": "A long parameter list is a single method with too many arguments."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which design pattern lets this Java app use the ThirdPartyPay library through its own PaymentGateway interface?",
+      "code": "interface PaymentGateway { void pay(double rupees); }\n\nclass ThirdPartyPay {                 // library code, cannot be changed\n    void makePayment(long paisa) {\n        System.out.println(\"Paid \" + paisa + \" paisa\");\n    }\n}\n\nclass ThirdPartyGateway implements PaymentGateway {\n    private ThirdPartyPay api = new ThirdPartyPay();\n    public void pay(double rupees) {\n        api.makePayment(Math.round(rupees * 100));\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Facade",
+        "B": "Proxy",
+        "C": "Adapter",
+        "D": "Bridge"
+      },
+      "answer": "C",
+      "explanation": "The app expects pay(rupees), the library offers makePayment(paisa), and neither can change. ThirdPartyGateway implements the expected interface and translates each call (rupees to paisa) into the library's call. Converting one existing interface into the one a client expects is the Adapter pattern; pay(250.5) prints 'Paid 25050 paisa'.",
+      "why": {
+        "A": "A Facade simplifies a whole subsystem of many classes; this wraps one class to change its interface.",
+        "B": "A Proxy keeps the same interface as the real object; here the interface is different.",
+        "C": "Correct: a wrapper that converts one interface into another is an Adapter.",
+        "D": "Bridge is designed up front to separate abstraction from implementation, not to fit an existing library."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a restaurant system, a waiter turns each request into an order slip object. Slips wait in a queue, cooks run them later, and a cancelled slip can be removed. Which pattern models the slips?",
+      "options": {
+        "A": "Observer",
+        "B": "Iterator",
+        "C": "Template Method",
+        "D": "Command"
+      },
+      "answer": "D",
+      "explanation": "Command encapsulates a request as an object. Once the request is an object it can be stored, queued, logged, run later or cancelled, and the waiter (invoker) does not need to know how the cook (receiver) prepares the dish.",
+      "why": {
+        "A": "Observer broadcasts a change to subscribers; it does not store requests to run later.",
+        "B": "Iterator walks through a collection; queueing and running requests is a different job.",
+        "C": "Template Method fixes the steps of one algorithm; it does not turn requests into objects.",
+        "D": "Correct: a request turned into an object that can be queued and run later is Command."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design pattern does the Milk class follow in this C++ coffee-shop code?",
+      "code": "class Coffee {\npublic:\n    virtual int cost() = 0;\n    virtual string desc() = 0;\n    virtual ~Coffee() {}\n};\nclass Plain : public Coffee {\npublic:\n    int cost() override { return 200; }\n    string desc() override { return \"coffee\"; }\n};\nclass Milk : public Coffee {\n    Coffee* inner;\npublic:\n    Milk(Coffee* c) : inner(c) {}\n    int cost() override { return inner->cost() + 50; }\n    string desc() override { return inner->desc() + \" + milk\"; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Decorator",
+        "B": "Composite",
+        "C": "Adapter",
+        "D": "Proxy"
+      },
+      "answer": "A",
+      "explanation": "Milk is a Coffee and also holds a Coffee. Each call goes to the wrapped object first, then Milk adds its own part (+50, ' + milk'). Wrappers can be stacked (Milk(Milk(Plain))) to add responsibilities at run time without a subclass for every combination. That is the Decorator pattern; new Milk(new Plain()) gives 'coffee + milk = 250'.",
+      "why": {
+        "A": "Correct: a same-interface wrapper that adds behaviour and can be stacked is Decorator.",
+        "B": "Composite holds a list of children to treat a tree uniformly; Milk wraps exactly one object.",
+        "C": "An Adapter changes the interface; Milk offers the very same Coffee interface.",
+        "D": "A Proxy controls access to the real object; Milk adds cost and text instead."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java program, built from stacked text wrappers, print?",
+      "code": "interface Text { String render(); }\nclass Plain implements Text {\n    private String s;\n    Plain(String s) { this.s = s; }\n    public String render() { return s; }\n}\nclass Bold implements Text {\n    private Text inner;\n    Bold(Text t) { inner = t; }\n    public String render() { return \"<b>\" + inner.render() + \"</b>\"; }\n}\nclass Italic implements Text {\n    private Text inner;\n    Italic(Text t) { inner = t; }\n    public String render() { return \"<i>\" + inner.render() + \"</i>\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Text t = new Italic(new Bold(new Plain(\"Hi\")));\n        System.out.println(t.render());\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "<b><i>Hi</i></b>",
+        "B": "<i><b>Hi</b></i>",
+        "C": "<i><b>Hi</i></b>",
+        "D": "<i>Hi</i><b>Hi</b>"
+      },
+      "answer": "B",
+      "explanation": "The outermost wrapper runs first. Italic.render() returns '<i>' + inner.render() + '</i>', and its inner is Bold, which returns '<b>Hi</b>'. So the result is '<i>' + '<b>Hi</b>' + '</i>' = <i><b>Hi</b></i>. This is the Decorator pattern: the order of wrapping decides the order of the added parts.",
+      "why": {
+        "A": "This would need Bold to be the outer wrapper; here Italic wraps Bold.",
+        "B": "Correct: Italic is outermost, so its tags surround Bold's complete output.",
+        "C": "Each wrapper adds its opening and closing tags around the whole inner result, so tags cannot cross.",
+        "D": "Decorators wrap one object in a chain; they do not render the text twice side by side."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design pattern does HomeCinema represent in this Java code?",
+      "code": "class Projector { void on() { System.out.println(\"Projector on\"); } }\nclass Speakers  { void setVolume(int v) { System.out.println(\"Volume \" + v); } }\nclass Lights    { void dim() { System.out.println(\"Lights dimmed\"); } }\n\nclass HomeCinema {\n    private Projector p = new Projector();\n    private Speakers s = new Speakers();\n    private Lights l = new Lights();\n    void startMovie() {\n        l.dim();\n        p.on();\n        s.setVolume(7);\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Adapter",
+        "B": "Mediator",
+        "C": "Facade",
+        "D": "Composite"
+      },
+      "answer": "C",
+      "explanation": "HomeCinema gives clients one simple call, startMovie(), that drives three subsystem classes in the right order. The subsystem classes do not know HomeCinema exists and can still be used directly. A simple front for a complex subsystem is the Facade pattern.",
+      "why": {
+        "A": "An Adapter converts one existing interface to another; HomeCinema invents a new, simpler one.",
+        "B": "In Mediator the colleagues talk to each other through the mediator; these classes never call it.",
+        "C": "Correct: one simple method in front of several subsystem classes is a Facade.",
+        "D": "Composite treats objects and groups uniformly; HomeCinema is not itself a Projector or Speaker."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design pattern lets this C++ code ask a Folder and a File for size() in the same way?",
+      "code": "class Item {\npublic:\n    virtual int size() = 0;\n    virtual ~Item() {}\n};\nclass File : public Item {\n    int kb;\npublic:\n    File(int k) : kb(k) {}\n    int size() override { return kb; }\n};\nclass Folder : public Item {\n    vector<Item*> children;\npublic:\n    void add(Item* i) { children.push_back(i); }\n    int size() override {\n        int total = 0;\n        for (Item* c : children) total += c->size();\n        return total;\n    }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Decorator",
+        "B": "Iterator",
+        "C": "Chain of Responsibility",
+        "D": "Composite"
+      },
+      "answer": "D",
+      "explanation": "File (a leaf) and Folder (a container) share the Item interface, and a Folder holds a list of Items that may themselves be Folders. Clients call size() without caring which kind they have, and the call spreads down the tree. Treating single objects and groups uniformly in a tree is the Composite pattern; root.size() here is 120 + 80 + 300 = 500.",
+      "why": {
+        "A": "A Decorator wraps exactly one object to add behaviour; Folder holds many children.",
+        "B": "Iterator gives a way to walk a collection; here the point is uniform treatment of a tree.",
+        "C": "In a chain, one handler passes a request on until one handles it; Folder asks every child.",
+        "D": "Correct: leaves and containers sharing one interface in a tree is Composite."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In this Java composite, every Group counts itself plus its children. What does the program print?",
+      "code": "interface Node { int count(); }\nclass Leaf implements Node { public int count() { return 1; } }\nclass Group implements Node {\n    List<Node> kids = new ArrayList<>();\n    Group add(Node n) { kids.add(n); return this; }\n    public int count() {\n        int c = 1;                         // the group itself\n        for (Node k : kids) c += k.count();\n        return c;\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Group inner = new Group().add(new Leaf()).add(new Leaf());\n        Group root = new Group().add(inner).add(new Leaf()).add(new Group());\n        System.out.println(root.count());\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "Work from the inside out. inner = 1 (itself) + 1 + 1 = 3. The empty Group = 1. root = 1 (itself) + inner 3 + Leaf 1 + empty Group 1 = 6. In a Composite the same count() call runs on leaves and groups alike, and each group adds its children's answers.",
+      "why": {
+        "A": "Correct: 1 (root) + 3 (inner) + 1 (leaf) + 1 (empty group) = 6.",
+        "B": "3 counts only the three leaves and forgets that each group adds 1 for itself.",
+        "C": "4 counts the leaves plus root but skips the inner and empty groups.",
+        "D": "5 forgets that the empty Group still returns 1 for itself."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In this Java code, WinDialog and WebDialog each override createButton(). Which creational pattern is this?",
+      "code": "interface Button { String draw(); }\nclass WinButton implements Button { public String draw() { return \"[Win]\"; } }\nclass WebButton implements Button { public String draw() { return \"<Web>\"; } }\n\nabstract class Dialog {\n    abstract Button createButton();\n    void render() { System.out.println(\"Dialog \" + createButton().draw()); }\n}\nclass WinDialog extends Dialog { Button createButton() { return new WinButton(); } }\nclass WebDialog extends Dialog { Button createButton() { return new WebButton(); } }",
+      "lang": "java",
+      "options": {
+        "A": "Abstract Factory",
+        "B": "Factory Method",
+        "C": "Builder",
+        "D": "Prototype"
+      },
+      "answer": "B",
+      "explanation": "Dialog's render() needs a Button but does not say which class to create; it calls the abstract createButton(), and each subclass decides (WinButton or WebButton). Letting subclasses decide which class to instantiate through one creation method is Factory Method. Abstract Factory would be a separate factory object creating a whole family (button, checkbox, menu).",
+      "why": {
+        "A": "Abstract Factory is a separate object that creates a family of related products; here one method makes one product.",
+        "B": "Correct: one overridable creation method where subclasses pick the class is Factory Method.",
+        "C": "Builder assembles one complex object step by step; createButton() returns a finished object at once.",
+        "D": "Prototype creates by cloning an existing object; here new objects are built with new."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design pattern is PizzaOrder an example of in this Java code?",
+      "code": "class Pizza {\n    String size; boolean cheese, olives;\n    public String toString() {\n        return size + (cheese ? \"+cheese\" : \"\") + (olives ? \"+olives\" : \"\");\n    }\n}\nclass PizzaOrder {\n    private Pizza p = new Pizza();\n    PizzaOrder size(String s) { p.size = s; return this; }\n    PizzaOrder cheese()       { p.cheese = true; return this; }\n    PizzaOrder olives()       { p.olives = true; return this; }\n    Pizza build()             { return p; }\n}\n\n// System.out.println(new PizzaOrder().size(\"large\").olives().build());",
+      "lang": "java",
+      "options": {
+        "A": "Decorator",
+        "B": "Factory Method",
+        "C": "Builder",
+        "D": "Prototype"
+      },
+      "answer": "C",
+      "explanation": "PizzaOrder sets the parts of one Pizza step by step (size, then optional extras), each method returning the builder so calls can be chained, and build() hands over the finished object. Constructing a complex object step by step, skipping optional parts, is the Builder pattern. The sample call prints large+olives.",
+      "why": {
+        "A": "Decorator wraps an object to add behaviour at run time; here no object wraps another.",
+        "B": "Factory Method decides which class to create; PizzaOrder always creates a Pizza and fills it in.",
+        "C": "Correct: chained steps that assemble one object, finished by build(), is Builder.",
+        "D": "Prototype copies an existing object; this code builds a fresh Pizza part by part."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design pattern is shown by Importer::run() and its subclasses in this C++ code?",
+      "code": "class Importer {\npublic:\n    void run() {\n        open();\n        parse();\n        save();\n    }\n    virtual ~Importer() {}\nprotected:\n    void open() { cout << \"open \"; }\n    virtual void parse() = 0;\n    void save() { cout << \"save\\n\"; }\n};\nclass CsvImporter : public Importer {\nprotected:\n    void parse() override { cout << \"parse-csv \"; }\n};\nclass JsonImporter : public Importer {\nprotected:\n    void parse() override { cout << \"parse-json \"; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Strategy",
+        "B": "Factory Method",
+        "C": "Command",
+        "D": "Template Method"
+      },
+      "answer": "D",
+      "explanation": "run() fixes the skeleton of the algorithm (open, parse, save) in the base class, and subclasses fill in only the step that varies, parse(). The order can never be changed by a subclass. That is the Template Method pattern: CsvImporter prints 'open parse-csv save' and JsonImporter 'open parse-json save'.",
+      "why": {
+        "A": "Strategy plugs in a separate algorithm object by composition; here the variation comes from inheritance.",
+        "B": "Factory Method's varying step creates an object; parse() only processes data.",
+        "C": "Command turns a request into an object to queue or undo; nothing here is queued or undone.",
+        "D": "Correct: a fixed skeleton in the base class with steps filled by subclasses is Template Method."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Java template method uses a hook, wantsFooter(). What does the program print?",
+      "code": "abstract class Report {\n    final void print() {\n        header();\n        body();\n        if (wantsFooter()) footer();\n    }\n    void header() { System.out.print(\"H \"); }\n    abstract void body();\n    boolean wantsFooter() { return true; }\n    void footer() { System.out.print(\"F\"); }\n}\nclass Sales extends Report {\n    void body() { System.out.print(\"S \"); }\n    boolean wantsFooter() { return false; }\n}\nclass Stock extends Report {\n    void header() { System.out.print(\"h \"); }\n    void body() { System.out.print(\"K \"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Sales().print();\n        System.out.print(\"| \");\n        new Stock().print();\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "H S | h K F",
+        "B": "H S F | h K F",
+        "C": "H S | H K F",
+        "D": "H S F | H K F"
+      },
+      "answer": "A",
+      "explanation": "Sales: header() is inherited (H), body() prints S, and wantsFooter() is overridden to false, so no F: 'H S '. Then '| '. Stock: header() is overridden (h), body() prints K, wantsFooter() is inherited (true), so footer() prints F: 'h K F'. Together: H S | h K F. The final print() fixes the order; subclasses only change steps and hooks.",
+      "why": {
+        "A": "Correct: Sales skips the footer through the hook, and Stock uses its own header.",
+        "B": "This ignores Sales overriding the hook wantsFooter() to return false.",
+        "C": "This ignores Stock overriding header() to print a small h.",
+        "D": "This ignores both overrides and runs only the base-class versions."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ observer program print after one display is detached?",
+      "code": "class Observer { public: virtual void notify(int t) = 0; virtual ~Observer() {} };\nclass Display : public Observer {\n    string name;\npublic:\n    Display(string n) : name(n) {}\n    void notify(int t) override { cout << name << t << \" \"; }\n};\nclass Sensor {\n    vector<Observer*> obs;\npublic:\n    void attach(Observer* o) { obs.push_back(o); }\n    void detach(Observer* o) { obs.erase(remove(obs.begin(), obs.end(), o), obs.end()); }\n    void setTemp(int t) { for (Observer* o : obs) o->notify(t); }\n};\nint main() {\n    Display a(\"A\"), b(\"B\"), c(\"C\");\n    Sensor s;\n    s.attach(&a); s.attach(&b); s.attach(&c);\n    s.setTemp(30);\n    s.detach(&b);\n    s.setTemp(31);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "A30 B30 C30 A31 B31 C31",
+        "B": "A30 B30 C30 A31 C31",
+        "C": "A30 B30 C30",
+        "D": "A31 C31"
+      },
+      "answer": "B",
+      "explanation": "All three displays are attached, so setTemp(30) notifies A, B and C in attach order: A30 B30 C30. detach(&b) removes B from the list. setTemp(31) then notifies only A and C: A31 C31. Every update goes to whoever is attached at that moment, which is how Observer lets dependents join or leave at run time.",
+      "why": {
+        "A": "This ignores detach(&b); B no longer receives the second update.",
+        "B": "Correct: three notifications for 30, then only A and C for 31.",
+        "C": "The second setTemp(31) still notifies the two displays that remain attached.",
+        "D": "The first setTemp(30) runs before the detach and reaches all three displays."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ editor stores each edit as a command object with undo(). What does it print?",
+      "code": "struct Command { virtual void execute() = 0; virtual void undo() = 0; virtual ~Command() {} };\nstruct AddText : Command {\n    string& doc; string text;\n    AddText(string& d, string t) : doc(d), text(t) {}\n    void execute() override { doc += text; }\n    void undo() override { doc.erase(doc.size() - text.size()); }\n};\nint main() {\n    string doc;\n    vector<Command*> history;\n    for (string t : {\"ab\", \"cd\", \"ef\"}) {\n        Command* c = new AddText(doc, t);\n        c->execute();\n        history.push_back(c);\n    }\n    history.back()->undo(); history.pop_back();\n    history.back()->undo(); history.pop_back();\n    Command* c = new AddText(doc, \"X\");\n    c->execute();\n    cout << doc;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "abcdX",
+        "B": "abcdefX",
+        "C": "abX",
+        "D": "efX"
+      },
+      "answer": "C",
+      "explanation": "After the loop doc is 'abcdef' and history holds the three commands in order. The history works like a stack: back() is the newest. The first undo removes 'ef' (doc 'abcd'), the second removes 'cd' (doc 'ab'). Executing a new AddText('X') gives 'abX'. Storing each edit as a Command object is what makes this undo possible.",
+      "why": {
+        "A": "Only one undo has been applied here; the code undoes twice.",
+        "B": "This ignores both undo() calls; each one removes the newest text.",
+        "C": "Correct: the two newest edits are undone, then X is appended to 'ab'.",
+        "D": "Undo removes the newest edits from the end; it does not undo the oldest edits first."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In this C++ code, Auditor writes straight into Account's private balance and skips its checks. On the usual scale, which coupling is this?",
+      "code": "class Account {\n    double balance = 0;\n    friend class Auditor;\npublic:\n    void deposit(double x) { if (x > 0) balance += x; }\n    double get() const { return balance; }\n};\nclass Auditor {\npublic:\n    void fix(Account& a) { a.balance = -500; }   // bypasses deposit()\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Common coupling",
+        "B": "Control coupling",
+        "C": "Stamp coupling",
+        "D": "Content coupling"
+      },
+      "answer": "D",
+      "explanation": "Auditor reaches inside Account and changes its private data directly, bypassing the rule in deposit() that keeps the balance valid. One module modifying another's internals is content coupling, the worst kind: any change to how Account stores its balance breaks Auditor. Here the balance ends up at an impossible -500.",
+      "why": {
+        "A": "Common coupling is sharing a global variable; balance is a private member of one object.",
+        "B": "Control coupling passes a flag that steers behaviour; no flag is passed here.",
+        "C": "Stamp coupling passes a whole record and uses part of it; Auditor edits internals instead.",
+        "D": "Correct: changing another class's private internals directly is content coupling."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A CustomerSummary module has three functions: one prints a customer's address, one totals that customer's orders, one computes loyalty points. All three use the same customer record but do not feed each other. What cohesion is this?",
+      "options": {
+        "A": "Communicational",
+        "B": "Sequential",
+        "C": "Procedural",
+        "D": "Temporal"
+      },
+      "answer": "A",
+      "explanation": "Parts grouped because they work on the same data are communicationally cohesive. If the output of one part were the input of the next (address -> total -> points), it would be sequential; here they only share the input record, which places it one step below sequential on the scale.",
+      "why": {
+        "A": "Correct: the parts share the same data but do not pass results along, so communicational.",
+        "B": "Sequential needs one part's output to be the next part's input; these only share the input.",
+        "C": "Procedural means steps run in a set order with possibly unrelated data; the link here is the shared record.",
+        "D": "Temporal means grouped by when they run (for example at start-up); the link here is the data."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A startup() function opens the log file, clears the cache, resets the visitor counter and loads the theme. These jobs are unrelated except that all happen when the program starts. Which cohesion does startup() have?",
+      "options": {
+        "A": "Logical",
+        "B": "Temporal",
+        "C": "Procedural",
+        "D": "Coincidental"
+      },
+      "answer": "B",
+      "explanation": "Grouping parts because they run at the same time (here, at start-up) is temporal cohesion. It is better than coincidental (there is at least one reason they are together) and logical, but worse than procedural or functional because the jobs still have nothing to do with each other.",
+      "why": {
+        "A": "Logical cohesion groups jobs of the same kind chosen by a flag; these are different kinds.",
+        "B": "Correct: the only link is that they all run at program start, which is temporal cohesion.",
+        "C": "Procedural cohesion links steps that must follow a set order to finish one procedure; these steps could run in any order.",
+        "D": "Coincidental means no reason at all; here 'they run at start-up' is a weak reason."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Every new shape forces a developer to edit area() and add another branch in this Java code. Which SOLID principle is broken?",
+      "code": "class AreaCalculator {\n    double area(Object s) {\n        if (s instanceof Circle) {\n            Circle c = (Circle) s;\n            return 3.14 * c.r * c.r;\n        } else if (s instanceof Square) {\n            Square q = (Square) s;\n            return q.side * q.side;\n        }\n        return 0;\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Liskov Substitution",
+        "B": "Interface Segregation",
+        "C": "Open/Closed",
+        "D": "Single Responsibility"
+      },
+      "answer": "C",
+      "explanation": "Open/Closed says a class should be open for extension but closed for modification. Here adding a Triangle means modifying tested code in area(). The fix is a Shape interface with an area() method that each shape implements; new shapes are then added as new classes without touching existing ones.",
+      "why": {
+        "A": "Liskov is about a subclass breaking its parent's behaviour; there is no hierarchy here at all.",
+        "B": "ISP is about fat interfaces forcing unused methods; no interface is involved here.",
+        "C": "Correct: extending the program requires editing existing code, which breaks Open/Closed.",
+        "D": "The class has one job (computing areas); the problem is that the job cannot grow without edits."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "To test OrderService without a MySQL server, or to switch to PostgreSQL, you must edit this C++ class. Which principle is broken, and what is the usual fix?",
+      "code": "class MySqlDatabase {\npublic:\n    void save(const string& s) { cout << \"MySQL saved \" << s; }\n};\nclass OrderService {\n    MySqlDatabase db;          // concrete class built inside\npublic:\n    void place(const string& order) { db.save(order); }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Single Responsibility: split OrderService into two smaller classes",
+        "B": "Liskov Substitution: make MySqlDatabase a subclass of OrderService",
+        "C": "Interface Segregation: give MySqlDatabase several more save methods",
+        "D": "Dependency Inversion: depend on a Database interface passed in"
+      },
+      "answer": "D",
+      "explanation": "OrderService (high-level business logic) depends directly on MySqlDatabase (a low-level detail) and even creates it. Dependency Inversion says both should depend on an abstraction: define an interface Database with save(), and pass a Database& into OrderService's constructor. Tests can then pass a fake database and production can pass MySQL or PostgreSQL.",
+      "why": {
+        "A": "OrderService already has one job; splitting it would still leave a hard-wired MySQL dependency.",
+        "B": "OrderService is not a database, so making one inherit the other makes no sense.",
+        "C": "More methods make MySqlDatabase fatter; the hard-wired concrete dependency would remain.",
+        "D": "Correct: the class is tied to a concrete database; depending on an injected interface fixes it."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An Invoice class has calculateTotal(), printPdf(), saveToDatabase() and emailCustomer(). The tax team, the print-layout team and the database admin all keep asking for changes to it. Which principle is violated?",
+      "options": {
+        "A": "Single Responsibility",
+        "B": "Open/Closed",
+        "C": "Interface Segregation",
+        "D": "Law of Demeter"
+      },
+      "answer": "A",
+      "explanation": "Single Responsibility says a class should have one reason to change. Invoice has at least four (tax rules, layout, storage, messaging), so a change for one team risks breaking another team's feature. Split it into Invoice (totals), InvoicePrinter, InvoiceRepository and InvoiceMailer.",
+      "why": {
+        "A": "Correct: several unrelated reasons to change in one class breaks Single Responsibility.",
+        "B": "Open/Closed is about extending without editing; the core problem is too many jobs in one class.",
+        "C": "ISP is about clients forced to depend on methods they do not use through a fat interface.",
+        "D": "The Law of Demeter is about chained calls through other objects; none are described."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Your app sends texts through sms.send(phone, text). A new vendor's library offers only dispatchMessage(MessageObject), and you may change neither your app's calls nor the library. Which pattern should you use?",
+      "options": {
+        "A": "Facade",
+        "B": "Adapter",
+        "C": "Decorator",
+        "D": "Bridge"
+      },
+      "answer": "B",
+      "explanation": "The two interfaces do the same job but do not match, and neither side can change. An Adapter class implements the interface your app expects (send(phone, text)), builds a MessageObject inside, and calls dispatchMessage(). This is the plug-adapter situation from the chapter.",
+      "why": {
+        "A": "A Facade simplifies a large subsystem; here one call simply needs a different shape.",
+        "B": "Correct: making an existing interface match the one the client expects is Adapter.",
+        "C": "A Decorator keeps the same interface and adds behaviour; the interfaces here differ.",
+        "D": "Bridge is planned in advance to separate abstraction and implementation, not to fit an existing library."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A UI toolkit must create a complete set of matching widgets (button, scrollbar, menu) for a Light theme and a Dark theme, and must never mix a Light button with a Dark menu. Which pattern fits best?",
+      "options": {
+        "A": "Factory Method",
+        "B": "Builder",
+        "C": "Abstract Factory",
+        "D": "Prototype"
+      },
+      "answer": "C",
+      "explanation": "Abstract Factory provides an interface for creating families of related objects. A LightFactory and a DarkFactory each implement createButton(), createScrollbar() and createMenu(). The app picks one factory, so every widget it gets belongs to the same family and themes cannot be mixed.",
+      "why": {
+        "A": "Factory Method creates one product through an overridable method; the need here is a whole family.",
+        "B": "Builder assembles one complex object step by step; here several separate objects must match.",
+        "C": "Correct: a factory object per theme that makes a whole matching family is Abstract Factory.",
+        "D": "Prototype clones existing objects; it does not by itself stop widgets from different themes mixing."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A word processor creates one object per character, and each object stores its own font name, size and colour. A 2-million-character book uses too much memory, although only about 50 distinct formats appear. Which pattern fits best?",
+      "options": {
+        "A": "Prototype",
+        "B": "Singleton",
+        "C": "Proxy",
+        "D": "Flyweight"
+      },
+      "answer": "D",
+      "explanation": "Flyweight shares many small objects. The shared part (font, size, colour) is stored once in about 50 format objects, and each character keeps only a reference to one of them plus its own position. Memory for formatting drops from 2 million copies to about 50.",
+      "why": {
+        "A": "Prototype clones objects; cloning would still give 2 million separate copies of the formatting.",
+        "B": "Singleton allows one instance only; here about 50 different formats are needed.",
+        "C": "A Proxy controls access to one object; it does not reduce the number of repeated objects.",
+        "D": "Correct: sharing the repeated formatting objects among millions of characters is Flyweight."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "SecureDocument has the same interface as RealDocument in this Java code. Which pattern is it, given what it does before delegating?",
+      "code": "interface Document { String read(); }\n\nclass RealDocument implements Document {\n    public String read() { return \"salary sheet\"; }\n}\n\nclass SecureDocument implements Document {\n    private Document real = new RealDocument();\n    private String role;\n    SecureDocument(String role) { this.role = role; }\n    public String read() {\n        if (!role.equals(\"admin\")) return \"access denied\";\n        return real.read();\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Proxy",
+        "B": "Decorator",
+        "C": "Adapter",
+        "D": "Facade"
+      },
+      "answer": "A",
+      "explanation": "SecureDocument stands in for RealDocument with the same interface and decides whether the call may reach the real object at all (a clerk gets 'access denied', an admin gets 'salary sheet'). A placeholder that controls access to another object is a Proxy. A Decorator would also share the interface but would always delegate and add behaviour, and is usually given any component to wrap so wrappers can be stacked.",
+      "why": {
+        "A": "Correct: a same-interface stand-in that controls access to the real object is a Proxy.",
+        "B": "A Decorator adds behaviour around every call and wraps any component given to it; this one guards access to a fixed real object.",
+        "C": "An Adapter changes the interface; SecureDocument offers exactly the Document interface.",
+        "D": "A Facade gives a simpler interface to several classes; this mirrors one class's interface."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "LazyImage in this C++ code creates its RealImage only when needed. What does the program print?",
+      "code": "class Image { public: virtual void show() = 0; virtual ~Image() {} };\nclass RealImage : public Image {\n    string file;\npublic:\n    RealImage(string f) : file(f) { cout << \"load \" << file << \" \"; }\n    void show() override { cout << \"show \" << file << \" \"; }\n};\nclass LazyImage : public Image {\n    string file;\n    RealImage* real = nullptr;\npublic:\n    LazyImage(string f) : file(f) {}\n    void show() override {\n        if (!real) real = new RealImage(file);\n        real->show();\n    }\n};\nint main() {\n    LazyImage a(\"a.png\"), b(\"b.png\");\n    a.show();\n    a.show();\n    cout << \"end\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "load a.png load b.png show a.png show a.png end",
+        "B": "load a.png show a.png show a.png end",
+        "C": "load a.png show a.png load a.png show a.png end",
+        "D": "show a.png show a.png end"
+      },
+      "answer": "B",
+      "explanation": "Creating the two LazyImage proxies loads nothing. The first a.show() finds real == nullptr, so it creates the RealImage ('load a.png') and shows it. The second a.show() reuses the stored object, so only 'show a.png'. b is never shown, so b.png is never loaded. This lazy-loading Proxy delays expensive work until it is really needed.",
+      "why": {
+        "A": "Constructing a LazyImage loads nothing; only show() triggers a load, and b is never shown.",
+        "B": "Correct: a.png is loaded once on first use, shown twice, and b.png is never loaded.",
+        "C": "The pointer real is kept after the first call, so the image is not loaded again.",
+        "D": "The first show() must create the RealImage, and its constructor prints the load line."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Each light object in this Java code returns the object for the next light. Which pattern does TrafficLight use?",
+      "code": "interface LightState { LightState next(); String colour(); }\nclass Red implements LightState {\n    public LightState next() { return new Green(); }\n    public String colour() { return \"RED\"; }\n}\nclass Green implements LightState {\n    public LightState next() { return new Yellow(); }\n    public String colour() { return \"GREEN\"; }\n}\nclass Yellow implements LightState {\n    public LightState next() { return new Red(); }\n    public String colour() { return \"YELLOW\"; }\n}\nclass TrafficLight {\n    private LightState current = new Red();\n    void tick() { current = current.next(); }\n    String show() { return current.colour(); }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Strategy",
+        "B": "Chain of Responsibility",
+        "C": "State",
+        "D": "Command"
+      },
+      "answer": "C",
+      "explanation": "TrafficLight's behaviour changes with its internal state, and each state object itself decides the next state (Red -> Green -> Yellow -> Red). The client only calls tick(); it never chooses a class. That is the State pattern. Strategy has the same class shape, but there the client picks and swaps the algorithm, and strategies do not know about each other.",
+      "why": {
+        "A": "In Strategy the client chooses the algorithm and strategies do not pick a successor; here states do.",
+        "B": "In a chain a request travels along handlers until one handles it; here one state is replaced by the next.",
+        "C": "Correct: behaviour changes with an internal state, and states hand over to the next state.",
+        "D": "Command wraps a request to queue or undo it; these objects represent conditions of the light."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In this C++ order workflow, each status object ignores actions that are not allowed. What does the program print?",
+      "code": "class Status {\npublic:\n    virtual string name() = 0;\n    virtual Status* pay()  { return this; }   // default: ignore\n    virtual Status* ship() { return this; }\n    virtual ~Status() {}\n};\nclass Shipped : public Status { public: string name() override { return \"Shipped\"; } };\nclass Paid : public Status {\npublic:\n    string name() override { return \"Paid\"; }\n    Status* ship() override { return new Shipped; }\n};\nclass NewOrder : public Status {\npublic:\n    string name() override { return \"New\"; }\n    Status* pay() override { return new Paid; }\n};\nint main() {\n    Status* s = new NewOrder;\n    s = s->ship(); cout << s->name() << \" \";\n    s = s->pay();  cout << s->name() << \" \";\n    s = s->pay();  cout << s->name() << \" \";\n    s = s->ship(); cout << s->name();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Shipped Paid Paid Shipped",
+        "B": "New Paid Shipped Shipped",
+        "C": "New New Paid Shipped",
+        "D": "New Paid Paid Shipped"
+      },
+      "answer": "D",
+      "explanation": "Start in New. ship(): NewOrder does not override ship(), so the default returns this: still New. pay(): NewOrder returns a Paid object: Paid. pay() again: Paid does not override pay(), so it stays Paid. ship(): Paid returns Shipped. Output: New Paid Paid Shipped. Each state object decides which actions are allowed, which is the State pattern.",
+      "why": {
+        "A": "An unpaid order cannot be shipped; NewOrder inherits the default ship(), which returns this.",
+        "B": "Paying twice does not ship the order; Paid's pay() is the default that returns this.",
+        "C": "The first pay() on NewOrder does change the state to Paid immediately.",
+        "D": "Correct: illegal actions keep the same state; only pay() from New and ship() from Paid move on."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Template Method and Strategy both let part of an algorithm vary. Which statement gives the key difference correctly?",
+      "options": {
+        "A": "Template Method varies steps through subclass overriding; Strategy swaps a whole algorithm object at run time",
+        "B": "Template Method swaps a whole algorithm object at run time; Strategy varies steps through subclass overriding",
+        "C": "Template Method is a creational pattern for objects; Strategy is a structural pattern for composing classes",
+        "D": "Template Method needs no inheritance at all; Strategy requires a fixed algorithm skeleton in a base class"
+      },
+      "answer": "A",
+      "explanation": "Template Method uses inheritance: the base class owns the fixed skeleton and subclasses override selected steps, so the choice is fixed when the object is created. Strategy uses composition: the context holds a reference to an algorithm object that can be replaced at run time. Both are behavioural patterns.",
+      "why": {
+        "A": "Correct: inheritance and fixed skeleton for Template Method; composition and run-time swapping for Strategy.",
+        "B": "This swaps the two patterns' mechanisms around.",
+        "C": "Both are behavioural patterns; neither is creational or structural.",
+        "D": "It is Template Method that relies on inheritance and a base-class skeleton, not Strategy."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Which creational pattern does ThemeKit with its LightKit and DarkKit subclasses implement in this C++ code?",
+      "code": "struct Button   { virtual string draw() = 0; virtual ~Button() {} };\nstruct Checkbox { virtual string draw() = 0; virtual ~Checkbox() {} };\nstruct LightButton : Button   { string draw() override { return \"light-btn\"; } };\nstruct LightCheck  : Checkbox { string draw() override { return \"light-chk\"; } };\nstruct DarkButton  : Button   { string draw() override { return \"dark-btn\"; } };\nstruct DarkCheck   : Checkbox { string draw() override { return \"dark-chk\"; } };\n\nstruct ThemeKit {\n    virtual Button*   makeButton()   = 0;\n    virtual Checkbox* makeCheckbox() = 0;\n    virtual ~ThemeKit() {}\n};\nstruct LightKit : ThemeKit {\n    Button*   makeButton()   override { return new LightButton; }\n    Checkbox* makeCheckbox() override { return new LightCheck; }\n};\nstruct DarkKit : ThemeKit {\n    Button*   makeButton()   override { return new DarkButton; }\n    Checkbox* makeCheckbox() override { return new DarkCheck; }\n};\nvoid buildForm(ThemeKit& k) {\n    cout << k.makeButton()->draw() << \" \" << k.makeCheckbox()->draw();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Factory Method",
+        "B": "Abstract Factory",
+        "C": "Builder",
+        "D": "Bridge"
+      },
+      "answer": "B",
+      "explanation": "ThemeKit is an interface with one creation method per product (button, checkbox), and each concrete kit creates a whole matching family. buildForm() works with any kit and never names a concrete widget class, so a DarkKit always yields dark-btn and dark-chk together. A factory object for a family of related products is Abstract Factory. Each make method on its own looks like a factory method, but the pattern as a whole is the family factory.",
+      "why": {
+        "A": "Factory Method is one overridable creation method in a class that also does other work; ThemeKit's whole purpose is creating a family.",
+        "B": "Correct: an object with one creation method per product, making matching families, is Abstract Factory.",
+        "C": "Builder assembles one complex object step by step; here separate finished products are returned.",
+        "D": "Bridge separates an abstraction from its implementation; it is structural, not about creating families."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design pattern does the virtual clone() method give this C++ Shape hierarchy?",
+      "code": "class Shape {\npublic:\n    virtual Shape* clone() const = 0;\n    virtual void print() const = 0;\n    virtual ~Shape() {}\n};\nclass Circle : public Shape {\n    int r; string colour;\npublic:\n    Circle(int r, string c) : r(r), colour(c) {}\n    Shape* clone() const override { return new Circle(*this); }\n    void print() const override { cout << colour << \" circle r=\" << r; }\n};\n\n// Circle templ(5, \"red\");  Shape* copy = templ.clone();  copy->print();",
+      "lang": "cpp",
+      "options": {
+        "A": "Factory Method",
+        "B": "Memento",
+        "C": "Prototype",
+        "D": "Singleton"
+      },
+      "answer": "C",
+      "explanation": "Each Shape can copy itself through clone(), so code holding only a Shape* can create a new object of the right concrete type without knowing it is a Circle. Creating new objects by cloning an existing one is the Prototype pattern; the copy prints 'red circle r=5' with the template's values.",
+      "why": {
+        "A": "Factory Method chooses a class and builds a fresh object; clone() copies an existing one.",
+        "B": "Memento saves an object's state to restore later; clone() produces a new working object.",
+        "C": "Correct: creating new objects by cloning an existing instance is Prototype.",
+        "D": "Singleton prevents extra instances; clone() exists to make more of them."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Expense requests travel along this Java chain of approvers. What does the program print?",
+      "code": "abstract class Approver {\n    protected Approver next;\n    Approver setNext(Approver n) { next = n; return n; }\n    abstract void approve(int amount);\n}\nclass TeamLead extends Approver {\n    void approve(int amount) {\n        if (amount <= 10000) System.out.print(\"TeamLead \");\n        else next.approve(amount);\n    }\n}\nclass Manager extends Approver {\n    void approve(int amount) {\n        if (amount <= 50000) System.out.print(\"Manager \");\n        else next.approve(amount);\n    }\n}\nclass Director extends Approver {\n    void approve(int amount) { System.out.print(\"Director \"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Approver chain = new TeamLead();\n        chain.setNext(new Manager()).setNext(new Director());\n        chain.approve(50000);\n        chain.approve(50001);\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Director Director",
+        "B": "Manager Manager",
+        "C": "TeamLead Manager Director",
+        "D": "Manager Director"
+      },
+      "answer": "D",
+      "explanation": "setNext() returns its argument, so the chain is TeamLead -> Manager -> Director. 50000: TeamLead cannot (50000 > 10000) and passes it on; Manager can (50000 <= 50000), prints Manager and stops. 50001: TeamLead passes, Manager passes (50001 > 50000), Director prints. Output: Manager Director. In Chain of Responsibility the first handler that can deal with a request handles it, and the rest never see it.",
+      "why": {
+        "A": "This assumes setNext() returns this, so TeamLead's next is overwritten by Director; it returns n.",
+        "B": "This treats Manager's limit as 50001 or more; 50001 is above 50000, so it goes on to Director.",
+        "C": "Handlers do not all print; the request stops at the first handler that can approve it.",
+        "D": "Correct: Manager handles 50000 (the limit is inclusive) and Director handles 50001."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design pattern lets this Java for-each loop walk the Playlist without seeing its array?",
+      "code": "class Playlist implements Iterable<String> {\n    private String[] songs = {\"Intro\", \"Verse\", \"Outro\"};\n    public Iterator<String> iterator() {\n        return new Iterator<String>() {\n            private int i = 0;\n            public boolean hasNext() { return i < songs.length; }\n            public String next() { return songs[i++]; }\n        };\n    }\n}\n\n// for (String s : new Playlist()) System.out.print(s + \" \");",
+      "lang": "java",
+      "options": {
+        "A": "Iterator",
+        "B": "Composite",
+        "C": "Observer",
+        "D": "Proxy"
+      },
+      "answer": "A",
+      "explanation": "Playlist hands out a separate object with hasNext() and next() that walks the songs in order. The caller (here Java's for-each loop) never touches the private array, so Playlist could switch to a linked list without breaking callers. Traversing a collection without exposing its internals is the Iterator pattern.",
+      "why": {
+        "A": "Correct: a separate cursor object with hasNext()/next() that hides the storage is Iterator.",
+        "B": "Composite builds part-whole trees; Playlist is a flat list traversed in order.",
+        "C": "Observer notifies subscribers of changes; nothing here subscribes or is notified.",
+        "D": "A Proxy stands in for another object with the same interface; the iterator has a different interface."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Two threads call Registry.getInstance() at the same moment, for the very first time. What can go wrong with this Java Singleton, and what is a standard fix?",
+      "code": "class Registry {\n    private static Registry instance;\n    private Registry() { System.out.println(\"created\"); }\n    static Registry getInstance() {\n        if (instance == null) {\n            instance = new Registry();\n        }\n        return instance;\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Nothing; the private constructor alone stops a second object being created",
+        "B": "Both may see null and create two objects; make getInstance() synchronized",
+        "C": "The two threads deadlock; remove the static keyword from the instance field",
+        "D": "It throws a NullPointerException; set instance to null explicitly at first"
+      },
+      "answer": "B",
+      "explanation": "The check and the creation are two separate steps. Thread 1 can test instance == null, be paused, and thread 2 can test it too; both then call new, so two Registry objects exist and 'created' prints twice. Making getInstance() synchronized (or creating the instance eagerly in a static field initialiser) removes this race. In a single thread, as in the check run, 'created' prints only once.",
+      "why": {
+        "A": "The private constructor only stops other classes; getInstance() itself may call it twice in a race.",
+        "B": "Correct: the check-then-create race can make two instances; synchronising the method fixes it.",
+        "C": "There is no lock at all, so no deadlock; and a non-static field could not be used from a static method.",
+        "D": "instance already defaults to null and the code checks for null, so no exception occurs."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Order these four coupling types from worst (tightest) to best (loosest): data, common, stamp, control.",
+      "options": {
+        "A": "control, common, stamp, data",
+        "B": "common, stamp, control, data",
+        "C": "common, control, stamp, data",
+        "D": "data, stamp, control, common"
+      },
+      "answer": "C",
+      "explanation": "The standard scale from worst to best is Content, Common, External, Control, Stamp, Data, No coupling. Keeping only the four given: common (shared globals), control (flags), stamp (whole records), data (only needed values).",
+      "why": {
+        "A": "Shared global data (common) is worse than passing a flag (control), so common comes first.",
+        "B": "Control (a flag steering logic) is worse than stamp (passing a whole record), so control comes before stamp.",
+        "C": "Correct: this follows the scale Content, Common, External, Control, Stamp, Data.",
+        "D": "This is the scale reversed: it goes from best to worst."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "tax() in this C++ code needs only one field of the record it receives. What coupling does it have now, and which change improves it?",
+      "code": "struct Employee {\n    string name, address, cnic;\n    double salary;\n    int leaveDays;\n};\ndouble tax(const Employee& e) {\n    return e.salary * 0.1;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Data coupling; it is already the loosest level",
+        "B": "Control coupling; add a flag naming the field to use",
+        "C": "Common coupling; make Employee a global variable",
+        "D": "Stamp coupling; change it to tax(double salary)"
+      },
+      "answer": "D",
+      "explanation": "Passing a whole structure when only part of it is used is stamp coupling: tax() now depends on the Employee layout, and any change to that struct can force it to recompile or change. Passing just the salary, tax(double salary), makes it data coupling, the loosest level that still passes information. For salary 50000 it returns 5000 either way.",
+      "why": {
+        "A": "Data coupling would pass only the needed value; here the whole record is passed.",
+        "B": "No flag is passed now, and adding one would make the coupling worse (control coupling).",
+        "C": "Making Employee a global would create common coupling, which is worse, not better.",
+        "D": "Correct: a whole record passed for one field is stamp coupling; passing salary alone makes it data coupling."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "doIO() in this C++ code groups three jobs because they are all 'input/output', and a code number chooses which runs. What cohesion does doIO() have, and how are its callers coupled to it?",
+      "code": "void doIO(int kind, string data) {\n    switch (kind) {\n        case 1: cout << \"print: \" << data; break;\n        case 2: cout << \"save file: \" << data; break;\n        case 3: cout << \"send packet: \" << data; break;\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Logical cohesion; callers are control-coupled to it",
+        "B": "Coincidental cohesion; callers are data-coupled to it",
+        "C": "Functional cohesion; callers are stamp-coupled to it",
+        "D": "Temporal cohesion; callers are control-coupled to it"
+      },
+      "answer": "A",
+      "explanation": "The three jobs belong to the same broad category (I/O) but are otherwise unrelated, and one is picked by a parameter: that is logical cohesion. The kind argument is a control flag that tells doIO() which logic to run, so callers are control coupled. The usual fix is three separate functions: printText(), saveFile() and sendPacket().",
+      "why": {
+        "A": "Correct: same-category jobs selected by a flag is logical cohesion, and the flag gives control coupling.",
+        "B": "There is a reason for the grouping (all I/O), so it is above coincidental; kind is a flag, not plain data.",
+        "C": "doIO() does three different jobs, not one; and no whole structure is passed.",
+        "D": "Temporal means grouped by when things run; these are grouped by kind of job."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "In this C++ function, each step's result is the next step's input. Which cohesion does processPayment() have?",
+      "code": "Receipt processPayment(const string& raw) {\n    Card c = parseCard(raw);\n    Card v = validate(c);\n    return charge(v);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Communicational",
+        "B": "Sequential",
+        "C": "Procedural",
+        "D": "Temporal"
+      },
+      "answer": "B",
+      "explanation": "The output of parseCard() is the input of validate(), whose output is the input of charge(): a chain like an assembly line. That is sequential cohesion, the second best type. If the steps only shared the same input it would be communicational; if they merely ran in order on unrelated data it would be procedural.",
+      "why": {
+        "A": "Communicational parts share the same input but do not pass results along; here each result feeds the next step.",
+        "B": "Correct: output of one step feeding the next step is sequential cohesion.",
+        "C": "Procedural steps follow an order but need not pass data; here data flows from step to step.",
+        "D": "Temporal parts are grouped because they run at the same time; these steps are linked by data flow."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Which code smell does discount() show in this Java code, and which refactoring removes it?",
+      "code": "class Customer {\n    String city; int years; boolean premium;\n}\nclass Order {\n    int amount;\n    Customer customer;\n    int discount() {\n        int pct = 0;\n        if (customer.premium) pct += 10;\n        if (customer.years > 5) pct += 5;\n        if (customer.city.equals(\"Lahore\")) pct += 2;\n        return amount * pct / 100;\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Long parameter list; pass all fields to discount()",
+        "B": "Duplicated code; copy discount() into Customer too",
+        "C": "Feature envy; move the percentage logic into Customer",
+        "D": "Shotgun surgery; split Order into three new classes"
+      },
+      "answer": "C",
+      "explanation": "discount() reads three of Customer's fields and only one of Order's own (amount), so it is more interested in Customer than in its own class: feature envy. Move the percentage rule into Customer (customer.discountPercent()) and let Order just apply it to amount. For the sample customer the result is 1000 x 17 / 100 = 170 before and after the refactoring.",
+      "why": {
+        "A": "discount() takes no parameters at all; passing every field would add a smell, not remove one.",
+        "B": "Copying the method creates duplication instead of curing the envy.",
+        "C": "Correct: a method that mostly uses another class's data shows feature envy; move the logic there.",
+        "D": "Shotgun surgery is one change spread across many classes; this is one method using another class's data."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "stretch() in this Java program was written for any Rectangle. What does the program print?",
+      "code": "class Rectangle {\n    protected int w, h;\n    void setWidth(int w)  { this.w = w; }\n    void setHeight(int h) { this.h = h; }\n    int area() { return w * h; }\n}\nclass Square extends Rectangle {\n    void setWidth(int w)  { this.w = w; this.h = w; }\n    void setHeight(int h) { this.w = h; this.h = h; }\n}\npublic class Main {\n    static void stretch(Rectangle r) {\n        r.setWidth(5);\n        r.setHeight(4);\n        System.out.print(r.area() + \" \");\n    }\n    public static void main(String[] args) {\n        stretch(new Rectangle());\n        stretch(new Square());\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "20 20",
+        "B": "20 25",
+        "C": "16 16",
+        "D": "20 16"
+      },
+      "answer": "D",
+      "explanation": "Rectangle: width 5, height 4, area 20. Square: setWidth(5) sets both sides to 5, then setHeight(4) sets both to 4, so area = 4 x 4 = 16. stretch() expected 20 for any Rectangle but gets 16 for a Square. A subclass that silently changes what its parent's methods promise breaks the Liskov Substitution Principle.",
+      "why": {
+        "A": "This assumes Square behaves like a plain Rectangle; its overridden setters change both sides.",
+        "B": "This keeps the width 5 for both sides, but setHeight(4) runs last and resets both sides to 4.",
+        "C": "The plain Rectangle keeps independent sides, so its area is 5 x 4 = 20, not 16.",
+        "D": "Correct: the Rectangle gives 5 x 4 = 20, but Square's last setter makes both sides 4, giving 16."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In Observer, the subject knows its observers only through an Observer interface. Which benefit follows most directly from this design?",
+      "options": {
+        "A": "New kinds of observer can be added without changing the subject's code",
+        "B": "Observers are always notified in the exact order in which they were created",
+        "C": "The subject can safely read every observer's private data when it notifies",
+        "D": "Only one observer can be attached, so notifications never conflict"
+      },
+      "answer": "A",
+      "explanation": "Because the subject depends only on an abstraction (the Observer interface), any new class that implements it can subscribe without the subject being edited. This is low coupling in action, and it follows the Open/Closed and Dependency Inversion principles.",
+      "why": {
+        "A": "Correct: depending on an interface lets new observers join with no edit to the subject.",
+        "B": "Notification order depends on the subject's list (usually attach order), and the interface does not fix it.",
+        "C": "Working through an interface hides observers' internals; it does not expose their private data.",
+        "D": "Observer is designed for many dependents; a subject usually keeps a list of them."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "In an air-traffic simulation, 10 aircraft each talk directly to every other aircraft, giving 45 two-way links. Designers want each aircraft to talk only to a control tower object that coordinates them. Which pattern is this?",
+      "options": {
+        "A": "Observer",
+        "B": "Mediator",
+        "C": "Facade",
+        "D": "Chain of Responsibility"
+      },
+      "answer": "B",
+      "explanation": "With n objects all talking to each other there are n(n-1)/2 links: 10 x 9 / 2 = 45. Mediator puts one central object between them, so each aircraft knows only the tower: 10 links. The tower holds the coordination rules and the aircraft stay loosely coupled to each other.",
+      "why": {
+        "A": "Observer is one subject notifying passive listeners; here aircraft also send requests that the tower must coordinate.",
+        "B": "Correct: replacing many-to-many links with one central coordinator is Mediator.",
+        "C": "A Facade simplifies a subsystem for outside clients; the subsystem parts do not talk through it.",
+        "D": "A chain passes one request along handlers until one handles it; it does not coordinate peers."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A game must save a checkpoint of the player's state (health, position, inventory) and restore it later, without other classes seeing the player's private fields. Which pattern fits best?",
+      "options": {
+        "A": "Command",
+        "B": "Prototype",
+        "C": "Memento",
+        "D": "State"
+      },
+      "answer": "C",
+      "explanation": "Memento captures an object's internal state in a snapshot object so it can be restored later, while keeping that state hidden from everyone except the originator (the player). The game simply stores the checkpoint objects and hands one back to restore.",
+      "why": {
+        "A": "Command wraps actions so they can be undone; it does not store a full snapshot of the player.",
+        "B": "Prototype clones objects to create new working ones; it is not meant for hidden checkpoints to restore.",
+        "C": "Correct: saving and restoring a hidden snapshot of internal state is Memento.",
+        "D": "State changes behaviour with internal state; it does not save or restore that state."
+      },
+      "topic": "Design patterns"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Adapter and Facade both put a wrapper class in front of other code. Which statement contrasts them correctly?",
+      "options": {
+        "A": "Adapter gives a simpler front to a whole subsystem; Facade converts one existing interface into another one",
+        "B": "Adapter adds new behaviour to an object at run time; Facade controls who may access the real object behind it",
+        "C": "Adapter is a creational pattern that builds objects; Facade is a behavioural pattern that coordinates objects",
+        "D": "Adapter fits one existing interface to the one a client expects; Facade gives a simpler front to a subsystem"
+      },
+      "answer": "D",
+      "explanation": "Adapter exists to make something incompatible usable: same job, different interface, usually one class. Facade exists to make something complicated easy: it defines a new, simpler interface over many classes. Both are structural patterns.",
+      "why": {
+        "A": "This swaps the purposes of the two patterns.",
+        "B": "These describe Decorator (adds behaviour) and Proxy (controls access).",
+        "C": "Both Adapter and Facade are structural patterns.",
+        "D": "Correct: Adapter converts an interface; Facade simplifies a subsystem."
+      },
+      "topic": "Design patterns"
+    }
+  ]
+}

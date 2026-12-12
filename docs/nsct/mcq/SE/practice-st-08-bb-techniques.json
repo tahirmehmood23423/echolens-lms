@@ -1,0 +1,1466 @@
+{
+  "course": "SE",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A tester has the requirements document and the running app, but no access to the source code. Which kind of test can the tester still design?",
+      "options": {
+        "A": "Decision table tests built from the written business rules",
+        "B": "Tests chosen so that every if statement takes both branches",
+        "C": "Tests chosen so that every line of the discount function runs",
+        "D": "Tests that make each loop in the code run zero, one and many times"
+      },
+      "answer": "A",
+      "explanation": "Black box (specification based) testing needs only the specification: the inputs, the rules and the expected outputs. A decision table is built from the business rules in the requirements, so it needs no code. Branch, statement and loop coverage are white box goals: you can only aim for them if you can see the code.",
+      "why": {
+        "A": "Correct: business rules come from the specification, which the tester has.",
+        "B": "Branch coverage is a white box goal; you must read the code to see its if statements.",
+        "C": "Statement coverage needs the code to know which lines exist and which ones ran.",
+        "D": "Loop testing targets loops in the code, which a black box tester cannot see."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A team runs 2,000 black box tests on a release and none of them fail. What can they correctly conclude?",
+      "options": {
+        "A": "The release is now proven to be free of defects for all inputs",
+        "B": "These tests found no defects, but other defects may still exist",
+        "C": "Every valid and invalid partition must have been covered already",
+        "D": "So many passing tests means exhaustive testing has been reached"
+      },
+      "answer": "B",
+      "explanation": "Dijkstra's point: testing can show the presence of bugs, never their absence. 2,000 passing tests only say that those 2,000 inputs behaved correctly. A defect can still hide in an input nobody tried. The number of tests also says nothing about coverage: 2,000 tests could all come from one partition.",
+      "why": {
+        "A": "Testing cannot prove the absence of defects, however many tests pass.",
+        "B": "Correct: passing tests show only that those inputs worked; absence of bugs is never proven.",
+        "C": "A large number of tests can still sit in one partition and miss others.",
+        "D": "Exhaustive testing means every possible input; 2,000 is a tiny fraction of that."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A form has two independent fields, each accepting any 16-bit unsigned integer (0 to 65,535). How many input combinations would exhaustive testing need?",
+      "options": {
+        "A": "131,072, which is 2 x 2^16",
+        "B": "65,536, which is 2^16 for one field",
+        "C": "4,294,967,296, which is 2^32",
+        "D": "1,048,576, which is 2^20"
+      },
+      "answer": "C",
+      "explanation": "Each field has 2^16 = 65,536 possible values. Every value of the first field can pair with every value of the second, so the total is 65,536 x 65,536 = 2^32 = 4,294,967,296. Even at 1,000 tests per second this takes about 50 days, which is why we pick test cases cleverly instead.",
+      "why": {
+        "A": "This adds the two fields' values instead of multiplying them.",
+        "B": "This counts only one field; the second field multiplies the total.",
+        "C": "Correct: 2^16 x 2^16 = 2^32 combinations.",
+        "D": "2^20 has no link to two 16-bit fields; the exponents add to 32."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "In a decision table, what does one column (one rule) stand for?",
+      "options": {
+        "A": "One condition together with every value that it is able to take",
+        "B": "One action together with every input that is able to cause it",
+        "C": "One step of a test procedure that must be run in a fixed order",
+        "D": "One combination of condition values and the actions it triggers"
+      },
+      "answer": "D",
+      "explanation": "The top half of a decision table lists the conditions and the bottom half the actions. Each column (rule) fixes a value for every condition, for example Y, N, Y, and marks which actions should happen for that combination. Each rule usually becomes at least one test case.",
+      "why": {
+        "A": "That describes a row of the condition part, not a column.",
+        "B": "That describes a row of the action part; a column ties actions to one combination.",
+        "C": "A decision table has no time order; rules are combinations, not procedure steps.",
+        "D": "Correct: a rule is one combination of conditions with its expected actions."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A shipping rule depends on 5 independent yes/no conditions. How many rules does the complete limited-entry decision table have before any collapsing?",
+      "options": {
+        "A": "32",
+        "B": "10",
+        "C": "25",
+        "D": "64"
+      },
+      "answer": "A",
+      "explanation": "Each yes/no condition doubles the number of combinations. With n binary conditions the full table has 2^n rules, so 2^5 = 2 x 2 x 2 x 2 x 2 = 32. Collapsing with don't-care entries can reduce this later, but the complete table starts at 32.",
+      "why": {
+        "A": "Correct: 2^5 = 32.",
+        "B": "10 is 2 x 5, adding two values per condition instead of multiplying.",
+        "C": "25 is 5^2; the base should be the 2 values and the power the 5 conditions.",
+        "D": "64 is 2^6, one condition too many."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A bus fare depends on passenger type (child, adult, senior) and travel day (weekday, weekend). How many rules does the full extended-entry decision table have?",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "4",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "In an extended-entry table a condition can have more than two values. The number of rules is the product of the number of values: 3 passenger types x 2 day types = 6. The 2^n formula applies only when every condition is yes/no.",
+      "why": {
+        "A": "5 adds the values (3 + 2) instead of multiplying them.",
+        "B": "Correct: 3 x 2 = 6 combinations.",
+        "C": "4 is 2^2, wrongly treating passenger type as a yes/no condition.",
+        "D": "8 is 2^3, wrongly treating the three passenger types as three yes/no conditions."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "In state transition testing, what is an invalid (null) transition?",
+      "options": {
+        "A": "A transition that starts in a state and leads back into that same state",
+        "B": "A transition drawn without any guard condition written beside it",
+        "C": "An event arriving in a state for which the design defines no transition",
+        "D": "The last transition, which moves the system into its final state"
+      },
+      "answer": "C",
+      "explanation": "A state table has one cell for every state and event pair. Cells with a defined transition are valid; empty cells are invalid (null) transitions, for example pressing Pause while Stopped if the design says nothing about it. Testers send such events on purpose to check that the system rejects or ignores them safely.",
+      "why": {
+        "A": "A self-loop is still a defined, valid transition; it just keeps the same state.",
+        "B": "Guards are optional; a transition without one is still valid.",
+        "C": "Correct: an event the design does not allow in that state is an invalid transition.",
+        "D": "Reaching the final state is a normal, valid transition."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A web app must work on 3 browsers, 3 operating systems and 3 screen sizes. Testing every combination needs 27 runs. What is the smallest number of runs that still covers every pair of values?",
+      "options": {
+        "A": "27",
+        "B": "6",
+        "C": "3",
+        "D": "9"
+      },
+      "answer": "D",
+      "explanation": "Any two parameters with 3 values each form 3 x 3 = 9 pairs, and one run covers only one pair of those two parameters, so at least 9 runs are needed. A 9-row orthogonal array (L9) reaches that bound: it covers all 9 pairs of every parameter pair. Pairwise testing cuts 27 runs to 9.",
+      "why": {
+        "A": "27 is all combinations; pairwise testing needs far fewer.",
+        "B": "6 runs cannot cover the 9 browser and OS pairs, since each run covers one.",
+        "C": "3 runs covers each single value once but leaves most pairs untested.",
+        "D": "Correct: 3 x 3 = 9 is the lower bound, and an L9 array meets it."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A 'Withdraw cash' use case has one main success scenario and four alternative or exception flows (wrong PIN, insufficient balance, card retained, customer cancels). What is the minimum number of test cases that runs every flow at least once, if each test follows one flow?",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "1",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "Use case testing derives at least one test from the main success scenario and one from each alternative or exception flow. That is 1 main flow + 4 alternative flows = 5 test cases. Testing only the alternative flows would leave the normal, most used path untested.",
+      "why": {
+        "A": "Correct: 1 main flow + 4 alternative flows = 5.",
+        "B": "4 forgets the main success scenario, which needs its own test.",
+        "C": "One test of the happy path never reaches the error flows.",
+        "D": "8 doubles the count; one test per flow is the minimum asked for."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A tester uses error guessing on a 'Full name' text box. Which set of inputs is a typical error-guessing list?",
+      "options": {
+        "A": "Ali, Sara and Bilal: one ordinary name from each valid partition only",
+        "B": "Empty text, only spaces, 300 letters, and O'Brien with an apostrophe",
+        "C": "Every pairing of first-name length with last-name length from a table",
+        "D": "Lengths just below, exactly on and just above the 50-letter limit"
+      },
+      "answer": "B",
+      "explanation": "Error guessing uses the tester's experience of where programs usually break: empty input, blanks, very long strings and special characters such as an apostrophe (which often breaks SQL or HTML handling). It is not a systematic partition or boundary method; it is a checklist of likely trouble spots.",
+      "why": {
+        "A": "Ordinary names in valid partitions are equivalence partitioning, and unlikely to break anything.",
+        "B": "Correct: these are classic experience-based trouble inputs.",
+        "C": "Pairing lengths systematically is combination (pairwise) testing, not error guessing.",
+        "D": "Values around the limit are boundary value analysis, a systematic technique."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A tester gets a 90-minute charter, 'Explore coupon codes at checkout'. She learns the feature while testing and chooses each next test from what the last one revealed. Which technique is she using?",
+      "options": {
+        "A": "Checklist-based testing",
+        "B": "Use case testing",
+        "C": "Exploratory testing",
+        "D": "Regression testing"
+      },
+      "answer": "C",
+      "explanation": "Exploratory testing is simultaneous learning, test design and execution, usually inside a time-boxed session guided by a charter. The tester does not write all tests in advance; each result shapes the next test.",
+      "why": {
+        "A": "Checklist-based testing follows a prepared list; it has no charter or learning loop.",
+        "B": "Use case testing follows written scenarios designed before the run.",
+        "C": "Correct: learning, designing and running tests together under a charter is exploratory testing.",
+        "D": "Regression testing re-runs existing tests after a change; it does not design new ones on the fly."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A function labels a whole-number age as 'child' (0 to 12), 'teen' (13 to 19) or 'adult' (20 to 120), and returns an error for any other age. How many equivalence partitions, valid and invalid, should be tested?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "6",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "There are three valid partitions, one per label: 0-12, 13-19 and 20-120. There are two invalid partitions: ages below 0 and ages above 120. 3 valid + 2 invalid = 5 partitions, so 5 test values (for example -4, 8, 16, 50, 130).",
+      "why": {
+        "A": "3 counts only the valid partitions and forgets the invalid ones.",
+        "B": "4 includes only one invalid side; there is one below 0 and one above 120.",
+        "C": "6 adds an extra partition; the three labels and two out-of-range sides make 5.",
+        "D": "Correct: 3 valid labels + 2 invalid ranges = 5."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A parcel weight field accepts 1 to 30 kg in whole kilograms. Using two-value boundary value analysis (each boundary and the value just outside it), which set is correct?",
+      "options": {
+        "A": "0, 1, 30, 31",
+        "B": "1, 2, 29, 30",
+        "C": "0, 1, 2, 29, 30, 31",
+        "D": "1, 15, 30"
+      },
+      "answer": "A",
+      "explanation": "Two-value BVA takes each boundary and its nearest neighbour on the other side. Lower boundary: 0 (just outside) and 1 (on it). Upper boundary: 30 (on it) and 31 (just outside). So the set is 0, 1, 30, 31.",
+      "why": {
+        "A": "Correct: on and just outside each of the two boundaries.",
+        "B": "These stay inside the range; no value tests the rejection side.",
+        "C": "This is the three-value version, which also adds 2 and 29.",
+        "D": "This is minimum, nominal and maximum; it misses the invalid neighbours 0 and 31."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "An ATM must block the card after 3 wrong PINs in a row. Which test sequence checks the transition into the Blocked state?",
+      "options": {
+        "A": "Wrong, wrong, correct: expect the account menu to open on the third try",
+        "B": "Wrong, wrong, wrong: expect the card to be blocked after the third try",
+        "C": "Correct PIN on the first try: expect the account menu straight away",
+        "D": "Wrong once, then Cancel: expect the card back and no menu at all"
+      },
+      "answer": "B",
+      "explanation": "State transition testing picks a sequence of events that drives the system along the transition under test. Only three wrong PINs in a row lead from 'second wrong PIN' to 'Blocked'. The other sequences are useful tests too, but they exercise different transitions (access granted, cancel).",
+      "why": {
+        "A": "This tests the 'correct PIN on third try' transition into the menu, not blocking.",
+        "B": "Correct: only three consecutive wrong PINs reach the Blocked state.",
+        "C": "This tests the normal path from waiting for PIN to the menu.",
+        "D": "This tests the cancel transition, which returns the card."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "In cause-effect graphing, what are the causes and the effects?",
+      "options": {
+        "A": "Causes are faults in the code; effects are the failures that users notice",
+        "B": "Causes are the test cases; effects are the results recorded in the log",
+        "C": "Causes are input conditions; effects are outputs or actions they produce",
+        "D": "Causes are the system states; effects are the transitions that join them"
+      },
+      "answer": "C",
+      "explanation": "A cause-effect graph links input conditions (causes) to output conditions or actions (effects) with AND, OR and NOT. For example, 'member' AND 'order over 5,000' -> 'free delivery'. The graph is then turned into a decision table, and each column becomes a test.",
+      "why": {
+        "A": "This mixes up fault and failure terms; the graph models the specification, not bugs.",
+        "B": "Test cases are produced from the graph; they are not its causes.",
+        "C": "Correct: causes are input conditions and effects are the resulting outputs.",
+        "D": "States and transitions belong to state transition testing."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A loan is approved only if salary is at least 50,000 AND there is no default history. In the full decision table for these two conditions, in how many rules is the loan approved?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "Two yes/no conditions give 2^2 = 4 rules: (salary ok, no default), (salary ok, default), (salary low, no default), (salary low, default). Because the rule uses AND, only the first combination approves the loan. The other 3 rules reject it.",
+      "why": {
+        "A": "2 would fit OR logic for one condition only; AND needs both.",
+        "B": "3 is the number of rules that reject the loan, the opposite count.",
+        "C": "4 is the total number of rules, not the approving ones.",
+        "D": "Correct: with AND, only the rule where both conditions hold approves the loan."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A document moves Draft -> Submitted -> Approved or Rejected, and 'Approve' must not work on a Draft. Which technique best targets these rules?",
+      "options": {
+        "A": "State transition testing",
+        "B": "Equivalence partitioning",
+        "C": "Pairwise testing",
+        "D": "Boundary value analysis"
+      },
+      "answer": "A",
+      "explanation": "The behaviour depends on the document's current state, and the key risk is an event (Approve) being accepted in the wrong state (Draft). State transition testing tests every valid transition and sends invalid events such as Approve on a Draft.",
+      "why": {
+        "A": "Correct: the rules are about states and which events are allowed in each.",
+        "B": "EP groups input values; it does not model the order of states.",
+        "C": "Pairwise testing combines parameter values; there are no parameter pairs here.",
+        "D": "BVA targets numeric edges; this workflow has no numeric range."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "What is the main risk of relying only on pairwise (all-pairs) testing?",
+      "options": {
+        "A": "Some single parameter values may never appear in any of the tests at all",
+        "B": "A fault that needs one specific combination of three values can be missed",
+        "C": "The number of tests grows faster than it would with all combinations",
+        "D": "It cannot be used once any parameter has more than two possible values"
+      },
+      "answer": "B",
+      "explanation": "Pairwise testing guarantees that every pair of values appears together at least once. It does not guarantee every triple. If a defect appears only for, say, Firefox + Linux + Urdu together, a pairwise set may never contain that exact triple.",
+      "why": {
+        "A": "Every pair includes every single value, so each value is tested at least once.",
+        "B": "Correct: triples and larger combinations are not guaranteed to be covered.",
+        "C": "Pairwise sets grow much more slowly than full combinations; that is the whole point.",
+        "D": "Pairwise works with any number of values per parameter, e.g. 3 x 3 x 3 in 9 tests."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "From which part of a use case does a tester mainly derive negative (exception) test cases?",
+      "options": {
+        "A": "The main success scenario steps, in order",
+        "B": "The list of actors who take part in the use case",
+        "C": "The extensions, such as '3a. Card is invalid'",
+        "D": "The postconditions of the successful outcome"
+      },
+      "answer": "C",
+      "explanation": "The extensions (alternative and exception flows) describe what happens when something goes wrong: invalid card, wrong PIN, no stock. Each one gives a negative test. The main success scenario gives the positive (happy path) test.",
+      "why": {
+        "A": "The main success scenario is the happy path, the source of the positive test.",
+        "B": "Actors tell you who uses the system, not what can go wrong.",
+        "C": "Correct: extensions describe the error and alternative paths.",
+        "D": "Success postconditions describe the result of the happy path."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "AI/ML practice",
+      "difficulty": "medium",
+      "stem": "For a rule 'age 17 to 25 is accepted', an AI tool suggests the tests 18, 19, 20 and 21, each with an expected result. What is the biggest weakness of this test set?",
+      "options": {
+        "A": "Four tests are too many, since EP needs just one test in total",
+        "B": "Expected results should not be written down before the tests run",
+        "C": "Black box tests should be picked by reading the code, not the rule",
+        "D": "All four sit in one valid partition: no invalid or boundary values"
+      },
+      "answer": "D",
+      "explanation": "Check AI-generated tests like any others: do they cover every partition and each boundary? 18 to 21 are all in the valid partition 17-25, so they add nothing over one test. There is no invalid value (such as 12 or 30) and no boundary value (16, 17, 25, 26). Writing expected results is good practice.",
+      "why": {
+        "A": "EP needs one test per partition, valid and invalid, not one test overall.",
+        "B": "Stating expected results in advance is required; it is how a test passes or fails.",
+        "C": "Black box tests come from the specification; no code is needed.",
+        "D": "Correct: duplicates from one partition, with no invalid input and no boundaries."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This collapsed decision table has three yes/no conditions ('-' means don't care). How many of the full combinations do its rules stand for in total?",
+      "code": "Condition   R1  R2  R3  R4\nC1          N   Y   Y   Y\nC2          -   N   Y   Y\nC3          -   -   N   Y",
+      "lang": null,
+      "options": {
+        "A": "8, since 4 + 2 + 1 + 1 = 8",
+        "B": "4, since there is one per column",
+        "C": "6, since each dash adds one more",
+        "D": "16, since it is 4 columns x 4"
+      },
+      "answer": "A",
+      "explanation": "Each don't-care entry stands for both Y and N, so it doubles the combinations of that rule. R1 has two dashes: 2^2 = 4. R2 has one dash: 2. R3 and R4 have none: 1 each. Total 4 + 2 + 1 + 1 = 8 = 2^3, so the collapsed table still covers every combination of three conditions.",
+      "why": {
+        "A": "Correct: each dash doubles the rule, giving 4 + 2 + 1 + 1 = 8.",
+        "B": "Counting columns ignores that a dash column stands for several combinations.",
+        "C": "A dash doubles a rule; it does not add just one combination.",
+        "D": "Multiplying columns by conditions has no meaning; the total can never exceed 2^3."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A tester uses this Python script to count the feasible rules of a decision table for the conditions 'age under 18', 'age 65 or over' and 'member'. What does it print?",
+      "code": "from itertools import product\n\nrules = 0\nfor under18, over65, member in product([True, False], repeat=3):\n    if under18 and over65:\n        continue      # impossible combination\n    rules += 1\nprint(rules)",
+      "lang": "python",
+      "options": {
+        "A": "8",
+        "B": "6",
+        "C": "4",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "product gives all 2^3 = 8 combinations. A person cannot be both under 18 and 65 or over, so the 2 combinations with under18 and over65 both True (member True or False) are skipped. 8 - 2 = 6 feasible rules remain.",
+      "why": {
+        "A": "8 counts the impossible combinations, which the continue skips.",
+        "B": "Correct: 8 combinations minus the 2 impossible ones = 6.",
+        "C": "4 removes too many; only the under18-and-over65 pair is impossible.",
+        "D": "7 removes only one combination, but member can be True or False there."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "Using this decision table, what should a test expect when a guest (not registered) buys goods worth 2,500?",
+      "code": "Conditions          R1  R2  R3  R4\nRegistered user     Y   Y   N   N\nCart >= 2,000       Y   N   Y   N\nActions\nFree delivery       X   -   X   -\nLoyalty points      X   X   -   -",
+      "lang": null,
+      "options": {
+        "A": "Loyalty points but no free delivery",
+        "B": "Both free delivery and loyalty points",
+        "C": "Free delivery but no loyalty points",
+        "D": "Neither free delivery nor points"
+      },
+      "answer": "C",
+      "explanation": "A guest is Registered = N and 2,500 >= 2,000 gives Cart = Y, which is rule R3. In R3 the Free delivery action is marked X and Loyalty points is not. So the expected result is free delivery without loyalty points.",
+      "why": {
+        "A": "Loyalty points belong to registered users (R1, R2); a guest gets none.",
+        "B": "Both actions happen only in R1, for a registered user with a large cart.",
+        "C": "Correct: N and Y match R3, which marks only free delivery.",
+        "D": "Neither action is R4, which needs a cart below 2,000."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The rule is: approve a loan when salary is at least 50,000 and there is no default history. A developer wrote this Python function and four tests. What does the program print?",
+      "code": "def approve(salary, defaulted):\n    return salary > 50000 and not defaulted\n\ntests = [(50000, False, True), (60000, False, True),\n         (60000, True, False), (40000, False, False)]\nfor s, d, want in tests:\n    if approve(s, d) != want:\n        print(\"FAIL\", s, d)",
+      "lang": "python",
+      "options": {
+        "A": "FAIL 40000 False",
+        "B": "Nothing, as all four tests pass",
+        "C": "FAIL 60000 True",
+        "D": "FAIL 50000 False"
+      },
+      "answer": "D",
+      "explanation": "The code uses > where the rule says 'at least' (>=). approve(50000, False) gives False, but the test expects True, so it prints FAIL 50000 False. The other three agree with the rule: 60000 approved, 60000 with default rejected, 40000 rejected. The decision table found the rule; the boundary value 50000 found the bug.",
+      "why": {
+        "A": "40000 is below the limit under both > and >=, so this test passes.",
+        "B": "The boundary test at exactly 50000 fails because of > instead of >=.",
+        "C": "A defaulted applicant is rejected as expected, so this test passes.",
+        "D": "Correct: 50000 > 50000 is False, but 'at least 50,000' should approve."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A media player has 3 states (Stopped, Playing, Paused) and 3 events (play, pause, stop). Its valid transitions are: Stopped-play->Playing, Playing-pause->Paused, Playing-stop->Stopped, Paused-play->Playing, Paused-stop->Stopped. How many cells of the full state table are invalid transitions?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "9",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "A state table has one cell per state and event pair: 3 states x 3 events = 9 cells. 5 of them hold valid transitions, so 9 - 5 = 4 are invalid: Stopped-pause, Stopped-stop, Playing-play and Paused-pause. Each is a candidate negative test.",
+      "why": {
+        "A": "Correct: 9 cells - 5 valid = 4 invalid.",
+        "B": "5 is the number of valid transitions, not invalid ones.",
+        "C": "9 is the total number of cells in the table.",
+        "D": "3 misses one empty cell; check every state against every event."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A turnstile has 2 states and 2 events: Locked-coin->Unlocked, Unlocked-push->Locked, Locked-push->Locked (stays locked), Unlocked-coin->Unlocked (coin kept). How many invalid transitions does its state table contain?",
+      "options": {
+        "A": "2",
+        "B": "0",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "2 states x 2 events = 4 cells, and the design defines a transition for all 4. Two of them are self-loops (the state stays the same), but a self-loop is still a defined, valid transition and must be tested as one. So there are 0 invalid transitions.",
+      "why": {
+        "A": "2 wrongly treats the two self-loops as invalid; they are defined transitions.",
+        "B": "Correct: all 4 cells are defined, so none is invalid.",
+        "C": "4 is the total number of cells, all of which are valid.",
+        "D": "1 has no basis; every state and event pair has a defined result."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Checkout options are payment (card, wallet, cash on delivery), delivery (standard, express) and gift wrap (yes, no). All combinations take 12 tests. What is the smallest test set that covers every pair of values?",
+      "options": {
+        "A": "12",
+        "B": "4",
+        "C": "6",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "The largest pair of parameters is payment x delivery (or payment x gift wrap): 3 x 2 = 6 pairs, and each test covers only one of them, so at least 6 tests are needed. Six tests do suffice: give each payment method both delivery types and pair gift wrap so that its 'yes' and 'no' each meet both delivery types.",
+      "why": {
+        "A": "12 is all combinations; pairwise testing needs fewer.",
+        "B": "4 tests cannot cover the 6 payment and delivery pairs.",
+        "C": "Correct: 3 x 2 = 6 is the lower bound, and 6 tests can cover all pairs.",
+        "D": "7 is more than needed; 6 tests already cover every pair."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "These 5 tests were meant to cover every pair of values for Browser, OS and Language. Which pair of values is never tested together?",
+      "code": "Test  Browser  OS       Language\n1     Chrome   Windows  English\n2     Chrome   Windows  Urdu\n3     Chrome   Linux    English\n4     Firefox  Windows  Urdu\n5     Firefox  Linux    English",
+      "lang": null,
+      "options": {
+        "A": "Firefox with English",
+        "B": "Chrome with Urdu",
+        "C": "Windows with English",
+        "D": "Linux with Urdu"
+      },
+      "answer": "D",
+      "explanation": "Check each parameter pair. Browser-OS: Chrome-Windows, Chrome-Linux, Firefox-Windows, Firefox-Linux, all present. Browser-Language: all four present. OS-Language: Windows-English (1), Windows-Urdu (2, 4), Linux-English (3, 5), but Linux-Urdu never appears. Five tests still miss a pair, while four well-chosen tests can cover all of them.",
+      "why": {
+        "A": "Firefox with English is test 5.",
+        "B": "Chrome with Urdu is test 2.",
+        "C": "Windows with English is test 1.",
+        "D": "Correct: Linux appears only in tests 3 and 5, both in English."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In a cause-effect graph, effect E1 'grant discount' = C1 AND (C2 OR C3). Of the 8 combinations of the three causes, how many produce E1?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "C1 must be true, which leaves 4 combinations of C2 and C3. C2 OR C3 is false only when both are false, so 3 of those 4 work: (C2, C3) = (T, F), (F, T), (T, T). So 3 combinations give the discount.",
+      "why": {
+        "A": "Correct: C1 true, and C2 OR C3 true in 3 of its 4 cases.",
+        "B": "4 counts every case with C1 true, ignoring that C2 OR C3 can be false.",
+        "C": "2 forgets the case where C2 and C3 are both true.",
+        "D": "5 treats the AND like an OR between C1 and the bracket."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "In a cause-effect graph, causes C1 'pay by card' and C2 'pay by cash' must have exactly one of them true. Which constraint marks this?",
+      "options": {
+        "A": "E, exclusive (at most one)",
+        "B": "O, one and only one",
+        "C": "I, inclusive (at least one)",
+        "D": "R, requires"
+      },
+      "answer": "B",
+      "explanation": "Myers' cause constraints are E (at most one true), I (at least one true), O (exactly one true) and R (one requires another). 'Exactly one' is O. E would still allow both false; I would allow both true.",
+      "why": {
+        "A": "E allows neither to be true, which 'exactly one' forbids.",
+        "B": "Correct: O means exactly one cause is true.",
+        "C": "I allows both to be true, which 'exactly one' forbids.",
+        "D": "R means one cause needs another to be true; it is not about choosing one."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Causes C1, C2 and C3 are joined by an O (one and only one) constraint, and C4 is an independent yes/no cause. How many feasible cause combinations does the decision table need?",
+      "options": {
+        "A": "16",
+        "B": "3",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "With O, exactly one of C1, C2, C3 is true: 3 possibilities. C4 can be true or false: 2 possibilities. Total 3 x 2 = 6 feasible combinations, instead of 2^4 = 16 without the constraint.",
+      "why": {
+        "A": "16 ignores the constraint completely.",
+        "B": "3 forgets that C4 doubles the combinations.",
+        "C": "Correct: 3 choices under O times 2 for C4 = 6.",
+        "D": "8 would fit an E constraint (at most one, so 4 choices x 2), not O."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A 'Place order' use case has main flow steps 1-6 and extensions 3a (item out of stock), 5a (payment declined) and 5b (payment timed out). A tester writes tests only for the main flow and 5a. Which flows are still untested?",
+      "options": {
+        "A": "Only 5b, since 5a and 5b share step 5",
+        "B": "Only 3a, since step 3 comes before 5",
+        "C": "None, since the main flow passes 3 and 5",
+        "D": "3a and 5b"
+      },
+      "answer": "D",
+      "explanation": "Use case testing needs a test for each flow. The main flow and 5a are covered. 3a (out of stock) and 5b (payment timed out) are separate flows with different triggers and outcomes, so both still need their own tests. Passing through steps 3 and 5 on the happy path does not trigger their extensions.",
+      "why": {
+        "A": "5a and 5b branch from the same step but are different flows with different outcomes.",
+        "B": "The order of steps does not matter; 5b is still untested.",
+        "C": "The happy path passes those steps without triggering any extension.",
+        "D": "Correct: both 3a and 5b remain untested."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Quantity is valid from 1 to 10 and the coupon code is valid if it exists. A tester enters quantity 0 and an unknown coupon in one test, and the system shows 'Invalid input'. What is wrong with this test design?",
+      "options": {
+        "A": "Two invalid values in one test can hide whether each check works",
+        "B": "Quantity 0 is a valid value, so it should not cause any error",
+        "C": "An unknown coupon is not part of any equivalence partition",
+        "D": "Black box tests must never contain invalid values at all"
+      },
+      "answer": "A",
+      "explanation": "When one test holds two invalid values, a single error message cannot tell you which check fired. If the quantity check is broken, the coupon check still produces the error and masks the bug. The rule in EP is: test each invalid partition on its own, with valid values for the other inputs.",
+      "why": {
+        "A": "Correct: error masking; each invalid partition should be tested alone.",
+        "B": "0 is below the valid range 1 to 10, so it is invalid.",
+        "C": "'Unknown coupon' is the invalid partition of the coupon input.",
+        "D": "Invalid partitions must be tested; that is how input checks are verified."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A price field accepts 0.01 to 999.99, always with two decimal places. Which pair of values does two-value BVA test at the lower boundary?",
+      "options": {
+        "A": "0 and 1",
+        "B": "0.00 and 0.01",
+        "C": "-1 and 0.01",
+        "D": "0.01 and 0.02"
+      },
+      "answer": "B",
+      "explanation": "The step size of the field is 0.01, so the value just outside the lower boundary 0.01 is 0.01 - 0.01 = 0.00. Two-value BVA tests the boundary (0.01) and its nearest invalid neighbour (0.00). Using whole numbers ignores the field's real precision.",
+      "why": {
+        "A": "1 is far inside the range; the step is 0.01, not 1.",
+        "B": "Correct: with a step of 0.01, the outside neighbour of 0.01 is 0.00.",
+        "C": "-1 is outside but not the nearest neighbour; 0.00 is closer.",
+        "D": "0.02 is inside the range; this pair never tests rejection."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An order moves from Paid to Shipped on the event 'ship', but only if the guard [address verified] is true. Which pair of tests covers this transition properly?",
+      "options": {
+        "A": "Ship twice with a verified address to make sure the result is always Shipped",
+        "B": "Ship with an unverified address, then cancel the order, to reach Cancelled",
+        "C": "Ship once with the address verified (to Shipped) and once unverified (stays Paid)",
+        "D": "Verify the address while in Shipped, then press ship again to stay Shipped"
+      },
+      "answer": "C",
+      "explanation": "A guarded transition fires only when its guard is true. A good test pair checks both sides: guard true (Paid -> Shipped) and guard false (the order must stay in Paid, usually with a message). Repeating the true case adds nothing, and the other options test different transitions.",
+      "why": {
+        "A": "Repeating the same true case never checks that the guard can block the move.",
+        "B": "This exercises the cancel transition, not the guarded ship transition.",
+        "C": "Correct: tests the guard both true and false from the Paid state.",
+        "D": "The guard belongs to the Paid state; this starts from the wrong state."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python model of the ATM PIN rule (block after 3 wrong PINs) is used as a test oracle. What does it print?",
+      "code": "def atm(events):\n    state, wrong = \"WAIT_PIN\", 0\n    for e in events:\n        if state != \"WAIT_PIN\":\n            break\n        if e == \"ok\":\n            state = \"MENU\"\n        else:\n            wrong += 1\n            if wrong >= 3:\n                state = \"BLOCKED\"\n    return state\n\nprint(atm([\"bad\", \"bad\", \"ok\"]), atm([\"bad\", \"bad\", \"bad\", \"ok\"]))",
+      "lang": "python",
+      "options": {
+        "A": "BLOCKED BLOCKED",
+        "B": "MENU MENU",
+        "C": "WAIT_PIN BLOCKED",
+        "D": "MENU BLOCKED"
+      },
+      "answer": "D",
+      "explanation": "First call: two bad PINs make wrong = 2 (still WAIT_PIN), then 'ok' moves to MENU. Second call: the third bad PIN makes wrong = 3, so state becomes BLOCKED. On the next event the loop sees state != WAIT_PIN and breaks, so the late 'ok' is ignored. Output: MENU BLOCKED.",
+      "why": {
+        "A": "Two wrong PINs do not block; the limit is three.",
+        "B": "Once BLOCKED, the loop breaks, so the final 'ok' cannot reach MENU.",
+        "C": "The 'ok' event in the first call does change the state to MENU.",
+        "D": "Correct: two misses then ok reach MENU; three misses block before ok arrives."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "A 'split the bill' feature divides a bill among N people. Using error guessing, which test is most likely to make it crash?",
+      "options": {
+        "A": "N = 0 people",
+        "B": "N = 4 with a bill of 1,000",
+        "C": "N = 2 with an even bill",
+        "D": "N = 3 with a bill of 900"
+      },
+      "answer": "A",
+      "explanation": "Division by zero is a classic fault that experienced testers always try. Splitting among 0 people divides by 0 and often crashes the program if the input is not checked. The other inputs divide cleanly and only test normal behaviour.",
+      "why": {
+        "A": "Correct: dividing by zero people is a classic crash point.",
+        "B": "1,000 / 4 = 250 is a normal valid case.",
+        "C": "An even split by 2 is a simple valid case.",
+        "D": "900 / 3 = 300 divides exactly and tests nothing risky."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A tester applies error guessing to a product search box, looking for security weaknesses. Which input is the best choice?",
+      "options": {
+        "A": "Blue cotton shirt",
+        "B": "' OR '1'='1",
+        "C": "shirt shirt shirt",
+        "D": "SHIRT in capitals"
+      },
+      "answer": "B",
+      "explanation": "Experienced testers try inputs that break badly built queries. A quote followed by OR '1'='1' is a standard SQL injection probe: if the search builds SQL by joining strings, the condition becomes always true and may return every row or cause an error. The other inputs are ordinary searches.",
+      "why": {
+        "A": "An ordinary product name tests normal search, not security.",
+        "B": "Correct: a quote plus an always-true condition probes for SQL injection.",
+        "C": "Repeating a word only tests normal search handling.",
+        "D": "Upper case checks case-insensitive search, not a security weakness."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "In a cause-effect graph, cause C1 'pay with reward points' has an R (requires) constraint on cause C2 'customer is logged in'. Which combination should never appear as a test?",
+      "options": {
+        "A": "C1 false and C2 true",
+        "B": "C1 true and C2 true",
+        "C": "C1 true and C2 false",
+        "D": "C1 false and C2 false"
+      },
+      "answer": "C",
+      "explanation": "R means C1 requires C2: whenever C1 is true, C2 must also be true. So 'pay with points' while not logged in (C1 true, C2 false) is impossible and is dropped from the decision table. All other combinations are allowed.",
+      "why": {
+        "A": "Being logged in without using points is perfectly possible.",
+        "B": "Using points while logged in satisfies the constraint.",
+        "C": "Correct: C1 cannot be true unless C2 is true.",
+        "D": "Neither cause being true breaks no rule."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "When a tester turns a use case flow into a test case, which part of the use case gives the expected result?",
+      "options": {
+        "A": "The preconditions that hold before step 1",
+        "B": "The trigger event that starts the use case",
+        "C": "The stakeholders and their interests",
+        "D": "The postconditions (success guarantee)"
+      },
+      "answer": "D",
+      "explanation": "Preconditions tell you how to set up the test, the trigger and steps tell you what to do, and the postconditions (success guarantee, or the end state of an extension) tell you what must be true afterwards. That end state is the expected result you check.",
+      "why": {
+        "A": "Preconditions are the setup that must hold before the test starts.",
+        "B": "The trigger is the event that starts the flow, not its outcome.",
+        "C": "Stakeholder interests explain why the use case matters, not what to check.",
+        "D": "Correct: postconditions state what must be true when the flow ends."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For the media player with transitions Stopped-play->Playing, Playing-pause->Paused, Playing-stop->Stopped, Paused-play->Playing and Paused-stop->Stopped, how many test items does 1-switch coverage (every valid pair of consecutive transitions) require?",
+      "options": {
+        "A": "8",
+        "B": "5",
+        "C": "25",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "A 1-switch pair is a transition into a state followed by a transition out of it. For each state multiply transitions in by transitions out. Stopped: 2 in x 1 out = 2. Playing: 2 in x 2 out = 4. Paused: 1 in x 2 out = 2. Total 2 + 4 + 2 = 8 pairs.",
+      "why": {
+        "A": "Correct: 2 + 4 + 2 = 8 consecutive pairs.",
+        "B": "5 is the number of single transitions, which is 0-switch coverage.",
+        "C": "25 is 5 x 5, pairing transitions that do not connect through a shared state.",
+        "D": "9 is the number of cells in the state table, which is a different count."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For the same media player, a single test must start in Stopped and fire every one of the 5 valid transitions at least once. What is the fewest number of events this test needs?",
+      "options": {
+        "A": "5",
+        "B": "7",
+        "C": "6",
+        "D": "9"
+      },
+      "answer": "B",
+      "explanation": "Stopped has 1 way out but 2 ways in, and Paused has 2 ways out but 1 way in, so no walk can use each transition exactly once from Stopped; some must repeat. One shortest walk: play, pause, play, stop (back to Stopped), play, pause, stop. That is 7 events and fires all 5 transitions. A search over all walks confirms 6 is impossible.",
+      "why": {
+        "A": "5 would need each transition exactly once, which the in/out imbalance prevents.",
+        "B": "Correct: 7 events, e.g. play, pause, play, stop, play, pause, stop.",
+        "C": "6 is still too few; at least two transitions must repeat.",
+        "D": "9 works but is not the minimum; 7 already fires all five."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A reviewer checks this collapsed decision table ('-' means don't care). What is the real problem in it?",
+      "code": "Condition   R1  R2  R3  R4\nC1          Y   Y   N   -\nC2          Y   N   -   Y\nAction      A1  A2  A3  A1",
+      "lang": null,
+      "options": {
+        "A": "R1 and R4 both match C1=Y, C2=Y, which makes the table contradictory",
+        "B": "The table misses the combination C1=N, C2=N, so it is incomplete",
+        "C": "R3 and R4 both match C1=N, C2=Y but demand different actions",
+        "D": "A don't-care entry may not appear in the condition row of C1"
+      },
+      "answer": "C",
+      "explanation": "Expand each dash. R3 covers (N, Y) and (N, N). R4 covers (Y, Y) and (N, Y). For (N, Y), R3 says A3 but R4 says A1: a contradiction the spec must resolve. R1 and R4 also overlap on (Y, Y), but both give A1, so that is only redundancy. (N, N) is covered by R3.",
+      "why": {
+        "A": "R1 and R4 overlap but both say A1; that is redundant, not contradictory.",
+        "B": "R3's dash covers C1=N, C2=N, so no combination is missing.",
+        "C": "Correct: overlapping rules with different actions make the table contradictory.",
+        "D": "Don't-care entries can appear in any condition row."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In a cause-effect graph, effect E1 = C1 OR (C2 AND NOT C3). Of the 8 combinations of the three causes, how many make E1 true?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "6",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "When C1 is true, E1 is true whatever C2 and C3 are: 4 combinations. When C1 is false, E1 needs C2 true and C3 false: 1 more combination. Total 4 + 1 = 5.",
+      "why": {
+        "A": "3 treats the OR like an AND with the bracket.",
+        "B": "4 counts only the cases where C1 is true.",
+        "C": "6 adds a case such as C2 and C3 both true, which NOT C3 rules out.",
+        "D": "Correct: 4 with C1 true + 1 with C2 true and C3 false = 5."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Five independent on/off settings must be tested. What is the minimum number of tests that covers every pair of setting values?",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "10",
+        "D": "32"
+      },
+      "answer": "A",
+      "explanation": "Four tests can cover all pairs for at most 3 binary settings, and five tests for at most 4. For 5 binary settings an exhaustive search shows no 5-test set works, while 6 tests do (for example, give each setting a different column pattern with three 1s and three 0s that starts with 0). So the minimum is 6, compared with 2^5 = 32 for all combinations.",
+      "why": {
+        "A": "Correct: 6 is the smallest all-pairs set for 5 binary settings.",
+        "B": "4 tests cover all pairs for at most 3 binary settings.",
+        "C": "10 is the number of setting pairs (5 choose 2), not the number of tests.",
+        "D": "32 is every combination, far more than pairwise needs."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Four parameters have 4, 3, 3 and 2 values. What is the minimum number of tests that covers every pair of values?",
+      "options": {
+        "A": "9",
+        "B": "12",
+        "C": "72",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "The two biggest parameters (4 and 3 values) form 4 x 3 = 12 pairs, and each test covers only one of them, so at least 12 tests are needed. A search confirms that 12 tests can also cover every other pair (3 x 3, 4 x 2, and so on). All combinations would be 4 x 3 x 3 x 2 = 72.",
+      "why": {
+        "A": "9 is 3 x 3, which ignores the 4-value parameter.",
+        "B": "Correct: 4 x 3 = 12 is the lower bound and it can be met.",
+        "C": "72 is every combination, not the pairwise minimum.",
+        "D": "16 is 4 x 4; no two parameters here both have 4 values."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A tax rule has 6 yes/no conditions, so the full decision table has 64 rules. The analyst notices that once 'resident' is No, the other five conditions never change the outcome. What is the best way to cut the test effort?",
+      "options": {
+        "A": "Use pairwise testing on the six conditions, because pairs catch most faults anyway",
+        "B": "Test only the rules where every condition is Yes, then only those where it is No",
+        "C": "Collapse the table: one rule with 'resident = No' and don't care for the other five",
+        "D": "Replace the table with boundary values for each condition, one at a time"
+      },
+      "answer": "C",
+      "explanation": "When a condition value makes the others irrelevant, the 32 rules with resident = No give the same action and collapse into one rule with five don't-care entries. That leaves 32 + 1 = 33 rules, every one still meaningful. Pairwise testing could miss a combination that a business rule depends on, and the other options drop most rules.",
+      "why": {
+        "A": "Business rules often depend on 3 or more conditions together, which pairwise can miss.",
+        "B": "Testing two extreme rules leaves 62 meaningful combinations unchecked.",
+        "C": "Correct: don't-care collapsing removes only rules that cannot change the outcome.",
+        "D": "Yes/no conditions have no numeric boundaries, and one-at-a-time ignores combinations."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Every valid transition of a music app was tested once and passed. Users then report a crash when they press Pause, Resume and Pause again quickly. Which coverage target would most likely have caught it?",
+      "options": {
+        "A": "0-switch coverage, run again with different song files",
+        "B": "All-states coverage, visiting each state at least once",
+        "C": "Boundary value analysis on the length of each song",
+        "D": "1-switch coverage, testing pairs of transitions in a row"
+      },
+      "answer": "D",
+      "explanation": "Testing each transition once (0-switch) checks single moves. This crash needs a sequence: the move into Paused followed by moves out and back in. 1-switch coverage tests every valid pair of consecutive transitions, so sequences like Pause followed by Resume are exercised.",
+      "why": {
+        "A": "Changing data does not add the transition sequences that trigger the crash.",
+        "B": "Visiting each state is weaker than covering each transition, let alone pairs.",
+        "C": "Song length is not related to the order of Pause and Resume events.",
+        "D": "Correct: the defect depends on consecutive transitions, which 1-switch covers."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A state diagram has 5 states and 8 valid transitions. A test suite visits all 5 states but fires only 4 different transitions. What coverage has it achieved?",
+      "options": {
+        "A": "100% state coverage and 50% transition coverage",
+        "B": "50% state coverage and 100% transition coverage",
+        "C": "80% state coverage and 50% transition coverage",
+        "D": "100% state coverage and 100% transition coverage"
+      },
+      "answer": "A",
+      "explanation": "State coverage = states visited / states = 5 / 5 = 100%. Transition (0-switch) coverage = transitions fired / valid transitions = 4 / 8 = 50%. Visiting every state does not mean every transition was used, which is why transition coverage is the stronger target.",
+      "why": {
+        "A": "Correct: 5/5 states and 4/8 transitions.",
+        "B": "This swaps the two measures.",
+        "C": "80% is 4/5, which wrongly divides transitions by states.",
+        "D": "Visiting all states with 4 of 8 transitions leaves half the transitions untested."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python script checks whether a test set covers every pair of values. What does it print?",
+      "code": "from itertools import combinations, product\n\ntests = [(\"Chrome\", \"Win\", \"EN\"), (\"Chrome\", \"Mac\", \"UR\"),\n         (\"Firefox\", \"Win\", \"UR\"), (\"Firefox\", \"Mac\", \"EN\")]\nvals = [(\"Chrome\", \"Firefox\"), (\"Win\", \"Mac\"), (\"EN\", \"UR\")]\nmissing = 0\nfor i, j in combinations(range(3), 2):\n    for a, b in product(vals[i], vals[j]):\n        if not any(t[i] == a and t[j] == b for t in tests):\n            missing += 1\nprint(missing)",
+      "lang": "python",
+      "options": {
+        "A": "4",
+        "B": "0",
+        "C": "8",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "There are 3 parameter pairs, each with 2 x 2 = 4 value pairs, so 12 pairs to cover. Browser-OS: Chrome-Win, Chrome-Mac, Firefox-Win, Firefox-Mac, all present. Browser-Language and OS-Language also show all four pairs. So no pair is missing and it prints 0: 4 tests are enough for 3 two-value parameters, instead of 8.",
+      "why": {
+        "A": "4 is the number of tests, not the number of missing pairs.",
+        "B": "Correct: these 4 tests form a full pairwise set (an L4 array).",
+        "C": "8 is all combinations; the script counts missing pairs, not combinations.",
+        "D": "Every one of the 12 pairs appears; check OS-Language: Win-EN, Mac-UR, Win-UR, Mac-EN."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A tester's Python helper makes three-value BVA tests. For a field that accepts only the values 1 and 2, what does this code print?",
+      "code": "def bva(lo, hi):\n    return [lo - 1, lo, lo + 1, hi - 1, hi, hi + 1]\n\nprint(len(set(bva(1, 2))))",
+      "lang": "python",
+      "options": {
+        "A": "6",
+        "B": "2",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "bva(1, 2) gives [0, 1, 2, 1, 2, 3]. For such a narrow range lo + 1 equals hi and hi - 1 equals lo, so the values repeat. set() removes duplicates, leaving {0, 1, 2, 3}, and len prints 4. A good test design removes duplicate tests the same way.",
+      "why": {
+        "A": "6 is the list length; set() removes the two repeated values.",
+        "B": "2 counts only the valid values 1 and 2, but 0 and 3 are also kept.",
+        "C": "Correct: the list holds 0, 1, 2, 1, 2, 3, which is 4 distinct values.",
+        "D": "3 drops one more value than the set really loses."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A function has 4 independent numeric inputs. Using normal BVA (min, min+, nominal, max-, max for one input at a time, the others at nominal, with the all-nominal test counted once), how many test cases are needed?",
+      "options": {
+        "A": "20",
+        "B": "25",
+        "C": "625",
+        "D": "17"
+      },
+      "answer": "D",
+      "explanation": "Each input gets 4 non-nominal values (min, min+, max-, max) while the others stay nominal: 4 x 4 = 16. Add the single test where every input is nominal: 16 + 1 = 17. This is the 4n + 1 rule.",
+      "why": {
+        "A": "20 is 5 x 4, counting the all-nominal test four times.",
+        "B": "25 is 6n + 1, the robust version with min- and max+ added.",
+        "C": "625 is 5^4, worst-case BVA with every combination.",
+        "D": "Correct: 4n + 1 = 4 x 4 + 1 = 17."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A leap-year checker uses three conditions: year divisible by 4, by 100 and by 400. How many rules of the 2^3 = 8 decision table are actually feasible?",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "3",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "Divisible by 400 implies divisible by 100, which implies divisible by 4. The feasible combinations are (N, N, N) e.g. 2023, (Y, N, N) e.g. 2024, (Y, Y, N) e.g. 1900, and (Y, Y, Y) e.g. 2000. Every other combination breaks one of the implications, so 4 rules remain.",
+      "why": {
+        "A": "Correct: only 4 combinations respect 400 -> 100 -> 4.",
+        "B": "8 includes impossible rules such as divisible by 100 but not by 4.",
+        "C": "3 forgets one case, often the 'not divisible by 4' years like 2023.",
+        "D": "6 removes only the two most obvious impossible rules."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "Which pairing of situation and technique is the weakest choice?",
+      "options": {
+        "A": "State transition tests for a lift's door, moving and idle modes",
+        "B": "Pairwise tests for a tax result that depends on four conditions together",
+        "C": "Use case tests for the main and error flows of an online booking",
+        "D": "Decision table tests for a discount based on three yes/no rules"
+      },
+      "answer": "B",
+      "explanation": "Pairwise testing is good when faults come from one or two parameters interacting, such as browser and OS. A tax result that depends on four conditions at once needs every relevant combination, which a decision table gives. The other pairings match each technique to the kind of behaviour it models.",
+      "why": {
+        "A": "A lift has clear modes and events, the classic fit for state transition testing.",
+        "B": "Correct: a four-way business rule can be missed by a set that only guarantees pairs.",
+        "C": "Booking flows with error paths are exactly what use case testing covers.",
+        "D": "Combinations of yes/no rules are the classic fit for decision tables."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A test lead wants the team's experience-based testing (error guessing and exploratory sessions) to be repeatable and reviewable. Which practice helps most?",
+      "options": {
+        "A": "Replace all experience-based testing with fully scripted tests written up front",
+        "B": "Let each tester work without any record, so creativity is not slowed down",
+        "C": "Keep a fault checklist and run time-boxed sessions with charters and notes",
+        "D": "Run each exploratory session twice with the same tester on the same day"
+      },
+      "answer": "C",
+      "explanation": "Error guessing becomes systematic with a checklist or fault list built from past defects. Exploratory testing becomes reviewable with session-based management: a charter, a time box and notes of what was tested and found. This keeps the value of experience while leaving a record.",
+      "why": {
+        "A": "Scripted tests lose the main benefit of exploration: learning while testing.",
+        "B": "With no record, nobody can review coverage or repeat a finding.",
+        "C": "Correct: checklists and chartered sessions add structure without losing flexibility.",
+        "D": "Repeating a session with the same person adds no record and little new coverage."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "In a cause-effect graph, effect E1 has an M (masks) constraint on effect E2. What does this mean?",
+      "options": {
+        "A": "E1 can only be true when E2 is also true",
+        "B": "Exactly one of E1 and E2 must be true at a time",
+        "C": "E1 and E2 can never both be false together",
+        "D": "Whenever E1 is true, E2 is forced to be false"
+      },
+      "answer": "D",
+      "explanation": "M is the one constraint that works between effects: if E1 happens it masks E2, so E2 must not happen. For example, 'reject order' masks 'send confirmation'. The R, O and I constraints are about causes.",
+      "why": {
+        "A": "This describes R (requires), which links causes.",
+        "B": "This describes O (one and only one), a cause constraint.",
+        "C": "This describes I (inclusive, at least one), a cause constraint.",
+        "D": "Correct: a masking effect forces the masked effect to be false."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The fee table says: member and amount >= 5,000 -> 0; member and below 5,000 -> 100; non-member and amount >= 5,000 -> 150; non-member and below 5,000 -> 250. A tester runs one test per rule against this Python code. What does it print?",
+      "code": "def fee(member, amount):\n    if amount >= 5000:\n        return 0\n    if member:\n        return 100\n    return 250\n\nprint(fee(True, 6000), fee(True, 1000), fee(False, 6000), fee(False, 1000))",
+      "lang": "python",
+      "options": {
+        "A": "0 100 0 250",
+        "B": "0 100 150 250",
+        "C": "0 0 150 250",
+        "D": "100 100 0 250"
+      },
+      "answer": "A",
+      "explanation": "fee(True, 6000): amount >= 5000, returns 0. fee(True, 1000): member, returns 100. fee(False, 6000): amount >= 5000 is checked first and returns 0, without ever checking membership. fee(False, 1000): returns 250. Output 0 100 0 250, so the test for the third rule fails: it expected 150.",
+      "why": {
+        "A": "Correct: the large-amount check runs first, so the non-member also gets 0.",
+        "B": "This is what the specification expects, not what the code prints.",
+        "C": "The member with 1,000 reaches 'return 100', not 0.",
+        "D": "The member with 6,000 returns 0 from the first if, not 100."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An order's states are New, Paid, Shipped, Delivered and Cancelled. Valid transitions: New-pay->Paid, Paid-ship->Shipped, Shipped-deliver->Delivered, and cancel from New or Paid -> Cancelled. Any other event must be rejected with no state change. A test sends pay, ship, cancel, deliver. What is the expected outcome?",
+      "options": {
+        "A": "Ends in Cancelled; cancel is accepted and deliver is then rejected",
+        "B": "Ends in Delivered; cancel is rejected while the order is Shipped",
+        "C": "Ends in Shipped; cancel is rejected and the test stops right there",
+        "D": "Ends in Paid; ship fails because cancel was sent in the same test"
+      },
+      "answer": "B",
+      "explanation": "pay: New -> Paid. ship: Paid -> Shipped. cancel: there is no cancel transition from Shipped, so it is rejected and the order stays Shipped. deliver: Shipped -> Delivered. The test checks a valid path and one invalid transition in one sequence.",
+      "why": {
+        "A": "Cancel is allowed only from New or Paid, not from Shipped.",
+        "B": "Correct: cancel is invalid in Shipped, and deliver then moves to Delivered.",
+        "C": "A rejected event leaves the state unchanged; later events still run.",
+        "D": "ship is processed before cancel arrives, so the order does reach Shipped."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "What does a cause-effect graph add that writing a decision table straight from the text does not?",
+      "options": {
+        "A": "It removes the need for expected results, since effects replace them",
+        "B": "It tests the internal code paths that link each cause to its effect",
+        "C": "It shows the logic and constraints between causes, which trims the table",
+        "D": "It guarantees every pair of input values without listing combinations"
+      },
+      "answer": "C",
+      "explanation": "A cause-effect graph draws the AND, OR and NOT logic and the constraints (E, I, O, R, M) between conditions. Turning it into a decision table then drops impossible combinations and makes hidden logic in the text visible. The effects still are the expected results.",
+      "why": {
+        "A": "Effects are the expected results; they do not remove the need for them.",
+        "B": "Cause-effect graphing is black box; it never looks at code paths.",
+        "C": "Correct: the graph exposes logic and constraints, giving a smaller, cleaner table.",
+        "D": "Covering every pair is the goal of pairwise testing, not cause-effect graphing."
+      },
+      "topic": "Black Box Testing Techniques"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "For marks 0 to 100 (A: 85-100, B: 70-84, C: 50-69, F: 0-49), a tester submits the inputs -1, 0, 49, 50, 69, 70, 84, 85, 100 and 101 with no expected grades written. What is the main weakness of this test set?",
+      "options": {
+        "A": "It misses boundary values such as 49 and 50 between F and C",
+        "B": "It has no invalid inputs, so input checking is never tested",
+        "C": "Ten tests is too many when there are only six partitions",
+        "D": "No expected results are stated, so no test can pass or fail"
+      },
+      "answer": "D",
+      "explanation": "The inputs are excellent: every boundary on both sides, including the invalid -1 and 101. But a test case needs an expected result. Without 'expect F for 49, C for 50, error for 101' and so on, the tester cannot judge any output, so the set is incomplete.",
+      "why": {
+        "A": "49 and 50 are both in the list.",
+        "B": "-1 and 101 are the invalid neighbours and are included.",
+        "C": "BVA needs both sides of each of the five boundaries; ten values are right.",
+        "D": "Correct: inputs without expected outputs cannot reveal a failure."
+      },
+      "topic": "Black Box Testing Techniques"
+    }
+  ]
+}

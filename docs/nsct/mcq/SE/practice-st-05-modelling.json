@@ -1,0 +1,1488 @@
+{
+  "course": "SE",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "UML splits its diagrams into structural (static) and behavioural (dynamic) families. Which one of these four is a structural diagram?",
+      "options": {
+        "A": "Component diagram",
+        "B": "Activity diagram",
+        "C": "Sequence diagram",
+        "D": "State machine diagram"
+      },
+      "answer": "A",
+      "explanation": "Structural diagrams show what the system is made of and stay the same while it runs: class, object, component, deployment, package and composite structure diagrams. Activity, sequence and state machine diagrams all show something happening over time, so they are behavioural.",
+      "why": {
+        "A": "Correct: a component diagram shows the parts of the software and their interfaces, a static view.",
+        "B": "An activity diagram shows a flow of actions over time, which makes it behavioural.",
+        "C": "A sequence diagram shows messages ordered in time, so it is a behavioural (interaction) diagram.",
+        "D": "A state machine shows how an object changes state when events happen, a behavioural view."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Besides the sequence diagram, which UML diagram is grouped with the interaction diagrams inside the behavioural family?",
+      "options": {
+        "A": "Composite structure diagram",
+        "B": "Communication diagram",
+        "C": "Package diagram",
+        "D": "Deployment diagram"
+      },
+      "answer": "B",
+      "explanation": "Interaction diagrams show objects exchanging messages. The sequence diagram lays the messages out by time (top to bottom); the communication diagram shows the same messages as numbered arrows on links between objects. Object, package and deployment diagrams are all structural.",
+      "why": {
+        "A": "A composite structure diagram shows the internal parts of a class, a structural view with no message order.",
+        "B": "Correct: the communication diagram shows the same message exchange as a sequence diagram, drawn on object links.",
+        "C": "A package diagram groups model elements into packages, which is a structural view.",
+        "D": "A deployment diagram shows hardware nodes and what runs on them, a structural view."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Read this UML class box. Which member can a subclass in another package use, while an unrelated class in another package cannot?",
+      "code": "+---------------------------+\n|          Account          |\n+---------------------------+\n| - balance : double        |\n| # owner : String          |\n+---------------------------+\n| + deposit(amt : double)   |\n| ~ audit() : void          |\n+---------------------------+",
+      "lang": null,
+      "options": {
+        "A": "balance",
+        "B": "deposit()",
+        "C": "owner",
+        "D": "audit()"
+      },
+      "answer": "C",
+      "explanation": "The symbol in front of each member is its visibility: + public, - private, # protected, ~ package. Protected (#) members are open to subclasses but not to unrelated classes, so owner is the answer. balance is private (only Account), deposit() is public (everyone) and audit() is package (only classes in the same package).",
+      "why": {
+        "A": "The - sign makes balance private, so even a subclass cannot touch it directly.",
+        "B": "The + sign makes deposit() public, so unrelated classes can call it as well.",
+        "C": "Correct: # means protected, which subclasses may use but unrelated outside classes may not.",
+        "D": "The ~ sign means package visibility: classes in the same package, not subclasses elsewhere."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A Student class box lists the operation + getCgpa() : float. What does the part ': float' written after the brackets tell you?",
+      "options": {
+        "A": "The type of the operation's only parameter",
+        "B": "The visibility level of the operation",
+        "C": "The starting value stored in the attribute",
+        "D": "The type of value the operation returns"
+      },
+      "answer": "D",
+      "explanation": "In UML an operation is written visibility name(parameters) : returnType. The empty brackets mean getCgpa takes no parameters, the + makes it public, and ': float' after the brackets is the type of the value it gives back.",
+      "why": {
+        "A": "Parameters go inside the brackets, like register(c : Course); here the brackets are empty.",
+        "B": "Visibility is the + at the front, not the type after the brackets.",
+        "C": "A starting value belongs to an attribute and is written with =, e.g. cgpa : float = 0.",
+        "D": "Correct: the type after the closing bracket is the return type of the operation."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "ReportGenerator receives a Printer object only as a parameter of print(report, printer), uses it once and keeps no reference to it. Which relationship should the class diagram show?",
+      "options": {
+        "A": "Dependency: a dashed arrow to Printer",
+        "B": "Association: a solid line to Printer",
+        "C": "Aggregation: a hollow diamond at ReportGenerator",
+        "D": "Composition: a filled diamond at ReportGenerator"
+      },
+      "answer": "A",
+      "explanation": "ReportGenerator only uses a Printer for the length of one call and stores nothing, so the link is temporary. That is a dependency, the weakest relationship, drawn as a dashed arrow from the user to the used class. Association and the diamonds all mean the object keeps a lasting link to the other.",
+      "why": {
+        "A": "Correct: a temporary 'uses' link, such as a parameter, is a dependency (dashed arrow).",
+        "B": "An association means ReportGenerator keeps a lasting link, such as a field; here it stores nothing.",
+        "C": "Aggregation means ReportGenerator holds Printers as parts, but it holds none after the call.",
+        "D": "Composition means ReportGenerator owns a Printer that dies with it; no Printer is even kept."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A Playlist refers to many Songs. Deleting a playlist leaves its songs in the library, and one song can be in many playlists. How should the link be drawn?",
+      "options": {
+        "A": "Composition: filled diamond at the Playlist end",
+        "B": "Aggregation: hollow diamond at the Playlist end",
+        "C": "Aggregation: hollow diamond at the Song end",
+        "D": "Generalisation: hollow triangle pointing to Playlist"
+      },
+      "answer": "B",
+      "explanation": "Playlist is the whole and Song is the part, but the parts live on when the whole is deleted and can be shared. That is aggregation. The diamond always sits at the whole, so it goes at the Playlist end. Composition would mean the songs are deleted with the playlist.",
+      "why": {
+        "A": "A filled diamond would mean deleting a playlist also deletes its songs, which does not happen.",
+        "B": "Correct: parts that survive the whole and can be shared mean aggregation, diamond at the whole.",
+        "C": "The diamond goes at the whole (Playlist), not at the part (Song).",
+        "D": "A triangle means 'is a'; a Song is not a kind of Playlist."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "On a class diagram, the line between Invoice and InvoiceLine has a filled diamond at the Invoice end. What happens to the lines when an Invoice is deleted?",
+      "options": {
+        "A": "They stay and can be moved to another invoice",
+        "B": "They become lines of the parent class Invoice",
+        "C": "They are deleted together with the invoice",
+        "D": "Nothing; the diamond only means InvoiceLine is used"
+      },
+      "answer": "C",
+      "explanation": "A filled diamond is composition: the whole (Invoice) owns its parts (InvoiceLines), and the parts cannot live without it. Deleting the invoice deletes its lines. Parts that survive and can be moved would be shown with a hollow diamond (aggregation).",
+      "why": {
+        "A": "Surviving parts that move to another whole describe aggregation, the hollow diamond.",
+        "B": "A diamond is not inheritance; inheritance uses a hollow triangle.",
+        "C": "Correct: composition means the parts die with the whole.",
+        "D": "A temporary 'uses' link is a dashed dependency arrow, not a filled diamond."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A dashed line with a hollow triangle head runs from the class PaymentGateway to <<interface>> Payable. What does it state?",
+      "options": {
+        "A": "PaymentGateway inherits working code and all fields from Payable",
+        "B": "PaymentGateway uses a Payable object for a short time only",
+        "C": "PaymentGateway owns a Payable part that dies along with it",
+        "D": "PaymentGateway provides every operation that Payable declares"
+      },
+      "answer": "D",
+      "explanation": "A dashed line with a hollow triangle is realisation: a class promises to implement the operations an interface declares (like 'implements' in Java). A solid line with a hollow triangle would be generalisation, where code and fields are inherited from a parent class.",
+      "why": {
+        "A": "Inheriting code and fields is generalisation, drawn with a SOLID line and hollow triangle.",
+        "B": "A temporary 'uses' link is a dependency: dashed line with an open arrowhead, not a triangle.",
+        "C": "Owning a part that dies with the owner is composition, drawn with a filled diamond.",
+        "D": "Correct: realisation means the class implements the interface's operations."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A class diagram shows Order ----- OrderLine with '1' written at the Order end and '1..*' at the OrderLine end. Which reading is right?",
+      "options": {
+        "A": "Each Order has one or more OrderLines; each OrderLine is in exactly one Order",
+        "B": "Each Order has exactly one OrderLine; each OrderLine is in one or more Orders",
+        "C": "Each Order has zero or more OrderLines; each OrderLine is in at most one Order",
+        "D": "Each Order has one or more OrderLines; each OrderLine is in one or more Orders"
+      },
+      "answer": "A",
+      "explanation": "A multiplicity is read at the FAR end: stand at Order and look across to '1..*', so one Order is linked to one or more OrderLines. Stand at OrderLine and look across to '1', so each OrderLine belongs to exactly one Order.",
+      "why": {
+        "A": "Correct: read each number at the far end of the line from the class you start at.",
+        "B": "This swaps the two ends: the '1..*' describes how many OrderLines one Order has.",
+        "C": "'1..*' means at least one, not zero or more; and '1' means exactly one, not at most one.",
+        "D": "The Order end says '1', so an OrderLine belongs to exactly one Order, not several."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A Person may hold at most one Passport, and many people hold none. Which multiplicity belongs at the Passport end of the Person-Passport association?",
+      "options": {
+        "A": "1",
+        "B": "0..1",
+        "C": "1..*",
+        "D": "0..*"
+      },
+      "answer": "B",
+      "explanation": "'At most one' with 'none allowed' is zero or one, written 0..1. '1' would force every person to have a passport, while 1..* and 0..* allow several passports per person.",
+      "why": {
+        "A": "'1' means exactly one, so a person with no passport would break the model.",
+        "B": "Correct: 0..1 allows no passport or exactly one.",
+        "C": "'1..*' means one or more: it forbids zero and allows many.",
+        "D": "'0..*' allows zero but also allows many passports, which breaks 'at most one'."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a sequence diagram, what does a thin tall rectangle drawn over part of an object's dashed lifeline show?",
+      "options": {
+        "A": "The moment the object is created by another object",
+        "B": "A guard condition that must be true before a message is sent",
+        "C": "The period when that object is busy carrying out a call",
+        "D": "A loop that repeats the messages inside the rectangle"
+      },
+      "answer": "C",
+      "explanation": "The thin rectangle on a lifeline is an activation bar (execution specification). It starts when the object receives a call and ends when it finishes and returns, so it shows when the object is busy. Loops and conditions are drawn as labelled frames (combined fragments) instead.",
+      "why": {
+        "A": "Creation is shown by a create message that points at the new object's head box.",
+        "B": "A condition is a guard such as [valid] written on a message or inside a fragment.",
+        "C": "Correct: an activation bar marks the time an object is executing an operation.",
+        "D": "A loop is a frame labelled 'loop' drawn across the lifelines, not a bar on one lifeline."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a sequence diagram, a dashed arrow labelled 'ok' goes from AuthService back to LoginPage just after LoginPage called verify(). What is this arrow?",
+      "options": {
+        "A": "A new synchronous call from AuthService to LoginPage",
+        "B": "A dependency between the classes AuthService and LoginPage",
+        "C": "An asynchronous signal that starts a parallel thread",
+        "D": "A return message carrying the result of verify()"
+      },
+      "answer": "D",
+      "explanation": "A synchronous call is a solid arrow with a filled head; the answer that comes back to the caller is a dashed arrow, the return message, often labelled with the returned value. Here verify() returns 'ok' to LoginPage.",
+      "why": {
+        "A": "A synchronous call is a SOLID line with a filled arrowhead, not a dashed one.",
+        "B": "Dependencies belong in class diagrams; arrows in a sequence diagram are messages.",
+        "C": "An asynchronous message is a solid line with an open arrowhead, sent without waiting.",
+        "D": "Correct: the dashed arrow back to the caller is the return of the call."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A sequence diagram must show: if the card is valid, debit the account; otherwise show an error. Which combined fragment draws this?",
+      "options": {
+        "A": "alt, with one operand [valid] and one [else]",
+        "B": "opt, with a single operand guarded by [valid]",
+        "C": "loop, repeating while the card stays [valid]",
+        "D": "par, running the debit and the error together"
+      },
+      "answer": "A",
+      "explanation": "alt is the if/else fragment: it has two or more operands separated by a dashed line, each with a guard, and exactly one runs. opt has one operand only (an if with no else), loop repeats and par runs operands in parallel.",
+      "why": {
+        "A": "Correct: alt chooses exactly one of several guarded operands, like if/else.",
+        "B": "opt is an if with no else; it cannot show the 'otherwise show an error' branch.",
+        "C": "loop repeats its messages; here each branch should happen once at most.",
+        "D": "par runs operands at the same time, but debit and error must never both happen."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An activity diagram has a thick black bar with one flow coming in and three flows going out. What does that bar mean?",
+      "options": {
+        "A": "Decision: exactly one of the three flows is chosen",
+        "B": "Fork: all three outgoing actions start in parallel",
+        "C": "Join: the three flows are waited for and combined",
+        "D": "Merge: alternative flows come together into one"
+      },
+      "answer": "B",
+      "explanation": "A thick bar is either a fork or a join. One flow in and several out is a fork: every outgoing flow starts, so the actions run in parallel. Several in and one out is a join. Choosing one path is a decision, drawn as a diamond.",
+      "why": {
+        "A": "A decision is a diamond with guarded flows, and only one of them is taken.",
+        "B": "Correct: one in, many out on a bar is a fork, which starts parallel flows.",
+        "C": "A join has many flows IN and one out; this bar has one in and three out.",
+        "D": "A merge is a diamond that combines alternative flows; it is not a thick bar."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A leave-approval activity diagram must make clear which actions are done by the Employee, which by the Manager and which by HR. Which activity diagram feature does this?",
+      "options": {
+        "A": "Fork and join bars",
+        "B": "Decision and merge nodes (diamonds)",
+        "C": "Swimlanes (activity partitions)",
+        "D": "Initial and final nodes"
+      },
+      "answer": "C",
+      "explanation": "Swimlanes divide the activity diagram into columns or rows, one per actor or department; each action is drawn in the lane of whoever does it. Forks/joins show parallel flow, decisions show choices, and initial/final nodes show where the flow starts and stops.",
+      "why": {
+        "A": "Fork/join bars show which actions run in parallel, not who performs them.",
+        "B": "Decision and merge nodes show choices between paths, not responsibility.",
+        "C": "Correct: each lane belongs to one actor, so the diagram shows who does each action.",
+        "D": "Initial and final nodes only mark where the activity begins and ends."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A vending machine transition is labelled coinInserted [credit >= price] / dispenseItem(). Which role does the part [credit >= price] play?",
+      "options": {
+        "A": "The event that triggers the transition",
+        "B": "The action the machine performs during the change",
+        "C": "The name of the state the machine moves into",
+        "D": "The guard: the transition fires only if it is true"
+      },
+      "answer": "D",
+      "explanation": "A transition label has the form event [guard] / action. coinInserted is the event, [credit >= price] is the guard that must be true for the transition to fire, and dispenseItem() is the action carried out. The target state is shown by where the arrow points, not by the label.",
+      "why": {
+        "A": "The event comes first, before the brackets: here it is coinInserted.",
+        "B": "The action comes after the slash: here it is dispenseItem().",
+        "C": "The target state is the box the arrow points to; the label does not name it.",
+        "D": "Correct: the part in square brackets is the guard condition."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which statement about a Data Flow Diagram (DFD) is correct?",
+      "options": {
+        "A": "It comes from structured analysis and is not one of the UML diagrams",
+        "B": "It is the UML behavioural diagram used for event-driven systems",
+        "C": "Its Level 0 version shows every process of the system in full detail",
+        "D": "It shows each class together with its attributes and its operations"
+      },
+      "answer": "A",
+      "explanation": "DFDs belong to structured analysis, not UML. They show processes, data stores, external entities and data flows. Level 0 (the context diagram) shows the whole system as ONE process. Event-driven behaviour is modelled with UML state machines, and classes with class diagrams.",
+      "why": {
+        "A": "Correct: the DFD is a structured-analysis model outside UML.",
+        "B": "DFDs are not UML, and event-driven systems are modelled with state machine diagrams.",
+        "C": "Level 0 is the context diagram: the whole system is drawn as a single process.",
+        "D": "Classes with attributes and operations belong in a UML class diagram."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "process, testing and tooling",
+      "difficulty": "easy",
+      "stem": "In Model Driven Architecture (MDA), in which order are the models produced on the way to code?",
+      "options": {
+        "A": "PIM, then CIM, then PSM, then code",
+        "B": "CIM, then PIM, then PSM, then code",
+        "C": "CIM, then PSM, then PIM, then code",
+        "D": "PSM, then PIM, then CIM, then code"
+      },
+      "answer": "B",
+      "explanation": "MDA moves from the most abstract model to the most concrete: the computation independent model (CIM, the business view), then the platform independent model (PIM, the design with no technology), then the platform specific model (PSM, the design for one platform such as Java EE), and finally generated code.",
+      "why": {
+        "A": "The business view (CIM) comes first; the design (PIM) is built from it.",
+        "B": "Correct: abstraction drops step by step, from business view to platform-specific design to code.",
+        "C": "The platform-free model (PIM) must exist before a platform-specific one (PSM) can be derived.",
+        "D": "This is the reverse order; MDA starts abstract and ends with platform detail."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Sommerville gives four modelling perspectives. A model that answers 'How does the system respond to events and to incoming data?' belongs to which perspective?",
+      "options": {
+        "A": "Structural perspective",
+        "B": "Interaction perspective",
+        "C": "Behavioural perspective",
+        "D": "External (context) perspective"
+      },
+      "answer": "C",
+      "explanation": "Behavioural models show how the system reacts: activity diagrams for data-driven processing and state machines for event-driven reactions. Structural models show organisation (class diagrams), interaction models show users and components exchanging messages (use case, sequence) and context models show the system boundary.",
+      "why": {
+        "A": "Structural models show how the system or its data is organised, such as class diagrams.",
+        "B": "Interaction models show who talks to the system and message order (use case, sequence).",
+        "C": "Correct: responding to events and data is exactly what behavioural models describe.",
+        "D": "Context models show the system boundary and the external systems around it."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team groups its 60 classes into ui, service and persistence groups and wants one diagram showing the groups and which group depends on which. Which UML diagram fits?",
+      "options": {
+        "A": "Deployment diagram",
+        "B": "Object diagram",
+        "C": "Activity diagram",
+        "D": "Package diagram"
+      },
+      "answer": "D",
+      "explanation": "A package diagram groups model elements (here classes) into packages and shows dependencies between the packages, such as ui depending on service. Deployment shows hardware nodes, an object diagram shows instances at one moment, and an activity diagram shows a workflow.",
+      "why": {
+        "A": "A deployment diagram shows servers and devices and what runs on them, not class groups.",
+        "B": "An object diagram is a snapshot of individual objects and their links at one moment.",
+        "C": "An activity diagram shows the steps of a workflow, not how classes are organised.",
+        "D": "Correct: packages are UML's way to group classes and show dependencies between groups."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which UML relationship best models the link between Car and Engine in this C++ code?",
+      "code": "class Engine {\npublic:\n    void start() {}\n};\n\nclass Car {\n    Engine engine;      // a member object, not a pointer\npublic:\n    void drive() { engine.start(); }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Composition, with the filled diamond at Car",
+        "B": "Aggregation, with the hollow diamond at Car",
+        "C": "Dependency, with a dashed arrow to Engine",
+        "D": "Generalisation, with a triangle pointing to Engine"
+      },
+      "answer": "A",
+      "explanation": "engine is a member object stored inside each Car. It is created when the Car is created and destroyed when the Car is destroyed, and no other Car can share it. A part whose lifetime is bound to the whole is composition, drawn with a filled diamond at the whole (Car).",
+      "why": {
+        "A": "Correct: a member object lives and dies with its Car, which is composition.",
+        "B": "Aggregation needs a part that can outlive or be shared by the whole; this Engine cannot.",
+        "C": "Car keeps the Engine for its whole life, so the link is much stronger than a dependency.",
+        "D": "Car does not inherit from Engine (there is no ': public Engine'); a car is not an engine."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Teachers are created in main and still exist after a Department object is destroyed. Which relationship does this C++ code show between Department and Teacher?",
+      "code": "class Teacher { /* ... */ };\n\nclass Department {\n    std::vector<Teacher*> staff;\npublic:\n    void add(Teacher* t) { staff.push_back(t); }\n    ~Department() { }   // does not delete the teachers\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Composition, with the filled diamond at Department",
+        "B": "Aggregation, with the hollow diamond at Department",
+        "C": "Generalisation, with a triangle pointing to Teacher",
+        "D": "Realisation, with a dashed triangle pointing to Teacher"
+      },
+      "answer": "B",
+      "explanation": "Department keeps pointers to Teachers it did not create, and its destructor does not delete them, so the teachers outlive the department and could be added to another one. A whole-part link whose parts exist independently is aggregation, hollow diamond at the whole (Department).",
+      "why": {
+        "A": "Composition would mean Department creates and destroys its Teachers; here it never deletes them.",
+        "B": "Correct: Department holds Teachers as parts but does not own their lifetime, which is aggregation.",
+        "C": "There is no inheritance in the code; a department is not a kind of teacher.",
+        "D": "Realisation is a class implementing an interface; Teacher is an ordinary class here."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which UML relationship from Invoice to Printer matches this Java code?",
+      "code": "class Invoice {\n    private double total;\n\n    void print(Printer p) {\n        p.send(\"Total: \" + total);\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Association (a solid line from Invoice to Printer)",
+        "B": "Composition (filled diamond at the Invoice end)",
+        "C": "Dependency (dashed arrow from Invoice to Printer)",
+        "D": "Aggregation (hollow diamond at the Invoice end)"
+      },
+      "answer": "C",
+      "explanation": "Invoice has no Printer field; it only receives a Printer as a parameter and uses it during print(). That temporary use is a dependency. If Invoice stored the Printer in a field, it would become an association.",
+      "why": {
+        "A": "An association needs Invoice to keep a reference (a field); it only has a parameter.",
+        "B": "Composition needs Invoice to own a Printer part; it does not store one at all.",
+        "C": "Correct: a parameter used during one method call is a dependency.",
+        "D": "Aggregation also needs a stored part; the Printer is gone when print() returns."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How should SavingsAccount be connected to Account and to Auditable in a class diagram, given this Java code?",
+      "code": "interface Auditable { String auditTrail(); }\n\nclass Account { protected double balance; }\n\nclass SavingsAccount extends Account implements Auditable {\n    public String auditTrail() { return \"balance=\" + balance; }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Dashed-line triangle to Account; solid-line triangle to Auditable",
+        "B": "Solid-line triangle to both Account and Auditable",
+        "C": "Filled diamond at Account; dashed arrow to Auditable",
+        "D": "Solid-line triangle to Account; dashed-line triangle to Auditable"
+      },
+      "answer": "D",
+      "explanation": "'extends Account' is inheritance from a class: generalisation, solid line with a hollow triangle at Account. 'implements Auditable' is a class fulfilling an interface: realisation, dashed line with a hollow triangle at Auditable.",
+      "why": {
+        "A": "This swaps them: the class parent gets the solid line and the interface the dashed one.",
+        "B": "Implementing an interface is realisation, which uses a dashed line, not a solid one.",
+        "C": "Extending a class is 'is a', not 'owns'; no part-whole diamond is involved.",
+        "D": "Correct: extends is generalisation (solid), implements is realisation (dashed)."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print, and which UML relationship between House and Room does it illustrate?",
+      "code": "#include <iostream>\nusing namespace std;\n\nstruct Room  { ~Room()  { cout << \"R\"; } };\nstruct House { Room r1, r2; ~House() { cout << \"H\"; } };\n\nint main() {\n    { House h; }\n    cout << \".\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "HRR. and it shows composition",
+        "B": "RRH. and it shows composition",
+        "C": "H. and it shows aggregation",
+        "D": "HRR. and it shows aggregation"
+      },
+      "answer": "A",
+      "explanation": "When h goes out of scope, the House destructor body runs first and prints H; then its member objects r2 and r1 are destroyed, each printing R. So the output is HRR. followed by the dot. The rooms cannot outlive the house that contains them, which is exactly composition.",
+      "why": {
+        "A": "Correct: H is printed first, then both rooms die with the house, which is composition.",
+        "B": "Members are destroyed AFTER the owner's destructor body, so H comes before the Rs.",
+        "C": "The rooms are member objects, so they are destroyed with the house; they do not survive.",
+        "D": "The output is right, but parts that die with the whole mean composition, not aggregation."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Trace this C++ program. What is its output, and what does it tell you about the Team-Player relationship?",
+      "code": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Player { string name; Player(string n) : name(n) {} };\nstruct Team   { vector<Player*> squad; };\n\nint main() {\n    Player* p = new Player(\"Ali\");\n    { Team t; t.squad.push_back(p); }\n    cout << p->name;\n    delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Ali, because the Team still owns the Player (composition)",
+        "B": "Ali, because the Player outlives the Team (aggregation)",
+        "C": "Nothing, because the Player died with the Team (composition)",
+        "D": "A crash, because the Team deleted the Player (aggregation)"
+      },
+      "answer": "B",
+      "explanation": "The Player is created with new outside the Team. When t is destroyed, only its vector of pointers is destroyed; the Player object is untouched, so p->name still prints Ali. A part that survives the whole is aggregation.",
+      "why": {
+        "A": "The Team no longer exists after its block ends, so it cannot own anything; and survival means aggregation.",
+        "B": "Correct: the Player survives after the Team is gone, which is aggregation.",
+        "C": "Destroying a vector of pointers does not destroy the objects pointed to, so the Player is still alive.",
+        "D": "Team has no code that deletes its players, so nothing is freed early and there is no crash."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code implements the Order state machine (Cancelled reachable only from Placed or Paid). Which final state does it print?",
+      "code": "transitions = {\n    (\"Placed\", \"pay\"): \"Paid\",\n    (\"Placed\", \"cancel\"): \"Cancelled\",\n    (\"Paid\", \"ship\"): \"Shipped\",\n    (\"Paid\", \"cancel\"): \"Cancelled\",\n    (\"Shipped\", \"deliver\"): \"Delivered\",\n}\nstate = \"Placed\"\nfor event in [\"pay\", \"ship\", \"cancel\", \"deliver\"]:\n    state = transitions.get((state, event), state)  # no transition: stay\nprint(state)",
+      "lang": "python",
+      "options": {
+        "A": "Cancelled",
+        "B": "Shipped",
+        "C": "Delivered",
+        "D": "Paid"
+      },
+      "answer": "C",
+      "explanation": "Trace: Placed --pay--> Paid; Paid --ship--> Shipped. Shipped has no 'cancel' transition, so get() returns the current state and the order stays Shipped. Then Shipped --deliver--> Delivered. In a state machine, an event with no transition from the current state is simply ignored.",
+      "why": {
+        "A": "Cancel works only from Placed or Paid; by then the order is already Shipped.",
+        "B": "Shipped is the state after the ignored cancel, but the deliver event still follows.",
+        "C": "Correct: cancel is ignored in Shipped, and deliver then moves the order to Delivered.",
+        "D": "Paid is only the state after the first event; three more events are processed."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A turnstile starts in Locked. The events push, coin, coin, push arrive in that order. Following this state machine, which actions run, in order?",
+      "code": "Locked   --coin / unlock()-->   Unlocked\nLocked   --push-->              Locked     (no action)\nUnlocked --push / lock()-->     Locked\nUnlocked --coin / refund()-->   Unlocked",
+      "lang": null,
+      "options": {
+        "A": "lock(), unlock(), refund(), lock()",
+        "B": "unlock(), unlock(), lock()",
+        "C": "unlock(), lock(), refund()",
+        "D": "unlock(), refund(), lock()"
+      },
+      "answer": "D",
+      "explanation": "Trace one event at a time: push in Locked loops back to Locked with no action. coin in Locked runs unlock() and moves to Unlocked. coin in Unlocked runs refund() and stays Unlocked. push in Unlocked runs lock() and moves to Locked. Actions: unlock(), refund(), lock().",
+      "why": {
+        "A": "The first push happens in Locked, where the transition has no action, so lock() does not run then.",
+        "B": "The second coin arrives in Unlocked, where its action is refund(), not unlock().",
+        "C": "This mixes up the order: the second coin (refund) comes before the last push (lock).",
+        "D": "Correct: the first push does nothing, then unlock(), refund(), lock() in that order."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An ATM PIN state machine starts in EnterPin with tries = 0. The customer types a wrong PIN, a wrong PIN, then the correct PIN. In which state does the machine end?",
+      "code": "EnterPin --pinEntered [correct] / showMenu()                   --> Menu\nEnterPin --pinEntered [wrong and tries < 2] / tries = tries + 1 --> EnterPin\nEnterPin --pinEntered [wrong and tries == 2] / keepCard()       --> CardRetained",
+      "lang": null,
+      "options": {
+        "A": "Menu",
+        "B": "CardRetained",
+        "C": "EnterPin with tries = 2",
+        "D": "EnterPin with tries = 3"
+      },
+      "answer": "A",
+      "explanation": "1st (wrong): tries is 0, guard 'tries < 2' is true, so tries becomes 1, stay in EnterPin. 2nd (wrong): tries is 1 < 2, so tries becomes 2, stay. 3rd (correct): the [correct] guard is true, showMenu() runs and the machine moves to Menu. The card is kept only on a THIRD wrong PIN, when tries == 2.",
+      "why": {
+        "A": "Correct: two wrong PINs only raise tries to 2; the correct PIN then leads to Menu.",
+        "B": "CardRetained needs a wrong PIN while tries == 2; the third PIN was correct.",
+        "C": "tries does reach 2, but the correct third PIN fires the transition to Menu.",
+        "D": "tries only grows on a wrong PIN, and only two wrong PINs were typed."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "From this sequence diagram, which operation must the Bank class offer so that the class diagram stays consistent with it?",
+      "code": "Customer            ATM                Bank\n   |                  |                   |\n   |--insertCard()--->|                   |\n   |                  |--verify(pin)----->|\n   |                  |<- - - ok - - - - -|\n   |<--askAmount()----|                   |",
+      "lang": null,
+      "options": {
+        "A": "insertCard()",
+        "B": "verify(pin)",
+        "C": "askAmount()",
+        "D": "ok()"
+      },
+      "answer": "B",
+      "explanation": "A message arrow points at the object that RECEIVES it, and the receiver must have a matching operation in its class. verify(pin) points at Bank, so Bank needs verify(pin). insertCard() is received by ATM, askAmount() by Customer, and 'ok' is the dashed return value, not a call.",
+      "why": {
+        "A": "insertCard() points at the ATM lifeline, so it is an ATM operation.",
+        "B": "Correct: verify(pin) is sent to Bank, so Bank must provide that operation.",
+        "C": "askAmount() points at the Customer lifeline, so Bank does not need it.",
+        "D": "The dashed 'ok' is a return message carrying a value, not an operation call."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Reading this Python program as a sequence diagram, what does it print, showing the order of the messages?",
+      "code": "class Database:\n    def find_user(self, name):\n        print(\"find_user\", end=\" \")\n        return name == \"sara\"\n\nclass AuthService:\n    def __init__(self, db): self.db = db\n    def verify(self, name):\n        print(\"verify\", end=\" \")\n        ok = self.db.find_user(name)\n        print(\"return\", ok, end=\" \")\n        return ok\n\nclass LoginPage:\n    def __init__(self, auth): self.auth = auth\n    def submit(self, name):\n        print(\"submit\", end=\" \")\n        return self.auth.verify(name)\n\nLoginPage(AuthService(Database())).submit(\"ali\")\nprint()",
+      "lang": "python",
+      "options": {
+        "A": "find_user verify submit return False",
+        "B": "submit verify return False find_user",
+        "C": "submit verify find_user return False",
+        "D": "submit verify find_user return True"
+      },
+      "answer": "C",
+      "explanation": "submit() prints first, then calls verify(), which prints and calls find_user(). find_user prints and returns 'ali' == 'sara', which is False. Back in verify, 'return False' is printed. This is a chain of synchronous calls: each caller waits for the callee, so the messages appear top to bottom in call order.",
+      "why": {
+        "A": "The outermost call prints first; the innermost call (find_user) does not run first.",
+        "B": "verify waits for find_user to finish before printing 'return', because the call is synchronous.",
+        "C": "Correct: calls nest submit -> verify -> find_user, and the return value is False.",
+        "D": "find_user compares 'ali' with 'sara', which is False, not True."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In this activity diagram, stock is available. Which statement about the actions is true?",
+      "code": "(start) -> [Receive order] -> <stock?>\n   <stock?> --[yes]--> FORK ==> [Pack items]    ==> JOIN -> [Ship] -> (end)\n                            ==> [Print invoice] ==>\n   <stock?> --[no]---> [Notify customer] -> (end)",
+      "lang": null,
+      "options": {
+        "A": "Ship starts as soon as either Pack items or Print invoice ends",
+        "B": "Pack items must end before Print invoice is allowed to start",
+        "C": "Notify customer runs in parallel with Pack items and Print",
+        "D": "Ship starts only after both Pack items and Print invoice end"
+      },
+      "answer": "D",
+      "explanation": "The fork starts Pack items and Print invoice in parallel (in any order or at the same time). The join waits for ALL its incoming flows, so Ship starts only when both have finished. Notify customer is on the [no] branch of the decision, so it does not run when stock is available.",
+      "why": {
+        "A": "Continuing after the first flow is how a merge behaves; a join waits for all of them.",
+        "B": "After a fork the actions are parallel; neither has to wait for the other.",
+        "C": "Notify customer is on the [no] branch, which is not taken when stock is available.",
+        "D": "Correct: a join waits until every incoming parallel flow has arrived."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In an activity diagram, a decision splits into [approved] and [rejected] paths, and both paths must lead to 'Archive request'. Which node should bring them together, and why?",
+      "options": {
+        "A": "A merge diamond, because only one of the two paths ever arrives",
+        "B": "A join bar, because both paths must arrive before archiving",
+        "C": "A fork bar, because archiving starts two parallel flows",
+        "D": "A second decision diamond guarded by [approved or rejected]"
+      },
+      "answer": "A",
+      "explanation": "After a decision only ONE path is taken. A join bar waits for every incoming flow, so it would wait forever for the path that never comes. A merge diamond passes on whichever single flow arrives, which is what alternative paths need.",
+      "why": {
+        "A": "Correct: alternative paths are combined with a merge, which needs only one incoming flow.",
+        "B": "A join would wait for the path that was never taken, so the activity would never finish.",
+        "C": "A fork splits one flow into parallel flows; here two alternatives must be combined.",
+        "D": "A decision chooses between outgoing paths; it does not combine incoming ones."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A smart parking barrier waits for 'car detected', 'ticket paid' and 'timeout' signals, and its response depends on whether it is Closed, Opening or Open. Which UML diagram should model this behaviour?",
+      "options": {
+        "A": "Activity diagram with swimlanes",
+        "B": "State machine diagram",
+        "C": "Class diagram",
+        "D": "Deployment diagram"
+      },
+      "answer": "B",
+      "explanation": "The barrier is an event-driven system: it waits for events and reacts differently depending on its current state. That is exactly what a state machine diagram shows (states, events, guards, actions). Activity diagrams suit data-driven step-by-step processing.",
+      "why": {
+        "A": "Swimlanes add who does each step, but an activity diagram still shows a flow of steps, not reactions that depend on state.",
+        "B": "Correct: event-driven behaviour that depends on the current state needs a state machine.",
+        "C": "A class diagram shows structure (classes and links), not how the barrier responds to events.",
+        "D": "A deployment diagram shows hardware nodes and software placement, not behaviour."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Each month a payroll run reads attendance records, calculates salaries, deducts tax and writes payslips, with no outside events during the run. Which model fits this behaviour best?",
+      "options": {
+        "A": "A state machine, as an event-driven behavioural model",
+        "B": "A deployment diagram, as a physical structural model",
+        "C": "An activity diagram, as a data-driven behavioural model",
+        "D": "An object diagram, as a snapshot structural model"
+      },
+      "answer": "C",
+      "explanation": "The payroll run takes data in, processes it step by step and produces output; nothing waits for external events. Sommerville calls this a data-driven model and models it with activity diagrams (or DFDs). State machines are for event-driven systems such as an ATM or a traffic light.",
+      "why": {
+        "A": "A state machine is for systems that wait for events; payroll just processes data in sequence.",
+        "B": "A deployment diagram shows where software runs; it says nothing about the processing steps.",
+        "C": "Correct: a step-by-step processing pipeline is data driven, shown with an activity diagram.",
+        "D": "An object diagram is a frozen snapshot of objects; it cannot show a sequence of steps."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "You are drawing the context model of a university Fee Management System. Which of these should appear as an external entity outside the system box?",
+      "options": {
+        "A": "The module that calculates late fines",
+        "B": "The challan table inside the fee database",
+        "C": "The rule that gives a sibling discount",
+        "D": "The Bank's payment confirmation system"
+      },
+      "answer": "D",
+      "explanation": "A context model shows the system as one box with the external systems and actors around it, plus the data flowing between them. The Bank is a separate system that sends payment confirmations, so it is external. The fine module, the challan table and the discount rule are all parts of the Fee Management System itself.",
+      "why": {
+        "A": "The fine calculator is part of the system being built, so it is inside the box.",
+        "B": "The fee database's tables are internal; they belong in structural or data models.",
+        "C": "A business rule is internal logic; it is not an external system or actor.",
+        "D": "Correct: the Bank is a separate system that exchanges data with the fee system."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "The class diagram shows Department '1' ----- '1..*' Teacher (each department has one or more teachers; each teacher is in exactly one department). With 5 departments, what is the fewest Teacher objects a valid object diagram can have?",
+      "options": {
+        "A": "5",
+        "B": "1",
+        "C": "0",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "Each department needs at least one teacher (1..*), and a teacher can belong to only one department (1), so teachers cannot be shared. The fewest is one teacher per department: 5 x 1 = 5.",
+      "why": {
+        "A": "Correct: one unshared teacher for each of the 5 departments gives 5.",
+        "B": "One teacher for all departments breaks the '1' at the Department end: a teacher has one department.",
+        "C": "'1..*' means every department needs at least one teacher, so zero is not allowed.",
+        "D": "6 is possible but not the minimum; nothing forces an extra teacher."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A class diagram says each Section has 10..40 Students and each Student is in exactly 1 Section. If 130 students enrol, what are the fewest and the most Sections a valid object diagram can have?",
+      "options": {
+        "A": "3 to 13",
+        "B": "4 to 13",
+        "C": "4 to 14",
+        "D": "10 to 40"
+      },
+      "answer": "B",
+      "explanation": "Fewest sections: fill each to 40. 130 / 40 = 3.25, and you cannot have a quarter section, so round UP to 4 (for example 40 + 40 + 40 + 10). Most sections: give each the minimum 10. 130 / 10 = 13 exactly. Every student is in exactly one section, so no one is counted twice. The range is 4 to 13.",
+      "why": {
+        "A": "3 sections hold at most 3 x 40 = 120 students, so 10 students would have no section.",
+        "B": "Correct: ceil(130 / 40) = 4 and floor(130 / 10) = 13.",
+        "C": "14 sections need at least 14 x 10 = 140 students, but only 130 enrol.",
+        "D": "10..40 is the number of students per section, not the number of sections."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Whenever a student uses 'Register for course' or 'Drop course', the portal ALWAYS runs 'Verify fee clearance' as part of it. How should a use case diagram show this?",
+      "options": {
+        "A": "<<extend>> from Verify fee clearance to each base use case",
+        "B": "Generalisation from Verify fee clearance to each base use case",
+        "C": "<<include>> from each base use case to Verify fee clearance",
+        "D": "A plain association line from the Student actor to Verify fee clearance"
+      },
+      "answer": "C",
+      "explanation": "When a behaviour is always part of several use cases, it is factored out and the base use cases <<include>> it; the dashed arrow points from the base (Register, Drop) to the included use case. <<extend>> is for optional behaviour that runs only under a condition.",
+      "why": {
+        "A": "<<extend>> is for OPTIONAL behaviour added under a condition; this check always runs.",
+        "B": "Generalisation says one use case is a special kind of another, not that one is always part of it.",
+        "C": "Correct: mandatory shared behaviour is modelled with <<include>>, arrow from base to included.",
+        "D": "The student does not start the check directly; it runs inside the other two use cases."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An architect draws OrderService offering an IOrder interface (a 'lollipop') that the WebUI piece plugs into with a 'socket'. Which UML diagram is this?",
+      "options": {
+        "A": "Deployment diagram",
+        "B": "Package diagram",
+        "C": "Sequence diagram",
+        "D": "Component diagram"
+      },
+      "answer": "D",
+      "explanation": "Component diagrams show software components and their interfaces: a provided interface is drawn as a lollipop (circle) and a required interface as a socket (half circle). Deployment diagrams show hardware nodes, package diagrams group elements, and sequence diagrams show messages over time.",
+      "why": {
+        "A": "A deployment diagram shows which node runs which artefact, not interface wiring.",
+        "B": "A package diagram groups classes and shows dependencies; it has no lollipop/socket notation.",
+        "C": "A sequence diagram shows messages ordered in time between lifelines, not interfaces.",
+        "D": "Correct: provided (lollipop) and required (socket) interfaces belong on component diagrams."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Closing a University closes all its Departments. A Professor can move between departments and stays employed by the university if a department closes. Which pair of relationships fits?",
+      "options": {
+        "A": "University-Department composition; Department-Professor aggregation",
+        "B": "University-Department aggregation; Department-Professor composition",
+        "C": "University-Department composition; Department-Professor composition",
+        "D": "University-Department aggregation; Department-Professor aggregation"
+      },
+      "answer": "A",
+      "explanation": "Departments cannot exist once the university closes, so University owns them: composition (filled diamond at University). Professors survive the closing of a department and can move, so Department only groups them: aggregation (hollow diamond at Department).",
+      "why": {
+        "A": "Correct: departments die with the university, while professors outlive their department.",
+        "B": "This reverses the two: it is the professors, not the departments, that survive.",
+        "C": "Composition for professors would mean they vanish when their department closes.",
+        "D": "Aggregation for departments would mean they can outlive the university, which they cannot."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A diagram shows House (filled diamond) ------ Room with multiplicity '2..*' at the House end and '1..*' at the Room end. What is wrong with it?",
+      "options": {
+        "A": "A filled diamond is legal only with exactly 1 at both ends of the line",
+        "B": "A composed part has at most one owner, so the House end must be 1 or 0..1",
+        "C": "Composition cannot use a many multiplicity such as '1..*' at the part end",
+        "D": "The diamond belongs at the Room end because a Room is the smaller class"
+      },
+      "answer": "B",
+      "explanation": "In composition a part belongs to at most ONE whole at a time and dies with it. '2..*' at the House end says each Room is part of at least two houses, which is impossible. The whole end must be 1 (or 0..1). Many parts per whole ('1..*' rooms per house) is perfectly fine.",
+      "why": {
+        "A": "Only the WHOLE end is restricted; the part end can be any multiplicity.",
+        "B": "Correct: a part cannot be owned by two or more wholes, so the House end must be 1 or 0..1.",
+        "C": "One house with many rooms is normal; '1..*' at the part end is allowed.",
+        "D": "The diamond goes at the whole (House), whatever the size of the classes."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Which set of relationships correctly models OrderService and SmsNotifier in this Java code?",
+      "code": "interface Notifier { void send(String msg); }\n\nclass SmsNotifier implements Notifier {\n    public void send(String msg) { /* ... */ }\n}\n\nclass OrderService {\n    private final Notifier notifier;           // kept for life\n    OrderService(Notifier n) { notifier = n; }\n\n    void place(Order o) {                      // Order is a parameter\n        Logger.log(\"placed \" + o.id());         // static call\n        notifier.send(\"Order placed\");\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "OrderService composed of Notifier; associated with Order and Logger; SmsNotifier extends Notifier",
+        "B": "OrderService depends on Notifier; associated with Order and Logger; SmsNotifier realises Notifier",
+        "C": "OrderService associated with Notifier; depends on Order and Logger; SmsNotifier realises Notifier",
+        "D": "OrderService associated with SmsNotifier; depends on Order only; Notifier realises SmsNotifier"
+      },
+      "answer": "C",
+      "explanation": "notifier is a field kept for the object's life: association to Notifier (the interface; OrderService never names SmsNotifier). Order is only a parameter and Logger is only called statically: two dependencies. 'implements' makes SmsNotifier realise Notifier. It is not composition, because the notifier is passed in from outside and may be shared.",
+      "why": {
+        "A": "The notifier is created outside and passed in, so OrderService does not own its lifetime; and 'implements' is realisation.",
+        "B": "A field kept for life is an association, while Order and Logger are only used briefly.",
+        "C": "Correct: field = association, parameter and static call = dependencies, implements = realisation.",
+        "D": "OrderService depends on the interface, not the concrete class, and the realisation arrow runs from SmsNotifier to Notifier."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print, and what does that say about the Fleet-Car relationship?",
+      "code": "#include <iostream>\n#include <memory>\n#include <vector>\nusing namespace std;\n\nstruct Car {};\nstruct Fleet { vector<shared_ptr<Car>> cars; };\n\nint main() {\n    auto c = make_shared<Car>();\n    {\n        Fleet f;\n        f.cars.push_back(c);\n        cout << c.use_count();\n    }\n    cout << c.use_count();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "22: the Fleet keeps its share, so this is composition",
+        "B": "21: the Fleet destroys the Car, so this is composition",
+        "C": "10: the Car dies with the Fleet, so this is composition",
+        "D": "21: the Car outlives the Fleet, so this is aggregation"
+      },
+      "answer": "D",
+      "explanation": "Inside the block two shared_ptrs point to the Car (c and the one in f.cars), so use_count() is 2. When f is destroyed, its copy goes away and the count drops to 1, but the Car itself still exists because c still holds it. A shared part that outlives the container is aggregation.",
+      "why": {
+        "A": "When f is destroyed its vector releases its shared_ptr, so the count drops to 1.",
+        "B": "The count is right, but a count of 1 means the Car is still alive, not destroyed.",
+        "C": "c still holds the Car after the block, so the count is 1, never 0.",
+        "D": "Correct: the count goes 2 then 1, and the Car survives the Fleet, which is aggregation."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "In this sequence diagram the cart holds 3 items and exactly 1 of them is fragile. How many messages does the Cart object SEND (not counting returns)?",
+      "code": "Customer -> Cart : checkout()\nloop [for each item in cart]\n    Cart -> Inventory : reserve(item)\n    opt [item is fragile]\n        Cart -> Packer : addBubbleWrap(item)\n    end\nend\nCart -> Payment : charge(total)",
+      "lang": null,
+      "options": {
+        "A": "5",
+        "B": "7",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "checkout() is sent BY Customer, so it does not count. The loop runs 3 times, sending reserve(item) each time: 3 messages. The opt runs only for the fragile item: 1 message. After the loop, Cart sends charge(total): 1 message. Total 3 + 1 + 1 = 5.",
+      "why": {
+        "A": "Correct: 3 reserve + 1 addBubbleWrap + 1 charge = 5.",
+        "B": "7 treats opt as always running (3 bubble wraps); opt runs only when its guard is true.",
+        "C": "4 forgets charge(total), which is sent after the loop ends.",
+        "D": "6 also counts checkout(), but that message is sent by Customer, not by Cart."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A sequence diagram has a par fragment with two operands: one holds sendEmail() then logEmail(), the other holds sendSms(). Which statement must hold at run time?",
+      "options": {
+        "A": "sendEmail(), logEmail() and sendSms() always happen in that exact order",
+        "B": "sendEmail() comes before logEmail(); sendSms() may come at any point",
+        "C": "Only one operand runs, picked by a guard, like an if/else",
+        "D": "Both operands repeat until a stopping condition becomes true"
+      },
+      "answer": "B",
+      "explanation": "par means the operands run in parallel: messages from different operands may interleave in any order, but the order INSIDE each operand is kept. So sendEmail() is always before logEmail(), and sendSms() can come before, between or after them.",
+      "why": {
+        "A": "A fixed top-to-bottom order across operands is plain sequencing; par removes that ordering.",
+        "B": "Correct: order is fixed only within an operand; operands can interleave.",
+        "C": "Choosing one guarded operand is what alt does, not par.",
+        "D": "Repeating until a condition is false is the loop fragment."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How should OrderService -> Mailer: send(m) be drawn in a sequence diagram for this Java code?",
+      "code": "ExecutorService pool = Executors.newFixedThreadPool(2);\n\nvoid confirm(Message m) {\n    pool.submit(() -> mailer.send(m));   // hand off to another thread\n    log(\"confirmation queued\");          // runs immediately\n}",
+      "lang": "java",
+      "options": {
+        "A": "Synchronous: solid line, filled arrowhead, caller blocks until return",
+        "B": "Return: dashed line going back to the caller with the result",
+        "C": "Asynchronous: solid line, open arrowhead, caller carries on at once",
+        "D": "Create: dashed line to the head of a brand new lifeline"
+      },
+      "answer": "C",
+      "explanation": "submit() hands send(m) to another thread and returns at once, so confirm() logs without waiting for the mail to go. A message whose sender does not wait is asynchronous, drawn as a solid line with an open (stick) arrowhead and no return arrow.",
+      "why": {
+        "A": "A synchronous call would make confirm() wait for send(m) to finish before logging.",
+        "B": "A return message answers an earlier call; send(m) is a new message, not a reply.",
+        "C": "Correct: the caller does not wait for send(m), so the message is asynchronous.",
+        "D": "A create message makes a new object; mailer already exists before confirm() runs."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code models a traffic light as a timer-driven state machine. What does it print after 10 ticks?",
+      "code": "durations = {\"Green\": 3, \"Yellow\": 1, \"Red\": 2}\nnext_state = {\"Green\": \"Yellow\", \"Yellow\": \"Red\", \"Red\": \"Green\"}\n\nstate, left = \"Green\", 3\nfor tick in range(10):\n    left -= 1\n    if left == 0:                    # timer event\n        state = next_state[state]\n        left = durations[state]\nprint(state, left)",
+      "lang": "python",
+      "options": {
+        "A": "Yellow 1",
+        "B": "Green 3",
+        "C": "Red 1",
+        "D": "Red 2"
+      },
+      "answer": "D",
+      "explanation": "One full cycle takes 3 + 1 + 2 = 6 ticks. Ticks 1-3: Green counts 2, 1, 0 and changes to Yellow (1) at tick 3. Tick 4: Yellow hits 0 and changes to Red (2). Ticks 5-6: Red counts 1, 0 and changes to Green (3) at tick 6. Ticks 7-9: Green reaches 0 at tick 9, so the light turns Yellow (1). Tick 10: Yellow hits 0, so it turns Red with left = 2.",
+      "why": {
+        "A": "Yellow 1 is the state after tick 9; tick 10 ends the 1-tick Yellow phase.",
+        "B": "Green 3 is the state after tick 6, one full cycle in; four more ticks follow.",
+        "C": "The change to Red resets left to Red's full duration 2; it is not decremented in the same tick.",
+        "D": "Correct: at tick 10 Yellow's timer ends and the light enters Red with 2 ticks left."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Before deciding what to automate, analysts draw an activity diagram of how a student today gets a fee challan from Accounts, pays at the bank and hands a copy to the Exam office. Which Sommerville perspective is this model mainly serving?",
+      "options": {
+        "A": "External (context): it maps the business process to set the boundary",
+        "B": "Behavioural (data driven): it is an activity diagram of data processing",
+        "C": "Interaction: it lists the use cases that the new system will provide",
+        "D": "Structural: it organises the challan, bank and exam data into classes"
+      },
+      "answer": "A",
+      "explanation": "The diagram describes the current business process that surrounds the planned system, so the team can decide which steps the system will take over and which stay manual. Sommerville lists 'activity diagram of the business process' under the external (context) perspective. The notation alone (activity diagram) does not decide the perspective; the purpose does.",
+      "why": {
+        "A": "Correct: modelling the surrounding business process to fix the system boundary is a context model.",
+        "B": "The notation is an activity diagram, but it describes the existing manual process, not the system's own data processing.",
+        "C": "Interaction models show actors using the system (use cases) or message order; this shows a manual workflow.",
+        "D": "Structural models organise classes and data; this diagram shows steps over time."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which statement best describes how the system boundary in a context model is decided?",
+      "options": {
+        "A": "It follows directly from the hardware the system will be deployed on",
+        "B": "It is technical and political: it fixes what is built and what stays manual",
+        "C": "It is settled late, after coding, by looking at which modules exist",
+        "D": "It must place every related external system inside the system box"
+      },
+      "answer": "B",
+      "explanation": "Choosing the boundary decides what the new system will do, what stays manual or in other systems, and so whose work and budget change. That makes it a political as well as a technical decision, and it is made early, during requirements and context modelling.",
+      "why": {
+        "A": "Hardware is shown later in deployment diagrams; it does not decide what the system is responsible for.",
+        "B": "Correct: the boundary decides scope and affects people and departments, so it is also political.",
+        "C": "The boundary must be fixed early, because it decides the scope that the code will implement.",
+        "D": "External systems are drawn OUTSIDE the box; putting them all inside defeats the purpose."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A team built a banking app with MDA and now wants to move it from Java EE to .NET. Which work does MDA expect them to do?",
+      "options": {
+        "A": "Rewrite the CIM, because the business view depends on the platform",
+        "B": "Rewrite the PIM, because it contains the Java EE specific details",
+        "C": "Keep the PIM, derive a new .NET PSM and generate code again",
+        "D": "Keep the Java EE PSM and translate the generated code by hand"
+      },
+      "answer": "C",
+      "explanation": "The PIM holds the design with no platform detail, so it does not change. MDA transforms the PIM into a new platform specific model for .NET and generates fresh code from it. Easier retargeting to new platforms is the main benefit MDA promises.",
+      "why": {
+        "A": "The CIM is the business view; it does not depend on any technology.",
+        "B": "Platform details live in the PSM; the PIM is platform independent by definition.",
+        "C": "Correct: only the platform-specific layers (PSM and code) are produced again.",
+        "D": "Hand-translating code throws away the benefit of keeping the models as the main artefacts."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "A startup runs Scrum with two-week sprints, and its pricing rules are complex and change almost every sprint. A consultant proposes full MDA with all code generated from models. Which evaluation is most sound?",
+      "options": {
+        "A": "Ideal: generated code removes the need to test the pricing rules in each sprint",
+        "B": "Ideal: MDA suits rules that change often because it needs no models at all",
+        "C": "Risky only because MDA cannot target web platforms or modern languages",
+        "D": "Risky: needs strong tools, complex rules are hard to model, and rare in agile"
+      },
+      "answer": "D",
+      "explanation": "The chapter lists the costs of MDE/MDA: it depends on tool support, models of complex logic are hard to write, and it is less common in agile teams. Frequently changing, complex pricing logic hits all three. Its benefits (abstraction, retargeting platforms) do not remove the need to test.",
+      "why": {
+        "A": "Generated code can still be wrong if the model is wrong, so testing is still needed.",
+        "B": "MDA is built entirely on models; it never works without them.",
+        "C": "Platforms are not the issue; MDA can target web platforms through a suitable PSM.",
+        "D": "Correct: the known costs of MDA all apply to complex, fast-changing logic in an agile team."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which statement is true for this class diagram?",
+      "code": "        +-------------------+\n        |   <<abstract>>    |\n        |      Shape        |\n        +-------------------+\n        | + area() : double |\n        +-------------------+\n                 /_\\\n          ________|________\n         |                 |\n   +-----------+     +-----------+\n   |  Circle   |     |  Square   |\n   +-----------+     +-----------+",
+      "lang": null,
+      "options": {
+        "A": "A Circle object can be used wherever a Shape is expected",
+        "B": "Shape inherits the area() operation from Circle and Square",
+        "C": "Each Circle and Square is a part that dies with its Shape",
+        "D": "Every Shape object contains one Circle and one Square"
+      },
+      "answer": "A",
+      "explanation": "The hollow triangle points at the parent, so Circle and Square are kinds of Shape (generalisation, 'is a'). A subclass object can be used wherever the parent type is expected (substitution). Inheritance flows from parent to child, and the triangle is not a part-whole diamond. Shape is abstract, so there are no plain Shape objects at all.",
+      "why": {
+        "A": "Correct: generalisation means a Circle is a Shape and can stand in for one.",
+        "B": "Inheritance goes from the parent down to the children, not upwards.",
+        "C": "Dying with a whole is composition (filled diamond), not the triangle used here.",
+        "D": "The triangle means 'is a', not 'contains'; and an abstract Shape is never created directly."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Employee has an association to itself named 'manages', with '0..1' at the manager end and '0..*' at the subordinate end. Which statement does the diagram allow?",
+      "options": {
+        "A": "Every employee must have exactly one manager, including the CEO",
+        "B": "The CEO has no manager, and one manager can manage many employees",
+        "C": "An employee can report to several managers at the same time",
+        "D": "A manager must manage at least one employee to be an Employee"
+      },
+      "answer": "B",
+      "explanation": "Read the far end from an employee: '0..1' at the manager end means each employee has zero or one manager (zero for the CEO). '0..*' at the subordinate end means a manager manages zero or more employees. A self-association links objects of the same class.",
+      "why": {
+        "A": "0..1 allows zero, so the CEO can have no manager; '1' would force one.",
+        "B": "Correct: 0..1 allows a top person with no manager; 0..* allows many subordinates.",
+        "C": "0..1 caps the number of managers at one; several managers would need '0..*' or '1..*'.",
+        "D": "0..* at the subordinate end allows zero, so an employee need not manage anyone."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In this C++ code, which class does Payment have an ASSOCIATION with (not just a dependency)?",
+      "code": "class Logger  { public: static void log(const std::string& s); };\nclass Receipt { public: void add(double amt); };\nclass Account { public: void debit(double amt); };\n\nclass Payment {\n    Account* from;                          // set in the constructor\npublic:\n    explicit Payment(Account* a) : from(a) {}\n    void pay(double amt, Receipt& r) {\n        Logger::log(\"pay\");\n        from->debit(amt);\n        r.add(amt);\n    }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Account and Receipt",
+        "B": "Account, Receipt and Logger",
+        "C": "Account only",
+        "D": "Receipt and Logger"
+      },
+      "answer": "C",
+      "explanation": "An association means the object keeps a lasting link, normally a field. Payment stores 'from', an Account pointer, for its whole life: association. Receipt arrives as a parameter of pay() and Logger is only called through a static function, so both are dependencies.",
+      "why": {
+        "A": "Receipt is a parameter of pay(); Payment keeps no reference to it afterwards.",
+        "B": "Logger is used through a static call and Receipt as a parameter: both are dependencies.",
+        "C": "Correct: only Account is held in a field; the other two are used briefly.",
+        "D": "These two are the dependencies; Account, the stored field, is the association."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The Phone class below holds its Battery through a pointer. What does this C++ program print, and which relationship does Phone-Battery model?",
+      "code": "#include <iostream>\nusing namespace std;\n\nstruct Battery { ~Battery() { cout << \"B\"; } };\nstruct Phone {\n    Battery* b;\n    Phone() : b(new Battery) {}\n    ~Phone() { delete b; cout << \"P\"; }\n};\n\nint main() {\n    { Phone p; }\n    cout << \"-\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "PB-, composition: Phone creates and destroys its Battery",
+        "B": "P-, aggregation: the Battery outlives the Phone object",
+        "C": "BP-, aggregation: a part held through a pointer is shared",
+        "D": "BP-, composition: Phone creates and destroys its Battery"
+      },
+      "answer": "D",
+      "explanation": "When p goes out of scope, ~Phone runs: 'delete b' destroys the Battery first (prints B), then the next statement prints P, and finally main prints '-'. Phone creates the battery itself and destroys it with itself, so the battery's lifetime is owned: composition. A pointer member does not automatically mean aggregation; ownership of lifetime decides.",
+      "why": {
+        "A": "delete b comes BEFORE the cout in the destructor body, so B prints first.",
+        "B": "The destructor deletes the Battery, so it does not outlive the Phone.",
+        "C": "The output is right, but a pointer is not proof of sharing; Phone owns and frees this battery.",
+        "D": "Correct: delete b prints B before P, and owning the part's lifetime is composition."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A sequence diagram shows OrderController -> PaymentService: charge(amount) as a synchronous call, but the PaymentService class in the class diagram has no charge operation. What should a reviewer conclude?",
+      "options": {
+        "A": "The models are inconsistent: add charge() to PaymentService or fix the message",
+        "B": "Nothing is wrong, since sequence and class diagrams are never compared with each other",
+        "C": "OrderController needs the charge() operation, because it sends it",
+        "D": "The arrow should be a return message, because no operation exists"
+      },
+      "answer": "A",
+      "explanation": "A call received by an object must match an operation of that object's class. Different UML diagrams describe the same system, so reviewers cross-check them. Either PaymentService needs a charge(amount) operation, or the sequence diagram is wrong.",
+      "why": {
+        "A": "Correct: a received call needs a matching operation in the receiver's class.",
+        "B": "Views of one system must agree; cross-checking them is a normal design review step.",
+        "C": "The RECEIVER provides the operation; the sender only calls it.",
+        "D": "Redrawing the call as a return hides the error; a return answers a call, it does not replace one."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "From state Review, three transitions fire on the same event 'scored': [score >= 50] to Accepted, [score >= 40] to Revise, and [score < 40] to Rejected. Scores are whole numbers from 0 to 100. What is the design problem?",
+      "options": {
+        "A": "Gap: scores from 40 to 49 have no transition that can fire",
+        "B": "Guards overlap: for scores of 50 or more two guards are true at once",
+        "C": "Gap: scores below 40 leave the machine stuck in Review",
+        "D": "Nothing: each score from 0 to 100 matches exactly one guard"
+      },
+      "answer": "B",
+      "explanation": "Check each range: 0-39 only [score < 40] is true (Rejected). 40-49 only [score >= 40] is true (Revise). 50-100: BOTH [score >= 50] and [score >= 40] are true, so the next state is not decided (non-deterministic). Guards on the same event should not overlap; fix it with [40 <= score < 50] for Revise.",
+      "why": {
+        "A": "Scores 40-49 satisfy [score >= 40], so they do go to Revise.",
+        "B": "Correct: 51 scores (50 to 100) satisfy two guards, so the machine is non-deterministic there.",
+        "C": "Scores below 40 satisfy [score < 40] and move to Rejected.",
+        "D": "Scores 50 and above match two guards, so 'exactly one' is false."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "For an ATM project you must show (a) which server hardware runs the bank's switch software, (b) how the ATM reacts to card inserted, PIN entered and cancel, and (c) the message order for 'withdraw cash'. Which three diagrams, in order (a), (b), (c)?",
+      "options": {
+        "A": "Component, activity, sequence",
+        "B": "Deployment, activity, class",
+        "C": "Deployment, state machine, sequence",
+        "D": "Package, state machine, use case"
+      },
+      "answer": "C",
+      "explanation": "(a) Hardware nodes and the software on them: deployment diagram. (b) Reacting to events depending on the current state: state machine diagram (event driven). (c) Order of messages over time: sequence diagram.",
+      "why": {
+        "A": "A component diagram shows software parts and interfaces, not which hardware runs them.",
+        "B": "A class diagram shows structure, not message order; and the ATM's reactions are event driven.",
+        "C": "Correct: hardware placement, event-driven behaviour and message order, in that order.",
+        "D": "A package diagram groups classes, and a use case diagram shows goals, not message order."
+      },
+      "topic": "System modelling and UML"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Which element should NOT appear in a Level 0 DFD (context diagram) of an online exam system?",
+      "options": {
+        "A": "The single process 'Online Exam System'",
+        "B": "The Student external entity",
+        "C": "The 'submitted answers' data flow",
+        "D": "The Results data store"
+      },
+      "answer": "D",
+      "explanation": "A Level 0 DFD shows the whole system as ONE process, the external entities around it, and the data flows between them. Data stores are inside the system, so they first appear when the process is broken down in the Level 1 DFD.",
+      "why": {
+        "A": "The whole system drawn as one process is the centre of every context diagram.",
+        "B": "Students are outside the system and exchange data with it, so they must appear.",
+        "C": "Data flows between the system and external entities are exactly what Level 0 shows.",
+        "D": "Correct: data stores belong inside the system and are shown from Level 1 onwards."
+      },
+      "topic": "System modelling and UML"
+    }
+  ]
+}

@@ -230,6 +230,33 @@ function canManageBatch(user, batch) {
   return user.role === 'instructor' && batch.instructor_id === user.id;
 }
 
+/* -------------------- who may open an uploaded file ------------------- */
+// Finds every record that links to /uploads/<filename>, so the server can
+// check the person asking is part of that course (or owns the submission).
+function fileRefs(filename) {
+  const url = '/uploads/' + filename;
+  const refs = [];
+  data.lessons.forEach((l) => { if (l.url === url) refs.push({ batch_id: l.batch_id }); });
+  data.assignments.forEach((a) => { if (a.file_url === url) refs.push({ batch_id: a.batch_id }); });
+  data.submissions.forEach((s) => {
+    if (s.file_url !== url) return;
+    const a = Assignments.byId(s.assignment_id);
+    if (a) refs.push({ batch_id: a.batch_id, owner_id: s.user_id });
+  });
+  return refs;
+}
+function canOpenFile(user, filename) {
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+  return fileRefs(filename).some((r) => {
+    const b = Batches.byId(r.batch_id);
+    if (!b) return false;
+    if (canManageBatch(user, b)) return true;
+    if (r.owner_id != null) return r.owner_id === user.id; // a submission: only its student (plus course staff)
+    return Enrollments.isEnrolled(user.id, b.id);
+  });
+}
+
 /* ------------------------------ sessions ----------------------------- */
 const Sessions = {
   create(s) {
@@ -457,7 +484,7 @@ function seed() {
 
 module.exports = {
   Users, Courses, Batches, Enrollments, Sessions, Lessons, Assignments, Submissions, Announcements, Admin,
-  coursesForUser, canManageBatch, announcementRecipients, courseReport, gemsForStudentInBatch, totalGemsForStudent,
+  coursesForUser, canManageBatch, canOpenFile, announcementRecipients, courseReport, gemsForStudentInBatch, totalGemsForStudent,
   studentLeaderboard, courseLeaderboard, gemLevel, seed, DB_PATH, allData: () => data,
 };
 

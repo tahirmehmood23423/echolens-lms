@@ -18,15 +18,30 @@ const store = require('./store');
 const mailer = require('./mailer');
 const {
   Users, Courses, Batches, Enrollments, Sessions, Lessons, Assignments, Submissions, Announcements, Admin,
-  coursesForUser, canManageBatch, announcementRecipients, courseReport, gemsForStudentInBatch, totalGemsForStudent,
+  coursesForUser, canManageBatch, canOpenFile, announcementRecipients, courseReport, gemsForStudentInBatch, totalGemsForStudent,
   studentLeaderboard, courseLeaderboard, gemLevel,
 } = store;
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'echolens-dev-secret-change-in-production';
 const COOKIE = 'el_token';
 const isProd = process.env.NODE_ENV === 'production';
+
+// Login tokens are signed with JWT_SECRET. There is no built-in fallback: a
+// fixed default would let anyone who has read this code forge a login.
+const PLACEHOLDER_SECRET = 'change-this-to-a-long-random-string'; // the value in .env.example
+let JWT_SECRET = (process.env.JWT_SECRET || '').trim();
+if (!JWT_SECRET || JWT_SECRET === PLACEHOLDER_SECRET) {
+  if (isProd) {
+    console.error('[auth] JWT_SECRET is missing (or still the example value). Set it to a long random string, e.g.:');
+    console.error('       node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"');
+    process.exit(1);
+  }
+  JWT_SECRET = require('crypto').randomBytes(48).toString('hex');
+  console.warn('[auth] JWT_SECRET is not set - using a temporary random secret. Everyone is signed out when the server restarts.');
+} else if (JWT_SECRET.length < 32) {
+  console.warn('[auth] JWT_SECRET is shorter than 32 characters. Use a longer random string.');
+}
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -294,7 +309,15 @@ app.get('/api/admin/export/backup.json', authRequired, adminRequired, (req, res)
 });
 
 /* ------------------------------ static + pages -------------------------- */
-app.use('/uploads', express.static(UPLOAD_DIR));
+// Uploaded files are only served to signed-in people who belong to the course
+// the file is part of. The login cookie is sent automatically, so links and
+// the in-page viewer keep working for them.
+app.get('/uploads/:file', authRequired, (req, res) => {
+  const name = path.basename(req.params.file);
+  if (name !== req.params.file || !canOpenFile(req.user, name)) return res.status(404).json({ error: 'File not found.' });
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.sendFile(name, { root: UPLOAD_DIR, dotfiles: 'deny' }, (err) => { if (err && !res.headersSent) res.status(404).json({ error: 'File not found.' }); });
+});
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'dashboard.html')));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'login.html')));
